@@ -1,0 +1,139 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}{%
+  \usepackage{newtxtext,newtxmath}%
+}{%
+  \usepackage{lmodern}%
+}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+% Harmonized editorial print palette (colorblind-safe, grayscale-readable)
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{muted}{HTML}{475569}
+\definecolor{panelbg}{HTML}{F8FAFC}
+\definecolor{panelborder}{HTML}{CBD5E1}
+\definecolor{accentA}{HTML}{0072B2}
+\definecolor{accentB}{HTML}{D55E00}
+\definecolor{accentC}{HTML}{009E73}
+\definecolor{tintA}{HTML}{EFF6FF}
+\definecolor{tintB}{HTML}{FFF7ED}
+\definecolor{tintC}{HTML}{ECFDF5}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  panel/.style={
+    draw=panelborder,
+    fill=panelbg,
+    rounded corners=3pt,
+    line width=0.65pt
+  },
+  titlelabel/.style={
+    anchor=west,
+    font=\footnotesize\bfseries,
+    text=ink
+  },
+  mathlbl/.style={
+    font=\scriptsize,
+    text=ink
+  },
+  pill/.style={
+    draw=#1,
+    fill=#1!10,
+    rounded corners=2pt,
+    inner xsep=5pt,
+    inner ysep=4pt,
+    font=\scriptsize,
+    text=ink
+  }
+]
+
+% Strict aligned 3-panel geometry (total width ~15.8cm, suitable for full-width ICML/NeurIPS teaser)
+\def\pw{4.9}
+\def\ph{3.55}
+\def\gap{0.45}
+
+% --- Panel (a): Problem / Geometric Gap ---
+\begin{scope}[shift={(0,0)}]
+  \draw[panel] (0,0) rectangle (\pw,\ph);
+  \node[titlelabel] at (0.18,\ph-0.28) {(a) Structural Gap};
+
+  % Coordinate mini-axes inside panel (a)
+  \draw[->,ink,line width=0.55pt] (0.55,0.65) -- (4.45,0.65) node[right,font=\scriptsize] {$x$};
+  \draw[->,ink,line width=0.55pt] (0.55,0.65) -- (0.55,2.90) node[above,font=\scriptsize] {$f(x)$};
+
+  % Reference curve (true convex target)
+  \draw[accentA,line width=1.15pt,domain=0.8:4.1,samples=40]
+    plot (\x,{0.88 + 0.42*(\x-2.45)*(\x-2.45)});
+
+  % Saturated approximation curve (dashed for grayscale safety)
+  \draw[accentB,line width=1.05pt,densely dashed,domain=0.8:4.1,samples=40]
+    plot (\x,{1.38 + 0.25*(\x-2.45)*(\x-2.45)});
+
+  % Gap double-arrow with clear white backing so zero curve collision
+  \draw[<->,ink,line width=0.7pt] (2.45,0.92) -- (2.45,1.35);
+  \node[fill=panelbg,inner sep=1.5pt,font=\scriptsize,text=accentB] at (3.32,1.14) {$\Delta_r > 0$};
+
+  % Compact local legend (no cross-panel overloading)
+  \draw[accentA,line width=1.1pt] (0.72,2.62) -- (1.12,2.62);
+  \node[anchor=west,mathlbl] at (1.16,2.62) {Exact target};
+  \draw[accentB,line width=1.05pt,densely dashed] (2.68,2.62) -- (3.08,2.62);
+  \node[anchor=west,mathlbl] at (3.12,2.62) {Linear approx.};
+\end{scope}
+
+% --- Panel (b): Operator / Certificate Decomposition ---
+\begin{scope}[shift={(\pw+\gap,0)}]
+  \draw[panel] (0,0) rectangle (\pw,\ph);
+  \node[titlelabel] at (0.18,\ph-0.28) {(b) Algebraic Certificate};
+
+  % Matrix/Gram visual primitive
+  \fill[tintA] (0.45,1.35) rectangle (1.65,2.55);
+  \draw[accentA,line width=0.7pt] (0.45,1.35) rectangle (1.65,2.55);
+  \draw[accentA!45,line width=0.4pt] (0.45,1.75) -- (1.65,1.75);
+  \draw[accentA!45,line width=0.4pt] (0.45,2.15) -- (1.65,2.15);
+  \draw[accentA!45,line width=0.4pt] (0.85,1.35) -- (0.85,2.55);
+  \draw[accentA!45,line width=0.4pt] (1.25,1.35) -- (1.25,2.55);
+  \node[mathlbl] at (1.05,1.02) {$Q \succeq 0$};
+
+  % Operator arrow
+  \draw[->,ink,line width=0.8pt] (1.82,1.95) -- (2.52,1.95);
+  \node[above,font=\scriptsize,text=muted] at (2.17,2.00) {SOS};
+
+  % Exact identity box with >=4pt padding
+  \node[pill=accentC,align=center] at (3.65,1.95)
+    {$p(x) - \gamma$\\$= m(x)^\top Q\, m(x)$};
+
+  \node[font=\scriptsize,text=muted] at (2.45,0.42) {Exact rational replay ($\mathbb{Q}$)};
+\end{scope}
+
+% --- Panel (c): Sharp Rate / Scaling Comparison ---
+\begin{scope}[shift={(2*\pw+2*\gap,0)}]
+  \draw[panel] (0,0) rectangle (\pw,\ph);
+  \node[titlelabel] at (0.18,\ph-0.28) {(c) Verified Error Decay};
+
+  % Log-style schematic bars / curve with clear spacing
+  \draw[->,ink,line width=0.55pt] (0.60,0.65) -- (4.50,0.65) node[right,font=\scriptsize] {$r$};
+  \draw[->,ink,line width=0.55pt] (0.60,0.65) -- (0.60,2.85) node[above,font=\scriptsize] {Gap};
+
+  % Baseline 1/(r-1) decay
+  \draw[accentB,line width=1.05pt,densely dashed]
+    (0.95,2.50) -- (1.75,1.95) -- (2.65,1.55) -- (3.65,1.28) -- (4.25,1.15);
+  \foreach \x/\y in {0.95/2.50,1.75/1.95,2.65/1.55,3.65/1.28,4.25/1.15}{
+    \fill[accentB] (\x,\y) circle (1.5pt);
+  }
+  \node[anchor=west,font=\scriptsize,text=accentB] at (2.15,2.10) {Bernstein $O(r^{-1})$};
+
+  % Certified SOS zero gap
+  \draw[accentC,line width=1.15pt]
+    (0.95,0.78) -- (1.75,0.78) -- (2.65,0.78) -- (3.65,0.78) -- (4.25,0.78);
+  \foreach \x in {0.95,1.75,2.65,3.65,4.25}{
+    \fill[accentC] (\x,0.78) ++(-1.5pt,-1.5pt) rectangle ++(3pt,3pt);
+  }
+  \node[anchor=west,font=\scriptsize,text=accentC] at (1.55,1.02) {SOS certificate ($=0$)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

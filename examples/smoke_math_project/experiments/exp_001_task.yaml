@@ -1,0 +1,20 @@
+schema_version: "1.0"
+task_id: "EXP-001"
+round: 1
+run_id: "run_001_exact_rational"
+objective: "Verify exact rational Bernstein basis expansion and degree-2 SOS Gram certificate for f(x)=x^2 on [-1,1] across r=2..50 using zero-dependency stdlib fractions.Fraction."
+supports_claims:
+  - "CLM-001"
+  - "CLM-002"
+entrypoint: "src/verify_bernstein_vs_sos.py"
+determinism:
+  dtype: "exact_rational_Q"
+  blas_threads: 1
+  seed: 0
+  timeout_seconds: 30
+  memory_limit_mb: 512
+outputs:
+  run_dir: "runs/run_001_exact_rational"
+  plot_data_dir: "runs/run_001_exact_rational/plot_data"
+  metrics_file: "runs/run_001_exact_rational/metrics.json"
+seal_on_completion: true

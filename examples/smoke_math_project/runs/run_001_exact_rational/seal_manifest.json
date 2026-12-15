@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run_001_exact_rational",
+  "sealed_at": "2026-12-15T17:02:54Z",
+  "immutable": true,
+  "note": "Zero-dependency exact Q[t] & Q[x] certificate replay for r=2..50",
+  "file_count": 2,
+  "bundle_sha256": "e6f14e3934e1e5b9dd9c7559cbca95a80f53a3db1ccaaf59087e3df7bd8db824",
+  "files": [
+    {
+      "path": "metrics.json",
+      "sha256": "7f7f9956380076f2fbe62a4f355bae2acc16b8a3c54f18fa2fbd7e14332ad7b7",
+      "size_bytes": 346,
+      "mtime_ns": 1797354173944597599,
+      "mtime_iso": "2026-12-15T17:02:53Z"
+    },
+    {
+      "path": "plot_data/gap_scaling.json",
+      "sha256": "019dd9482bf024e7000bb46dcfd1f4b375845d5f76d0d82ecce22d9a0344540f",
+      "size_bytes": 14254,
+      "mtime_ns": 1797354173945617059,
+      "mtime_iso": "2026-12-15T17:02:53Z"
+    }
+  ]
+}

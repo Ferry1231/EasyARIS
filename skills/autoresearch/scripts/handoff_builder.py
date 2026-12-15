@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+"""Build context-isolated, stripped handoff packets for blind review & independent verification."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from _common import (  # noqa: E402
+    append_event,
+    atomic_write_json,
+    atomic_write_text,
+    load_json,
+    read_jsonl,
+    sha256_file,
+    sha256_text,
+    utc_now,
+)
+from archive_sealer import SEAL_FILENAME  # noqa: E402
+
+BLIND_ROLES = {"critical_reviewer", "independent_verifier"}
+VALID_ROLES = {
+    "topic_scout",
+    "research_architect",
+    "critical_reviewer",
+    "theory_researcher",
+    "execution_agent",
+    "independent_verifier",
+    "paper_writer",
+    "supervisor",
+}
+
+# Field names that represent author self-praise, venue speculation, or persuasion bias
+STRIPPED_FIELD_KEYS = {
+    "self_assessment",
+    "author_self_assessment",
+    "simulated_score",
+    "predicted_score",
+    "expected_score",
+    "target_tier",
+    "venue_tier_hype",
+    "author_confidence",
+    "persuasion_notes",
+    "selling_points",
+    "hype",
+    "marketing_pitch",
+    "why_accept",
+}
+
+# Patterns of author self-praise, venue-tier hype, and simulated reviewer scores
+HYPE_PATTERNS = [
+    re.compile(r"\b(strong\s+accept|weak\s+accept|borderline\s+accept|clear\s+accept)\b", re.IGNORECASE),
+    re.compile(r"\b(oral\s+presentation|oral\s+paper|oral\s+tier|spotlight\s+tier|best\s+paper)\b", re.IGNORECASE),
+    re.compile(r"\b(?:score|rating)\s*[:=]?\s*\d+(?:\.\d+)?\s*/\s*10\b", re.IGNORECASE),
+    re.compile(r"\b(groundbreaking|breakthrough\s+result|revolutionary|game[- ]changing)\b", re.IGNORECASE),
+    re.compile(r"\b(clearly\s+beats\s+sota|decisively\s+outperforms\s+all|obviously\s+holds|guaranteed\s+accept)\b", re.IGNORECASE),
+    re.compile(r"\b(elegant\s+and\s+novel|remarkable\s+novelty|compelling\s+oral)\b", re.IGNORECASE),
+    re.compile(r"\b(oral|spotlight)\s*/\s*(oral|spotlight|accept)\b", re.IGNORECASE),
+]
+
+
+def strip_bias_from_text(text: str) -> tuple[str, int]:
+    """Remove sentences or phrases containing author self-praise or simulated review scores."""
+    if not text:
+        return text, 0
+    stripped_count = 0
+    kept_sentences: list[str] = []
+    # Split conservatively on sentence/newline boundaries
+    chunks = re.split(r"(?<=[.!?])\s+|\n+", text)
+    for chunk in chunks:
+        c = chunk.strip()
+        if not c:
+            continue
+        matched = any(pat.search(c) for pat in HYPE_PATTERNS)
+        if matched:
+            stripped_count += 1
+        else:
+            kept_sentences.append(c)
+    return " ".join(kept_sentences).strip(), stripped_count
+
+
+def sanitize_structure(obj: Any, counter: dict[str, int]) -> Any:
+    """Recursively strip author self-praise fields and hype phrases for blind review."""
+    if isinstance(obj, dict):
+        cleaned: dict[str, Any] = {}
+        for k, v in obj.items():
+            if k.lower() in STRIPPED_FIELD_KEYS:
+                counter["stripped_fields"] += 1
+                continue
+            cleaned[k] = sanitize_structure(v, counter)
+        return cleaned
+    if isinstance(obj, list):
+        out = []
+        for item in obj:
+            val = sanitize_structure(item, counter)
+            if isinstance(val, str) and not val:
+                continue
+            out.append(val)
+        return out
+    if isinstance(obj, str):
+        cleaned_str, hits = strip_bias_from_text(obj)
+        counter["stripped_phrases"] += hits
+        return cleaned_str
+    return obj
+
+
+def _collect_artifact_hashes(workspace: Path, rel_paths: list[str]) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for rel in sorted(rel_paths):
+        if rel in seen:
+            continue
+        seen.add(rel)
+        full = workspace / rel
+        if full.is_file():
+            records.append(
+                {
+                    "path": rel,
+                    "exists": True,
+                    "sha256": sha256_file(full),
+                    "size_bytes": full.stat().st_size,
+                }
+            )
+        else:
+            records.append({"path": rel, "exists": False, "sha256": None, "size_bytes": 0})
+    return records
+
+
+def build_handoff_packet(
+    workspace: str | Path,
+    role: str,
+    round_num: int | None = None,
+    extra_artifacts: list[str] | None = None,
+) -> dict[str, Any]:
+    """Assemble a clean, token-efficient handoff packet (.md and .json) with SHA-256."""
+    if role not in VALID_ROLES:
+        raise ValueError(f"Unsupported role {role!r}; choose from {sorted(VALID_ROLES)}")
+
+    ws = Path(workspace).resolve()
+    state = load_json(ws / "state.json")
+    rnd = round_num if round_num is not None else int(state.get("round", 0))
+    is_blind = role in BLIND_ROLES
+    strip_counter = {"stripped_fields": 0, "stripped_phrases": 0}
+
+    # Load claims, literature, plans, proofs, sealed runs
+    claims = read_jsonl(ws / "claims" / "ledger.jsonl")
+    literature = read_jsonl(ws / "literature" / "ledger.jsonl")
+
+    plans: list[dict[str, Any]] = []
+    plans_dir = ws / "plans"
+    if plans_dir.exists():
+        for pf in sorted(plans_dir.glob("*.json")):
+            plans.append(load_json(pf))
+
+    sealed_runs: list[dict[str, Any]] = []
+    runs_dir = ws / "runs"
+    if runs_dir.exists():
+        for rdir in sorted(runs_dir.iterdir()):
+            if not rdir.is_dir():
+                continue
+            seal_path = rdir / SEAL_FILENAME
+            if not seal_path.exists():
+                continue
+            seal = load_json(seal_path)
+            metrics_path = rdir / "metrics.json"
+            metrics = load_json(metrics_path) if metrics_path.exists() else None
+            sealed_runs.append(
+                {
+                    "run_id": rdir.name,
+                    "seal_manifest": f"runs/{rdir.name}/{SEAL_FILENAME}",
+                    "bundle_sha256": seal.get("bundle_sha256"),
+                    "file_count": seal.get("file_count"),
+                    "metrics": metrics,
+                }
+            )
+
+    # Gather artifact paths for hashing
+    artifact_paths: list[str] = list(extra_artifacts or [])
+    proofs_dir = ws / "proofs"
+    if proofs_dir.exists():
+        for pf in sorted(proofs_dir.rglob("*")):
+            if pf.is_file():
+                artifact_paths.append(pf.relative_to(ws).as_posix())
+    for c in claims:
+        for pa in c.get("proof_artifacts") or []:
+            artifact_paths.append(pa)
+    for sr in sealed_runs:
+        artifact_paths.append(sr["seal_manifest"])
+
+    if is_blind:
+        claims = sanitize_structure(claims, strip_counter)
+        plans = sanitize_structure(plans, strip_counter)
+        literature = sanitize_structure(literature, strip_counter)
+        sealed_runs = sanitize_structure(sealed_runs, strip_counter)
+
+    artifact_hashes = _collect_artifact_hashes(ws, artifact_paths)
+
+    packet_body: dict[str, Any] = {
+        "schema_version": "1.0",
+        "project_id": state.get("project_id"),
+        "domain_profile": state.get("domain_profile"),
+        "current_state": state.get("current_state"),
+        "round": rnd,
+        "target_role": role,
+        "blind_isolated": is_blind,
+        "generated_at": utc_now(),
+        "instructions": (
+            "Act strictly as an adversarial, counterexample-first technical referee. "
+            "Do NOT issue simulated acceptance scores or venue-tier predictions. "
+            "Audit ONLY the claims, definitions, proof artifacts, and raw sealed metrics below."
+            if is_blind
+            else f"Execute role {role!r} strictly against the workspace artifacts listed below."
+        ),
+        "plans": plans,
+        "claims": claims,
+        "literature": literature,
+        "sealed_runs": sealed_runs,
+        "artifact_hashes": artifact_hashes,
+        "stripping_audit": strip_counter if is_blind else None,
+    }
+
+    md_lines = [
+        f"# Handoff Packet: `{role}` (Round {rnd})",
+        "",
+        f"- **Project:** `{state.get('project_id')}` | **Profile:** `{state.get('domain_profile')}` | **State:** `{state.get('current_state')}`",
+        f"- **Blind Review Isolation:** `{is_blind}`",
+        "",
+        "## Mandate",
+        packet_body["instructions"],
+        "",
+        "## Claims Ledger Snapshot",
+    ]
+    if claims:
+        for c in claims:
+            md_lines.append(
+                f"- **{c.get('claim_id')}** (`{c.get('kind')}`, v{c.get('version', 1)}, "
+                f"theory=`{c.get('theory_status')}`, exp=`{c.get('experimental_status')}`, "
+                f"promo=`{c.get('allowed_in_manuscript_as')}`, stale=`{c.get('stale', False)}`): "
+                f"{c.get('statement')}"
+            )
+    else:
+        md_lines.append("- _No claims registered yet._")
+
+    md_lines.extend(["", "## Sealed Runs & Raw Verified Metrics"])
+    if sealed_runs:
+        for sr in sealed_runs:
+            md_lines.append(
+                f"- **`{sr['run_id']}`** | `bundle_sha256={sr['bundle_sha256']}` | "
+                f"metrics=`{json.dumps(sr['metrics'], sort_keys=True)}`"
+            )
+    else:
+        md_lines.append("- _No sealed runs yet._")
+
+    md_lines.extend(["", "## Literature Ledger Snapshot"])
+    if literature:
+        for lit in literature:
+            md_lines.append(
+                f"- `{lit.get('cite_key')}` ({lit.get('year')}): {lit.get('title')} "
+                f"[status=`{lit.get('verification_status')}`]"
+            )
+    else:
+        md_lines.append("- _No literature entries logged yet._")
+
+    md_lines.extend(["", "## Artifact SHA-256 Digests"])
+    if artifact_hashes:
+        for ah in artifact_hashes:
+            md_lines.append(
+                f"- `{ah['path']}` | exists=`{ah['exists']}` | sha256=`{ah['sha256']}`"
+            )
+    else:
+        md_lines.append("- _No artifact files indexed._")
+
+    md_lines.append("")
+    md_text = "\n".join(md_lines)
+    packet_sha256 = sha256_text(md_text)
+    packet_body["packet_sha256"] = packet_sha256
+
+    handoffs_dir = ws / "handoffs"
+    handoffs_dir.mkdir(parents=True, exist_ok=True)
+    stem = f"r{rnd:02d}_{role}"
+    md_path = handoffs_dir / f"{stem}.md"
+    json_path = handoffs_dir / f"{stem}.json"
+
+    atomic_write_text(md_path, md_text)
+    atomic_write_json(json_path, packet_body)
+    append_event(
+        ws,
+        "handoff_built",
+        {
+            "role": role,
+            "round": rnd,
+            "blind_isolated": is_blind,
+            "packet_sha256": packet_sha256,
+            "md_path": md_path.relative_to(ws).as_posix(),
+            "stripping_audit": strip_counter if is_blind else None,
+        },
+    )
+
+    return {
+        "ok": True,
+        "role": role,
+        "round": rnd,
+        "blind_isolated": is_blind,
+        "md_path": str(md_path),
+        "json_path": str(json_path),
+        "packet_sha256": packet_sha256,
+        "stripping_audit": strip_counter if is_blind else None,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build context-isolated handoff packets.")
+    sub = parser.add_subparsers(dest="action", required=True)
+
+    p_build = sub.add_parser("build", help="Generate .md and .json handoff packet")
+    p_build.add_argument("--workspace", required=True, type=Path)
+    p_build.add_argument("--role", required=True, choices=sorted(VALID_ROLES))
+    p_build.add_argument("--round", type=int, default=None)
+    p_build.add_argument("--artifact", action="append", default=[])
+
+    args = parser.parse_args(argv)
+    if args.action == "build":
+        res = build_handoff_packet(
+            workspace=args.workspace,
+            role=args.role,
+            round_num=args.round,
+            extra_artifacts=args.artifact,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

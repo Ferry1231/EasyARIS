@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "project_id": "replay-stale-claim",
+  "title": "Assumption Narrowing & Stale Propagation Replay",
+  "current_state": "DECIDE",
+  "previous_state": "VERIFY",
+  "mode": "review-on-demand",
+  "domain_profile": "ml-theory-ot",
+  "round": 3,
+  "started_at": "2026-01-11T00:00:00Z",
+  "updated_at": "2026-01-11T00:45:00Z",
+  "paused": false,
+  "pause_reason": null,
+  "stop_reason": null,
+  "terminal_outcome": null,
+  "budget": {
+    "max_rounds": 8,
+    "rounds_used": 3,
+    "max_wall_seconds": 7200,
+    "wall_seconds_used": 95.0,
+    "max_execution_runs": 10,
+    "execution_runs_used": 1,
+    "tokens_used": "unknown",
+    "cost_usd": "unknown"
+  },
+  "gates": {
+    "G0_capabilities": "pass",
+    "G1_literature": "pass",
+    "G2_specification": "pass",
+    "G3_theory": "pass",
+    "G4_experiments": "pass",
+    "G5_verification": "pending",
+    "G6_claim_evidence": "pending",
+    "G7_deliverables": "pending"
+  },
+  "active_topic_id": "TOP-001",
+  "active_plan_id": "PLAN-001",
+  "checkpoints": [],
+  "sealed_runs": [],
+  "history": [
+    {
+      "timestamp": "2026-01-11T00:00:00Z",
+      "from_state": null,
+      "to_state": "INIT",
+      "round": 0,
+      "note": "Initialized fixture"
+    },
+    {
+      "timestamp": "2026-01-11T00:45:00Z",
+      "from_state": "VERIFY",
+      "to_state": "DECIDE",
+      "round": 3,
+      "note": "ASM-001 narrowed from v1 to v2; awaiting stale propagation audit"
+    }
+  ]
+}

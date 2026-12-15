@@ -1,0 +1,19 @@
+schema_version: "1.0"
+task_id: "EXP-001"
+round: 1
+run_id: "run_001_baseline_check"
+objective: "Execute reproducible numerical verification and compare against trivial/static baselines."
+supports_claims:
+  - "CLM-001"
+entrypoint: "src/run_experiment.py"
+determinism:
+  dtype: "float64"
+  blas_threads: 1
+  seed: 42
+  timeout_seconds: 300
+  memory_limit_mb: 4096
+outputs:
+  run_dir: "runs/run_001_baseline_check"
+  plot_data_dir: "runs/run_001_baseline_check/plot_data"
+  metrics_file: "runs/run_001_baseline_check/metrics.json"
+seal_on_completion: true

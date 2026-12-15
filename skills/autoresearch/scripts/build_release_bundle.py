@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Assemble the final verified (or honest negative/budget-stop) release bundle with SHA-256 manifest."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+from pathlib import Path
+from typing import Any
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from _common import (  # noqa: E402
+    append_event,
+    atomic_write_json,
+    atomic_write_text,
+    load_json,
+    load_yaml_file,
+    read_jsonl,
+    sha256_file,
+    sha256_text,
+    utc_now,
+)
+from archive_sealer import SEAL_FILENAME  # noqa: E402
+from ledger_validator import validate_workspace  # noqa: E402
+from state_manager import check_budget_status  # noqa: E402
+
+
+def classify_bundle_status(
+    workspace: Path,
+    state: dict[str, Any],
+    audit: dict[str, Any],
+    claims: list[dict[str, Any]],
+) -> tuple[str, list[str]]:
+    """Determine honest bundle status: verified_draft | negative_result | incomplete_budget_stop."""
+    reasons: list[str] = []
+    budget_info = check_budget_status(state)
+
+    if state.get("terminal_outcome") == "negative_result":
+        reasons.append("State terminal_outcome explicitly marked negative_result")
+        return "negative_result", reasons
+    if state.get("terminal_outcome") == "incomplete_budget_stop" or state.get("stop_reason") == "budget_exhausted":
+        reasons.append("Stopped due to budget exhaustion or incomplete wrap-up")
+        return "incomplete_budget_stop", reasons
+    if budget_info["exhausted"] and state.get("current_state") not in ("PACKAGE", "POLISH_WHOLE"):
+        reasons.extend(budget_info["reasons"])
+        return "incomplete_budget_stop", reasons
+
+    # Check if decisions recorded stop_negative_result or stop_budget
+    dec_dir = workspace / "decisions"
+    if dec_dir.exists():
+        for dec_file in sorted(dec_dir.glob("*.json")):
+            dec = load_json(dec_file)
+            if dec.get("decision_type") == "stop_negative_result":
+                reasons.append(f"Decision {dec.get('decision_id')} recorded stop_negative_result")
+                return "negative_result", reasons
+            if dec.get("decision_type") == "stop_budget":
+                reasons.append(f"Decision {dec.get('decision_id')} recorded stop_budget")
+                return "incomplete_budget_stop", reasons
+
+    # Check if all non-assumption claims were refuted / negative
+    substantive = [c for c in claims if c.get("kind") not in ("assumption", "definition")]
+    if substantive and all(
+        c.get("theory_status") == "refuted"
+        or c.get("experimental_status") == "failed"
+        or c.get("allowed_in_manuscript_as") == "negative_result"
+        for c in substantive
+    ):
+        reasons.append("All substantive hypotheses resolved as negative results")
+        return "negative_result", reasons
+
+    # Hard prerequisites for verified_draft
+    has_blockers = (
+        not audit["ok"]
+        or bool(audit["reviews"]["open_blockers"])
+        or bool(audit["claims"]["stale_claims"])
+        or bool(audit["claims"]["unverified_theorem_promotions"])
+        or bool(audit["runs"]["tampered_runs"])
+    )
+    if has_blockers:
+        reasons.append("One or more verification gates, stale claims, or blockers remain unresolved")
+        return "incomplete_budget_stop", reasons
+
+    if not substantive:
+        reasons.append("No substantive verified claims registered yet")
+        return "incomplete_budget_stop", reasons
+
+    reasons.append("All hard verification gates passed with zero open blockers and zero stale claims")
+    return "verified_draft", reasons
+
+
+def render_claim_evidence_md(
+    claims: list[dict[str, Any]],
+    audit: dict[str, Any],
+) -> str:
+    lines = [
+        "# Claim-Evidence Audit Table",
+        "",
+        "Auto-generated from `claims/ledger.jsonl`, `reviews/`, and sealed runs.",
+        "",
+        "| Claim ID | Kind | Allowed As | Theory Status | Experimental Status | Stale | Proof Artifacts | Sealed Runs |",
+        "| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |",
+    ]
+    for c in claims:
+        proofs = ", ".join(f"`{p}`" for p in (c.get("proof_artifacts") or [])) or "_none_"
+        runs = ", ".join(f"`{r}`" for r in (c.get("evidence_runs") or [])) or "_none_"
+        lines.append(
+            f"| `{c.get('claim_id')}` | `{c.get('kind')}` | `{c.get('allowed_in_manuscript_as')}` "
+            f"| `{c.get('theory_status')}` | `{c.get('experimental_status')}` "
+            f"| `{c.get('stale', False)}` | {proofs} | {runs} |"
+        )
+    if not claims:
+        lines.append("| _none_ | - | - | - | - | - | - | - |")
+
+    lines.extend(
+        [
+            "",
+            "## Deterministic Audit Summary",
+            f"- Open blocker review issues: `{len(audit['reviews']['open_blockers'])}`",
+            f"- Unresolved stale claims: `{len(audit['claims']['stale_claims'])}`",
+            f"- Unverified theorem promotions: `{len(audit['claims']['unverified_theorem_promotions'])}`",
+            f"- Tampered sealed runs: `{len(audit['runs']['tampered_runs'])}`",
+            f"- Literature audit errors: `{len(audit['literature']['errors'])}`",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def build_release_bundle(workspace: str | Path, host_model: str = "unspecified") -> dict[str, Any]:
+    """Assemble release/ deliverables and compute SHA-256 manifest."""
+    ws = Path(workspace).resolve()
+    state = load_json(ws / "state.json")
+    cfg = load_yaml_file(ws / "research.yaml") if (ws / "research.yaml").exists() else {}
+    claims = read_jsonl(ws / "claims" / "ledger.jsonl")
+    audit = validate_workspace(ws, propagate_stale=False)
+
+    bundle_status, status_reasons = classify_bundle_status(ws, state, audit, claims)
+
+    release_dir = ws / "release"
+    release_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. claim_evidence.md (also synced into manuscript/claim_evidence.md if manuscript/ exists)
+    ce_md = render_claim_evidence_md(claims, audit)
+    atomic_write_text(release_dir / "claim_evidence.md", ce_md)
+    if (ws / "manuscript").exists():
+        atomic_write_text(ws / "manuscript" / "claim_evidence.md", ce_md)
+
+    # 2. limitations.md
+    neg_claims = [
+        c
+        for c in claims
+        if c.get("theory_status") in ("refuted", "unresolved", "withdrawn")
+        or c.get("experimental_status") in ("failed", "blocked")
+        or c.get("allowed_in_manuscript_as") in ("negative_result", "conjecture")
+    ]
+    lim_lines = [
+        "# Limitations, Negative Findings & Scope Boundaries",
+        "",
+        f"- **Bundle Classification:** `{bundle_status}`",
+        f"- **Classification Rationale:** {'; '.join(status_reasons)}",
+        "",
+        "## Preserved Negative Results, Conjectures & Narrowed Claims",
+    ]
+    if neg_claims:
+        for c in neg_claims:
+            lim_lines.append(
+                f"- **`{c.get('claim_id')}`** (`{c.get('allowed_in_manuscript_as')}`, "
+                f"theory=`{c.get('theory_status')}`, exp=`{c.get('experimental_status')}`): "
+                f"{c.get('statement')} — _{c.get('notes') or 'No extra notes'}_"
+            )
+    else:
+        lim_lines.append("- No refuted or failed hypotheses recorded in `claims/ledger.jsonl`.")
+
+    lim_lines.extend(["", "## Open Blockers / Validation Findings"])
+    if audit["reviews"]["open_blockers"]:
+        for blk in audit["reviews"]["open_blockers"]:
+            lim_lines.append(f"- Blocker `{blk['review_id']}/{blk['issue_id']}`: {blk['summary']}")
+    elif audit["errors"]:
+        for err in audit["errors"]:
+            lim_lines.append(f"- Validation error: {err}")
+    else:
+        lim_lines.append("- None.")
+
+    lim_lines.extend(
+        [
+            "",
+            "## Budget & Telemetry Accounting",
+            f"- Rounds used: `{state['budget']['rounds_used']} / {state['budget']['max_rounds']}`",
+            f"- Execution runs used: `{state['budget']['execution_runs_used']} / {state['budget']['max_execution_runs']}`",
+            f"- Wall-clock seconds recorded: `{state['budget']['wall_seconds_used']} / {state['budget']['max_wall_seconds']}`",
+            f"- Tokens / USD cost: `{state['budget'].get('tokens_used', 'unknown')}` / `{state['budget'].get('cost_usd', 'unknown')}`",
+            "",
+        ]
+    )
+    atomic_write_text(release_dir / "limitations.md", "\n".join(lim_lines))
+
+    # 3. disclosure.md
+    disclosure_lines = [
+        "# AI Assistance & Scientific Integrity Disclosure",
+        "",
+        f"- **Project:** `{state.get('project_id')}` — {cfg.get('title', state.get('title', ''))}",
+        f"- **Domain Profile:** `{state.get('domain_profile')}`",
+        f"- **Human Oversight Mode:** `{state.get('mode')}`",
+        f"- **Host / Model:** `{host_model}`",
+        f"- **Bundle Status:** `{bundle_status}`",
+        "",
+        "## Safeguards Enforced",
+        "1. Zero fabricated citations, proofs, or solver outputs; bibliography audited against `literature/ledger.jsonl`.",
+        "2. No simulated reviewer scores were allowed to waive hard verification gates `G0`–`G7`.",
+        "3. Experimental runs were sealed with SHA-256 manifests (`runs/*/seal_manifest.json`) and verified for tamper resistance.",
+        "4. Negative results, narrowed assumptions, and unresolved conjectures are explicitly documented in `limitations.md`.",
+        "5. No automated submission to conferences, journals, or arXiv was performed.",
+        "",
+    ]
+    atomic_write_text(release_dir / "disclosure.md", "\n".join(disclosure_lines))
+
+    # 4. reproduction.md
+    sealed_list: list[str] = []
+    runs_dir = ws / "runs"
+    if runs_dir.exists():
+        for rdir in sorted(runs_dir.iterdir()):
+            seal_p = rdir / SEAL_FILENAME
+            if seal_p.exists():
+                seal = load_json(seal_p)
+                sealed_list.append(
+                    f"- `runs/{rdir.name}` (`bundle_sha256={seal.get('bundle_sha256')}`, files=`{seal.get('file_count')}`)"
+                )
+
+    repro_lines = [
+        "# Reproduction & Verification Guide",
+        "",
+        "## 1. Verify Sealed Experimental Archives",
+        "```bash",
+        "python3 <skill_dir>/scripts/ar_cli.py validate --workspace .",
+    ]
+    if runs_dir.exists():
+        for rdir in sorted(runs_dir.iterdir()):
+            if (rdir / SEAL_FILENAME).exists():
+                repro_lines.append(
+                    f"python3 <skill_dir>/scripts/ar_cli.py seal verify --run-dir runs/{rdir.name}"
+                )
+    repro_lines.extend(
+        [
+            "```",
+            "",
+            "## 2. Sealed Runs Included",
+        ]
+    )
+    repro_lines.extend(sealed_list or ["- _No sealed runs present._"])
+    repro_lines.extend(
+        [
+            "",
+            "## 3. Environment Probe",
+            "- See `environment_capabilities.json` at the workspace root for exact OS, Python version, CPU/GPU, and TeX/package availability.",
+            "",
+        ]
+    )
+    atomic_write_text(release_dir / "reproduction.md", "\n".join(repro_lines))
+
+    # Copy manuscript PDF/TeX if present
+    copied_extras: list[str] = []
+    for rel_src in ("manuscript/main.pdf", "manuscript/main.tex"):
+        src_p = ws / rel_src
+        if src_p.exists():
+            dst_p = release_dir / src_p.name
+            shutil.copy2(src_p, dst_p)
+            copied_extras.append(src_p.name)
+
+    # 5. README.md
+    readme_lines = [
+        f"# Release Bundle: {cfg.get('title', state.get('project_id'))}",
+        "",
+        f"- **Bundle Status:** `{bundle_status}`",
+        f"- **Generated At:** `{utc_now()}`",
+        f"- **Domain Profile:** `{state.get('domain_profile')}` | **Mode:** `{state.get('mode')}`",
+        "",
+        "## Included Files",
+        "- `claim_evidence.md` — 1-to-1 claim-to-evidence ledger audit table",
+        "- `limitations.md` — negative findings, scope boundaries, and budget telemetry",
+        "- `disclosure.md` — AI assistance and scientific-integrity disclosure",
+        "- `reproduction.md` — deterministic verification and archive seal replay commands",
+        "- `manifest.json` — SHA-256 integrity manifest for all release deliverables",
+    ]
+    for extra in copied_extras:
+        readme_lines.append(f"- `{extra}` — exported manuscript artifact")
+    readme_lines.append("")
+    atomic_write_text(release_dir / "README.md", "\n".join(readme_lines))
+
+    # 6. manifest.json (SHA-256 of every file inside release/ except manifest.json)
+    manifest_files: list[dict[str, Any]] = []
+    digest_lines: list[str] = []
+    for fpath in sorted(release_dir.rglob("*")):
+        if not fpath.is_file() or fpath.name == "manifest.json" or fpath.name.endswith(".tmp"):
+            continue
+        rel = fpath.relative_to(release_dir).as_posix()
+        digest = sha256_file(fpath)
+        manifest_files.append(
+            {
+                "path": rel,
+                "sha256": digest,
+                "size_bytes": fpath.stat().st_size,
+            }
+        )
+        digest_lines.append(f"{digest}  {rel}")
+
+    manifest: dict[str, Any] = {
+        "schema_version": "1.0",
+        "project_id": state.get("project_id"),
+        "bundle_status": bundle_status,
+        "status_reasons": status_reasons,
+        "generated_at": utc_now(),
+        "file_count": len(manifest_files),
+        "bundle_sha256": sha256_text("\n".join(digest_lines) + ("\n" if digest_lines else "")),
+        "files": manifest_files,
+    }
+    atomic_write_json(release_dir / "manifest.json", manifest)
+
+    append_event(
+        ws,
+        "release_bundle_built",
+        {
+            "bundle_status": bundle_status,
+            "file_count": len(manifest_files),
+            "bundle_sha256": manifest["bundle_sha256"],
+        },
+    )
+    return manifest
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build hashed release bundle for an autoresearch workspace.")
+    parser.add_argument("--workspace", required=True, type=Path)
+    parser.add_argument("--host-model", default="unspecified")
+    args = parser.parse_args(argv)
+
+    manifest = build_release_bundle(args.workspace, host_model=args.host_model)
+    print(json.dumps(manifest, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

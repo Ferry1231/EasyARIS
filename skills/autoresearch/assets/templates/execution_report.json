@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "task_id": "EXP-001",
+  "run_id": "run_001_baseline_check",
+  "status": "completed",
+  "exit_code": 0,
+  "command": "python3 src/run_experiment.py --seed 42 --out runs/run_001_baseline_check",
+  "wall_seconds": 1.24,
+  "determinism": {
+    "dtype": "float64",
+    "blas_threads": 1,
+    "seed": 42
+  },
+  "metrics": {
+    "primary_metric": 0.0,
+    "baseline_metric": 0.0
+  },
+  "artifacts": [
+    "runs/run_001_baseline_check/metrics.json",
+    "runs/run_001_baseline_check/plot_data/summary.json"
+  ],
+  "seal_manifest": "runs/run_001_baseline_check/seal_manifest.json",
+  "negative_or_anomalous_observations": [],
+  "completed_at": "2026-01-01T00:00:00Z"
+}

@@ -1,0 +1,494 @@
+{
+  "rows": [
+    {
+      "r": 2,
+      "parity": "even",
+      "bernstein_gap_exact": "-1",
+      "bernstein_gap_float": -1.0,
+      "abs_bernstein_gap_float": 1.0,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 3,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/3",
+      "bernstein_gap_float": -0.3333333333333333,
+      "abs_bernstein_gap_float": 0.3333333333333333,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 4,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/3",
+      "bernstein_gap_float": -0.3333333333333333,
+      "abs_bernstein_gap_float": 0.3333333333333333,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 5,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/5",
+      "bernstein_gap_float": -0.2,
+      "abs_bernstein_gap_float": 0.2,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 6,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/5",
+      "bernstein_gap_float": -0.2,
+      "abs_bernstein_gap_float": 0.2,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 7,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/7",
+      "bernstein_gap_float": -0.14285714285714285,
+      "abs_bernstein_gap_float": 0.14285714285714285,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 8,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/7",
+      "bernstein_gap_float": -0.14285714285714285,
+      "abs_bernstein_gap_float": 0.14285714285714285,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 9,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/9",
+      "bernstein_gap_float": -0.1111111111111111,
+      "abs_bernstein_gap_float": 0.1111111111111111,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 10,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/9",
+      "bernstein_gap_float": -0.1111111111111111,
+      "abs_bernstein_gap_float": 0.1111111111111111,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 11,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/11",
+      "bernstein_gap_float": -0.09090909090909091,
+      "abs_bernstein_gap_float": 0.09090909090909091,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 12,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/11",
+      "bernstein_gap_float": -0.09090909090909091,
+      "abs_bernstein_gap_float": 0.09090909090909091,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 13,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/13",
+      "bernstein_gap_float": -0.07692307692307693,
+      "abs_bernstein_gap_float": 0.07692307692307693,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 14,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/13",
+      "bernstein_gap_float": -0.07692307692307693,
+      "abs_bernstein_gap_float": 0.07692307692307693,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 15,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/15",
+      "bernstein_gap_float": -0.06666666666666667,
+      "abs_bernstein_gap_float": 0.06666666666666667,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 16,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/15",
+      "bernstein_gap_float": -0.06666666666666667,
+      "abs_bernstein_gap_float": 0.06666666666666667,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 17,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/17",
+      "bernstein_gap_float": -0.058823529411764705,
+      "abs_bernstein_gap_float": 0.058823529411764705,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 18,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/17",
+      "bernstein_gap_float": -0.058823529411764705,
+      "abs_bernstein_gap_float": 0.058823529411764705,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 19,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/19",
+      "bernstein_gap_float": -0.05263157894736842,
+      "abs_bernstein_gap_float": 0.05263157894736842,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 20,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/19",
+      "bernstein_gap_float": -0.05263157894736842,
+      "abs_bernstein_gap_float": 0.05263157894736842,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 21,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/21",
+      "bernstein_gap_float": -0.047619047619047616,
+      "abs_bernstein_gap_float": 0.047619047619047616,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 22,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/21",
+      "bernstein_gap_float": -0.047619047619047616,
+      "abs_bernstein_gap_float": 0.047619047619047616,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 23,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/23",
+      "bernstein_gap_float": -0.043478260869565216,
+      "abs_bernstein_gap_float": 0.043478260869565216,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 24,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/23",
+      "bernstein_gap_float": -0.043478260869565216,
+      "abs_bernstein_gap_float": 0.043478260869565216,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 25,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/25",
+      "bernstein_gap_float": -0.04,
+      "abs_bernstein_gap_float": 0.04,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 26,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/25",
+      "bernstein_gap_float": -0.04,
+      "abs_bernstein_gap_float": 0.04,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 27,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/27",
+      "bernstein_gap_float": -0.037037037037037035,
+      "abs_bernstein_gap_float": 0.037037037037037035,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 28,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/27",
+      "bernstein_gap_float": -0.037037037037037035,
+      "abs_bernstein_gap_float": 0.037037037037037035,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 29,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/29",
+      "bernstein_gap_float": -0.034482758620689655,
+      "abs_bernstein_gap_float": 0.034482758620689655,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 30,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/29",
+      "bernstein_gap_float": -0.034482758620689655,
+      "abs_bernstein_gap_float": 0.034482758620689655,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 31,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/31",
+      "bernstein_gap_float": -0.03225806451612903,
+      "abs_bernstein_gap_float": 0.03225806451612903,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 32,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/31",
+      "bernstein_gap_float": -0.03225806451612903,
+      "abs_bernstein_gap_float": 0.03225806451612903,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 33,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/33",
+      "bernstein_gap_float": -0.030303030303030304,
+      "abs_bernstein_gap_float": 0.030303030303030304,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 34,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/33",
+      "bernstein_gap_float": -0.030303030303030304,
+      "abs_bernstein_gap_float": 0.030303030303030304,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 35,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/35",
+      "bernstein_gap_float": -0.02857142857142857,
+      "abs_bernstein_gap_float": 0.02857142857142857,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 36,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/35",
+      "bernstein_gap_float": -0.02857142857142857,
+      "abs_bernstein_gap_float": 0.02857142857142857,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 37,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/37",
+      "bernstein_gap_float": -0.02702702702702703,
+      "abs_bernstein_gap_float": 0.02702702702702703,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 38,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/37",
+      "bernstein_gap_float": -0.02702702702702703,
+      "abs_bernstein_gap_float": 0.02702702702702703,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 39,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/39",
+      "bernstein_gap_float": -0.02564102564102564,
+      "abs_bernstein_gap_float": 0.02564102564102564,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 40,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/39",
+      "bernstein_gap_float": -0.02564102564102564,
+      "abs_bernstein_gap_float": 0.02564102564102564,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 41,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/41",
+      "bernstein_gap_float": -0.024390243902439025,
+      "abs_bernstein_gap_float": 0.024390243902439025,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 42,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/41",
+      "bernstein_gap_float": -0.024390243902439025,
+      "abs_bernstein_gap_float": 0.024390243902439025,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 43,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/43",
+      "bernstein_gap_float": -0.023255813953488372,
+      "abs_bernstein_gap_float": 0.023255813953488372,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 44,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/43",
+      "bernstein_gap_float": -0.023255813953488372,
+      "abs_bernstein_gap_float": 0.023255813953488372,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 45,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/45",
+      "bernstein_gap_float": -0.022222222222222223,
+      "abs_bernstein_gap_float": 0.022222222222222223,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 46,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/45",
+      "bernstein_gap_float": -0.022222222222222223,
+      "abs_bernstein_gap_float": 0.022222222222222223,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 47,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/47",
+      "bernstein_gap_float": -0.02127659574468085,
+      "abs_bernstein_gap_float": 0.02127659574468085,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 48,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/47",
+      "bernstein_gap_float": -0.02127659574468085,
+      "abs_bernstein_gap_float": 0.02127659574468085,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 49,
+      "parity": "odd",
+      "bernstein_gap_exact": "-1/49",
+      "bernstein_gap_float": -0.02040816326530612,
+      "abs_bernstein_gap_float": 0.02040816326530612,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    },
+    {
+      "r": 50,
+      "parity": "even",
+      "bernstein_gap_exact": "-1/49",
+      "bernstein_gap_float": -0.02040816326530612,
+      "abs_bernstein_gap_float": 0.02040816326530612,
+      "sos_gap_exact": "0",
+      "sos_gap_float": 0.0,
+      "polynomial_identity_verified": true
+    }
+  ]
+}

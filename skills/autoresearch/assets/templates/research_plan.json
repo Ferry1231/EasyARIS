@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "PLAN-001",
+  "topic_id": "TOP-001",
+  "title": "Concise Technical Title of Selected Research Plan",
+  "domain_profile": "ml-theory-ot",
+  "problem_statement": "Formal specification of the problem, exact ambient space, quantifiers, and target metrics.",
+  "novelty_differentiation": [
+    {
+      "closest_cite_key": "author2024example",
+      "exact_difference": "Explicit difference in hypotheses, model class, scaling regime, or mechanism."
+    }
+  ],
+  "assumptions": [
+    {
+      "claim_id": "ASM-001",
+      "statement": "Explicit regularity, boundedness, symmetry, or resource assumption with exact quantifiers."
+    }
+  ],
+  "hypotheses": [
+    {
+      "claim_id": "CLM-001",
+      "statement": "Primary falsifiable mathematical or empirical claim.",
+      "falsification_criterion": "Concrete counterexample, threshold, or failure condition that refutes or narrows CLM-001."
+    }
+  ],
+  "trivial_and_strong_baselines": [
+    {
+      "name": "Static / analytical baseline (e.g., Jensen, constant cap, or published SOTA)",
+      "rationale": "Must be beaten under identical problem class and compute/information budget."
+    }
+  ],
+  "proof_obligations": [
+    {
+      "obligation_id": "PO-001",
+      "claim_id": "CLM-001",
+      "target_artifact": "proofs/clm_001_proof.md",
+      "verification_method": "line-by-line audit + symbolic/exact-rational check"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "EXP-001",
+      "supports_claims": ["CLM-001"],
+      "task_file": "experiments/exp_001_task.yaml",
+      "compute_budget_seconds": 300
+    }
+  ],
+  "pivot_and_stop_rules": [
+    "If a sharp counterexample refutes CLM-001, downgrade to negative_result or narrow ASM-001 explicitly and re-propagate claim staleness.",
+    "Never promote an unproved conjecture to theorem status based on finite-grid or PGD checks."
+  ],
+  "created_at": "2026-01-01T00:00:00Z"
+}

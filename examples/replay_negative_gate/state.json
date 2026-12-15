@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "project_id": "replay-negative-gate",
+  "title": "Second-Order Polynomial Rate Investigation (Negative Gate Replay)",
+  "current_state": "DECIDE",
+  "previous_state": "VERIFY",
+  "mode": "review-on-demand",
+  "domain_profile": "ml-theory-ot",
+  "round": 2,
+  "started_at": "2026-01-10T00:00:00Z",
+  "updated_at": "2026-01-10T00:30:00Z",
+  "paused": false,
+  "pause_reason": null,
+  "stop_reason": null,
+  "terminal_outcome": null,
+  "budget": {
+    "max_rounds": 8,
+    "rounds_used": 2,
+    "max_wall_seconds": 7200,
+    "wall_seconds_used": 120.5,
+    "max_execution_runs": 10,
+    "execution_runs_used": 1,
+    "tokens_used": "unknown",
+    "cost_usd": "unknown"
+  },
+  "gates": {
+    "G0_capabilities": "pass",
+    "G1_literature": "pass",
+    "G2_specification": "pass",
+    "G3_theory": "fail",
+    "G4_experiments": "pass",
+    "G5_verification": "fail",
+    "G6_claim_evidence": "pending",
+    "G7_deliverables": "pending"
+  },
+  "active_topic_id": "TOP-001",
+  "active_plan_id": "PLAN-001",
+  "checkpoints": [],
+  "sealed_runs": [],
+  "history": [
+    {
+      "timestamp": "2026-01-10T00:00:00Z",
+      "from_state": null,
+      "to_state": "INIT",
+      "round": 0,
+      "note": "Initialized fixture"
+    },
+    {
+      "timestamp": "2026-01-10T00:30:00Z",
+      "from_state": "VERIFY",
+      "to_state": "DECIDE",
+      "round": 2,
+      "note": "Verification surfaced saturation counterexample against CLM-002"
+    }
+  ]
+}

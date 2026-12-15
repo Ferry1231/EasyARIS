@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "probed_at": "2026-12-15T17:01:07Z",
+  "os": {
+    "system": "Linux",
+    "release": "6.18.65",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39"
+  },
+  "python": {
+    "version": "3.12.16",
+    "executable": "/opt/pyenv/versions/3.12.16/bin/python3",
+    "stdlib_only_ready": true
+  },
+  "hardware": {
+    "cpu_cores": 2,
+    "ram_gb": 7.77,
+    "gpu": {
+      "available": false,
+      "backend": "cpu_only",
+      "details": "No NVIDIA GPU detected via nvidia-smi"
+    }
+  },
+  "binaries": {
+    "git": {
+      "available": true,
+      "path": "/usr/bin/git",
+      "version": "git version 2.56.1"
+    },
+    "pdflatex": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "latexmk": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "pdftoppm": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "pdfinfo": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "pdftotext": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "node": {
+      "available": true,
+      "path": "/opt/nvm/current/bin/node",
+      "version": "v22.23.5"
+    },
+    "npm": {
+      "available": true,
+      "path": "/opt/nvm/current/bin/npm",
+      "version": "12.2.2"
+    },
+    "gh": {
+      "available": true,
+      "path": "/opt/antigravity/bin/gh",
+      "version": "gh version 2.103.3 (2026-10-26)"
+    }
+  },
+  "solvers": {
+    "csdp": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "sdpa": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "glpsol": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "cbc": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "z3": {
+      "available": false,
+      "path": null,
+      "version": null
+    }
+  },
+  "host_clis": {
+    "codex": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "claude": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "agy": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "dsh": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "trae": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "workbuddy": {
+      "available": false,
+      "path": null,
+      "version": null
+    }
+  },
+  "python_packages": {
+    "numpy": {
+      "available": false,
+      "version": null
+    },
+    "scipy": {
+      "available": false,
+      "version": null
+    },
+    "matplotlib": {
+      "available": false,
+      "version": null
+    },
+    "sympy": {
+      "available": false,
+      "version": null
+    },
+    "pytest": {
+      "available": false,
+      "version": null
+    },
+    "cvxpy": {
+      "available": false,
+      "version": null
+    },
+    "z3": {
+      "available": false,
+      "version": null
+    }
+  },
+  "capabilities_summary": {
+    "can_compile_latex": false,
+    "can_render_figure_pngs": false,
+    "can_inspect_pdf_metrics": false,
+    "can_plot_matplotlib": false,
+    "can_run_sympy": false,
+    "can_run_pytest": true,
+    "has_gpu": false
+  }
+}

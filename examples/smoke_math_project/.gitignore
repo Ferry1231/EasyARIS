@@ -1,0 +1,13 @@
+# Autoresearch workspace scratch artifacts
+__pycache__/
+*.py[cod]
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+.ar_tmp/
+manuscript/figures/qa_pass*/

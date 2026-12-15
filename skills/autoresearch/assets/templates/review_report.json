@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "review_id": "REV-001",
+  "round": 1,
+  "target_artifact": "plans/PLAN-001.json",
+  "reviewer_role": "critical_reviewer",
+  "isolation_mode": "subagent",
+  "packet_path": "handoffs/r01_critical_reviewer.md",
+  "packet_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "simulated_score_disallowed": true,
+  "verdict": "revise",
+  "issues": [
+    {
+      "issue_id": "ISS-001",
+      "severity": "blocker",
+      "category": "same_class_mismatch",
+      "target_claim_id": "CLM-001",
+      "summary": "Upper and lower bounds assume mismatched regularity classes.",
+      "counterexample_or_evidence": "Constructive counterexample or exact step reference.",
+      "status": "open",
+      "resolution_note": ""
+    }
+  ],
+  "summary": "Concise technical audit focused on falsifiability, hidden assumptions, and baseline fairness.",
+  "created_at": "2026-01-01T00:00:00Z"
+}

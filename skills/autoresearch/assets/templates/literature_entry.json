@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "cite_key": "author2024example",
+  "title": "Exact Verified Title of the Reference Paper",
+  "authors": ["First Author", "Second Author"],
+  "year": 2024,
+  "venue": "Conference or Journal Name",
+  "identifier": "arXiv:2401.00001",
+  "verification_status": "verified_full_text",
+  "source_url_or_path": "https://arxiv.org/abs/2401.00001",
+  "checked_claims": [
+    "Theorem 3.1 exact hypotheses, domain, and asymptotic constant"
+  ],
+  "comparison_notes": "Explain exact definition alignment and where our contribution differs.",
+  "verified_at": "2026-01-01T00:00:00Z"
+}

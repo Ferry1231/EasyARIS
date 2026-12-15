@@ -1,0 +1,21 @@
+schema_version: "1.0"
+project_id: "replay-negative-gate"
+title: "Second-Order Polynomial Rate Investigation (Negative Gate Replay)"
+coarse_domain: "Approximation rates for positive linear polynomial operators on [-1, 1]"
+domain_profile: "ml-theory-ot"
+mode: "review-on-demand"
+target_venue: "generic-preprint"
+page_limit: 9
+created_at: "2026-01-10T00:00:00Z"
+budgets:
+  max_rounds: 8
+  max_wall_seconds: 7200
+  max_execution_runs: 10
+  token_budget: "unknown"
+  cost_budget_usd: "unknown"
+guardrails:
+  allow_auto_submit: false
+  require_sealed_runs: true
+  require_blind_review: true
+  allow_unverified_citations: false
+  min_figure_qa_passes: 2

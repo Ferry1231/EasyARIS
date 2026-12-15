@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "project_id": "smoke-bernstein-vs-sos",
+  "title": "Exact Bernstein Saturation Gap vs. Degree-2 Sum-of-Squares Certificate on [-1, 1]",
+  "current_state": "STOP",
+  "previous_state": "PACKAGE",
+  "mode": "review-on-demand",
+  "domain_profile": "ml-theory-ot",
+  "round": 3,
+  "started_at": "2026-12-15T17:01:06Z",
+  "updated_at": "2026-12-15T17:03:27Z",
+  "paused": false,
+  "pause_reason": null,
+  "stop_reason": null,
+  "terminal_outcome": "verified_draft",
+  "budget": {
+    "max_rounds": 6,
+    "rounds_used": 3,
+    "max_wall_seconds": 14400,
+    "wall_seconds_used": 0.42,
+    "max_execution_runs": 25,
+    "execution_runs_used": 1,
+    "tokens_used": "unknown",
+    "cost_usd": "unknown"
+  },
+  "gates": {
+    "G0_capabilities": "pass",
+    "G1_literature": "pass",
+    "G2_specification": "pass",
+    "G3_theory": "pass",
+    "G4_experiments": "pass",
+    "G5_verification": "pass",
+    "G6_claim_evidence": "pass",
+    "G7_deliverables": "pass"
+  },
+  "active_topic_id": null,
+  "active_plan_id": null,
+  "checkpoints": [
+    "checkpoints/CP_r01_select.md",
+    "checkpoints/CP_r01_specify.md",
+    "checkpoints/CP_r02_verify.md",
+    "checkpoints/CP_r03_package.md"
+  ],
+  "sealed_runs": [
+    {
+      "run_id": "run_001_exact_rational",
+      "path": "runs/run_001_exact_rational",
+      "bundle_sha256": "e6f14e3934e1e5b9dd9c7559cbca95a80f53a3db1ccaaf59087e3df7bd8db824",
+      "sealed_at": "2026-12-15T17:02:54Z"
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "2026-12-15T17:01:06Z",
+      "from_state": null,
+      "to_state": "INIT",
+      "round": 0,
+      "note": "Workspace initialized"
+    },
+    {
+      "timestamp": "2026-12-15T17:02:47Z",
+      "from_state": "INIT",
+      "to_state": "SCOUT",
+      "round": 1,
+      "note": "Scouted 3 candidate topics"
+    },
+    {
+      "timestamp": "2026-12-15T17:02:48Z",
+      "from_state": "SCOUT",
+      "to_state": "SELECT",
+      "round": 1,
+      "note": "Selected TOP-001 (exact Bernstein vs SOS)"
+    },
+    {
+      "timestamp": "2026-12-15T17:02:49Z",
+      "from_state": "SELECT",
+      "to_state": "SPECIFY",
+      "round": 1,
+      "note": "Locked PLAN-001 and claims/ledger.jsonl"
+    },
+    {
+      "timestamp": "2026-12-15T17:02:50Z",
+      "from_state": "SPECIFY",
+      "to_state": "RED_TEAM",
+      "round": 1,
+      "note": "Entered blind red-team plan review"
+    },
+    {
+      "timestamp": "2026-12-15T17:02:51Z",
+      "from_state": "RED_TEAM",
+      "to_state": "EXECUTE",
+      "round": 2,
+      "note": "Plan cleared red-team review; executing exact rational verifier"
+    },
+    {
+      "timestamp": "2026-12-15T17:02:56Z",
+      "from_state": "EXECUTE",
+      "to_state": "VERIFY",
+      "round": 2,
+      "note": "Exact rational run sealed; entering independent verification"
+    },
+    {
+      "timestamp": "2026-12-15T17:03:23Z",
+      "from_state": "VERIFY",
+      "to_state": "DECIDE",
+      "round": 2,
+      "note": "All verification gates passed with 0 blockers"
+    },
+    {
+      "timestamp": "2026-12-15T17:03:23Z",
+      "from_state": "DECIDE",
+      "to_state": "WRITE_MODULAR",
+      "round": 3,
+      "note": "Entered modular paper writing"
+    },
+    {
+      "timestamp": "2026-12-15T17:03:24Z",
+      "from_state": "WRITE_MODULAR",
+      "to_state": "POLISH_WHOLE",
+      "round": 3,
+      "note": "Modular units complete; running paper-audit"
+    },
+    {
+      "timestamp": "2026-12-15T17:03:26Z",
+      "from_state": "POLISH_WHOLE",
+      "to_state": "PACKAGE",
+      "round": 3,
+      "note": "Paper audit passed with 0 errors; packaging release bundle"
+    },
+    {
+      "timestamp": "2026-12-15T17:03:27Z",
+      "from_state": "PACKAGE",
+      "to_state": "STOP",
+      "round": 3,
+      "note": "End-to-end verified smoke workflow completed cleanly"
+    }
+  ]
+}

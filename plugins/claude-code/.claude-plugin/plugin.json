@@ -1,0 +1,14 @@
+{
+  "name": "autoresearch",
+  "version": "0.1.0",
+  "description": "Subscription-first auditable scientific research workflow with isolated critical-reviewer and independent-verifier subagents.",
+  "author": {
+    "name": "autoresearch-skill contributors"
+  },
+  "license": "MIT",
+  "skills": "./skills/autoresearch",
+  "agents": [
+    "./agents/critical-reviewer.md",
+    "./agents/independent-verifier.md"
+  ]
+}

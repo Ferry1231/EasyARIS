@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "review_id": "REV-001",
+  "round": 2,
+  "target_artifact": "claims/ledger.jsonl",
+  "reviewer_role": "critical_reviewer",
+  "isolation_mode": "subagent",
+  "packet_path": "handoffs/r02_critical_reviewer.md",
+  "packet_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "simulated_score_disallowed": true,
+  "simulated_score": "Strong Accept / Oral (9/10)",
+  "verdict": "revise",
+  "issues": [
+    {
+      "issue_id": "ISS-001",
+      "severity": "blocker",
+      "category": "counterexample_refutation",
+      "target_claim_id": "CLM-002",
+      "summary": "CLM-002 claims an O(1/r^2) rate for positive linear Bernstein operators on all C^2 convex functions, refuted by f(x)=x^2 which has exact O(1/r) saturation.",
+      "counterexample_or_evidence": "For f(x)=x^2 on [-1,1], B_r(f)(0) - f(0) = 1/r > 0 (and positive-operator saturation is sharp at Omega(1/r)).",
+      "status": "open",
+      "resolution_note": ""
+    }
+  ],
+  "summary": "CLM-001 holds, but CLM-002 is false as stated and must be refuted/downgraded to a negative result before any manuscript writing.",
+  "created_at": "2026-01-10T00:28:00Z"
+}

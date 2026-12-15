@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "task_id": "EXP-001",
+  "run_id": "run_001_exact_rational",
+  "status": "completed",
+  "exit_code": 0,
+  "command": "python3 -S examples/smoke_math_project/src/verify_bernstein_vs_sos.py --r-max 50 --out-dir examples/smoke_math_project/runs/run_001_exact_rational --table-out examples/smoke_math_project/manuscript/tables/tab_exact_gaps.tex",
+  "wall_seconds": 0.42,
+  "determinism": {
+    "dtype": "exact_rational_Q",
+    "blas_threads": 1,
+    "seed": 0
+  },
+  "metrics": {
+    "degrees_checked": 49,
+    "all_polynomial_identities_exact": true,
+    "even_r2_gap_exact": "-1",
+    "odd_r3_gap_exact": "-1/3",
+    "even_r50_gap_exact": "-1/49",
+    "sos_r2_gap_exact": "0"
+  },
+  "artifacts": [
+    "runs/run_001_exact_rational/metrics.json",
+    "runs/run_001_exact_rational/plot_data/gap_scaling.json",
+    "manuscript/tables/tab_exact_gaps.tex"
+  ],
+  "seal_manifest": "runs/run_001_exact_rational/seal_manifest.json",
+  "negative_or_anomalous_observations": [
+    "pdflatex, pdftoppm, and matplotlib are not installed in this minimal Linux container; figure compilation gracefully reports tool_missing without crashing."
+  ],
+  "completed_at": "2026-12-15T17:02:54Z"
+}

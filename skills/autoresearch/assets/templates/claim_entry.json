@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "claim_id": "CLM-001",
+  "version": 1,
+  "kind": "theorem",
+  "statement": "For every integer r >= 2 and every f in Class F, the bound B(r) holds with explicit constant C.",
+  "assumptions": ["ASM-001"],
+  "depends_on": ["ASM-001"],
+  "dependency_versions": {
+    "ASM-001": 1
+  },
+  "theory_status": "conjectured",
+  "experimental_status": "untested",
+  "allowed_in_manuscript_as": "conjecture",
+  "proof_artifacts": [],
+  "evidence_runs": [],
+  "stale": false,
+  "stale_reason": null,
+  "notes": "Keep theory_status and experimental_status strictly decoupled.",
+  "updated_at": "2026-01-01T00:00:00Z"
+}

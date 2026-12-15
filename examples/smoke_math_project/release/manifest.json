@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "project_id": "smoke-bernstein-vs-sos",
+  "bundle_status": "verified_draft",
+  "status_reasons": [
+    "All hard verification gates passed with zero open blockers and zero stale claims"
+  ],
+  "generated_at": "2026-12-15T17:03:26Z",
+  "file_count": 6,
+  "bundle_sha256": "43357e99c0e206ebf77dc8ae9a6d71c1409a043517df472668e8dc8f7a30b351",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "8eedcbeb3315523e41f3f3fef1dae9af9fed6e70df7bc3cd8f7c6159617b7d36",
+      "size_bytes": 700
+    },
+    {
+      "path": "claim_evidence.md",
+      "sha256": "fe6f047d5132e8764acc5ff1a4f3a8b6ea259ca5f1f75fcefcb6f30756a7a1f4",
+      "size_bytes": 878
+    },
+    {
+      "path": "disclosure.md",
+      "sha256": "3c2fe19008b61b44d79944d88476249c31cb8f5d41f460407736e2877f7b69a2",
+      "size_bytes": 917
+    },
+    {
+      "path": "limitations.md",
+      "sha256": "33721441f4663110cd2b631fb149579d71ce2c53ec951c57a2f54ad6a2f36db7",
+      "size_bytes": 569
+    },
+    {
+      "path": "main.tex",
+      "sha256": "9e79c0722402940cefb607b7aaec2fedf9c34123bd04fd0a270133cad8c4212b",
+      "size_bytes": 3941
+    },
+    {
+      "path": "reproduction.md",
+      "sha256": "64b799d3d6f692a648a648a05d2e79b609cb131dcaea3ced831ee11f2e9a7c92",
+      "size_bytes": 548
+    }
+  ]
+}

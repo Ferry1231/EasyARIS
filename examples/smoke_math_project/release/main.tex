@@ -1,0 +1,64 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\input{macros.tex}
+
+\newtheorem{theorem}{Theorem}
+
+\title{Exact Parity-Resolved Bernstein Saturation Gap Versus Degree-2 Sum-of-Squares Certification on $[-1, 1]$}
+\author{AutoResearch Smoke Verification Study}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, exact-rational verification study contrasting classical linear Bernstein-basis polynomial minimization against semidefinite sum-of-squares (SOS) certification for the canonical convex quadratic $f(x) = x^2$ on the compact interval $[-1, 1]$, whose true global minimum is $\fstar = 0$.
+Working strictly in exact rational arithmetic over $\Q$, we prove that for every integer relaxation degree $r \ge 2$, the degree-$r$ Bernstein coefficient lower bound exhibits a sharp parity-dependent saturation gap: $\gBern(r) - \fstar = -1/(r - 1)$ whenever $r \ge 2$ is even and $\gBern(r) - \fstar = -1/r$ whenever $r \ge 3$ is odd.
+In sharp contrast, the degree-2 SOS relaxation achieves exact zero gap $\gSOS(2) - \fstar = 0$ via an explicit rank-one positive semidefinite Gram matrix.
+All identities are independently replayed in zero-dependency rational arithmetic over degrees $r \in \{2, \dots, 50\}$ and sealed with SHA-256 archive verification.
+\end{abstract}
+
+\section{Problem Formulation and Background}
+Classical polynomial positivity certificates on compact intervals rely either on linear non-negativity in the Bernstein basis \cite{lorentz1986bernstein} or on semidefinite sum-of-squares decompositions \cite{lasserre2001global}.
+Let $x \in [-1, 1]$ with affine reparameterization $t = (x + 1)/2 \in [0, 1]$, so that $p(t) := f(2t - 1) = (2t - 1)^2 = 4t^2 - 4t + 1$.
+For any integer $r \ge 2$, let $b_{k,r}(t) = \tbinom{r}{k} t^k (1 - t)^{r - k}$ denote the degree-$r$ Bernstein basis on $[0, 1]$.
+Expanding $p(t) = \sum_{k=0}^{r} c_{k,r} b_{k,r}(t)$ yields the linear Bernstein lower bound $\gBern(r) := \min_{0 \le k \le r} c_{k,r}$.
+
+\section{Main Theoretical Results}
+\begin{theorem}[Exact Parity-Resolved Bernstein Saturation]
+\label{thm:bernstein-gap}
+For every integer $r \ge 2$, the unique degree-$r$ Bernstein coefficients of $p(t) = (2t - 1)^2$ are $c_{k,r} = ((2k - r)^2 - r)/(r(r - 1))$ for $k = 0, \dots, r$.
+Consequently,
+\[
+\gBern(r) - \fstar =
+\begin{cases}
+-1/(r - 1), & \text{if } r \ge 2 \text{ is even}, \\
+-1/r, & \text{if } r \ge 3 \text{ is odd}.
+\end{cases}
+\]
+\end{theorem}
+
+\begin{theorem}[Exact Degree-2 SOS Certification]
+\label{thm:sos-zero-gap}
+At degree $r = 2$, the sum-of-squares relaxation with monomial basis $m(x) = (1, x)^\top$ and rank-one Gram matrix $Q = \mathrm{diag}(0, 1) \succeq 0$ satisfies $f(x) - 0 = m(x)^\top Q m(x)$ identically, establishing $\gSOS(2) - \fstar = 0$.
+\end{theorem}
+
+\section{Exact Rational Verification}
+We executed an independent zero-dependency exact rational replay script (\texttt{verify\_bernstein\_vs\_sos.py}) under isolated Python execution across every integer $r \in \{2, \dots, 50\}$.
+Table~\ref{tab:exact-gaps} summarizes representative exact rational bounds generated directly from the sealed archive.
+No floating-point tolerance is used in verifying either the polynomial basis identity in $\Q[t]$ or the Gram positive semidefiniteness check in $\Q[x]$.
+
+\input{tables/tab_exact_gaps.tex}
+
+\section{Limitations and Scope}
+This miniature smoke study intentionally analyzes a univariate quadratic target to validate every deterministic stage of the workflow (exact rational replay, SHA-256 sealing, isolated blind review, LaTeX linting, and hashed release packaging).
+Multivariate non-convex extensions require external SDP solvers and rational rounding proofs beyond this self-contained benchmark.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

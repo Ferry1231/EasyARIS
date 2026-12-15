@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "project_id": "smoke-bernstein-vs-sos",
+  "domain_profile": "ml-theory-ot",
+  "current_state": "RED_TEAM",
+  "round": 1,
+  "target_role": "critical_reviewer",
+  "blind_isolated": true,
+  "generated_at": "2026-12-15T17:02:50Z",
+  "instructions": "Act strictly as an adversarial, counterexample-first technical referee. Do NOT issue simulated acceptance scores or venue-tier predictions. Audit ONLY the claims, definitions, proof artifacts, and raw sealed metrics below.",
+  "plans": [
+    {
+      "schema_version": "1.0",
+      "plan_id": "PLAN-001",
+      "topic_id": "TOP-001",
+      "title": "Exact Bernstein Saturation Gap vs. Degree-2 SOS Certificate on [-1, 1]",
+      "domain_profile": "ml-theory-ot",
+      "problem_statement": "For f(x) = x^2 on the compact interval [-1, 1] (true global minimum f* = 0 at x = 0), compute the exact degree-r Bernstein-basis lower bound gamma_Bern(r) = min_{0 <= k <= r} c_{k,r} for all integers r >= 2, and contrast it with the exact degree-2 sum-of-squares (SOS) Gram lower bound gamma_SOS(2).",
+      "novelty_differentiation": [
+        {
+          "closest_cite_key": "lorentz1986bernstein",
+          "exact_difference": "Self-contained parity-resolved exact rational certification benchmark contrasting linear Bernstein basis bounds against degree-2 SOS Gram certificates."
+        }
+      ],
+      "assumptions": [
+        {
+          "claim_id": "ASM-001",
+          "statement": "The domain is the compact interval [-1, 1] parameterized by t = (x + 1)/2 in [0, 1], the target polynomial is f(x) = x^2 = (2t - 1)^2, and the relaxation degree satisfies r >= 2 (integer)."
+        }
+      ],
+      "hypotheses": [
+        {
+          "claim_id": "CLM-001",
+          "statement": "Under ASM-001, the exact degree-r Bernstein lower bound equals -1/(r - 1) for every even integer r >= 2 and -1/r for every odd integer r >= 3, i.e., gamma_Bern(r) - f* = -1/(r - 1 + (r mod 2)).",
+          "falsification_criterion": "Any integer r >= 2 for which exact rational polynomial expansion in Q[t] disagrees with c_{k,r} = ((2k - r)^2 - r)/(r(r-1)) or its minimum."
+        },
+        {
+          "claim_id": "CLM-002",
+          "statement": "Under ASM-001, the degree-2 sum-of-squares relaxation attains exact gap gamma_SOS(2) - f* = 0 via the rank-1 PSD Gram matrix Q = [[0, 0], [0, 1]] >= 0.",
+          "falsification_criterion": "Failure of exact polynomial identity m(x)^T Q m(x) = x^2 in Q[x] or failure of Q >= 0."
+        }
+      ],
+      "trivial_and_strong_baselines": [
+        {
+          "name": "Degree-r Bernstein coefficient minimum (linear certificate)",
+          "rationale": "Exact closed-form positive-basis lower bound decaying only as O(1/r)."
+        },
+        {
+          "name": "Degree-2 SOS Gram certificate",
+          "rationale": "Exact zero-gap semidefinite certificate already tight at r = 2."
+        }
+      ],
+      "proof_obligations": [
+        {
+          "obligation_id": "PO-001",
+          "claim_id": "CLM-001",
+          "target_artifact": "proofs/clm_001_bernstein_gap.md",
+          "verification_method": "Exact algebraic derivation + python3 -S fractions.Fraction replay over r in [2, 50]"
+        },
+        {
+          "obligation_id": "PO-002",
+          "claim_id": "CLM-002",
+          "target_artifact": "proofs/clm_002_sos_exact.md",
+          "verification_method": "Exact Gram identity + PSD Sylvester/eigenvalue check in Q"
+        }
+      ],
+      "experiments": [
+        {
+          "experiment_id": "EXP-001",
+          "supports_claims": [
+            "CLM-001",
+            "CLM-002"
+          ],
+          "task_file": "experiments/exp_001_task.yaml",
+          "compute_budget_seconds": 30
+        }
+      ],
+      "pivot_and_stop_rules": [
+        "If any rational polynomial identity check fails by even 1 ulp (nonzero Fraction difference), halt and refute."
+      ],
+      "created_at": "2026-12-15T16:50:00Z"
+    }
+  ],
+  "claims": [
+    {
+      "schema_version": "1.0",
+      "claim_id": "ASM-001",
+      "version": 1,
+      "kind": "assumption",
+      "statement": "Domain is [-1, 1] with t = (x + 1)/2 in [0, 1], target polynomial f(x) = x^2 = (2t - 1)^2, and integer relaxation degree r >= 2.",
+      "assumptions": [],
+      "depends_on": [],
+      "dependency_versions": {},
+      "theory_status": "not_applicable",
+      "experimental_status": "not_applicable",
+      "allowed_in_manuscript_as": "assumption",
+      "proof_artifacts": [],
+      "evidence_runs": [],
+      "stale": false,
+      "stale_reason": null,
+      "notes": "",
+      "updated_at": "2026-12-15T16:50:00Z"
+    },
+    {
+      "schema_version": "1.0",
+      "claim_id": "CLM-001",
+      "version": 1,
+      "kind": "theorem",
+      "statement": "Under ASM-001, the exact degree-r Bernstein lower bound for f(x)=x^2 on [-1,1] satisfies gamma_Bern(r) = -1/(r-1) for even r >= 2 and gamma_Bern(r) = -1/r for odd r >= 3.",
+      "assumptions": [
+        "ASM-001"
+      ],
+      "depends_on": [
+        "ASM-001"
+      ],
+      "dependency_versions": {
+        "ASM-001": 1
+      },
+      "theory_status": "formally_checked",
+      "experimental_status": "supported_finite",
+      "allowed_in_manuscript_as": "theorem",
+      "proof_artifacts": [
+        "proofs/clm_001_bernstein_gap.md"
+      ],
+      "evidence_runs": [
+        "run_001_exact_rational"
+      ],
+      "stale": false,
+      "stale_reason": null,
+      "notes": "Algebraically proved for all r >= 2 and exact-rationally verified in Q[t] for r = 2..50.",
+      "updated_at": "2026-12-15T16:52:00Z"
+    },
+    {
+      "schema_version": "1.0",
+      "claim_id": "CLM-002",
+      "version": 1,
+      "kind": "theorem",
+      "statement": "Under ASM-001, the degree-2 SOS relaxation attains exact zero gap gamma_SOS(2) - f* = 0 via rank-1 PSD Gram matrix Q = [[0, 0], [0, 1]] >= 0.",
+      "assumptions": [
+        "ASM-001"
+      ],
+      "depends_on": [
+        "ASM-001"
+      ],
+      "dependency_versions": {
+        "ASM-001": 1
+      },
+      "theory_status": "formally_checked",
+      "experimental_status": "supported_finite",
+      "allowed_in_manuscript_as": "theorem",
+      "proof_artifacts": [
+        "proofs/clm_002_sos_exact.md"
+      ],
+      "evidence_runs": [
+        "run_001_exact_rational"
+      ],
+      "stale": false,
+      "stale_reason": null,
+      "notes": "Exact Gram polynomial identity and principal minor PSD check verified in Q[x].",
+      "updated_at": "2026-12-15T16:52:00Z"
+    }
+  ],
+  "literature": [
+    {
+      "schema_version": "1.0",
+      "cite_key": "lorentz1986bernstein",
+      "title": "Bernstein Polynomials",
+      "authors": [
+        "G. G. Lorentz"
+      ],
+      "year": 1986,
+      "venue": "Chelsea Publishing",
+      "identifier": "ISBN:978-0828403238",
+      "verification_status": "verified_metadata_only",
+      "source_url_or_path": "classic-monograph",
+      "checked_claims": [
+        "Background reference for Bernstein polynomial basis conventions"
+      ],
+      "comparison_notes": "Cited strictly for standard background framing; all exact formulas in this smoke study are proved from first principles and checked in exact rational arithmetic.",
+      "verified_at": "2026-12-15T16:50:00Z"
+    },
+    {
+      "schema_version": "1.0",
+      "cite_key": "lasserre2001global",
+      "title": "Global Optimization with Polynomials and the Problem of Moments",
+      "authors": [
+        "Jean B. Lasserre"
+      ],
+      "year": 2001,
+      "venue": "SIAM Journal on Optimization",
+      "identifier": "DOI:10.1137/S1052623400366802",
+      "verification_status": "verified_metadata_only",
+      "source_url_or_path": "classic-paper",
+      "checked_claims": [
+        "Background reference for sum-of-squares polynomial optimization"
+      ],
+      "comparison_notes": "Cited strictly for background framing of SOS certificates; exact degree-2 Gram matrix is proved and verified directly.",
+      "verified_at": "2026-12-15T16:50:00Z"
+    }
+  ],
+  "sealed_runs": [],
+  "artifact_hashes": [
+    {
+      "path": "proofs/clm_001_bernstein_gap.md",
+      "exists": true,
+      "sha256": "32f4ee524cdd8fbcaa2cdf5f8b472136927b5227e7b7767b7c6b5acc51cfa368",
+      "size_bytes": 3060
+    },
+    {
+      "path": "proofs/clm_002_sos_exact.md",
+      "exists": true,
+      "sha256": "865ec2d33d1573e4a91c6e03aaf395b4b4a775311be539f97b70067f8c129c7b",
+      "size_bytes": 1886
+    }
+  ],
+  "stripping_audit": {
+    "stripped_fields": 0,
+    "stripped_phrases": 0
+  },
+  "packet_sha256": "e3818e763b4fde43fe23f5aceb26c8d442493c67926d02309af758673bd2b1cc"
+}

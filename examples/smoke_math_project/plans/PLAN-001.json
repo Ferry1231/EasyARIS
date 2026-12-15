@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "PLAN-001",
+  "topic_id": "TOP-001",
+  "title": "Exact Bernstein Saturation Gap vs. Degree-2 SOS Certificate on [-1, 1]",
+  "domain_profile": "ml-theory-ot",
+  "problem_statement": "For f(x) = x^2 on the compact interval [-1, 1] (true global minimum f* = 0 at x = 0), compute the exact degree-r Bernstein-basis lower bound gamma_Bern(r) = min_{0 <= k <= r} c_{k,r} for all integers r >= 2, and contrast it with the exact degree-2 sum-of-squares (SOS) Gram lower bound gamma_SOS(2).",
+  "novelty_differentiation": [
+    {
+      "closest_cite_key": "lorentz1986bernstein",
+      "exact_difference": "Self-contained parity-resolved exact rational certification benchmark contrasting linear Bernstein basis bounds against degree-2 SOS Gram certificates."
+    }
+  ],
+  "assumptions": [
+    {
+      "claim_id": "ASM-001",
+      "statement": "The domain is the compact interval [-1, 1] parameterized by t = (x + 1)/2 in [0, 1], the target polynomial is f(x) = x^2 = (2t - 1)^2, and the relaxation degree satisfies r >= 2 (integer)."
+    }
+  ],
+  "hypotheses": [
+    {
+      "claim_id": "CLM-001",
+      "statement": "Under ASM-001, the exact degree-r Bernstein lower bound equals -1/(r - 1) for every even integer r >= 2 and -1/r for every odd integer r >= 3, i.e., gamma_Bern(r) - f* = -1/(r - 1 + (r mod 2)).",
+      "falsification_criterion": "Any integer r >= 2 for which exact rational polynomial expansion in Q[t] disagrees with c_{k,r} = ((2k - r)^2 - r)/(r(r-1)) or its minimum."
+    },
+    {
+      "claim_id": "CLM-002",
+      "statement": "Under ASM-001, the degree-2 sum-of-squares relaxation attains exact gap gamma_SOS(2) - f* = 0 via the rank-1 PSD Gram matrix Q = [[0, 0], [0, 1]] >= 0.",
+      "falsification_criterion": "Failure of exact polynomial identity m(x)^T Q m(x) = x^2 in Q[x] or failure of Q >= 0."
+    }
+  ],
+  "trivial_and_strong_baselines": [
+    {
+      "name": "Degree-r Bernstein coefficient minimum (linear certificate)",
+      "rationale": "Exact closed-form positive-basis lower bound decaying only as O(1/r)."
+    },
+    {
+      "name": "Degree-2 SOS Gram certificate",
+      "rationale": "Exact zero-gap semidefinite certificate already tight at r = 2."
+    }
+  ],
+  "proof_obligations": [
+    {
+      "obligation_id": "PO-001",
+      "claim_id": "CLM-001",
+      "target_artifact": "proofs/clm_001_bernstein_gap.md",
+      "verification_method": "Exact algebraic derivation + python3 -S fractions.Fraction replay over r in [2, 50]"
+    },
+    {
+      "obligation_id": "PO-002",
+      "claim_id": "CLM-002",
+      "target_artifact": "proofs/clm_002_sos_exact.md",
+      "verification_method": "Exact Gram identity + PSD Sylvester/eigenvalue check in Q"
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "EXP-001",
+      "supports_claims": ["CLM-001", "CLM-002"],
+      "task_file": "experiments/exp_001_task.yaml",
+      "compute_budget_seconds": 30
+    }
+  ],
+  "pivot_and_stop_rules": [
+    "If any rational polynomial identity check fails by even 1 ulp (nonzero Fraction difference), halt and refute."
+  ],
+  "created_at": "2026-12-15T16:50:00Z"
+}

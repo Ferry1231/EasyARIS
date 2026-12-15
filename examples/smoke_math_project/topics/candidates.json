@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "round": 1,
+  "candidates": [
+    {
+      "topic_id": "TOP-001",
+      "title": "Exact Parity-Resolved Bernstein Saturation Gap vs. Degree-2 SOS Certificate for x^2 on [-1, 1]",
+      "trivial_baseline_check": "Constant lower bound min(x^2)=0 is known; Bernstein degree-r certificate is a widely used LP relaxation baseline whose exact finite-r saturation gap exposes why linear positive-basis relaxations decay only as O(1/r).",
+      "closest_prior_check": "Classical Bernstein basis minimization converges at O(1/r); exact rational comparison against Putinar/SOS at r=2 provides a completely self-contained zero-solver certificate benchmark.",
+      "scores": {
+        "value": 4,
+        "novelty": 3,
+        "verifiability": 5,
+        "resource_fit": 5
+      },
+      "uncertainties": ["Check both even and odd degree parity carefully before fixing final formula."]
+    },
+    {
+      "topic_id": "TOP-002",
+      "title": "Multivariate High-Degree SDP Hierarchy Convergence Rates on Arbitrary Non-Convex Quartics",
+      "trivial_baseline_check": "Requires external SDP solver (CSDP/Clarabel/Mosek) not installed in stdlib-only environment.",
+      "closest_prior_check": "Known asymptotic SOS convergence results; large-scale numeric checks infeasible without optional solver binaries.",
+      "scores": {
+        "value": 4,
+        "novelty": 4,
+        "verifiability": 2,
+        "resource_fit": 1
+      },
+      "uncertainties": ["Blocked by missing SDP solver in environment_capabilities.json."]
+    },
+    {
+      "topic_id": "TOP-003",
+      "title": "Grid-Discretization Lower Bounds for Non-Smooth Piecewise Linear Functions",
+      "trivial_baseline_check": "Grid sampling yields only upper bounds on the minimum, not certified lower bounds.",
+      "closest_prior_check": "Lipschitz branch-and-bound already covers 1D piecewise-linear minimization.",
+      "scores": {
+        "value": 2,
+        "novelty": 2,
+        "verifiability": 4,
+        "resource_fit": 5
+      },
+      "uncertainties": ["Low theoretical value compared to exact algebraic certificates."]
+    }
+  ],
+  "selected_topic_id": "TOP-001"
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-15T17:03:24Z",
+  "source": "/home/antigravity/Ferry1231/EasyARIS/examples/smoke_math_project/manuscript/figures/fig1_teaser.tex",
+  "source_type": "tex",
+  "pass_index": 1,
+  "min_passes_required": 2,
+  "passes_minimum_iterations": false,
+  "out_dir": "/home/antigravity/Ferry1231/EasyARIS/examples/smoke_math_project/evidence/fig_qa_tikz",
+  "compile_ok": false,
+  "tool_missing": [
+    "pdflatex"
+  ],
+  "pdf_path": null,
+  "pdf_sha256": null,
+  "pdf_info": null,
+  "png_render": null,
+  "errors": [],
+  "warnings": [
+    "pdflatex not installed in current environment; skipped TikZ compilation",
+    "QA pass 1 completed; figure-studio.md requires >= 2 passes before approval"
+  ],
+  "rubric": [
+    {
+      "id": "R01",
+      "check": "Zero cross-panel overloaded '/' legends",
+      "status": "pending_visual_inspection"
+    },
+    {
+      "id": "R02",
+      "check": "Zero text-on-curve or arrow-on-text collisions",
+      "status": "pending_visual_inspection"
+    },
+    {
+      "id": "R03",
+      "check": "Minimum 4-5 pt inner padding inside every box/pill",
+      "status": "pending_visual_inspection"
+    },
+    {
+      "id": "R04",
+      "check": "Zero clipped bottom or side legends at 300 DPI PNG borders",
+      "status": "pending_visual_inspection"
+    },
+    {
+      "id": "R05",
+      "check": "Crisp readable log-axis ticks (no crowding or unlabelled voids)",
+      "status": "pending_visual_inspection"
+    },
+    {
+      "id": "R06",
+      "check": "Mathematically accurate visual scope and proportions",
+      "status": "pending_visual_inspection"
+    },
+    {
+      "id": "R07",
+      "check": "Harmonized print typography (>= 7.5-8.5 pt, charcoal #1E293B math)",
+      "status": "pending_visual_inspection"
+    },
+    {
+      "id": "R08",
+      "check": "Aligned multi-panel headers (a),(b),(c) and outer edges",
+      "status": "pending_visual_inspection"
+    },
+    {
+      "id": "R09",
+      "check": "Honest annotations (distinguish PGD lower bounds from certificates)",
+      "status": "pending_visual_inspection"
+    },
+    {
+      "id": "R10",
+      "check": "Grayscale-safe contrast (distinct markers + linestyles)",
+      "status": "pending_visual_inspection"
+    }
+  ]
+}

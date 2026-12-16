@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "autoresearch-kit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Subscription-first cross-host AutoResearch Skill and deterministic stdlib-only local verification toolkit."
 readme = "README.md"
 license = { text = "MIT" }

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "name": "autoresearch",
-  "version": "0.1.0",
-  "description": "Subscription-first auditable research workflow skill for Google Antigravity (App, IDE, and agy CLI).",
+  "version": "0.2.0",
+  "description": "Subscription-first auditable research workflow skill across 24 disciplines and 97 venues for Google Antigravity (App, IDE, and agy CLI).",
   "skills": [
     "../../skills/autoresearch"
   ],
@@ -11,8 +11,8 @@
     "workspace": ".agents/skills/autoresearch"
   },
   "invocation_templates": {
-    "interactive_skill": "/autoresearch Start an auditable research project in domain: <your coarse domain> (mode: review-on-demand, profile: ml-theory-ot).",
-    "long_running_goal": "/goal Use the autoresearch skill in autonomous mode (max_rounds=12) to investigate <your coarse domain> and produce a verified release bundle or honest negative result.",
+    "interactive_skill": "/autoresearch 帮我在人工智能领域，并完成一项面向 NeurIPS 的研究。",
+    "long_running_goal": "/goal 使用 autoresearch skill，全自动在形式化验证领域研究 SMT 求解器并行启发式，面向 CAV，采用 adaptive 推进模式完成验证与打包。",
     "headless_blind_review": "agy -p \"Act strictly as an adversarial Critical Reviewer. Read ONLY ./research_workspace/handoffs/r01_critical_reviewer.md and referenced artifacts. Write ./research_workspace/reviews/REV-001.json with simulated_score_disallowed=true.\""
   }
 }

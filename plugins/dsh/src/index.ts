@@ -25,7 +25,10 @@ const DEFAULT_CLI_PATH = path.resolve(
 export interface ArCliToolInput {
   command:
     | "probe"
+    | "infer"
+    | "catalog"
     | "init"
+    | "track"
     | "state"
     | "validate"
     | "seal"
@@ -53,7 +56,7 @@ export function apply(ctx: any, config: DshBridgeConfig = {}): void {
   const autoresearchCliTool = defineTool({
     name: "autoresearch_cli",
     description:
-      "Run deterministic autoresearch-skill CLI subcommands (probe, init, state, validate, seal, handoff, fig-render, paper-audit, release).",
+      "Run deterministic autoresearch-skill CLI subcommands (probe, infer, catalog, init, track, state, validate, seal, handoff, fig-render, paper-audit, release).",
     inputSchema: {
       type: "object",
       properties: {
@@ -61,7 +64,10 @@ export function apply(ctx: any, config: DshBridgeConfig = {}): void {
           type: "string",
           enum: [
             "probe",
+            "infer",
+            "catalog",
             "init",
+            "track",
             "state",
             "validate",
             "seal",

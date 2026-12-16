@@ -47,23 +47,29 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 - **Exit:** `environment_capabilities.json`, `research.yaml`, `state.json`, and `events.jsonl` exist and validate.
 
 ### State 2: `SCOUT`
-- **Entry:** `G0_capabilities` recorded.
+- **Entry:** `G0_capabilities` recorded (and active discipline/venue mode guides resolved in `state.json["mode_guides"]`; see [usage-modes.md](usage-modes.md)).
 - **Role:** `Topic Scout` (see [role-prompts.md](role-prompts.md)).
-- **Actions:**
+- **Actions (Adapted by `entry_mode` & `progression_mode`):**
   1. Survey literature and log every inspected paper into `literature/ledger.jsonl` with explicit `verification_status`.
-  2. Generate **3 to 7 genuinely distinct candidate research topics** in `topics/candidates.json`.
-  3. For each candidate, run an immediate **trivial/static baseline check** (e.g., Jensen's inequality, constant bound, majority-class or published zero-shot baseline) and **closest prior theorem check**.
-  4. Score each candidate on `Value x Novelty x Verifiability x Resource Fit`, explicitly listing unresolved uncertainties.
-- **Exit:** `topics/candidates.json` has >= 3 distinct candidates and `literature/ledger.jsonl` passes `ar_cli.py validate`.
+  2. Scope candidate generation by `entry_mode`:
+     - `idea-driven`: Audit the user's concrete idea directly (closest prior theorem + trivial/static baseline check) without brainstorming unrelated directions.
+     - `topic-driven`: Generate 3–5 distinct angles within the specified topic.
+     - `domain-driven`: Generate 3–7 structurally distinct candidate topics in `topics/candidates.json`.
+  3. Register candidate tracks via `ar_cli.py track add` when `progression_mode` is `multi-candidate`, `adaptive`, or `portfolio`.
+  4. Score each candidate on objective early criteria (`verifiability`, `baseline_beat`, `novelty`, `resource_fit`) and flag open uncertainties.
+- **Exit:** Candidates/tracks logged and `literature/ledger.jsonl` passes `ar_cli.py validate`.
 
 ### State 3: `SELECT`
-- **Entry:** Candidate list exists.
+- **Entry:** Candidate list / early tracks exist.
 - **Role:** `Supervisor` + `Research Architect`.
 - **Actions:**
-  1. Select one primary topic (`active_topic_id`) and record rejected candidates with reasons in `decisions/DEC_<round>.json`.
+  1. Apply `progression_mode`:
+     - `focused`: Lock 1 track (`TRK-001`) and record rejected alternatives in `decisions/DEC_<round>.json`.
+     - `multi-candidate` / `adaptive`: Score tracks (`ar_cli.py track score`), prune refuted/weak tracks (`ar_cli.py track prune`), and (for `adaptive`) converge onto the single winning track (`ar_cli.py track focus`).
+     - `portfolio`: Launch isolated child workspaces (`ar_cli.py track init-subproject`) for each independent project track.
   2. Write checkpoint `checkpoints/CP_<round>.md`.
-  3. **Mode Check:** If `mode == "guided"`, pause cleanly (`ar_cli.py state pause --reason "Awaiting human topic approval"`). In `review-on-demand` or `autonomous`, proceed to `SPECIFY`.
-- **Exit:** Selection decision recorded; gate `G1_literature` evaluated.
+  3. **Mode Check:** If `mode == "guided"`, pause cleanly (`ar_cli.py state pause --reason "Awaiting human topic/track approval"`). In `review-on-demand` or `autonomous`, proceed to `SPECIFY`.
+- **Exit:** Selection/pruning decision recorded; gate `G1_literature` evaluated.
 
 ### State 4: `SPECIFY`
 - **Entry:** Topic selected.

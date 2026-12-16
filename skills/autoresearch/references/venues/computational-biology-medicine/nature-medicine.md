@@ -1,0 +1,38 @@
+# Venue Mode Guide: Nature Medicine (`Nat. Med.`)
+
+> **Venue ID:** `nature-medicine` | **Discipline:** [Computational Biology & Medicine (计算生物学与医学)](../../disciplines/computational-biology-medicine.md) | **Origin:** Built-in Venue Mode
+
+---
+
+## 1. Venue Profile
+
+| Dimension | Specification |
+| :--- | :--- |
+| **Venue Type** | `journal` |
+| **Typical Main Page Budget** | 10 main-body pages |
+| **Review Model** | `single-blind-refereed` |
+| **Parent Discipline** | `computational-biology-medicine` (Computational Biology & Medicine) |
+| **Core Editorial Focus** | Translational medicine, clinical AI, precision health, digital biomarkers, and multi-cohort clinical modeling. |
+
+---
+
+## 2. Research Design & Acceptance Bar
+- **What Wins Acceptance:** High clinical significance backed by rigorous external-site validation, calibration, subgroup/equity analysis, decision-curve clinical utility, and transparent limitations.
+- **Evidence & Verification Emphasis:** Strict patient-level external validation, probability calibration (not just AUROC!), subgroup parity checks, and honest scope boundary (computational study vs. clinical trial).
+- **Artifact & Reproducibility Expectations:** TRIPOD-AI style transparent reporting + zero PHI/private data leakage.
+
+## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
+- **Manuscript Structure & Pacing:** Clinical-translational Nature format adhering to TRIPOD-AI / CLAIM reporting discipline: Cohort Design -> Validation -> Calibration & Subgroups -> Limitations.
+- **Non-Negotiable Formatting Discipline:** Follow `references/paper-pipeline.md` (Unit 0 notation lock -> Unit 1 appendix proofs -> Unit 2 programmatic tables with captions strictly ABOVE tabular + Figure Studio 300 DPI QA -> Unit 3 section-by-section drafting with Title & Abstract LAST -> Unit 4 micro-typography with zero font/margin/negative-`\vspace` hacks).
+
+## 4. Common Rejection Modes to Pre-Empt in `RED_TEAM` & `VERIFY`
+- **Risk:** Single-center random split with patient/scanner confounding
+- **Risk:** Missing calibration, decision-curve analysis, or subgroup error audit
+- **Risk:** Overclaiming clinical efficacy from retrospective/synthetic data
+
+## 5. Venue-Specific Pre-Release Gate Checklist
+- [ ] All mandatory gates of `computational-biology-medicine` verified with zero open `blocker` review issues and zero `stale` claims.
+- [ ] Evidence balance matches `Nat. Med.` standards (Strict patient-level external validation, probability calibration (not just AUROC!), subgroup parity checks, and honest scope boundary (computational study vs. clinical trial).).
+- [ ] Manuscript respects `Nat. Med.` length/structure conventions (10 main-body pages) without layout hacks.
+- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

@@ -12,17 +12,23 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import archive_sealer  # noqa: E402
 import build_release_bundle  # noqa: E402
+import catalog_manager  # noqa: E402
 import env_probe  # noqa: E402
 import figure_qa  # noqa: E402
 import handoff_builder  # noqa: E402
 import init_project  # noqa: E402
 import ledger_validator  # noqa: E402
+import mode_router  # noqa: E402
 import paper_auditor  # noqa: E402
 import state_manager  # noqa: E402
+import track_manager  # noqa: E402
 
 COMMANDS = {
     "probe": ("Probe OS, hardware, TeX, solvers, and optional packages", env_probe.main),
-    "init": ("Initialize a standardized autoresearch workspace", init_project.main),
+    "infer": ("Infer entry/oversight/progression modes, discipline, and venue from one sentence", mode_router.main),
+    "catalog": ("Browse 24 disciplines & 97 venues, or register custom discipline/venue modes", catalog_manager.main),
+    "init": ("Initialize a standardized workspace (explicit flags or zero-friction --prompt)", init_project.main),
+    "track": ("Manage idea progression tracks (focused, multi-candidate, adaptive, portfolio)", track_manager.main),
     "state": ("Manage state machine transitions, budgets, gates, and resume", state_manager.main),
     "validate": ("Validate ledgers, schemas, citations, seals, and stale claim DAG", ledger_validator.main),
     "seal": ("Create or verify immutable SHA-256 run archives", archive_sealer.main),
@@ -49,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
         _print_help()
         return 0
     if args[0] in ("-V", "--version"):
-        print("autoresearch-kit 0.1.0")
+        print("autoresearch-kit 0.2.0")
         return 0
 
     cmd = args[0]

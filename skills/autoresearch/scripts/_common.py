@@ -18,6 +18,7 @@ from typing import Any
 SCRIPTS_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPTS_DIR.parent
 TEMPLATES_DIR = SKILL_DIR / "assets" / "templates"
+REGISTRY_DIR = SKILL_DIR / "registry"
 
 VALID_PROFILES = (
     "math-combinatorics",
@@ -30,6 +31,19 @@ VALID_MODES = (
     "guided",
     "review-on-demand",
     "autonomous",
+)
+
+VALID_ENTRY_MODES = (
+    "idea-driven",
+    "topic-driven",
+    "domain-driven",
+)
+
+VALID_PROGRESSION_MODES = (
+    "focused",
+    "multi-candidate",
+    "adaptive",
+    "portfolio",
 )
 
 

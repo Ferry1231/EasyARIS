@@ -1,0 +1,23 @@
+{
+  "id": "prx-quantum",
+  "discipline_id": "quantum-information-engineering",
+  "name": "PRX Quantum",
+  "short_name": "PRX Quantum",
+  "venue_type": "journal",
+  "typical_page_limit": 18,
+  "review_style": "single-blind-refereed",
+  "aliases": [
+    "prx quantum",
+    "prxq"
+  ],
+  "focus": "High-impact quantum information science, quantum error correction, algorithms, and fault-tolerant architecture theory.",
+  "acceptance_bar": "Deep, broadly relevant quantum information advance with clear resource/overhead accounting, rigorous proofs or circuit-level simulations, and accessible cross-disciplinary framing.",
+  "research_emphasis": "Explicit qubit/gate overhead, circuit-level noise realism, analytical threshold/scaling checks, and honest hardware-constraint framing.",
+  "writing_style": "APS PRX archival format: accessible overview for broad quantum readers -> Formal Construction -> Threshold/Overhead Evaluation -> Experimental Outlook & Limitations.",
+  "common_rejections": [
+    "Evaluating only idealized code-capacity noise while claiming circuit-level practicality",
+    "Ignoring decoder runtime latency or routing/connectivity overhead",
+    "Missing comparison against standard rotated surface codes"
+  ],
+  "artifact_policy": "Reproducible simulation code, exact noise parameters, and sealed logical-error logs."
+}

@@ -318,8 +318,8 @@ def write_checkpoint(
     lines = [
         f"# Checkpoint: Round {rnd} ({state['current_state']})",
         "",
-        f"- **Project:** `{state['project_id']}` ({state['domain_profile']})",
-        f"- **Mode:** `{state['mode']}` | **Paused:** `{state['paused']}`",
+        f"- **Project:** `{state['project_id']}` | **Discipline:** `{state.get('discipline_id', state['domain_profile'])}` | **Venue:** `{state.get('venue_id') or 'generic-preprint'}`",
+        f"- **Modes:** entry=`{state.get('entry_mode', 'domain-driven')}` | oversight=`{state['mode']}` | progression=`{state.get('progression_mode', 'focused')}` | paused=`{state['paused']}`",
         f"- **Budget:** rounds `{budget['rounds_used']}/{budget['max_rounds']}`, "
         f"runs `{budget['execution_runs_used']}/{budget['max_execution_runs']}`, "
         f"wall `{budget['wall_seconds_used']:.1f}s/{budget['max_wall_seconds']}s`, "
@@ -349,6 +349,20 @@ def get_resume_summary(workspace: str | Path) -> dict[str, Any]:
     state = load_state(ws)
     audit = validate_workspace(ws, propagate_stale=False)
     budget_info = check_budget_status(state)
+
+    tracks_summary = None
+    tracks_file = ws / "tracks" / "tracks.json"
+    if tracks_file.exists():
+        treg = load_json(tracks_file)
+        tracks_summary = {
+            "progression_mode": treg.get("progression_mode"),
+            "primary_track_id": treg.get("primary_track_id"),
+            "total_tracks": len(treg.get("tracks", [])),
+            "active_or_promoted": sum(
+                1 for t in treg.get("tracks", []) if t.get("status") in ("active", "promoted")
+            ),
+            "pruned": sum(1 for t in treg.get("tracks", []) if t.get("status") == "pruned"),
+        }
 
     cur = state["current_state"]
     if cur == "STOP":
@@ -385,13 +399,19 @@ def get_resume_summary(workspace: str | Path) -> dict[str, Any]:
         "project_id": state["project_id"],
         "current_state": cur,
         "round": state["round"],
+        "entry_mode": state.get("entry_mode", "domain-driven"),
         "mode": state["mode"],
+        "progression_mode": state.get("progression_mode", "focused"),
+        "discipline_id": state.get("discipline_id"),
+        "venue_id": state.get("venue_id"),
+        "mode_guides": state.get("mode_guides", []),
         "paused": state.get("paused", False),
         "pause_reason": state.get("pause_reason"),
         "stop_reason": state.get("stop_reason"),
         "terminal_outcome": state.get("terminal_outcome"),
         "budget": budget_info,
         "gates": state.get("gates", {}),
+        "tracks": tracks_summary,
         "open_blockers_count": len(audit["reviews"]["open_blockers"]),
         "stale_claims": audit["claims"]["stale_claims"],
         "tampered_runs": audit["runs"]["tampered_runs"],

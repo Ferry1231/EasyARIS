@@ -1,0 +1,2559 @@
+{
+  "schema_version": "1.0",
+  "count": 97,
+  "venues": [
+    {
+      "schema_version": "1.0",
+      "id": "annals-of-mathematics",
+      "discipline_id": "mathematics",
+      "name": "Annals of Mathematics",
+      "short_name": "Annals",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "annals",
+        "annals of math",
+        "annals of mathematics",
+        "数学年刊"
+      ],
+      "focus": "Landmark, field-shaping solutions to major open mathematical problems and deep structural theorems of broad significance.",
+      "acceptance_bar": "Resolves a major open conjecture or introduces a fundamental new structural framework with complete, self-contained, airtight proofs.",
+      "research_emphasis": "Depth and structural generality over incremental constant shaving; exhaustive checking of every foundational dependency and edge case.",
+      "writing_style": "Extended introduction framing historical context, exact statement of main theorems in Section 1, clear proof roadmap/architecture diagram before technical lemmas, immaculate prose.",
+      "common_rejections": [
+        "Incremental improvement of existing technique without new conceptual mechanism",
+        "Gaps in technical lemmas or reliance on unproved folklore",
+        "Overclaiming generality beyond proved hypotheses"
+      ],
+      "artifact_policy": "If computer-assisted, ship zero-dependency exact rational/formal verification scripts with deterministic SHA-256 certificate manifests.",
+      "guide_path": "references/venues/mathematics/annals-of-mathematics.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "jams",
+      "discipline_id": "mathematics",
+      "name": "Journal of the American Mathematical Society",
+      "short_name": "JAMS",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "jams",
+        "journal of the american mathematical society"
+      ],
+      "focus": "Top-tier breakthroughs across pure and applied mathematics demonstrating conceptual originality and lasting technical impact.",
+      "acceptance_bar": "High-impact original theorem with transparent proof architecture and verified novelty against all adjacent literature.",
+      "research_emphasis": "Sharp, clean theorem statements, explicit necessity/sufficiency conditions, and illuminating examples showing sharpness of hypotheses.",
+      "writing_style": "Crisp overview of proof strategy in the introduction, clean modular decomposition into reusable propositions, explicit sharpness counterexamples.",
+      "common_rejections": [
+        "Unmotivated technicality obscuring the main mechanism",
+        "Missing sharpness examples showing why hypotheses are needed",
+        "Unverified citations to subtle auxiliary results"
+      ],
+      "artifact_policy": "Exact symbolic/rational replay scripts when computational lemmas are invoked.",
+      "guide_path": "references/venues/mathematics/jams.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "inventiones",
+      "discipline_id": "mathematics",
+      "name": "Inventiones Mathematicae",
+      "short_name": "Inventiones",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "inventiones",
+        "inventiones mathematicae",
+        "invent math"
+      ],
+      "focus": "Deep, inventive contributions bridging geometry, algebra, number theory, analysis, dynamics, and combinatorics.",
+      "acceptance_bar": "Genuine conceptual invention introducing new invariants, dualities, or cross-area bridges with rigorous complete proofs.",
+      "research_emphasis": "Highlighting new objects/invariants and verifying compatibility with classical special cases and boundary regimes.",
+      "writing_style": "Conceptual narrative linking the main theorem to classical precedents, explicit worked low-dimensional examples, self-contained appendices for auxiliary bounds.",
+      "common_rejections": [
+        "Proof relies on unchecked limiting/regularity assumptions",
+        "Insufficient contrast with closest prior theorems",
+        "Notation overload across multi-stage constructions"
+      ],
+      "artifact_policy": "Optional exact verification code; must be cleanly separated from main deductive chain.",
+      "guide_path": "references/venues/mathematics/inventiones.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "advances-in-mathematics",
+      "discipline_id": "mathematics",
+      "name": "Advances in Mathematics",
+      "short_name": "Adv. Math.",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "advances in mathematics",
+        "adv math",
+        "advances"
+      ],
+      "focus": "Substantial, self-contained theoretical advances across pure mathematics, combinatorics, algebraic structures, and mathematical physics.",
+      "acceptance_bar": "Solid, non-trivial theoretical advance with complete proofs, sharp bounds or structural classifications, and thorough literature grounding.",
+      "research_emphasis": "Clean, reproducible deductive exposition, explicit finite/small-case checks, and clear separation of proved theorems vs. open conjectures.",
+      "writing_style": "Direct technical introduction, well-organized preliminaries locking all macros and conventions, full proof details with zero skipped routine steps.",
+      "common_rejections": [
+        "Routine generalization of known theorem without new obstructions overcome",
+        "Mismatched definitions when citing prior bounds",
+        "Incomplete proof of boundary cases"
+      ],
+      "artifact_policy": "Exact rational/symbolic verification scripts encouraged for combinatorial/extremal certificates.",
+      "guide_path": "references/venues/mathematics/advances-in-mathematics.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "prl",
+      "discipline_id": "physics",
+      "name": "Physical Review Letters",
+      "short_name": "PRL",
+      "venue_type": "journal",
+      "typical_page_limit": 5,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "prl",
+        "physical review letters",
+        "phys rev lett"
+      ],
+      "focus": "Concise, high-impact conceptual or methodological physics breakthroughs of broad cross-subfield interest.",
+      "acceptance_bar": "Broadly significant physical insight or crisp analytical/numerical discovery communicated tightly within ~3,750 words (~4-5 pages) plus Supplemental Material.",
+      "research_emphasis": "Sharp physical mechanism, universal scaling or symmetry prediction, unmistakable numerical/analytical confirmation, and broad relevance beyond a narrow niche.",
+      "writing_style": "Tight letter format (no bloated preliminaries): lead immediately with physical question and key result, move heavy derivations and convergence checks cleanly to Supplemental Material.",
+      "common_rejections": [
+        "Too specialized or incremental for general physics readership",
+        "Exceeds word/length budget or hides key assumptions",
+        "Missing finite-size/convergence checks in Supplemental Material"
+      ],
+      "artifact_policy": "Supplemental Material with full derivations plus sealed simulation/symbolic verification scripts.",
+      "guide_path": "references/venues/physics/prl.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "jhep",
+      "discipline_id": "physics",
+      "name": "Journal of High Energy Physics",
+      "short_name": "JHEP",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "jhep",
+        "journal of high energy physics"
+      ],
+      "focus": "High-energy theory, QFT, scattering amplitudes, EFT, AdS/CFT, bootstrap, lattice gauge theory, and mathematical physics.",
+      "acceptance_bar": "Rigorous, technically thorough derivation with explicit operator bases, loop/asymptotic consistency checks, and full conventions.",
+      "research_emphasis": "Complete analytical expressions, Ward/gauge/crossing checks, UV/IR and soft/collinear limits, and exact comparison to known lower-loop/tree-level benchmarks.",
+      "writing_style": "Comprehensive multi-section monograph style with explicit conventions section, clean appendices for integrals/identities, and exact cross-check tables.",
+      "common_rejections": [
+        "Unchecked sign/factor discrepancy against known limiting cases",
+        "Gauge-dependent intermediate claims presented as physical observables",
+        "Incomplete specification of renormalization scheme"
+      ],
+      "artifact_policy": "Symbolic verification notebooks/scripts (SymPy or stdlib rational kinematics) strongly encouraged.",
+      "guide_path": "references/venues/physics/jhep.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "prd",
+      "discipline_id": "physics",
+      "name": "Physical Review D",
+      "short_name": "PRD",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "prd",
+        "physical review d",
+        "phys rev d"
+      ],
+      "focus": "Particles, fields, gravitation, cosmology, lattice QCD, and computational theoretical physics.",
+      "acceptance_bar": "Solid, reproducible analytical or computational physics study with complete error budgets, systematic uncertainty quantification, and thorough comparison to prior models.",
+      "research_emphasis": "Full systematic error bars, discretization/cutoff extrapolation, parameter-space sensitivity, and careful physical interpretation.",
+      "writing_style": "Structured APS article with detailed methodology, explicit numerical convergence plots, and balanced discussion of theoretical uncertainties.",
+      "common_rejections": [
+        "Missing systematic error quantification or grid-refinement check",
+        "Inconsistent unit conversions between model and observational bounds",
+        "Insufficient comparison against baseline physical models"
+      ],
+      "artifact_policy": "Reproducible code + sealed parameter tables and convergence logs.",
+      "guide_path": "references/venues/physics/prd.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "jcp-physics",
+      "discipline_id": "physics",
+      "name": "Journal of Computational Physics",
+      "short_name": "JCP",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "jcp",
+        "journal of computational physics",
+        "computational physics journal"
+      ],
+      "focus": "Novel numerical methods, structure-preserving discretizations, and high-accuracy solvers for physical PDEs and kinetic/quantum systems.",
+      "acceptance_bar": "Provable or empirically verified stability, conservation, and order-of-accuracy convergence outperforming strong numerical baselines in accuracy-vs-cost.",
+      "research_emphasis": "Order-of-accuracy refinement tables, conservation drift (energy/mass/momentum/div-free), CFL/stability bounds, and fair single-threaded/fixed-accuracy CPU timing.",
+      "writing_style": "Mathematical discretization -> stability/conservation analysis -> canonical benchmark suite (1D/2D/3D) with log-log convergence slopes and work-precision plots.",
+      "common_rejections": [
+        "Only qualitative plots without quantitative convergence-order tables",
+        "Unfair timing comparison without matched accuracy or thread count",
+        "Scheme violates conservation or exhibits undocumented instabilities"
+      ],
+      "artifact_policy": "Deterministic float64 solver scripts with sealed benchmark plot_data and exact grid parameters.",
+      "guide_path": "references/venues/physics/jcp-physics.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "neurips",
+      "discipline_id": "artificial-intelligence",
+      "name": "NeurIPS (Conference on Neural Information Processing Systems)",
+      "short_name": "NeurIPS",
+      "venue_type": "conference",
+      "typical_page_limit": 9,
+      "review_style": "double-blind",
+      "aliases": [
+        "neurips",
+        "nips"
+      ],
+      "focus": "Foundational and empirical advances across machine learning, deep learning, foundation models, optimization, RL, and ML theory.",
+      "acceptance_bar": "Clear conceptual novelty backed by either rigorous theory or convincing multi-benchmark empirical evidence + ablations + mandatory Limitations & Paper Checklist.",
+      "research_emphasis": "Strong narrative clarity, clear mechanistic understanding (why it works, not just higher numbers), compute-matched baselines, and transparent Limitations section.",
+      "writing_style": "9-page main body + unlimited References/Checklist/Appendix; strong Page-1 TikZ teaser, explicit numbered contributions in Intro, dedicated Limitations section.",
+      "common_rejections": [
+        "Incremental engineering tweak lacking mechanistic insight",
+        "Missing Limitations section or overstated claims beyond tested regimes",
+        "Weak/outdated baselines or single-seed reporting"
+      ],
+      "artifact_policy": "Reproducible code + exact seeds/hyperparameters + mandatory NeurIPS reproducibility & broader-impact awareness.",
+      "guide_path": "references/venues/artificial-intelligence/neurips.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "icml",
+      "discipline_id": "artificial-intelligence",
+      "name": "ICML (International Conference on Machine Learning)",
+      "short_name": "ICML",
+      "venue_type": "conference",
+      "typical_page_limit": 8,
+      "review_style": "double-blind",
+      "aliases": [
+        "icml"
+      ],
+      "focus": "Principled machine learning algorithms, statistical/optimization theory, scalable training/inference, and rigorous empirical studies.",
+      "acceptance_bar": "Mathematically grounded algorithm or sharp empirical discovery with clean theoretical assumptions, tight bounds or principled ablations, and Impact Statement.",
+      "research_emphasis": "High rigor in theorem-proof synchronization, exact same-class comparisons, and clean empirical validation of theoretical predictions.",
+      "writing_style": "8-page two-column main body + Impact Statement + References + Appendix; formal problem setup early, crisp theorem statements linked to complete appendix proofs.",
+      "common_rejections": [
+        "Disconnect between theoretical assumptions and empirical implementation",
+        "Unfair hyperparameter tuning budget favoring proposed method",
+        "Cluttered two-column figures with illegible sub-7pt labels"
+      ],
+      "artifact_policy": "Deterministic scripts, exact float64/seed logs, and clean Impact Statement on page 9.",
+      "guide_path": "references/venues/artificial-intelligence/icml.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "iclr",
+      "discipline_id": "artificial-intelligence",
+      "name": "ICLR (International Conference on Learning Representations)",
+      "short_name": "ICLR",
+      "venue_type": "conference",
+      "typical_page_limit": 10,
+      "review_style": "double-blind-openreview",
+      "aliases": [
+        "iclr"
+      ],
+      "focus": "Representation learning, foundation models, reasoning, scaling laws, interpretability, and deep learning science.",
+      "acceptance_bar": "Clean, reproducible empirical or conceptual insight that withstands public OpenReview scrutiny, with strong scaling/diagnostic experiments and clear ablations.",
+      "research_emphasis": "Diagnostic experiments probing representations/mechanisms, scaling curves across model/data sizes, and transparent Reproducibility & Ethics statements.",
+      "writing_style": "10-page single-column main body; clean narrative flow, rich diagnostic plots (scaling laws, representation probes, failure taxonomy), explicit Reproducibility Statement.",
+      "common_rejections": [
+        "Claims unsupported by controlled diagnostic ablations",
+        "Benchmark contamination or prompt leakage concerns",
+        "Missing compute/latency breakdown alongside accuracy gains"
+      ],
+      "artifact_policy": "Public-ready reproducibility statement, exact prompts/seeds, and sealed evaluation outputs.",
+      "guide_path": "references/venues/artificial-intelligence/iclr.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "acl",
+      "discipline_id": "artificial-intelligence",
+      "name": "ACL (Annual Meeting of the Association for Computational Linguistics)",
+      "short_name": "ACL",
+      "venue_type": "conference",
+      "typical_page_limit": 8,
+      "review_style": "double-blind-arr",
+      "aliases": [
+        "acl",
+        "emnlp",
+        "naacl",
+        "acl arr"
+      ],
+      "focus": "Computational linguistics, natural language processing, LLM reasoning/alignment/evaluation, multilingual NLP, and human-centered language technology.",
+      "acceptance_bar": "Clear linguistic or NLP research question, rigorous evaluation across diverse datasets/languages, qualitative error analysis, and mandatory Limitations + Ethics sections.",
+      "research_emphasis": "Statistical significance testing (paired bootstrap/permutation), prompt/template sensitivity checks, fine-grained error categorization, and LLM-as-judge bias controls.",
+      "writing_style": "8-page main body + dedicated Limitations (mandatory, uncounted) + Ethics Statement + References; concrete input/output qualitative examples alongside quantitative tables.",
+      "common_rejections": [
+        "Missing mandatory Limitations section",
+        "Relying solely on uncalibrated LLM-as-a-judge without human/deterministic grounding",
+        "Zero error analysis or dataset/linguistic generalization check"
+      ],
+      "artifact_policy": "Prompt templates, split hashes, exact evaluation scripts, and clear data-licensing disclosure.",
+      "guide_path": "references/venues/artificial-intelligence/acl.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "cvpr",
+      "discipline_id": "artificial-intelligence",
+      "name": "CVPR (IEEE/CVF Conference on Computer Vision and Pattern Recognition)",
+      "short_name": "CVPR",
+      "venue_type": "conference",
+      "typical_page_limit": 8,
+      "review_style": "double-blind",
+      "aliases": [
+        "cvpr",
+        "iccv",
+        "eccv"
+      ],
+      "focus": "Computer vision, 3D reconstruction, multimodal perception, generative visual models, and embodied visual understanding.",
+      "acceptance_bar": "Strong quantitative SOTA or clear efficiency/quality Pareto gain backed by crisp visual comparisons, detailed component ablations, and inference-cost reporting.",
+      "research_emphasis": "Fair backbone/resolution/FLOPs matching, clean qualitative visual side-by-sides (including failure cases), and strong ablations isolating each architectural component.",
+      "writing_style": "8-page two-column format; high-impact Page-1 visual teaser, concise Related Work, comprehensive benchmark & ablation tables, visual failure gallery.",
+      "common_rejections": [
+        "Comparing stronger backbone/pretraining against weaker baseline backbones",
+        "Cherry-picked qualitative visuals with no failure cases",
+        "Missing FLOPs/FPS/memory overhead reporting"
+      ],
+      "artifact_policy": "Exact backbone/resolution configs, evaluation scripts, and deterministic metric logs.",
+      "guide_path": "references/venues/artificial-intelligence/cvpr.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "osdi",
+      "discipline_id": "computer-systems",
+      "name": "USENIX OSDI (Operating Systems Design and Implementation)",
+      "short_name": "OSDI",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "osdi",
+        "usenix osdi"
+      ],
+      "focus": "End-to-end operating systems, distributed systems, ML systems, storage, cloud infrastructure, and fault tolerance.",
+      "acceptance_bar": "Clean, general systems abstraction solving a real bottleneck, validated by a real prototype, end-to-end workloads, microbenchmarks, and honest overhead/failure evaluation.",
+      "research_emphasis": "Design principles and lessons learned, end-to-end latency/throughput/cost gains, scalability curves, and explicit fault-tolerance/correctness invariants.",
+      "writing_style": "12-page two-column systems narrative: Motivation + Workload Characterization -> Key Insight & Design -> Implementation -> Comprehensive Evaluation answering explicit research questions.",
+      "common_rejections": [
+        "Toy simulator with no real prototype or unrealistic simplifying assumptions",
+        "Missing tail-latency, memory overhead, or failure-recovery evaluation",
+        "Design overly tailored to one synthetic microbenchmark"
+      ],
+      "artifact_policy": "USENIX Artifact Evaluation mindset: automated benchmark scripts, exact workload configs, and deterministic measurement logs.",
+      "guide_path": "references/venues/computer-systems/osdi.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "sosp",
+      "discipline_id": "computer-systems",
+      "name": "ACM SOSP (Symposium on Operating Systems Principles)",
+      "short_name": "SOSP",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "sosp",
+        "acm sosp"
+      ],
+      "focus": "Foundational principles in operating systems, distributed consensus, storage, hardware-software co-design, and large-scale systems.",
+      "acceptance_bar": "Enduring systems principle or clean architectural rethink backed by rigorous correctness reasoning and thorough empirical evaluation.",
+      "research_emphasis": "Clean separation of mechanism vs. policy, safety/liveness reasoning, real-workload sensitivity, and deep discussion of design trade-offs.",
+      "writing_style": "Principle-driven systems exposition with crisp invariant statements, detailed design rationale, and multi-axis evaluation plots.",
+      "common_rejections": [
+        "Engineering patchwork lacking a reusable systems principle",
+        "Unverified concurrency/crash-consistency corner cases",
+        "Unfair comparison against untuned baseline configurations"
+      ],
+      "artifact_policy": "Artifact Evaluation ready (Available/Functional/Reproduced standards).",
+      "guide_path": "references/venues/computer-systems/sosp.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "sigcomm",
+      "discipline_id": "computer-systems",
+      "name": "ACM SIGCOMM",
+      "short_name": "SIGCOMM",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "sigcomm",
+        "acm sigcomm"
+      ],
+      "focus": "Computer networking, congestion control, datacenter fabrics, programmable switches, routing, Internet measurements, and networked ML.",
+      "acceptance_bar": "Deep networking insight supported by theoretical/control-theoretic stability analysis, packet-level simulation + testbed/prototype evaluation, and realistic traffic matrices.",
+      "research_emphasis": "Flow completion time (FCT) across short/long flows, fairness/convergence under dynamic churn, line-rate feasibility, and robustness to packet loss/reordering.",
+      "writing_style": "Clear network problem characterization, protocol state machine / packet header TikZ diagram, FCT CDFs and fairness/stability time-series plots.",
+      "common_rejections": [
+        "Evaluating only homogeneous synthetic flows without realistic bursty/heavy-tailed distributions",
+        "Ignoring fairness/coexistence with legacy protocols (TCP/CUBIC/DCQCN)",
+        "Missing control-loop stability analysis"
+      ],
+      "artifact_policy": "Packet traces, simulator configs (ns-3/custom), and reproducible plotting pipelines.",
+      "guide_path": "references/venues/computer-systems/sigcomm.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "nsdi",
+      "discipline_id": "computer-systems",
+      "name": "USENIX NSDI (Networked Systems Design and Implementation)",
+      "short_name": "NSDI",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "nsdi",
+        "usenix nsdi"
+      ],
+      "focus": "Practical design, implementation, and operational experience of networked and distributed systems.",
+      "acceptance_bar": "Practical, deployable networked system solving a concrete operational problem with strong prototype evaluation and clear deployment constraints.",
+      "research_emphasis": "Operational realism, control-plane/data-plane overhead, incremental deployability, and stress tests under real or trace-replayed conditions.",
+      "writing_style": "Operational motivation -> Architecture & Implementation -> End-to-End + Sensitivity Evaluation -> Deployment/Limitations discussion.",
+      "common_rejections": [
+        "Requires unrealistic clean-slate network overhaul without deployment path",
+        "Insufficient ablation of system overheads",
+        "Unclear comparison against simpler operational heuristics"
+      ],
+      "artifact_policy": "Reproducible prototype scripts and trace-replay harnesses.",
+      "guide_path": "references/venues/computer-systems/nsdi.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "sigmod",
+      "discipline_id": "data-mining-databases",
+      "name": "ACM SIGMOD",
+      "short_name": "SIGMOD",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "sigmod",
+        "acm sigmod"
+      ],
+      "focus": "Database systems, query processing, storage engines, indexing, transactions, learned databases, and data management theory.",
+      "acceptance_bar": "Clean data-management abstraction or engine innovation with solid correctness guarantees and thorough multi-workload scalability evaluation.",
+      "research_emphasis": "End-to-end query latency, index build/memory/update trade-offs, workload skew robustness, and crisp algorithmic complexity analysis.",
+      "writing_style": "12-page two-column format: Motivation -> Problem & Cost Model -> Algorithms & Correctness -> System Evaluation across standard benchmarks (TPC-H/YCSB/real datasets).",
+      "common_rejections": [
+        "Ignores update/maintenance overhead or index build time",
+        "Evaluates only on uniform synthetic data without skew",
+        "Missing cache-state or thread-count disclosure"
+      ],
+      "artifact_policy": "SIGMOD Availability & Reproducibility ready (exact data generators, seeds, and scripts).",
+      "guide_path": "references/venues/data-mining-databases/sigmod.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "vldb",
+      "discipline_id": "data-mining-databases",
+      "name": "PVLDB / VLDB",
+      "short_name": "VLDB",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "vldb",
+        "pvldb"
+      ],
+      "focus": "Scalable data management, analytical/vector/graph databases, streaming, data integration, and data-centric ML systems.",
+      "acceptance_bar": "High technical depth with strong scalability experiments, clear theoretical or cost-model grounding, and practical engineering viability.",
+      "research_emphasis": "Memory-latency-accuracy Pareto frontiers, end-to-end integration into realistic query pipelines, and ablation of every optimization pass.",
+      "writing_style": "12-page two-column PVLDB format; clear running example early, formal definitions, structured evaluation answering explicit performance hypotheses.",
+      "common_rejections": [
+        "Overly narrow heuristic without general cost-model justification",
+        "Unfair comparison against unindexed or improperly configured baselines",
+        "Insufficient scaling range to validate asymptotic claims"
+      ],
+      "artifact_policy": "PVLDB Reproducibility standards with deterministic workload scripts.",
+      "guide_path": "references/venues/data-mining-databases/vldb.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "kdd",
+      "discipline_id": "data-mining-databases",
+      "name": "ACM SIGKDD",
+      "short_name": "KDD",
+      "venue_type": "conference",
+      "typical_page_limit": 9,
+      "review_style": "double-blind",
+      "aliases": [
+        "kdd",
+        "sigkdd",
+        "acm kdd"
+      ],
+      "focus": "Data mining, knowledge discovery, graph/time-series/tabular modeling, recommender systems, anomaly detection, and scalable applied ML.",
+      "acceptance_bar": "Novel, scalable mining algorithm backed by theoretical complexity/convergence analysis and thorough multi-dataset empirical validation + ablations.",
+      "research_emphasis": "Leak-free temporal/user splits (critical for recommenders/time-series!), strong classic baselines (GBDT/LightGBM/BPR/matrix factorization), and runtime scalability.",
+      "writing_style": "9-page two-column ACM format; problem formalization, complexity table, multi-dataset benchmark + hyperparameter sensitivity + case study.",
+      "common_rejections": [
+        "Temporal or user-item data leakage in evaluation splits",
+        "Failing to compare against strong GBDT/simple baselines",
+        "No scalability or wall-clock runtime analysis"
+      ],
+      "artifact_policy": "Complete split-generation code, seeds, and reproducible evaluation harness.",
+      "guide_path": "references/venues/data-mining-databases/kdd.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "icde",
+      "discipline_id": "data-mining-databases",
+      "name": "IEEE ICDE (International Conference on Data Engineering)",
+      "short_name": "ICDE",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "icde",
+        "ieee icde"
+      ],
+      "focus": "Data engineering, spatial/temporal/graph/vector query processing, streaming systems, and data quality.",
+      "acceptance_bar": "Well-engineered algorithmic or system solution with proven complexity/correctness and comprehensive sensitivity analysis across query parameters.",
+      "research_emphasis": "Parameter sensitivity sweeps (k, radius, selectivity, dimensionality, update rate), pruning effectiveness, and memory efficiency.",
+      "writing_style": "12-page IEEE two-column format; formal query definition, exact algorithm pseudocode, pruning lemmas, and systematic sensitivity plots.",
+      "common_rejections": [
+        "Algorithm pseudocode lacks complexity or termination proof",
+        "Narrow experimental parameter sweeps",
+        "Missing memory consumption comparison"
+      ],
+      "artifact_policy": "Clean prototype code and synthetic/public dataset scripts.",
+      "guide_path": "references/venues/data-mining-databases/icde.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "stoc",
+      "discipline_id": "algorithms-learning-theory",
+      "name": "ACM STOC (Symposium on Theory of Computing)",
+      "short_name": "STOC",
+      "venue_type": "conference",
+      "typical_page_limit": 10,
+      "review_style": "double-blind",
+      "aliases": [
+        "stoc",
+        "acm stoc"
+      ],
+      "focus": "Foundational theoretical computer science: algorithms, complexity theory, approximation, streaming, sublinear, randomness, and fine-grained/SOS complexity.",
+      "acceptance_bar": "Major conceptual breakthrough or sharp resolution of a fundamental complexity/algorithmic barrier with complete, airtight proofs.",
+      "research_emphasis": "Novel algorithmic or lower-bound techniques (new reductions, rounding schemes, potentials, or SOS barriers) overcoming a clear technical obstacle.",
+      "writing_style": "10-page extended abstract + full proof appendix: crystal-clear Technical Overview explaining exact barrier & new ideas before formal proofs.",
+      "common_rejections": [
+        "Routine adaptation of existing proof template without overcoming a genuine barrier",
+        "Unclear Technical Overview failing to communicate the proof idea in first 10 pages",
+        "Hidden assumption mismatch in reduction or rounding"
+      ],
+      "artifact_policy": "Purely deductive; optional exact rational scripts if verifying small-case gadgets.",
+      "guide_path": "references/venues/algorithms-learning-theory/stoc.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "focs",
+      "discipline_id": "algorithms-learning-theory",
+      "name": "IEEE FOCS (Symposium on Foundations of Computer Science)",
+      "short_name": "FOCS",
+      "venue_type": "conference",
+      "typical_page_limit": 10,
+      "review_style": "double-blind",
+      "aliases": [
+        "focs",
+        "ieee focs"
+      ],
+      "focus": "Foundational breakthroughs in algorithms, computational complexity, high-dimensional statistics/SOS, quantum computing, and discrete optimization.",
+      "acceptance_bar": "Deep theoretical advance breaking a longstanding algorithmic or hardness barrier with rigorous complete proofs.",
+      "research_emphasis": "Tightness of bounds, clear separation between computational vs. information-theoretic limits, and complete self-contained proof appendix.",
+      "writing_style": "10-page front body (Intro + Main Results + Technical Overview) + complete rigorous appendix proofs.",
+      "common_rejections": [
+        "Gaps in concentration/decoupling steps left as 'standard'",
+        "Loose comparison against existing bounds with different parameter regimes",
+        "Incremental log-factor shaving without new technique"
+      ],
+      "artifact_policy": "Complete deductive proofs; optional symbolic check scripts for gadget identities.",
+      "guide_path": "references/venues/algorithms-learning-theory/focs.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "soda",
+      "discipline_id": "algorithms-learning-theory",
+      "name": "ACM-SIAM SODA (Symposium on Discrete Algorithms)",
+      "short_name": "SODA",
+      "venue_type": "conference",
+      "typical_page_limit": 10,
+      "review_style": "double-blind",
+      "aliases": [
+        "soda",
+        "acm-siam soda"
+      ],
+      "focus": "Discrete algorithms, data structures, graph/combinatorial optimization, online/streaming/dynamic algorithms, and fine-grained complexity.",
+      "acceptance_bar": "Clean, clever, technically solid algorithm or data structure improving runtime, space, or competitive/approximation ratio with rigorous analysis.",
+      "research_emphasis": "Exact runtime/space complexity, amortized/worst-case guarantees, clean pseudocode, and explicit matching or near-matching lower bounds.",
+      "writing_style": "10-page extended abstract + full proofs; crisp problem definition, comparison table of known bounds, transparent proof of invariants.",
+      "common_rejections": [
+        "Complex algorithm with fragile case analysis and unverified edge cases",
+        "Marginal improvement under overly restrictive input assumptions",
+        "Unclear data-structure invariant maintenance"
+      ],
+      "artifact_policy": "Proof-first; optional small-instance sanity scripts.",
+      "guide_path": "references/venues/algorithms-learning-theory/soda.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "colt",
+      "discipline_id": "algorithms-learning-theory",
+      "name": "COLT (Conference on Learning Theory)",
+      "short_name": "COLT",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "colt",
+        "conference on learning theory"
+      ],
+      "focus": "Statistical learning theory, online learning, bandits, RL theory, optimization theory, high-dimensional statistics, and optimal transport theory.",
+      "acceptance_bar": "Sharp sample/regret/optimization rate (ideally matching upper and lower bounds on the exact same class) or resolution of an open learning-theory question.",
+      "research_emphasis": "Same-class minimax tightness, clean handling of heavy tails/misspecification/adaptivity, and transparent proof sketches.",
+      "writing_style": "12-page main body + unlimited proof appendix; clear summary table comparing assumptions, rates, and oracle complexity against closest prior theorems.",
+      "common_rejections": [
+        "Upper and lower bounds proved on mismatched function/noise classes",
+        "Strong unrealistic assumptions (e.g., exact knowledge of unknown constants)",
+        "Trivial static/analytical baseline already matches claimed rate"
+      ],
+      "artifact_policy": "Complete proofs required; small synthetic checks optional and clearly labeled empirical.",
+      "guide_path": "references/venues/algorithms-learning-theory/colt.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "operations-research",
+      "discipline_id": "operations-research",
+      "name": "Operations Research (INFORMS)",
+      "short_name": "OR",
+      "venue_type": "journal",
+      "typical_page_limit": 32,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "operations research",
+        "informs or"
+      ],
+      "focus": "Flagship INFORMS journal spanning optimization, stochastic models, revenue management, market design, supply chains, and decision analytics.",
+      "acceptance_bar": "Rigorous mathematical modeling + sharp theoretical performance guarantees (e.g., fluid/regret/competitive bounds) + meaningful managerial/operational insights validated numerically.",
+      "research_emphasis": "Clear operational motivation, exact model transparency, strong analytical benchmarks (fluid/prophet/certainty-equivalent), and practical policy interpretability.",
+      "writing_style": "Journal monograph structure (<= 32 pages standard); executive managerial insights in Intro, rigorous theorems in body, detailed proofs & extra numerics in e-companion.",
+      "common_rejections": [
+        "Model disconnected from operational reality or trivialized by static fluid policy",
+        "Weak numerical calibration lacking sensitivity across demand/cost regimes",
+        "Unproved regularity assumptions in dynamic programming / Bellman equations"
+      ],
+      "artifact_policy": "INFORMS Data & Code Disclosure ready: deterministic scripts and sealed instance generators.",
+      "guide_path": "references/venues/operations-research/operations-research.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "management-science",
+      "discipline_id": "operations-research",
+      "name": "Management Science",
+      "short_name": "MS",
+      "venue_type": "journal",
+      "typical_page_limit": 32,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "management science",
+        "informs ms"
+      ],
+      "focus": "Quantitative management, data-driven decision making, platforms, pricing, analytics, operations, and stochastic optimization.",
+      "acceptance_bar": "High-impact quantitative insight blending clean theory or econometric/ML methodology with compelling counterfactual/empirical validation and clear practical takeaways.",
+      "research_emphasis": "Policy/decision value over pure prediction accuracy, robustness checks across structural assumptions, and transparent counterfactual identification.",
+      "writing_style": "Accessible opening for broad quantitative readers, clean formal model, explicit structural/managerial propositions, comprehensive robustness appendices.",
+      "common_rejections": [
+        "Incremental optimization tweak lacking broader managerial or methodological insight",
+        "Conflating predictive accuracy with causal decision lift",
+        "Insufficient robustness to model misspecification"
+      ],
+      "artifact_policy": "INFORMS reproducibility package with sealed synthetic/public validation data.",
+      "guide_path": "references/venues/operations-research/management-science.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "mathematical-programming",
+      "discipline_id": "operations-research",
+      "name": "Mathematical Programming",
+      "short_name": "Math. Prog.",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "mathematical programming",
+        "math prog",
+        "mp"
+      ],
+      "focus": "Foundational theory and computational algorithms for continuous, discrete, conic, polynomial/SOS, and stochastic optimization.",
+      "acceptance_bar": "Deep polyhedral, convex/nonconvex, or complexity/convergence result (Series A/B) with airtight proofs and rigorous computational validation where algorithmic.",
+      "research_emphasis": "Tightness of relaxations/extended formulations, exact worst-case iteration complexity, sharpness examples, and reproducible high-precision numerics.",
+      "writing_style": "Classic mathematical rigor: crisp notation, complete self-contained proofs, exact tightness examples, and Dolan-More / gap-tolerance benchmark tables.",
+      "common_rejections": [
+        "Convergence proof hides bounded-iterates or error-bound assumptions",
+        "Computational tests omit residuals or use loose stopping criteria",
+        "Incremental step-size tweak without complexity improvement"
+      ],
+      "artifact_policy": "Deterministic float64 / exact rational verification code and benchmark tables.",
+      "guide_path": "references/venues/operations-research/mathematical-programming.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "siam-jopt",
+      "discipline_id": "operations-research",
+      "name": "SIAM Journal on Optimization",
+      "short_name": "SIOPT",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "siopt",
+        "siam jopt",
+        "siam journal on optimization"
+      ],
+      "focus": "Continuous, variational, nonsmooth, conic, distributed, and stochastic optimization theory and algorithms.",
+      "acceptance_bar": "Crisp mathematical analysis (convergence rates, optimality conditions, duality, stability) with transparent assumptions and clean numerical verification.",
+      "research_emphasis": "Exact stationarity/subdifferential definitions, explicit Lipschitz/KL/metric-regularity constants, and clean separation of deterministic vs. stochastic rates.",
+      "writing_style": "Concise SIAM style: tight preliminaries, well-modularized lemmas, explicit theorem constants, clean work-precision numerical illustrations.",
+      "common_rejections": [
+        "Implicit regularity assumptions (e.g., uniqueness or bounded level sets) omitted from theorems",
+        "Rates not matched against known lower complexity bounds",
+        "Overly verbose exposition"
+      ],
+      "artifact_policy": "Reproducible scripts generating sealed convergence curves.",
+      "guide_path": "references/venues/operations-research/siam-jopt.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "annals-of-statistics",
+      "discipline_id": "statistics-causal-inference",
+      "name": "The Annals of Statistics",
+      "short_name": "AoS",
+      "venue_type": "journal",
+      "typical_page_limit": 30,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "aos",
+        "annals of statistics",
+        "ann stat"
+      ],
+      "focus": "Deep mathematical statistics, minimax optimality, high-dimensional inference, nonparametric & semiparametric efficiency, and theoretical causal inference.",
+      "acceptance_bar": "Fundamental statistical theory with matching upper/lower bounds or sharp distributional limits under clean, minimal assumptions and airtight proofs.",
+      "research_emphasis": "Exact minimax/efficiency optimality, non-asymptotic concentration, clean handling of high-dimensional scaling (p >> n), and complete technical supplements.",
+      "writing_style": "Formal mathematical statistics exposition: Model & Estimand -> Main Theoretical Guarantees -> Minimax Lower Bounds -> Brief illustrative simulations -> Supplement with full proofs.",
+      "common_rejections": [
+        "Upper and lower bounds assume mismatched smoothness/sparsity/tail classes",
+        "Suboptimal rate or unverified nuisance-estimation remainder terms",
+        "Overly strong conditions that rule out realistic regimes"
+      ],
+      "artifact_policy": "Simulation scripts + Supplementary Material with complete line-by-line proofs.",
+      "guide_path": "references/venues/statistics-causal-inference/annals-of-statistics.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "jasa",
+      "discipline_id": "statistics-causal-inference",
+      "name": "Journal of the American Statistical Association (Theory & Methods)",
+      "short_name": "JASA",
+      "venue_type": "journal",
+      "typical_page_limit": 30,
+      "review_style": "double-blind",
+      "aliases": [
+        "jasa",
+        "journal of the american statistical association"
+      ],
+      "focus": "Methodological and theoretical statistics, causal inference, Bayesian/frequentist methodology, and high-impact real-data applications.",
+      "acceptance_bar": "Principled new statistical method combining clean identification/asymptotic theory, thorough Monte Carlo coverage/power validation, and substantive applied insight.",
+      "research_emphasis": "Practical finite-sample reliability (95% CI coverage, bias, robustness to misspecification), sensitivity analysis, and clear comparison to standard applied baselines.",
+      "writing_style": "Balanced methodological article: Applied Motivation -> Method & Identification -> Theoretical Properties -> Multi-DGP Simulations -> Empirical Illustration -> Discussion.",
+      "common_rejections": [
+        "Simulations omit coverage/Type-I error calibration or test only favorable DGPs",
+        "Missing sensitivity analysis for key untestable causal assumptions",
+        "Method overly complex compared to standard AIPW/bootstrap baselines"
+      ],
+      "artifact_policy": "JASA Reproducibility Checklist: deterministic simulation seeds, R/Python code, and data provenance.",
+      "guide_path": "references/venues/statistics-causal-inference/jasa.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "jrssb",
+      "discipline_id": "statistics-causal-inference",
+      "name": "Journal of the Royal Statistical Society: Series B",
+      "short_name": "JRSS-B",
+      "venue_type": "journal",
+      "typical_page_limit": 25,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "jrssb",
+        "jrss-b",
+        "royal statistical society"
+      ],
+      "focus": "Original statistical methodology, foundational inference principles, causal/graphical models, and elegant theoretical-methodological synthesis.",
+      "acceptance_bar": "Conceptually elegant statistical idea with crisp theory, clean geometry/probabilistic insight, and convincing validation.",
+      "research_emphasis": "Conceptual novelty and statistical elegance over brute-force complexity; sharp finite-sample or asymptotic properties.",
+      "writing_style": "Crisp, clear British/international statistical prose; minimal notation clutter, strong conceptual motivation, clean Supplementary Material.",
+      "common_rejections": [
+        "Incremental tweak of existing estimator without new statistical principle",
+        "Unclear finite-sample tuning parameter selection",
+        "Unverified uniform convergence claims"
+      ],
+      "artifact_policy": "Reproducible code & sealed Monte Carlo summary tables.",
+      "guide_path": "references/venues/statistics-causal-inference/jrssb.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "biometrika",
+      "discipline_id": "statistics-causal-inference",
+      "name": "Biometrika",
+      "short_name": "Biometrika",
+      "venue_type": "journal",
+      "typical_page_limit": 16,
+      "review_style": "double-blind",
+      "aliases": [
+        "biometrika"
+      ],
+      "focus": "Concise, high-precision statistical theory and methodology, survival/longitudinal/causal analysis, and exact/asymptotic inference.",
+      "acceptance_bar": "Compact, crystal-clear methodological or theoretical contribution with exact derivations, tight assumptions, and crisp numerical evidence.",
+      "research_emphasis": "Brevity, mathematical precision, clean regularity conditions, and sharp empirical calibration tables.",
+      "writing_style": "Compact (~12–16 pages) tightly edited prose; zero redundancy, all heavy technical proofs moved to Supplementary Material.",
+      "common_rejections": [
+        "Verbose exposition exceeding compact style",
+        "Sloppy regularity conditions or unproved remainder bounds",
+        "Missing comparison against classical likelihood/semiparametric baselines"
+      ],
+      "artifact_policy": "Clean reproducible scripts and concise simulation summary tables.",
+      "guide_path": "references/venues/statistics-causal-inference/biometrika.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "siam-jnum",
+      "discipline_id": "numerical-analysis",
+      "name": "SIAM Journal on Numerical Analysis",
+      "short_name": "SINUM",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "sinum",
+        "siam jnum",
+        "siam journal on numerical analysis"
+      ],
+      "focus": "Foundational mathematical analysis of numerical algorithms, PDE discretizations, error estimation, and stability theory.",
+      "acceptance_bar": "Rigorous a priori/a posteriori convergence or stability proof with sharp rates, explicit constants/regularity, and clean numerical confirmation of theoretical orders.",
+      "research_emphasis": "Complete functional-analytic proofs (Sobolev/Banach spaces, discrete inf-sup, energy estimates) corroborated by exact mesh-refinement rate tables.",
+      "writing_style": "Formal SIAM numerical analysis structure: Continuous Problem -> Discretization -> Stability & Error Analysis -> Order-Verification Numerics.",
+      "common_rejections": [
+        "Missing regularity or mesh-quasi-uniformity hypotheses in error bounds",
+        "Numerical tests do not verify the exact claimed convergence rate",
+        "Incremental extension of known discretization without new analytical difficulty"
+      ],
+      "artifact_policy": "Deterministic float64 convergence scripts and sealed refinement tables.",
+      "guide_path": "references/venues/numerical-analysis/siam-jnum.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "siam-sisc",
+      "discipline_id": "numerical-analysis",
+      "name": "SIAM Journal on Scientific Computing",
+      "short_name": "SISC",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "sisc",
+        "siam sisc",
+        "siam journal on scientific computing"
+      ],
+      "focus": "Scalable numerical algorithms, preconditioners, randomized NLA, tensor/fast-multipole methods, and high-performance scientific solvers.",
+      "acceptance_bar": "Practically fast, theoretically principled algorithm demonstrating clear work-precision or memory-scaling superiority over strong SOTA scientific solvers.",
+      "research_emphasis": "Fair work-precision benchmarks, condition-number scaling, memory footprint, and robustness across diverse ill-conditioned test matrices/PDEs.",
+      "writing_style": "Algorithm-and-benchmark driven: Motivation -> Algorithm & Complexity -> Theoretical Justification -> Extensive Multi-Problem Benchmarks.",
+      "common_rejections": [
+        "Timing comparisons ignore setup/preconditioner build cost",
+        "Only small toy 1D/well-conditioned matrices tested",
+        "Missing accuracy-matched comparison against standard solvers"
+      ],
+      "artifact_policy": "Reproducible benchmark suite with fixed seeds, single-threaded BLAS logs, and exact stopping tolerances.",
+      "guide_path": "references/venues/numerical-analysis/siam-sisc.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "math-comp",
+      "discipline_id": "numerical-analysis",
+      "name": "Mathematics of Computation",
+      "short_name": "Math. Comp.",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "math comp",
+        "mathematics of computation"
+      ],
+      "focus": "Deep mathematical foundations of numerical analysis, computational number theory, algebraic computation, and exact/certified algorithms.",
+      "acceptance_bar": "High mathematical depth with complete, airtight proofs of error bounds, complexity, or exact computational certificates.",
+      "research_emphasis": "Pure-math-grade proof rigor combined with exact or high-precision computational verification.",
+      "writing_style": "AMS mathematical style: rigorous preliminaries, tight theorem-proof exposition, crisp computational verification tables.",
+      "common_rejections": [
+        "Heuristic numerical arguments masquerading as theorems",
+        "Loose or non-sharp error estimates",
+        "Unverified edge cases in exact/finite-field computations"
+      ],
+      "artifact_policy": "Exact rational/integer verification code when computational certificates are included.",
+      "guide_path": "references/venues/numerical-analysis/math-comp.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "numerische-mathematik",
+      "discipline_id": "numerical-analysis",
+      "name": "Numerische Mathematik",
+      "short_name": "Numer. Math.",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "numerische mathematik",
+        "numer math"
+      ],
+      "focus": "Classic flagship numerical analysis: finite elements, geometric integrators, eigenvalue/matrix computations, inverse problems, and uncertainty quantification.",
+      "acceptance_bar": "Elegant, deep numerical analysis resolving a core stability, optimality, or structure-preservation question with full proofs.",
+      "research_emphasis": "Sharp error bounds, parameter-robustness (e.g., locking-free, viscosity-independent), and clean verification experiments.",
+      "writing_style": "Polished mathematical analysis with clear geometric/operator intuition and compact confirming experiments.",
+      "common_rejections": [
+        "Constants blow up in stiff/singular parameter limits without disclosure",
+        "Incomplete proof of discrete coercivity/stability",
+        "Weak contrast with established literature"
+      ],
+      "artifact_policy": "Reproducible float64 numerical verification scripts.",
+      "guide_path": "references/venues/numerical-analysis/numerische-mathematik.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ieee-tit",
+      "discipline_id": "information-theory-communications",
+      "name": "IEEE Transactions on Information Theory",
+      "short_name": "IEEE TIT",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "tit",
+        "ieee tit",
+        "ieee transactions on information theory"
+      ],
+      "focus": "Foundational Shannon theory, finite-blocklength analysis, coding theory, quantum IT, statistical/information-theoretic limits, and compression.",
+      "acceptance_bar": "Rigorous achievability and/or converse theorems with complete self-contained proofs, exact definitions, and tight specialization to canonical channels.",
+      "research_emphasis": "Tightness of inner/outer bounds, exact typicality/Fano/strong-data-processing proofs, and unambiguous bit/nat unit consistency.",
+      "writing_style": "Classic IEEE TIT monograph structure: System Model -> Main Results & Discussion -> Comparisons & Special Cases -> Proofs (body + appendices).",
+      "common_rejections": [
+        "Broken Markov chain or hidden cardinality-bound omission in converse",
+        "Mismatched power/CSI assumptions between inner and outer bounds",
+        "Loose bounds that fail to recover known special cases"
+      ],
+      "artifact_policy": "Exact numeric bound evaluators or symbolic verification scripts for inner/outer bound plots.",
+      "guide_path": "references/venues/information-theory-communications/ieee-tit.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "isit",
+      "discipline_id": "information-theory-communications",
+      "name": "IEEE ISIT (International Symposium on Information Theory)",
+      "short_name": "ISIT",
+      "venue_type": "conference",
+      "typical_page_limit": 5,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "isit",
+        "ieee isit"
+      ],
+      "focus": "Flagship annual conference across all areas of information theory, coding, privacy/security IT, and statistical inference limits.",
+      "acceptance_bar": "Crisp, fresh, mathematically sound theorem or coding construction cleanly presented in 5 two-column pages (+ optional appendix/extended version).",
+      "research_emphasis": "Sharp, immediately verifiable main theorem, clear proof sketch of key steps, and exact comparison to benchmark bounds.",
+      "writing_style": "Tight 5-page IEEE two-column format; zero wasted prose, state main theorem by Page 2, clear proof sketch with full details in companion proof artifact.",
+      "common_rejections": [
+        "Crowded unreadable 5-page dump with missing key proof steps",
+        "Theorem hypotheses ambiguous or hidden",
+        "Insufficient novelty over prior ISIT/TIT results"
+      ],
+      "artifact_policy": "Companion complete proofs in proofs/ + sealed numerical bound scripts.",
+      "guide_path": "references/venues/information-theory-communications/isit.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ieee-jsac",
+      "discipline_id": "information-theory-communications",
+      "name": "IEEE Journal on Selected Areas in Communications",
+      "short_name": "IEEE JSAC",
+      "venue_type": "journal",
+      "typical_page_limit": 14,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "jsac",
+        "ieee jsac"
+      ],
+      "focus": "High-impact wireless, semantic/ML communications, MIMO/RIS, integrated sensing & communications, and networked communication theory.",
+      "acceptance_bar": "Strong theoretical modeling + closed-form/asymptotic performance analysis + realistic physical-layer/system simulations outperforming strong baselines.",
+      "research_emphasis": "Spectral/energy efficiency trade-offs, imperfect CSI robustness, complexity analysis, and realistic channel models (3GPP/Rayleigh/Rician).",
+      "writing_style": "IEEE two-column journal style: System & Channel Model -> Theoretical Analysis & Algorithm -> Comprehensive Simulation Evaluation.",
+      "common_rejections": [
+        "Assumes unrealistic perfect CSI or zero overhead without sensitivity test",
+        "Missing computational complexity comparison",
+        "Weak baseline comparison"
+      ],
+      "artifact_policy": "Deterministic channel simulation scripts and sealed SNR sweep plot_data.",
+      "guide_path": "references/venues/information-theory-communications/ieee-jsac.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ieee-tcom",
+      "discipline_id": "information-theory-communications",
+      "name": "IEEE Transactions on Communications",
+      "short_name": "IEEE TCOM",
+      "venue_type": "journal",
+      "typical_page_limit": 14,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "tcom",
+        "ieee tcom",
+        "ieee transactions on communications"
+      ],
+      "focus": "Communication theory, modulation, channel coding/decoding, receiver design, and wireless/optical transmission systems.",
+      "acceptance_bar": "Solid analytical performance characterization (outage/BER/capacity) validated closely by Monte Carlo simulations with clear complexity-performance trade-offs.",
+      "research_emphasis": "Tight analytical-vs-simulation agreement across low/mid/high SNR, explicit decoder complexity (FLOPs/iterations), and standard code benchmarks.",
+      "writing_style": "Structured IEEE two-column article with exact signal model, analytical derivations, and overlaid analytical/Monte Carlo SNR plots.",
+      "common_rejections": [
+        "Analytical approximation diverges from Monte Carlo without explanation",
+        "Insufficient frame-error counts in high-SNR waterfall region",
+        "Ignores receiver complexity"
+      ],
+      "artifact_policy": "Reproducible simulation scripts with fixed seeds and frame-error denominators.",
+      "guide_path": "references/venues/information-theory-communications/ieee-tcom.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ieee-tac",
+      "discipline_id": "control-theory",
+      "name": "IEEE Transactions on Automatic Control",
+      "short_name": "IEEE TAC",
+      "venue_type": "journal",
+      "typical_page_limit": 16,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "tac",
+        "ieee tac",
+        "ieee transactions on automatic control"
+      ],
+      "focus": "Premier archival journal for foundational systems and control theory, stability, robust/adaptive/networked/learning-based control.",
+      "acceptance_bar": "Deep, mathematically airtight stability, optimality, or controllability theorem with minimal assumptions and clean illustrative simulations.",
+      "research_emphasis": "Exact Lyapunov/ISS/Riccati/dissipativity rigor, explicit verification of all regularity and persistence-of-excitation assumptions, and sharpness examples.",
+      "writing_style": "IEEE two-column archival style: Problem Formulation -> Standing Assumptions -> Main Stability/Optimality Theorems -> Illustrative Numerical Example.",
+      "common_rejections": [
+        "Missing recursive-feasibility or boundedness proof before taking limits",
+        "Unverified persistence-of-excitation or controllability conditions",
+        "Numeric simulation substituted for Lyapunov proof"
+      ],
+      "artifact_policy": "Deterministic ODE/LMI verification scripts and exact parameter specs.",
+      "guide_path": "references/venues/control-theory/ieee-tac.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "automatica",
+      "discipline_id": "control-theory",
+      "name": "Automatica",
+      "short_name": "Automatica",
+      "venue_type": "journal",
+      "typical_page_limit": 14,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "automatica",
+        "ifac automatica"
+      ],
+      "focus": "Archival IFAC journal spanning control theory, system identification, MPC, fault detection, multi-agent control, and control engineering methodology.",
+      "acceptance_bar": "Principled theoretical or methodological advance with crisp proofs and realistic benchmark validation showing tangible practical benefit.",
+      "research_emphasis": "Clean interplay between rigorous guarantees (stability, robustness, identification error) and realistic constrained plant benchmarks.",
+      "writing_style": "Two-column archival journal style; explicit assumptions, well-paced proofs, benchmark comparison against tube MPC/LQR/standard estimators.",
+      "common_rejections": [
+        "Conservatism of LMI/robust conditions not evaluated against standard methods",
+        "Online computation time omitted for MPC/optimization-based controllers",
+        "Overly idealized noiseless simulations"
+      ],
+      "artifact_policy": "Reproducible simulation code and closed-loop constraint-satisfaction logs.",
+      "guide_path": "references/venues/control-theory/automatica.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "siam-jco",
+      "discipline_id": "control-theory",
+      "name": "SIAM Journal on Control and Optimization",
+      "short_name": "SICON",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "sicon",
+        "siam jco",
+        "siam journal on control and optimization"
+      ],
+      "focus": "Mathematical control theory, optimal control, Hamilton-Jacobi-Bellman PDEs, mean-field games, stochastic control, and infinite-dimensional systems.",
+      "acceptance_bar": "High-caliber mathematical analysis (viscosity solutions, Pontryagin maximum principle, stochastic/PDE controllability) with complete proofs.",
+      "research_emphasis": "Pure-math-grade functional analysis, measurability/existence/uniqueness of optimal controls, and exact boundary/regularity treatment.",
+      "writing_style": "SIAM mathematical monograph style; rigorous functional spaces, complete theorem-proof structure, optional concise illustrative examples.",
+      "common_rejections": [
+        "Unproved existence of optimal control or viscosity-solution comparison principle",
+        "Informal stochastic calculus or PDE boundary handling",
+        "Weak novelty relative to standard HJB literature"
+      ],
+      "artifact_policy": "Complete deductive proofs; optional numerical sanity examples.",
+      "guide_path": "references/venues/control-theory/siam-jco.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "cdc",
+      "discipline_id": "control-theory",
+      "name": "IEEE CDC (Conference on Decision and Control)",
+      "short_name": "CDC",
+      "venue_type": "conference",
+      "typical_page_limit": 6,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "cdc",
+        "ieee cdc"
+      ],
+      "focus": "Flagship annual conference of the IEEE Control Systems Society covering theory, learning for control, multi-agent systems, and optimization.",
+      "acceptance_bar": "Clear, technically sound control result with complete proofs (or clean self-contained proof sketches backed by full proof files) in 6 two-column pages.",
+      "research_emphasis": "Crisp theorem statement, clean numerical validation on canonical control benchmarks (inverted pendulum, quadrotor/linearized plant, networked consensus).",
+      "writing_style": "Tight 6-page IEEE two-column conference paper; direct setup, crisp theorem + proof, 1–2 high-clarity trajectory figures.",
+      "common_rejections": [
+        "Incomplete proof with critical steps deferred to nonexistent 'extended version'",
+        "Overcrowded 6-page layout with unreadable figures",
+        "Missing comparison to LQR/MPC baseline"
+      ],
+      "artifact_policy": "Full proofs archived in proofs/ + reproducible simulation script.",
+      "guide_path": "references/venues/control-theory/cdc.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "popl",
+      "discipline_id": "pl-software-engineering",
+      "name": "ACM POPL (Principles of Programming Languages)",
+      "short_name": "POPL",
+      "venue_type": "conference",
+      "typical_page_limit": 25,
+      "review_style": "double-blind",
+      "aliases": [
+        "popl",
+        "acm popl",
+        "pacmpl popl"
+      ],
+      "focus": "Foundational PL principles: type systems, program logics, semantics, verification foundations, probabilistic/quantum PL, and mechanized metatheory.",
+      "acceptance_bar": "Deep, clean formal foundation with rigorous metatheory (often mechanized in Coq/Lean/Agda or complete paper proofs) and illuminating motivating examples.",
+      "research_emphasis": "Type soundness, parametricity, abstraction/adequacy theorems, clean core calculus without unnecessary syntactic bloat.",
+      "writing_style": "PACMPL single-column (~20–25 pages): Overview with Motivating Example -> Core Calculus & Rules -> Metatheory -> Optional Prototype -> Related Work.",
+      "common_rejections": [
+        "Informal hand-waving in substitution/preservation lemmas",
+        "Calculus too bloated to isolate the core idea",
+        "Weak differentiation from existing type-system/logic literature"
+      ],
+      "artifact_policy": "ACM Artifact Evaluation (Functional/Reusable); mechanized proofs strongly prized.",
+      "guide_path": "references/venues/pl-software-engineering/popl.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "pldi",
+      "discipline_id": "pl-software-engineering",
+      "name": "ACM PLDI (Programming Language Design and Implementation)",
+      "short_name": "PLDI",
+      "venue_type": "conference",
+      "typical_page_limit": 20,
+      "review_style": "double-blind",
+      "aliases": [
+        "pldi",
+        "acm pldi",
+        "pacmpl pldi"
+      ],
+      "focus": "Language design, compilers, program synthesis, program analysis, DSLs, runtime systems, and performance optimization.",
+      "acceptance_bar": "Clean language/compiler abstraction validated by a real implementation achieving compelling end-to-end speedups, precision, or synthesis power on realistic benchmarks.",
+      "research_emphasis": "End-to-end compile-time + runtime trade-offs, zero miscompilations, realistic benchmark suites (SPEC/LLVM/real-world repos), and crisp technical insight.",
+      "writing_style": "PACMPL single-column: Motivating Example -> Core Abstraction & Formalization -> Implementation -> Empirical Evaluation (RQ-driven).",
+      "common_rejections": [
+        "Only microbenchmarks without realistic programs",
+        "Compile-time overhead or memory cost hidden",
+        "Soundness/correctness of transformation not justified"
+      ],
+      "artifact_policy": "ACM Artifact Evaluation strongly expected (reproducible scripts & benchmark harnesses).",
+      "guide_path": "references/venues/pl-software-engineering/pldi.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "icse",
+      "discipline_id": "pl-software-engineering",
+      "name": "IEEE/ACM ICSE (International Conference on Software Engineering)",
+      "short_name": "ICSE",
+      "venue_type": "conference",
+      "typical_page_limit": 10,
+      "review_style": "double-blind",
+      "aliases": [
+        "icse",
+        "ieee/acm icse"
+      ],
+      "focus": "Software engineering, automated testing/debugging/repair, code generation/LLM4SE, empirical SE, security, and maintainability.",
+      "acceptance_bar": "Significant SE problem solved with clear methodology, rigorous multi-project/multi-seed empirical evaluation, statistical testing, and honest Threats to Validity.",
+      "research_emphasis": "Real-world repository evaluation, leak-free temporal splits (for LLM4SE/defect prediction!), strong tool baselines, and manual qualitative inspection of outputs.",
+      "writing_style": "10-page two-column IEEE/ACM format: Intro -> Motivating Example -> Approach -> Experimental Setup (RQs) -> Results -> Threats to Validity.",
+      "common_rejections": [
+        "Data leakage / benchmark contamination in LLM4SE",
+        "Missing statistical significance tests across runs/projects",
+        "Weak or missing Threats to Validity section"
+      ],
+      "artifact_policy": "Open-science replication package with exact dataset commits, prompts, and scripts.",
+      "guide_path": "references/venues/pl-software-engineering/icse.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "fse",
+      "discipline_id": "pl-software-engineering",
+      "name": "ACM FSE (Foundations of Software Engineering)",
+      "short_name": "FSE",
+      "venue_type": "conference",
+      "typical_page_limit": 20,
+      "review_style": "double-blind",
+      "aliases": [
+        "fse",
+        "esec/fse",
+        "acm fse"
+      ],
+      "focus": "Foundations and practical innovations in software analysis, verification, testing, empirical studies, developer productivity, and intelligent SE.",
+      "acceptance_bar": "Well-grounded technical or empirical SE contribution combining conceptual clarity, rigorous experimental methodology, and practical engineering value.",
+      "research_emphasis": "Careful construct validity, ablation of tool stages, false-positive/human-effort analysis, and multi-project generalization.",
+      "writing_style": "PACMSE single-column format (~18–20 pages): clear RQ structure, crisp qualitative examples, comprehensive Threats to Validity.",
+      "common_rejections": [
+        "Only accuracy metric without practical developer-effort/false-positive analysis",
+        "Insufficient baseline tuning or fairness",
+        "Overclaiming generality from a single language/ecosystem"
+      ],
+      "artifact_policy": "ACM Artifact badges (Available/Functional/Reproduced) encouraged.",
+      "guide_path": "references/venues/pl-software-engineering/fse.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "cav",
+      "discipline_id": "formal-methods",
+      "name": "CAV (International Conference on Computer Aided Verification)",
+      "short_name": "CAV",
+      "venue_type": "conference",
+      "typical_page_limit": 18,
+      "review_style": "double-blind",
+      "aliases": [
+        "cav",
+        "computer aided verification"
+      ],
+      "focus": "Flagship venue for automated verification, SAT/SMT, model checking, neural-network/cyber-physical verification, synthesis, and proof-producing tools.",
+      "acceptance_bar": "Sound, novel verification algorithm or theory validated by an artifact-evaluated tool solving strictly more benchmarks or faster PAR-2 over strong SOTA tools.",
+      "research_emphasis": "Ironclad soundness, cactus & scatter plots on standard suites (SMT-LIB/VNN-COMP/SV-COMP), proof/witness generation, and clear algorithmic novelty.",
+      "writing_style": "LNCS single-column (~16–18 pages): Motivation -> Formal Setting -> Algorithm & Soundness/Completeness Proofs -> Experimental Evaluation.",
+      "common_rejections": [
+        "Any uninvestigated wrong-answer / soundness bug",
+        "Benchmark evaluation omits timeouts/PAR-2 or uses tiny handpicked instances",
+        "Missing artifact reproducibility"
+      ],
+      "artifact_policy": "CAV Artifact Evaluation standard (mandatory for tool papers; strongly expected for algorithmic papers).",
+      "guide_path": "references/venues/formal-methods/cav.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "lics",
+      "discipline_id": "formal-methods",
+      "name": "ACM/IEEE LICS (Symposium on Logic in Computer Science)",
+      "short_name": "LICS",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "lics",
+        "acm/ieee lics"
+      ],
+      "focus": "Theoretical foundations of logic in computer science: automata, decidability/complexity, type theory, category theory, verification logics, and semantics.",
+      "acceptance_bar": "Deep, rigorous mathematical logic theorem (decidability, exact complexity class completeness, expressiveness, or categorical semantics) with complete proofs.",
+      "research_emphasis": "Tight complexity characterizations (PSPACE/EXPTIME/2EXPTIME matching upper and lower bounds), clean reductions, and full proof appendix.",
+      "writing_style": "12-page IEEE two-column body + full proof appendix; crystal-clear definitions, exact logic syntax/semantics, clean reductions.",
+      "common_rejections": [
+        "Gaps in automata/game-theoretic reduction proofs",
+        "Upper and lower complexity bounds do not match without strong justification",
+        "Unclear relation to classical logical fragments"
+      ],
+      "artifact_policy": "Purely deductive; optional mechanized proofs.",
+      "guide_path": "references/venues/formal-methods/lics.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "itp",
+      "discipline_id": "formal-methods",
+      "name": "ITP (Interactive Theorem Proving)",
+      "short_name": "ITP",
+      "venue_type": "conference",
+      "typical_page_limit": 18,
+      "review_style": "double-blind",
+      "aliases": [
+        "itp",
+        "interactive theorem proving"
+      ],
+      "focus": "Mechanized mathematics, proof assistants (Lean, Coq, Isabelle/HOL, Agda, HOL4), tactics, automation, and formal library engineering.",
+      "acceptance_bar": "Non-trivial formalization or proof-automation technique checked completely with zero axioms/sorry holes (or explicitly audited trusted kernel).",
+      "research_emphasis": "Zero `sorry`/`admit`, clean reusable library abstractions, proof-size/checking-time metrics, and genuine engineering lessons learned.",
+      "writing_style": "LIPIcs single-column (~15–18 pages): Motivation -> Formalization Design Choices -> Key Lemmas & Automation -> Quantitative Formalization Metrics.",
+      "common_rejections": [
+        "Hidden unproven axioms or incomplete `sorry` stubs",
+        "Mechanical translation of textbook proof with no formalization insights",
+        "Unreproducible build environment"
+      ],
+      "artifact_policy": "Complete reproducible proof-assistant artifact with pinned toolchain versions.",
+      "guide_path": "references/venues/formal-methods/itp.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "tacas",
+      "discipline_id": "formal-methods",
+      "name": "TACAS (Tools and Algorithms for the Construction and Analysis of Systems)",
+      "short_name": "TACAS",
+      "venue_type": "conference",
+      "typical_page_limit": 18,
+      "review_style": "double-blind",
+      "aliases": [
+        "tacas",
+        "etaps tacas"
+      ],
+      "focus": "Verification tools, model checking, static analysis, synthesis, reactive systems, and competition-grade automated reasoning.",
+      "acceptance_bar": "Sound, well-engineered verification algorithm or tool with clean formal foundations and rigorous benchmark evaluation + mandatory artifact check.",
+      "research_emphasis": "Reproducible benchmark tables, wall-clock/memory scatter plots, witness validation, and clear practical impact on hard verification instances.",
+      "writing_style": "LNCS single-column; clean formalization, implementation details, comprehensive experimental evaluation.",
+      "common_rejections": [
+        "Missing or broken artifact evaluation",
+        "Weak baseline comparison against current SV-COMP/SMT-LIB leaders",
+        "Incomplete soundness argument"
+      ],
+      "artifact_policy": "TACAS Artifact Evaluation (VM/container/deterministic scripts) is a central pillar.",
+      "guide_path": "references/venues/formal-methods/tacas.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "crypto",
+      "discipline_id": "cryptography-security",
+      "name": "IACR CRYPTO (Annual International Cryptology Conference)",
+      "short_name": "CRYPTO",
+      "venue_type": "conference",
+      "typical_page_limit": 30,
+      "review_style": "double-blind",
+      "aliases": [
+        "crypto",
+        "iacr crypto"
+      ],
+      "focus": "Premier theoretical and foundational cryptography: foundations, ZK, MPC, FHE, post-quantum/lattices, cryptanalysis, and quantum cryptography.",
+      "acceptance_bar": "Breakthrough cryptographic primitive, tighter reduction, new feasibility/impossibility result, or major cryptanalysis with completely airtight game-hopping/simulation proofs.",
+      "research_emphasis": "Exact security definitions, tight reduction losses, standard-model or clearly justified ROM/QROM proofs, and explicit parameter/asymptotic comparison table.",
+      "writing_style": "LNCS full paper (<= 30 pages main + unlimited appendix); Technical Overview with intuitive attack-and-fix story -> Formal Definitions -> Construction -> Hybrid Proofs.",
+      "common_rejections": [
+        "Flaw in hybrid indistinguishability or extractor rewinding argument",
+        "Hidden non-standard or circular hardness assumption",
+        "Incremental efficiency tweak without conceptual cryptographic novelty"
+      ],
+      "artifact_policy": "Complete proofs required; concrete prototype benchmarks optional unless claiming practical speedups.",
+      "guide_path": "references/venues/cryptography-security/crypto.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "eurocrypt",
+      "discipline_id": "cryptography-security",
+      "name": "IACR EUROCRYPT",
+      "short_name": "EUROCRYPT",
+      "venue_type": "conference",
+      "typical_page_limit": 30,
+      "review_style": "double-blind",
+      "aliases": [
+        "eurocrypt",
+        "iacr eurocrypt"
+      ],
+      "focus": "Foundational and applied cryptography, symmetric/asymmetric cryptanalysis, lattice/isogeny/code-based crypto, ZK proofs, and secure computation.",
+      "acceptance_bar": "Rigorous cryptographic innovation or concrete cryptanalytic break supported by complete formal proofs or verified attack simulations.",
+      "research_emphasis": "Exact tightness, concrete bit-security parameter validation, clean modularity of primitives, and transparent impossibility/lower-bound contrast.",
+      "writing_style": "LNCS format with clear Technical Overview, formal security games, full proofs in body/appendix, concrete comparison table.",
+      "common_rejections": [
+        "Unchecked edge cases in malicious-adversary simulator",
+        "Concrete parameters fail standard lattice/cryptanalytic security estimates",
+        "Unclear distinction from prior constructions"
+      ],
+      "artifact_policy": "Parameter estimation scripts & reference benchmarks where concrete efficiency is claimed.",
+      "guide_path": "references/venues/cryptography-security/eurocrypt.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ieee-sp",
+      "discipline_id": "cryptography-security",
+      "name": "IEEE Symposium on Security and Privacy (S&P / Oakland)",
+      "short_name": "IEEE S&P",
+      "venue_type": "conference",
+      "typical_page_limit": 13,
+      "review_style": "double-blind",
+      "aliases": [
+        "ieee s&p",
+        "oakland",
+        "ieee sp",
+        "sp"
+      ],
+      "focus": "Systems security, applied cryptography, privacy/DP, ML security, software/hardware security, and network/web security.",
+      "acceptance_bar": "Clear, realistic threat model addressing a high-stakes security/privacy problem, backed by strong defensive/analytical guarantees, thorough evaluation, and ethical rigor.",
+      "research_emphasis": "Explicit threat model & trust assumptions, adaptive/strong attacker evaluation (never weak strawman attacks!), overhead/false-positive analysis, and Ethics Considerations.",
+      "writing_style": "13-page IEEE two-column format: Motivation -> Threat Model -> Design & Security Analysis -> Evaluation (Security + Performance) -> Ethics & Limitations.",
+      "common_rejections": [
+        "Unrealistic or shifting threat model",
+        "Evaluating defenses only against weak/non-adaptive adversaries",
+        "Missing Ethics Considerations or responsible disclosure discussion"
+      ],
+      "artifact_policy": "Artifact Evaluation encouraged; mandatory ethical/safety guardrails.",
+      "guide_path": "references/venues/cryptography-security/ieee-sp.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ccs",
+      "discipline_id": "cryptography-security",
+      "name": "ACM CCS (Computer and Communications Security)",
+      "short_name": "ACM CCS",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "ccs",
+        "acm ccs"
+      ],
+      "focus": "Applied cryptography, privacy-enhancing technologies, systems/AI/blockchain/network security, and formal security verification.",
+      "acceptance_bar": "Principled security/privacy construction or systematic study with explicit threat model, formal or rigorous empirical security evaluation, and practical performance.",
+      "research_emphasis": "Concrete end-to-end latency/bandwidth costs, adaptive attacker stress-testing, formal security analysis, and clear comparison against deployed baselines.",
+      "writing_style": "12-page ACM two-column format + Ethics & Open Science considerations; clean threat-model section, concrete cost/security trade-off tables.",
+      "common_rejections": [
+        "Missing adaptive attack evaluation or concrete security parameters",
+        "Unfair comparison against baselines under different security models",
+        "Weak ethical/limitations reflection"
+      ],
+      "artifact_policy": "ACM CCS Open Science & Artifact Evaluation ready.",
+      "guide_path": "references/venues/cryptography-security/ccs.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "acm-ec",
+      "discipline_id": "computational-economics",
+      "name": "ACM EC (Conference on Economics and Computation)",
+      "short_name": "ACM EC",
+      "venue_type": "conference",
+      "typical_page_limit": 18,
+      "review_style": "double-blind",
+      "aliases": [
+        "ec",
+        "acm ec",
+        "economics and computation"
+      ],
+      "focus": "Flagship intersection of CS and economics: mechanism design, market/platform design, auctions, fair division, learning in games, and empirical market analysis.",
+      "acceptance_bar": "Elegant theoretical theorem (tight approximation/IC/equilibrium result) or sharp empirical/computational market study bridging economic insight and algorithmic rigor.",
+      "research_emphasis": "Economic relevance + mathematical sharpness, simple vs. optimal mechanism comparisons, and clean worked intuition.",
+      "writing_style": "18-page single-column main body + appendix; accessible economic motivation, exact model, clear main theorems with tight examples.",
+      "common_rejections": [
+        "Mathematically involved result lacking economic/strategic motivation",
+        "Missing comparison against simple posted-price or VCG/Myerson baselines",
+        "Broken IC/IR check on boundary valuation profiles"
+      ],
+      "artifact_policy": "Complete proofs required; simulation scripts for empirical/computational tracks.",
+      "guide_path": "references/venues/computational-economics/acm-ec.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "econometrica",
+      "discipline_id": "computational-economics",
+      "name": "Econometrica",
+      "short_name": "Econometrica",
+      "venue_type": "journal",
+      "typical_page_limit": 40,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "econometrica"
+      ],
+      "focus": "Top-tier foundational economic theory, mechanism & information design, game theory, and econometrics.",
+      "acceptance_bar": "Landmark economic theory or econometric framework with complete, general, airtight mathematical proofs and deep economic interpretation.",
+      "research_emphasis": "Generality of environments (continuous types, general spaces, minimal regularity), sharp necessity/sufficiency characterizations, and deep comparative statics.",
+      "writing_style": "Economic monograph style: rich motivating economic narrative -> General Model -> Characterization Theorems & Economic Intuition -> Complete Proof Appendix.",
+      "common_rejections": [
+        "Overly narrow parametric example without general characterization",
+        "Unverified measurability/compactness/existence of equilibria",
+        "Weak economic interpretation of mathematical conditions"
+      ],
+      "artifact_policy": "Econometrica replication package for empirical/econometric studies; full proofs for theory.",
+      "guide_path": "references/venues/computational-economics/econometrica.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "games-econ-behavior",
+      "discipline_id": "computational-economics",
+      "name": "Games and Economic Behavior",
+      "short_name": "GEB",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "geb",
+        "games and economic behavior"
+      ],
+      "focus": "Game theory, strategic learning, evolutionary/repeated games, bargaining, matching, and algorithmic game theory.",
+      "acceptance_bar": "Solid, original game-theoretic analysis with airtight equilibrium proofs, clean examples, and clear placement in game-theory literature.",
+      "research_emphasis": "Exact equilibrium refinements, existence/uniqueness/convergence proofs, and counterexamples clarifying boundary conditions.",
+      "writing_style": "Clear formal game-theoretic exposition with worked payoff matrices and complete self-contained proofs.",
+      "common_rejections": [
+        "Conflating distinct equilibrium notions",
+        "Unchecked off-path belief consistency in extensive-form games",
+        "Marginal variation on well-known folk theorem"
+      ],
+      "artifact_policy": "Deductive proofs primary; optional numerical dynamics scripts.",
+      "guide_path": "references/venues/computational-economics/games-econ-behavior.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "wine",
+      "discipline_id": "computational-economics",
+      "name": "WINE (Conference on Web and Internet Economics)",
+      "short_name": "WINE",
+      "venue_type": "conference",
+      "typical_page_limit": 18,
+      "review_style": "double-blind",
+      "aliases": [
+        "wine",
+        "web and internet economics"
+      ],
+      "focus": "Algorithmic game theory, online/platform markets, equilibrium computation, fair division, ad auctions, and decentralized/blockchain incentives.",
+      "acceptance_bar": "Crisp algorithmic or game-theoretic contribution with tight bounds, clean proofs, and clear relevance to digital/platform economies.",
+      "research_emphasis": "Tight PoA/competitive ratios, polynomial-time vs. PPAD/NP-hardness boundaries, and clean constructions.",
+      "writing_style": "LNCS single-column (~16–18 pages) + appendix; formal definitions, comparison table of known bounds, clean proofs.",
+      "common_rejections": [
+        "Large unexplained gap between upper and lower bounds",
+        "Unverified boundary cases in fair-division/auction proofs",
+        "Unclear improvement over prior AGT work"
+      ],
+      "artifact_policy": "Complete proofs; optional simulation code.",
+      "guide_path": "references/venues/computational-economics/wine.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "mathematical-finance",
+      "discipline_id": "computational-finance",
+      "name": "Mathematical Finance",
+      "short_name": "Math. Finance",
+      "venue_type": "journal",
+      "typical_page_limit": 30,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "mathematical finance",
+        "math finance"
+      ],
+      "focus": "Foundational quantitative finance: stochastic volatility, rough volatility, optimal execution, systemic risk, martingale optimal transport, and portfolio theory.",
+      "acceptance_bar": "Rigorous stochastic/analytic financial theory with airtight proofs, clear economic meaning, and high-precision numerical illustration.",
+      "research_emphasis": "No-arbitrage soundness, exact integrability/Novikov/transversality conditions, clean closed-form or convergent numerical schemes.",
+      "writing_style": "Rigorous archival quantitative finance paper: Market Model -> Main Pricing/Control Theorems -> Numerical Calibration/Illustration -> Proofs.",
+      "common_rejections": [
+        "Missing integrability/martingale verification (local vs. true martingale!)",
+        "Numerical pricing scheme lacks convergence/bias error bars",
+        "Weak economic relevance or unrealistic frictionless claim"
+      ],
+      "artifact_policy": "Deterministic float64 pricing/Monte Carlo scripts with fixed seeds.",
+      "guide_path": "references/venues/computational-finance/mathematical-finance.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "finance-and-stochastics",
+      "discipline_id": "computational-finance",
+      "name": "Finance and Stochastics",
+      "short_name": "Fin. Stoch.",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "finance and stochastics",
+        "fin stoch"
+      ],
+      "focus": "High-rigor stochastic analysis applied to finance: BSDEs, martingale OT, transaction costs, stochastic control, and limit theorems.",
+      "acceptance_bar": "Pure-probability-grade rigor resolving a deep mathematical problem in finance with complete, self-contained proofs.",
+      "research_emphasis": "Exact filtration/measurability/semimartingale machinery, duality theorems, and sharp counterexamples where regularity fails.",
+      "writing_style": "Mathematical probability monograph style; complete formal proofs, optional compact numerical remark.",
+      "common_rejections": [
+        "Informal stochastic integration or unverified transversality conditions",
+        "Missing regularity assumptions for HJB/duality",
+        "Routine extension of known Black-Scholes/diffusion case"
+      ],
+      "artifact_policy": "Complete deductive proofs primary.",
+      "guide_path": "references/venues/computational-finance/finance-and-stochastics.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "siam-jfm",
+      "discipline_id": "computational-finance",
+      "name": "SIAM Journal on Financial Mathematics",
+      "short_name": "SIFIN",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "sifin",
+        "siam jfm",
+        "siam journal on financial mathematics"
+      ],
+      "focus": "Applied mathematical and computational finance: numerical PDE/Monte Carlo/deep-BSDE pricing, market microstructure, systemic risk, and risk management.",
+      "acceptance_bar": "Principled mathematical-computational contribution combining sound theory (convergence/stability/arbitrage-free) with strong high-precision numerical benchmarks.",
+      "research_emphasis": "Error/convergence rates for pricing/Greeks/control solvers, variance-reduction factors, and work-precision comparison against standard Monte Carlo/PDE baselines.",
+      "writing_style": "SIAM applied math structure: Financial Model -> Mathematical Formulation & Method -> Convergence/Error Analysis -> High-Precision Benchmarks.",
+      "common_rejections": [
+        "Deep-learning/numerical solver lacks comparison against standard PDE/QMC/finite-difference baselines",
+        "Missing standard errors or CPU timing parity",
+        "Unchecked arbitrage violations in calibrated surfaces"
+      ],
+      "artifact_policy": "Reproducible float64 scripts + sealed error/runtime tables.",
+      "guide_path": "references/venues/computational-finance/siam-jfm.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "journal-of-finance",
+      "discipline_id": "computational-finance",
+      "name": "The Journal of Finance",
+      "short_name": "JF",
+      "venue_type": "journal",
+      "typical_page_limit": 45,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "jf",
+        "journal of finance"
+      ],
+      "focus": "Premier empirical and theoretical financial economics: asset pricing, corporate finance, market microstructure, and empirical ML in asset pricing.",
+      "acceptance_bar": "Major economic insight backed by ironclad identification/out-of-sample discipline, multiple-testing corrections, economic significance (net of costs), and exhaustive robustness checks.",
+      "research_emphasis": "Strict chronological out-of-sample discipline, economic mechanism (not pure data-mining), transaction-cost survival, and Fama-French/standard factor controls.",
+      "writing_style": "Financial economics style: Economic Question & Hypotheses -> Institutional/Theoretical Framework -> Data & Identification -> Main Results -> Robustness & Mechanism Tests.",
+      "common_rejections": [
+        "Data snooping / look-ahead bias / missing multiple-testing control",
+        "Statistically significant alpha disappears net of realistic trading costs or outside microcaps",
+        "Pure black-box prediction lacking economic mechanism"
+      ],
+      "artifact_policy": "JF Code & Data Replication Policy compliant (zero fabricated market data).",
+      "guide_path": "references/venues/computational-finance/journal-of-finance.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "siggraph",
+      "discipline_id": "computer-graphics",
+      "name": "ACM SIGGRAPH",
+      "short_name": "SIGGRAPH",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "siggraph",
+        "siggraph asia",
+        "acm siggraph"
+      ],
+      "focus": "Premier computer graphics venue: rendering, geometry processing, physically based animation, neural 3D/4D, fabrication, and computational imaging.",
+      "acceptance_bar": "Breakthrough visual/physical/geometric algorithm demonstrating unmistakable visual and quantitative superiority on diverse complex scenes with clean mathematical foundation.",
+      "research_emphasis": "Equal-time/equal-sample fairness, physical plausibility/stability, zoom-in artifact inspection, ablation of every mathematical term, and honest Limitations.",
+      "writing_style": "ACM TOG/SIGGRAPH two-column (~10–12 pages): stunning Page-1 visual teaser, crystal-clear math derivation, rich visual + quantitative comparison gallery, explicit Limitations.",
+      "common_rejections": [
+        "Unequal time/sample comparison favoring proposed method",
+        "Only toy primitive scenes without stress-testing thin/complex geometry",
+        "Missing stability or failure-case disclosure"
+      ],
+      "artifact_policy": "Replicability Stamp encouraged: deterministic scene scripts, seeds, and metric evaluators.",
+      "guide_path": "references/venues/computer-graphics/siggraph.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "tog",
+      "discipline_id": "computer-graphics",
+      "name": "ACM Transactions on Graphics",
+      "short_name": "ACM TOG",
+      "venue_type": "journal",
+      "typical_page_limit": 16,
+      "review_style": "double-blind",
+      "aliases": [
+        "tog",
+        "acm tog",
+        "transactions on graphics"
+      ],
+      "focus": "Archival flagship graphics journal publishing thorough, enduring mathematical, algorithmic, and systems advances in computer graphics.",
+      "acceptance_bar": "Deep, self-contained technical contribution with comprehensive mathematical analysis, stress tests across broad scene/mesh categories, and enduring archival rigor.",
+      "research_emphasis": "Thoroughness of mathematical proofs/stability checks, broad multi-scene generality, and detailed ablation/sensitivity analysis.",
+      "writing_style": "Archival two-column TOG format (~12–16 pages) with complete derivations, algorithmic pseudocode, and exhaustive error/timing tables.",
+      "common_rejections": [
+        "Overly fragile parameter tuning across scenes",
+        "Missing convergence/stability proof or comparison to classic methods",
+        "Incomplete reproducibility details"
+      ],
+      "artifact_policy": "Graphics Replicability Stamp ready.",
+      "guide_path": "references/venues/computer-graphics/tog.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "eurographics",
+      "discipline_id": "computer-graphics",
+      "name": "Eurographics (Computer Graphics Forum)",
+      "short_name": "Eurographics",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "eurographics",
+        "eg",
+        "cgf"
+      ],
+      "focus": "Rendering, geometry processing, shape analysis, simulation, visualization, and interactive graphics.",
+      "acceptance_bar": "Clean, original graphics algorithm with rigorous formulation, quantitative evaluation, and clear improvement over strong existing techniques.",
+      "research_emphasis": "Algorithmic clarity, geometric/numerical robustness, equal-cost comparison, and explicit runtime/memory analysis.",
+      "writing_style": "CGF two-column format (~10–12 pages): concise motivation, clear mathematical method, well-organized visual and numerical evaluation.",
+      "common_rejections": [
+        "Insufficient quantitative comparison against closest prior graphics method",
+        "Hidden preprocessing overhead omitted from timings",
+        "Visual artifacts visible in close-up crops"
+      ],
+      "artifact_policy": "Reproducible scripts and benchmark mesh/scene specifications.",
+      "guide_path": "references/venues/computer-graphics/eurographics.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ieee-tvcg",
+      "discipline_id": "computer-graphics",
+      "name": "IEEE Transactions on Visualization and Computer Graphics",
+      "short_name": "IEEE TVCG",
+      "venue_type": "journal",
+      "typical_page_limit": 14,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "tvcg",
+        "ieee tvcg"
+      ],
+      "focus": "Scientific/information visualization, visual analytics, virtual/augmented reality, rendering, and geometric computing.",
+      "acceptance_bar": "Principled graphics or visualization method validated through quantitative accuracy/latency metrics, perceptual/task clarity, and structured case studies.",
+      "research_emphasis": "Task/domain grounding, perceptual readability, scalability to large datasets/meshes, and honest evaluation of trade-offs.",
+      "writing_style": "IEEE two-column archival style; clear design requirements -> technical algorithm -> quantitative + qualitative evaluation -> Limitations.",
+      "common_rejections": [
+        "Visual design choices unjustified by perceptual or quantitative criteria",
+        "Missing scalability or frame-rate evaluation",
+        "Weak baseline comparison"
+      ],
+      "artifact_policy": "Open-source implementation and reproducible dataset/scene pipeline.",
+      "guide_path": "references/venues/computer-graphics/ieee-tvcg.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "jctc",
+      "discipline_id": "chemistry-materials",
+      "name": "Journal of Chemical Theory and Computation",
+      "short_name": "JCTC",
+      "venue_type": "journal",
+      "typical_page_limit": 15,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "jctc",
+        "journal of chemical theory and computation"
+      ],
+      "focus": "Quantum chemistry methods, DFT/wavefunction theory, molecular dynamics, enhanced sampling, and physically rigorous ML force fields.",
+      "acceptance_bar": "Rigorous theoretical/algorithmic advance validated on standard chemical benchmarks with strict basis-set/grid/sampling convergence and clear accuracy-vs-cost advantage.",
+      "research_emphasis": "Exact unit rigor (kcal/mol, meV/atom), energy conservation in MD, size-extensivity, and thorough comparison against gold-standard reference theory (CCSD(T)/DFT).",
+      "writing_style": "ACS technical structure: Theory & Method -> Computational Details -> Benchmark Results & Error Distribution -> Timing/Scaling -> Conclusions.",
+      "common_rejections": [
+        "Testing MLIP only on static force MAE without MD trajectory stability",
+        "Random split leakage across temporally correlated MD frames",
+        "Missing computational cost scaling vs. system size"
+      ],
+      "artifact_policy": "Exact geometry/force-field parameter files, split indices, and reproducible evaluation scripts.",
+      "guide_path": "references/venues/chemistry-materials/jctc.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "jcp-chem",
+      "discipline_id": "chemistry-materials",
+      "name": "The Journal of Chemical Physics",
+      "short_name": "J. Chem. Phys.",
+      "venue_type": "journal",
+      "typical_page_limit": 15,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "jcp chem",
+        "journal of chemical physics"
+      ],
+      "focus": "Fundamental physical chemistry, statistical mechanics, quantum dynamics, spectroscopy theory, and molecular simulation algorithms.",
+      "acceptance_bar": "Deep physical/statistical-mechanical insight or methodological breakthrough with clean analytical derivation and thorough numerical convergence verification.",
+      "research_emphasis": "Exact statistical-mechanical consistency (detailed balance, ergodicity, fluctuation-dissipation), analytical limiting checks, and controlled benchmark systems.",
+      "writing_style": "AIP archival format: concise physical framing, exact theoretical derivation, quantitative error-bar plots, clear physical interpretation.",
+      "common_rejections": [
+        "Sampler violates detailed balance or lacks autocorrelation/ergodicity checks",
+        "Missing comparison against standard analytical/statistical-mechanics limits",
+        "Unclear physical insight behind empirical fit"
+      ],
+      "artifact_policy": "Deterministic simulation scripts, seeds, and sealed convergence logs.",
+      "guide_path": "references/venues/chemistry-materials/jcp-chem.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "npj-computational-materials",
+      "discipline_id": "chemistry-materials",
+      "name": "npj Computational Materials",
+      "short_name": "npj Comput. Mater.",
+      "venue_type": "journal",
+      "typical_page_limit": 12,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "npj computational materials",
+        "npj comp mat"
+      ],
+      "focus": "Computational materials design, crystal/alloy modeling, ML interatomic potentials, phase stability, and high-throughput materials discovery.",
+      "acceptance_bar": "High-impact computational materials methodology or discovery backed by thermodynamic stability checks (energy above convex hull), OOD generalization, and open data/code.",
+      "research_emphasis": "Convex-hull thermodynamic stability, phonon/dynamical stability where claimed, composition/polymorph OOD splits, and open FAIR data compliance.",
+      "writing_style": "Nature-portfolio structure: Abstract -> Introduction -> Results -> Discussion -> Methods (detailed computational protocols).",
+      "common_rejections": [
+        "Evaluates only in-distribution random splits on Materials Project",
+        "Claims novel stable materials without convex-hull or dynamical-stability verification",
+        "Missing Methods reproducibility details"
+      ],
+      "artifact_policy": "Mandatory Data Availability & Code Availability statements with reproducible scripts.",
+      "guide_path": "references/venues/chemistry-materials/npj-computational-materials.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "jacs",
+      "discipline_id": "chemistry-materials",
+      "name": "Journal of the American Chemical Society",
+      "short_name": "JACS",
+      "venue_type": "journal",
+      "typical_page_limit": 12,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "jacs",
+        "journal of the american chemical society"
+      ],
+      "focus": "High-significance chemical principles, mechanistic theory, catalysis/reactivity modeling, and broadly impactful computational-chemical insights.",
+      "acceptance_bar": "Broadly consequential chemical principle or mechanistic insight backed by bulletproof computational/theoretical rigor and clear falsifiable chemical predictions.",
+      "research_emphasis": "Mechanistic clarity (transition states, reaction barriers, selectivity drivers), functional/basis sensitivity checks, and honest scope boundaries when purely computational.",
+      "writing_style": "ACS flagship article: compelling chemical significance upfront, crisp mechanistic energy profiles, thorough Supporting Information with full coordinates & sensitivity checks.",
+      "common_rejections": [
+        "Purely methodological benchmark lacking broad chemical insight",
+        "Single DFT functional tested without sensitivity check on barrier heights",
+        "Overclaiming experimental synthesis without empirical validation"
+      ],
+      "artifact_policy": "Complete Supporting Information with verified numerical tables and scripts.",
+      "guide_path": "references/venues/chemistry-materials/jacs.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "nature-methods",
+      "discipline_id": "computational-biology-medicine",
+      "name": "Nature Methods",
+      "short_name": "Nat. Methods",
+      "venue_type": "journal",
+      "typical_page_limit": 10,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "nature methods",
+        "nat methods"
+      ],
+      "focus": "Transformative computational and analytical methods for genomics, single-cell, structural biology, bioimaging, and quantitative biology.",
+      "acceptance_bar": "Step-change methodological capability demonstrated across diverse realistic benchmarks, negative controls, scalability tests, and clean biological discoveries.",
+      "research_emphasis": "Comprehensive multi-axis benchmarking against SOTA tools, strict homology/donor splits, runtime/memory scalability on large omics datasets, and usability.",
+      "writing_style": "Nature-portfolio format: concise Abstract -> Introduction -> Results (multi-panel benchmark + biological validation) -> Discussion -> Online Methods.",
+      "common_rejections": [
+        "Benchmarking only on small simulated data without real-world noise/batch effects",
+        "Missing comparison against current leading domain tools",
+        "Uncontrolled false discovery rate (FDR) or label leakage"
+      ],
+      "artifact_policy": "Nature Methods Reporting Summary + clean open-source package & reproducible notebooks.",
+      "guide_path": "references/venues/computational-biology-medicine/nature-methods.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "nature-medicine",
+      "discipline_id": "computational-biology-medicine",
+      "name": "Nature Medicine",
+      "short_name": "Nat. Med.",
+      "venue_type": "journal",
+      "typical_page_limit": 10,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "nature medicine",
+        "nat med"
+      ],
+      "focus": "Translational medicine, clinical AI, precision health, digital biomarkers, and multi-cohort clinical modeling.",
+      "acceptance_bar": "High clinical significance backed by rigorous external-site validation, calibration, subgroup/equity analysis, decision-curve clinical utility, and transparent limitations.",
+      "research_emphasis": "Strict patient-level external validation, probability calibration (not just AUROC!), subgroup parity checks, and honest scope boundary (computational study vs. clinical trial).",
+      "writing_style": "Clinical-translational Nature format adhering to TRIPOD-AI / CLAIM reporting discipline: Cohort Design -> Validation -> Calibration & Subgroups -> Limitations.",
+      "common_rejections": [
+        "Single-center random split with patient/scanner confounding",
+        "Missing calibration, decision-curve analysis, or subgroup error audit",
+        "Overclaiming clinical efficacy from retrospective/synthetic data"
+      ],
+      "artifact_policy": "TRIPOD-AI style transparent reporting + zero PHI/private data leakage.",
+      "guide_path": "references/venues/computational-biology-medicine/nature-medicine.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ismb-bioinformatics",
+      "discipline_id": "computational-biology-medicine",
+      "name": "ISMB / Bioinformatics",
+      "short_name": "ISMB",
+      "venue_type": "conference",
+      "typical_page_limit": 9,
+      "review_style": "double-blind",
+      "aliases": [
+        "ismb",
+        "bioinformatics",
+        "ismb/bioinformatics"
+      ],
+      "focus": "Flagship computational biology conference/journal: sequence analysis, structural biology, systems biology, phylogenetics, single-cell, and regulatory genomics.",
+      "acceptance_bar": "Principled algorithmic/statistical bioinformatics method with clear mathematical formulation, fair homology/donor-isolated benchmarking, and fast scalable implementation.",
+      "research_emphasis": "Exact algorithmic complexity, memory/runtime scalability, FDR/statistical rigor, and honest ablation against classic bioinformatics baselines.",
+      "writing_style": "Oxford Bioinformatics two-column format (~7–9 pages): Introduction -> Materials & Methods -> Results -> Discussion -> Availability.",
+      "common_rejections": [
+        "Homology or duplicate-sequence leakage between train and test",
+        "O(n^2) method fails to scale to realistic genome/cell counts",
+        "Missing Availability/reproducibility artifacts"
+      ],
+      "artifact_policy": "Mandatory reproducible software/script availability statement.",
+      "guide_path": "references/venues/computational-biology-medicine/ismb-bioinformatics.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "recomb",
+      "discipline_id": "computational-biology-medicine",
+      "name": "RECOMB (Research in Computational Molecular Biology)",
+      "short_name": "RECOMB",
+      "venue_type": "conference",
+      "typical_page_limit": 15,
+      "review_style": "double-blind",
+      "aliases": [
+        "recomb"
+      ],
+      "focus": "Algorithmic, combinatorial, and statistical foundations of computational molecular biology.",
+      "acceptance_bar": "Deep algorithmic or mathematical contribution (exact complexity, identifiability, probabilistic bounds, or combinatorial algorithm) validated on biological benchmarks.",
+      "research_emphasis": "Mathematical rigor (proofs of complexity, approximation, identifiability, or statistical consistency) paired with clean biological simulation/benchmark validation.",
+      "writing_style": "LNBI/LNCS single-column (~12–15 pages) + proof appendix: Formal Biological Problem -> Algorithm & Theoretical Analysis -> Empirical Validation.",
+      "common_rejections": [
+        "Pure heuristic lacking algorithmic or statistical guarantees",
+        "Theoretical model ignores core biological noise/error processes",
+        "Incomplete proofs or missing baseline comparison"
+      ],
+      "artifact_policy": "Complete proofs + deterministic benchmark code.",
+      "guide_path": "references/venues/computational-biology-medicine/recomb.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "nature-neuroscience",
+      "discipline_id": "computational-neuroscience",
+      "name": "Nature Neuroscience",
+      "short_name": "Nat. Neurosci.",
+      "venue_type": "journal",
+      "typical_page_limit": 10,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "nature neuroscience",
+        "nat neurosci"
+      ],
+      "focus": "High-impact mechanistic and computational discoveries advancing fundamental understanding of brain circuits, behavior, and neural computation.",
+      "acceptance_bar": "Major conceptual/mechanistic insight generating crisp, falsifiable biological predictions supported by rigorous quantitative modeling and strong control analyses.",
+      "research_emphasis": "Biological plausibility, competing-hypothesis falsification, strong null controls, and transparent separation of computational inference vs. experimental validation.",
+      "writing_style": "Nature-portfolio style: high-level biological question -> Results with clean multi-panel mechanistic figures -> Discussion of testable predictions -> Methods.",
+      "common_rejections": [
+        "Model fits data well only via high capacity without distinguishing competing biological mechanisms",
+        "Temporal autocorrelation leakage in decoding/encoding splits",
+        "Missing biological constraints or null controls"
+      ],
+      "artifact_policy": "Complete reproducible modeling code and public dataset provenance.",
+      "guide_path": "references/venues/computational-neuroscience/nature-neuroscience.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "plos-comp-bio",
+      "discipline_id": "computational-neuroscience",
+      "name": "PLOS Computational Biology",
+      "short_name": "PLOS Comp. Biol.",
+      "venue_type": "journal",
+      "typical_page_limit": null,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "plos comp bio",
+        "plos computational biology"
+      ],
+      "focus": "Open-access flagship journal for mechanistic neural modeling, computational biology, plasticity, decision-making, and latent neural dynamics.",
+      "acceptance_bar": "Technically sound, thoroughly validated computational model with explicit parameter sensitivity, biological grounding, and complete open-science reproducibility.",
+      "research_emphasis": "Parameter sensitivity sweeps, timestep/numerical convergence, comparison against simpler baseline models, and clear Author Summary for broad readers.",
+      "writing_style": "PLOS format: Abstract + accessible Author Summary -> Introduction -> Results -> Discussion -> Models & Methods.",
+      "common_rejections": [
+        "Fragile parameter fine-tuning without robustness sweep",
+        "Missing comparison against linear/GLM or classic circuit baseline",
+        "Incomplete Methods equations preventing independent replication"
+      ],
+      "artifact_policy": "Strict PLOS Data & Code Availability (deterministic scripts, exact ODE parameters).",
+      "guide_path": "references/venues/computational-neuroscience/plos-comp-bio.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "journal-of-neuroscience",
+      "discipline_id": "computational-neuroscience",
+      "name": "The Journal of Neuroscience",
+      "short_name": "J. Neurosci.",
+      "venue_type": "journal",
+      "typical_page_limit": 15,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "j neurosci",
+        "journal of neuroscience"
+      ],
+      "focus": "Broad systems, behavioral, cellular, and computational neuroscience with strong statistical and physiological grounding.",
+      "acceptance_bar": "Clear neuroscientific question answered with rigorous statistical design, physiologically grounded modeling, and explicit Significance Statement.",
+      "research_emphasis": "Exact statistical tests (effect sizes, degrees of freedom, multiple-comparison corrections), biophysical realism, and falsifiable circuit predictions.",
+      "writing_style": "SfN format: Abstract + Significance Statement -> Introduction -> Materials & Methods -> Results -> Discussion.",
+      "common_rejections": [
+        "Statistical pseudoreplication across correlated trials/neurons",
+        "Missing biophysical plausibility checks",
+        "Unclear neuroscientific significance"
+      ],
+      "artifact_policy": "Reproducible code, statistical logs, and exact model equations.",
+      "guide_path": "references/venues/computational-neuroscience/journal-of-neuroscience.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "neural-computation",
+      "discipline_id": "computational-neuroscience",
+      "name": "Neural Computation",
+      "short_name": "Neural Comput.",
+      "venue_type": "journal",
+      "typical_page_limit": 30,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "neural computation",
+        "neural comp"
+      ],
+      "focus": "Mathematical foundations of neural networks, mean-field dynamics, synaptic plasticity, information coding, and theoretical neuroscience.",
+      "acceptance_bar": "Deep, self-contained mathematical analysis (mean-field, Fokker-Planck, Lyapunov/attractor, information-theoretic coding) verified by high-precision numerical simulations.",
+      "research_emphasis": "Exact analytical derivations, finite-size scaling comparing mean-field theory to finite-N network simulations, and clean mathematical clarity.",
+      "writing_style": "MIT Press archival mathematical style: Model Equations -> Analytical Theory -> Finite-N Simulation Verification -> Discussion.",
+      "common_rejections": [
+        "Mean-field approximation diverges from finite-N simulations without analysis",
+        "Missing stability/bifurcation analysis",
+        "Informal stochastic/Fokker-Planck steps"
+      ],
+      "artifact_policy": "Deterministic float64 simulation scripts matching analytical curves.",
+      "guide_path": "references/venues/computational-neuroscience/neural-computation.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "isca",
+      "discipline_id": "eda-architecture",
+      "name": "ISCA (International Symposium on Computer Architecture)",
+      "short_name": "ISCA",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "isca",
+        "acm/ieee isca"
+      ],
+      "focus": "Premier computer architecture conference: processors, memory systems, ML/AI accelerators, interconnects, quantum/emerging architectures, and hardware security.",
+      "acceptance_bar": "Clean, general architectural abstraction backed by motivating workload characterization, iso-area/iso-power PPA evaluation, and deep sensitivity analysis.",
+      "research_emphasis": "End-to-end speedup + energy + area overhead, roofline/bottleneck characterization, memory-bandwidth realism, and clear architectural trade-offs.",
+      "writing_style": "12-page two-column format: Characterization -> Architecture Design -> Methodology Table -> Normalized Speedup / Energy / Area Breakdown -> Sensitivity.",
+      "common_rejections": [
+        "Ignores area/power/on-chip SRAM or off-chip memory-bandwidth bottlenecks",
+        "Unfair non-iso-area comparison against baseline",
+        "Over-specialized to one narrow workload without sensitivity checks"
+      ],
+      "artifact_policy": "ISCA Artifact Evaluation (Available/Functional/Reproduced) encouraged.",
+      "guide_path": "references/venues/eda-architecture/isca.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "micro",
+      "discipline_id": "eda-architecture",
+      "name": "IEEE/ACM MICRO (International Symposium on Microarchitecture)",
+      "short_name": "MICRO",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "micro",
+        "ieee/acm micro"
+      ],
+      "focus": "Microarchitecture, compiler-architecture co-design, caches/branch prediction, specialized accelerators, and hardware-level optimization.",
+      "acceptance_bar": "Deep microarchitectural innovation with concrete hardware-cost accounting (storage bits, critical-path timing, power) and thorough cycle-level evaluation.",
+      "research_emphasis": "Exact hardware overhead accounting (KB of metadata, logic complexity, pipeline impact), geomean speedups across standard benchmark suites, and detailed micro-event breakdown.",
+      "writing_style": "12-page two-column IEEE/ACM format with crisp microarchitectural block diagrams and stacked cycle-breakdown figures.",
+      "common_rejections": [
+        "Unaccounted metadata storage or critical-path cycle overhead",
+        "Missing cycle-level bottleneck attribution",
+        "Evaluating only arithmetic mean instead of geometric mean for normalized speedups"
+      ],
+      "artifact_policy": "MICRO Artifact Evaluation ready with exact simulator configs & traces.",
+      "guide_path": "references/venues/eda-architecture/micro.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "asplos",
+      "discipline_id": "eda-architecture",
+      "name": "ACM ASPLOS",
+      "short_name": "ASPLOS",
+      "venue_type": "conference",
+      "typical_page_limit": 12,
+      "review_style": "double-blind",
+      "aliases": [
+        "asplos",
+        "acm asplos"
+      ],
+      "focus": "Cross-layer co-design spanning architecture, programming languages, compilers, and operating systems.",
+      "acceptance_bar": "Genuine cross-stack insight where hardware + compiler/OS co-design beats single-layer solutions, validated end-to-end with clean ablations of each stack layer.",
+      "research_emphasis": "Cross-layer interface cleanliness, per-layer ablation (showing both hardware and software contributions), and end-to-end real-workload evaluation.",
+      "writing_style": "12-page two-column ACM format: Cross-Stack Motivation -> Abstraction & Co-Design -> Compiler/OS + Hardware Implementation -> Layered Evaluation.",
+      "common_rejections": [
+        "Only one layer actually contributes while the other is cosmetic",
+        "Missing ablation isolating hardware vs. software gains",
+        "Unrealistic cross-layer assumption"
+      ],
+      "artifact_policy": "ASPLOS Artifact Evaluation strongly valued.",
+      "guide_path": "references/venues/eda-architecture/asplos.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "dac",
+      "discipline_id": "eda-architecture",
+      "name": "ACM/IEEE DAC (Design Automation Conference)",
+      "short_name": "DAC",
+      "venue_type": "conference",
+      "typical_page_limit": 6,
+      "review_style": "double-blind",
+      "aliases": [
+        "dac",
+        "design automation conference"
+      ],
+      "focus": "Premier EDA and chip design conference: physical design (placement/routing/timing), logic synthesis, HLS, hardware verification, and AI-for-EDA / EDA-for-AI.",
+      "acceptance_bar": "Sharp EDA algorithm or accelerator methodology showing clear PPA/QoR (HPWL, WNS, TNS, power, area) and runtime improvements in 6 crisp two-column pages.",
+      "research_emphasis": "Standard EDA benchmark suites (ISPD/EPFL/IWLS/OpenROAD), exact QoR + runtime trade-off tables, and zero legality/DRC violations.",
+      "writing_style": "Tight 6-page IEEE two-column format: Problem & Formulation -> Core EDA Algorithm -> Benchmark QoR & Runtime Tables + Ablation.",
+      "common_rejections": [
+        "Placement/routing gains obtained while worsening DRC/congestion or timing (WNS/TNS)",
+        "Missing solver runtime comparison",
+        "Crowded illegible 6-page layout"
+      ],
+      "artifact_policy": "Reproducible scripts, exact benchmark specs, and QoR metric tables.",
+      "guide_path": "references/venues/eda-architecture/dac.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "rss",
+      "discipline_id": "robotics-engineering",
+      "name": "RSS (Robotics: Science and Systems)",
+      "short_name": "RSS",
+      "venue_type": "conference",
+      "typical_page_limit": 8,
+      "review_style": "double-blind",
+      "aliases": [
+        "rss",
+        "robotics science and systems"
+      ],
+      "focus": "Top-tier foundational robotics conference spanning planning, control, perception, manipulation, locomotion, and robot learning.",
+      "acceptance_bar": "Deep, principled algorithmic or theoretical advance in robotics with clean mathematical insight, rigorous multi-scenario evaluation, and honest Limitations.",
+      "research_emphasis": "Strong conceptual foundations, exact safety/real-time analysis, thorough ablations & perturbation tests, and clear honest disclosure of sim-only scope when applicable.",
+      "writing_style": "8-page two-column format + References + Limitations: Problem & Core Insight -> Method -> Comprehensive Evaluation -> Explicit Limitations.",
+      "common_rejections": [
+        "Overclaiming real-world transfer from unperturbed toy simulations",
+        "Missing real-time compute latency or safety/collision metrics",
+        "Weak classical planning/control baseline"
+      ],
+      "artifact_policy": "Reproducible simulation harness, physics config table, and failure breakdown.",
+      "guide_path": "references/venues/robotics-engineering/rss.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "icra",
+      "discipline_id": "robotics-engineering",
+      "name": "IEEE ICRA (International Conference on Robotics and Automation)",
+      "short_name": "ICRA",
+      "venue_type": "conference",
+      "typical_page_limit": 6,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "icra",
+        "ieee icra"
+      ],
+      "focus": "Broadest flagship robotics conference covering manipulation, navigation, SLAM, field/aerial/legged robotics, planning, and control.",
+      "acceptance_bar": "Solid, well-engineered robotics method with clear formulation, quantitative benchmark comparisons (success rate, accuracy, compute time), and crisp 6-page presentation.",
+      "research_emphasis": "Quantitative clarity (ATE/RPE for SLAM, success/path-length/time for planning), real-time runtime reporting, and direct comparison to standard ROS/robotics baselines.",
+      "writing_style": "Tight 6-page IEEE two-column format (+ 2 pages references); direct problem statement, crisp equations, compact high-clarity result tables & trajectory plots.",
+      "common_rejections": [
+        "Missing compute time / Hz verification",
+        "Insufficient trials or missing variance across random environments",
+        "Crowded figures with unreadable trajectory labels"
+      ],
+      "artifact_policy": "Deterministic simulation scripts and exact metric denominators.",
+      "guide_path": "references/venues/robotics-engineering/icra.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ijrr",
+      "discipline_id": "robotics-engineering",
+      "name": "The International Journal of Robotics Research",
+      "short_name": "IJRR",
+      "venue_type": "journal",
+      "typical_page_limit": 25,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "ijrr",
+        "international journal of robotics research"
+      ],
+      "focus": "Premier archival robotics journal publishing deep, comprehensive theoretical and experimental robotics research.",
+      "acceptance_bar": "Complete, enduring theoretical-algorithmic foundation (proofs of completeness/optimality/stability) paired with exhaustive multi-regime validation.",
+      "research_emphasis": "Full mathematical proofs, thorough sensitivity/robustness sweeps, detailed failure analysis, and complete reproducibility documentation.",
+      "writing_style": "Archival journal format (~18–25 pages): deep background, full derivations/proofs, comprehensive benchmark suite, thorough limitations.",
+      "common_rejections": [
+        "Incremental conference paper without deeper theoretical or experimental substance",
+        "Incomplete stability/completeness proofs",
+        "Narrow stress-testing"
+      ],
+      "artifact_policy": "Complete open-source benchmark suite & sealed experiment logs.",
+      "guide_path": "references/venues/robotics-engineering/ijrr.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "ieee-tro",
+      "discipline_id": "robotics-engineering",
+      "name": "IEEE Transactions on Robotics",
+      "short_name": "IEEE T-RO",
+      "venue_type": "journal",
+      "typical_page_limit": 16,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "t-ro",
+        "tro",
+        "ieee tro",
+        "ieee transactions on robotics"
+      ],
+      "focus": "Flagship IEEE archival journal for robotics theory, algorithms, SLAM, control, manipulation, and autonomous systems.",
+      "acceptance_bar": "Mathematically rigorous, practically robust robotics framework with thorough quantitative comparisons, ablation studies, and clean engineering exposition.",
+      "research_emphasis": "End-to-end reliability, explicit failure cases, uncertainty/noise robustness, and strong theoretical-experimental coherence.",
+      "writing_style": "IEEE two-column archival paper (~14–16 pages) with clean nomenclature table, rigorous methodology, and thorough statistical evaluation.",
+      "common_rejections": [
+        "Unfair baseline tuning or missing classical control/planning comparisons",
+        "Incomplete derivation of Jacobians/observability/stability",
+        "Missing computational overhead breakdown"
+      ],
+      "artifact_policy": "Reproducible simulation & evaluation code with fixed seeds.",
+      "guide_path": "references/venues/robotics-engineering/ieee-tro.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "james",
+      "discipline_id": "earth-space-sciences",
+      "name": "Journal of Advances in Modeling Earth Systems",
+      "short_name": "JAMES",
+      "venue_type": "journal",
+      "typical_page_limit": 25,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "james",
+        "agu james"
+      ],
+      "focus": "Premier AGU journal for Earth system modeling, climate/weather physics, parameterizations, data assimilation, and hybrid physics-ML climate models.",
+      "acceptance_bar": "Physically sound modeling/parameterization/emulator advance validated for multi-year/long-rollout stability, conservation budgets, and out-of-regime climate generalization.",
+      "research_emphasis": "Conservation budgets, energy spectra, climate-change generalization (e.g., +4K SST / unseen forcing), and Plain Language Summary + Open Research statement.",
+      "writing_style": "AGU journal format: Abstract + Key Points (3 bullets) + Plain Language Summary -> Physical Formulation -> Experiments -> Conservation & Skill Diagnostics -> Open Research.",
+      "common_rejections": [
+        "ML parameterization tested only offline (1-step) without online coupled rollout stability",
+        "Violates mass/energy conservation or fails under warmer-climate extrapolation",
+        "Missing Key Points or Open Research reproducibility section"
+      ],
+      "artifact_policy": "AGU Open Research / FAIR compliance (code, configs, exact diagnostic scripts).",
+      "guide_path": "references/venues/earth-space-sciences/james.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "grl",
+      "discipline_id": "earth-space-sciences",
+      "name": "Geophysical Research Letters",
+      "short_name": "GRL",
+      "venue_type": "journal",
+      "typical_page_limit": 12,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "grl",
+        "geophysical research letters"
+      ],
+      "focus": "High-impact, concise, timely advances across all geophysical, atmospheric, oceanic, cryospheric, and space sciences.",
+      "acceptance_bar": "Crisp, broadly significant geophysical discovery or modeling advance cleanly delivered within AGU's 12 publication-unit limit with robust physical & statistical checks.",
+      "research_emphasis": "Immediate physical clarity, sharp statistical significance accounting for temporal/spatial autocorrelation (effective DOF!), and 3-4 publication-grade figures.",
+      "writing_style": "Compact letter format (<= 12 publication units): 3 Key Points + Plain Language Summary + concise tightly reasoned prose + Supporting Information.",
+      "common_rejections": [
+        "Exceeds 12-unit concise scope or lacks broad geophysical significance",
+        "Ignores spatial/temporal autocorrelation in significance tests",
+        "Unclear physical mechanism behind statistical correlation"
+      ],
+      "artifact_policy": "AGU Open Research data/code citation required.",
+      "guide_path": "references/venues/earth-space-sciences/grl.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "apj",
+      "discipline_id": "earth-space-sciences",
+      "name": "The Astrophysical Journal",
+      "short_name": "ApJ",
+      "venue_type": "journal",
+      "typical_page_limit": 20,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "apj",
+        "astrophysical journal"
+      ],
+      "focus": "Theoretical, computational, and observational astrophysics, cosmology, fluid/MHD/N-body simulations, radiative transfer, and astrostatistics.",
+      "acceptance_bar": "Rigorous astrophysical theory or simulation with explicit physical scaling, resolution/convergence tests, and full uncertainty/posterior propagation.",
+      "research_emphasis": "Exact CGS/astrophysical unit consistency, numerical resolution convergence, Bayesian/MCMC convergence diagnostics (R-hat/ESS), and comparison to physical scaling laws.",
+      "writing_style": "AAS ApJ format: Introduction -> Physical Model & Numerical Setup -> Results -> Astrophysical Implications & Caveats -> Software acknowledgements.",
+      "common_rejections": [
+        "Missing numerical resolution or timestep convergence test",
+        "Unchecked posterior/MCMC convergence or underestimated systematic uncertainties",
+        "Unclear comparison to canonical astrophysical models"
+      ],
+      "artifact_policy": "AAS Software citation & reproducible analysis scripts.",
+      "guide_path": "references/venues/earth-space-sciences/apj.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "gmd",
+      "discipline_id": "earth-space-sciences",
+      "name": "Geoscientific Model Development",
+      "short_name": "GMD",
+      "venue_type": "journal",
+      "typical_page_limit": 25,
+      "review_style": "open-interactive-review",
+      "aliases": [
+        "gmd",
+        "geoscientific model development"
+      ],
+      "focus": "Numerical models of Earth systems, model descriptions, verification benchmarks, coupling frameworks, and open reproducible geoscientific software.",
+      "acceptance_bar": "Complete, transparent mathematical + algorithmic model specification backed by canonical verification tests, convergence/conservation diagnostics, and mandatory versioned code.",
+      "research_emphasis": "Exact reproducibility, versioned code/data archive, canonical idealized test cases (Held-Suarez, baroclinic wave, Williamson tests), and clear computational cost profiling.",
+      "writing_style": "EGU GMD format with mandatory Model Version in title/body and dedicated Code & Data Availability section.",
+      "common_rejections": [
+        "Code not archived/reproducible or exact model equations incomplete",
+        "Missing canonical verification benchmark tests",
+        "Conservation or numerical stability undocumented"
+      ],
+      "artifact_policy": "Mandatory GMD Code & Data Availability policy (exact scripts, configs, hashes).",
+      "guide_path": "references/venues/earth-space-sciences/gmd.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "pnas",
+      "discipline_id": "computational-social-science",
+      "name": "PNAS (Proceedings of the National Academy of Sciences)",
+      "short_name": "PNAS",
+      "venue_type": "journal",
+      "typical_page_limit": 6,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "pnas",
+        "proceedings of the national academy of sciences"
+      ],
+      "focus": "High-impact interdisciplinary social, behavioral, network, and computational sciences of broad scientific interest.",
+      "acceptance_bar": "Broadly consequential scientific insight backed by rigorous identification or mechanistic modeling, tight 6-page synthesis, crisp Significance Statement, and exhaustive SI Appendix.",
+      "research_emphasis": "Broad interdisciplinary significance, ironclad robustness/placebo controls in SI Appendix, clear effect sizes, and transparent causal/correlational boundaries.",
+      "writing_style": "6-page PNAS two-column format + 120-word Significance Statement + comprehensive SI Appendix for full robustness, derivations, and validation.",
+      "common_rejections": [
+        "Causal language applied to purely observational correlations",
+        "Insufficient robustness checks or unvalidated text/LLM proxy measures",
+        "Too narrow for broad multidisciplinary audience"
+      ],
+      "artifact_policy": "PNAS Data & Code Availability compliance with anonymized/public replication scripts.",
+      "guide_path": "references/venues/computational-social-science/pnas.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "nature-human-behaviour",
+      "discipline_id": "computational-social-science",
+      "name": "Nature Human Behaviour",
+      "short_name": "Nat. Hum. Behav.",
+      "venue_type": "journal",
+      "typical_page_limit": 10,
+      "review_style": "single-blind-refereed",
+      "aliases": [
+        "nhb",
+        "nature human behaviour",
+        "nature human behavior"
+      ],
+      "focus": "Rigorous behavioral, social, cognitive, and computational social science with gold-standard statistical and open-science methodology.",
+      "acceptance_bar": "Theoretically grounded behavioral/social claim supported by high-power statistical/causal design, preregistration-grade robustness checks, and transparent constraints on generality.",
+      "research_emphasis": "Exact effect sizes + CIs, multiple-testing corrections, measurement validation, specification-curve / multiverse robustness, and explicit Constraints on Generality.",
+      "writing_style": "Nature-portfolio structure: Abstract -> Introduction -> Results (explicit confirmatory vs. exploratory separation!) -> Discussion -> Methods.",
+      "common_rejections": [
+        "Conflating exploratory findings with confirmatory tests",
+        "Missing measurement-error validation or null-model controls",
+        "Overgeneralizing beyond sampled population/platform"
+      ],
+      "artifact_policy": "Nature Portfolio Reporting Summary + full open analysis scripts.",
+      "guide_path": "references/venues/computational-social-science/nature-human-behaviour.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "icwsm",
+      "discipline_id": "computational-social-science",
+      "name": "AAAI ICWSM (International Conference on Web and Social Media)",
+      "short_name": "ICWSM",
+      "venue_type": "conference",
+      "typical_page_limit": 11,
+      "review_style": "double-blind",
+      "aliases": [
+        "icwsm",
+        "aaai icwsm"
+      ],
+      "focus": "Premier computational social science conference on online platforms, social networks, collective behavior, information diffusion, and sociotechnical AI.",
+      "acceptance_bar": "Clear sociotechnical research questions answered via validated measurement pipelines, rigorous statistical/network analysis, strong null baselines, and mandatory Ethics Checklist.",
+      "research_emphasis": "Measurement validity (human-checked precision/recall), platform/sampling bias reflection, configuration-model network nulls, and mandatory AAAI/ICWSM Ethics Checklist.",
+      "writing_style": "11-page AAAI two-column format + References + mandatory Paper Checklist & Ethical Statement; explicit RQ1/RQ2/RQ3 framing.",
+      "common_rejections": [
+        "Unvalidated classifier/LLM labels treated as ground truth",
+        "Missing Ethical Statement or privacy/platform-bias reflection",
+        "No statistical or network null baseline"
+      ],
+      "artifact_policy": "Reproducible scripts, validation annotations/metrics, and privacy-preserving data statements.",
+      "guide_path": "references/venues/computational-social-science/icwsm.md",
+      "source": "builtin"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "cscw",
+      "discipline_id": "computational-social-science",
+      "name": "ACM CSCW (Computer-Supported Cooperative Work and Social Computing)",
+      "short_name": "CSCW",
+      "venue_type": "conference",
+      "typical_page_limit": 24,
+      "review_style": "double-blind",
+      "aliases": [
+        "cscw",
+        "acm cscw",
+        "pacmhci cscw"
+      ],
+      "focus": "Sociotechnical systems, collaborative computing, human-AI interaction, online communities, governance, and mixed-methods social computing.",
+      "acceptance_bar": "Rich sociotechnical insight combining rigorous quantitative/computational or design methodology with nuanced contextual interpretation and concrete design/governance implications.",
+      "research_emphasis": "Construct validity, contextual nuance, ethical reflexivity (positionality, harms, power/bias), and concrete actionable implications for sociotechnical design.",
+      "writing_style": "PACMHCI single-column (~18–24 pages): Sociotechnical Motivation -> Literature Framing -> Methods & Ethics -> Findings -> Design/Theoretical Implications -> Limitations.",
+      "common_rejections": [
+        "Purely metric-driven optimization detached from human/social context",
+        "Thin engagement with sociotechnical literature or ethical harms",
+        "Overclaiming behavioral causality from platform traces"
+      ],
+      "artifact_policy": "Transparent codebooks, anonymized evaluation scripts, and clear ethical-review disclosure.",
+      "guide_path": "references/venues/computational-social-science/cscw.md",
+      "source": "builtin"
+    }
+  ]
+}

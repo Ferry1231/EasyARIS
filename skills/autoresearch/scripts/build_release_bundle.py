@@ -186,6 +186,21 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
     else:
         lim_lines.append("- None.")
 
+    # Preserve pruned/parked idea tracks honestly if tracks/tracks.json exists
+    tracks_file = ws / "tracks" / "tracks.json"
+    if tracks_file.exists():
+        treg = load_json(tracks_file)
+        pruned_or_parked = [
+            t for t in treg.get("tracks", []) if t.get("status") in ("pruned", "parked", "failed")
+        ]
+        if pruned_or_parked:
+            lim_lines.extend(["", "## Pruned or Parked Idea Tracks"])
+            for t in pruned_or_parked:
+                lim_lines.append(
+                    f"- **`{t.get('track_id')}`** (`{t.get('status')}`): {t.get('title')} — "
+                    f"_{t.get('prune_reason') or t.get('early_evidence', {}).get('evidence_notes') or 'Deprioritized during progression'}_"
+                )
+
     lim_lines.extend(
         [
             "",
@@ -204,8 +219,8 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
         "# AI Assistance & Scientific Integrity Disclosure",
         "",
         f"- **Project:** `{state.get('project_id')}` — {cfg.get('title', state.get('title', ''))}",
-        f"- **Domain Profile:** `{state.get('domain_profile')}`",
-        f"- **Human Oversight Mode:** `{state.get('mode')}`",
+        f"- **Discipline / Venue:** `{state.get('discipline_id') or state.get('domain_profile')}` / `{state.get('venue_id') or cfg.get('target_venue', 'generic-preprint')}`",
+        f"- **Modes:** entry=`{state.get('entry_mode', 'domain-driven')}` | oversight=`{state.get('mode')}` | progression=`{state.get('progression_mode', 'focused')}`",
         f"- **Host / Model:** `{host_model}`",
         f"- **Bundle Status:** `{bundle_status}`",
         "",

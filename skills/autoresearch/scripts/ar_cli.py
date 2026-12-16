@@ -37,9 +37,17 @@ import ledger_validator  # noqa: E402
 import mode_router  # noqa: E402
 import paper_auditor  # noqa: E402
 import progress_reporter  # noqa: E402
+import review_revision_engine  # noqa: E402
 import state_manager  # noqa: E402
 import template_manager  # noqa: E402
 import track_manager  # noqa: E402
+
+
+def _cmd_review(argv: list[str]) -> int:
+    """Smart review router: peer-review subcommands vs. concise human stage feedback."""
+    if argv and argv[0] in ("run", "rubric", "prompt", "import", "record"):
+        return int(review_revision_engine.main_peer_review(argv))
+    return int(progress_reporter.main_review(argv))
 
 
 def _cmd_start(argv: list[str]) -> int:
@@ -99,7 +107,7 @@ def _cmd_start(argv: list[str]) -> int:
         )
     if t2:
         print(f"Optional system installs (ask-once): {len(t2)} item(s) — run `easyaris env --plan` to inspect.")
-    print("Next: inspect progress anytime with `easyaris report` or record feedback with `easyaris review \"...\"`.")
+    print("Next: inspect progress anytime with `easyaris report`, run independent review via `easyaris peer-review`, or start a 5-round loop via `easyaris review-loop start`.")
     return 0
 
 
@@ -182,7 +190,10 @@ EVERYDAY_COMMANDS = {
     "start": ("Initialize workspace, template & .venv from one sentence", _cmd_start),
     "infer": ("Preview inferred modes, domain, venue & template from one sentence", mode_router.main),
     "report": ("Inspect stage progress, deliverables, gates & blockers (Markdown/JSON)", progress_reporter.main_report),
-    "review": ("Record human review note / approve / revise / pause / backtrack", progress_reporter.main_review),
+    "peer-review": ("Run domain/venue-routed independent paper/research review on full deliverables", review_revision_engine.main_peer_review),
+    "revise": ("Project-wide revision: (a) internal review, (b) external prompt, (c) external review", review_revision_engine.main_revise),
+    "review-loop": ("Auto multi-round review/revision loop (default 5 rounds, report + stop/continue)", review_revision_engine.main_review_loop),
+    "review": ("Record human feedback note / approve / backtrack (or run `review run|prompt|import`)", _cmd_review),
     "status": ("Show concise workspace status & resume summary (auto-detects workspace)", _cmd_status),
     "pause": ("Pause workflow at the current stage for human review", _cmd_pause),
     "resume": ("Unpause workflow (if paused) and print resume summary", _cmd_resume),
@@ -195,6 +206,7 @@ EVERYDAY_COMMANDS = {
 }
 
 ADVANCED_COMMANDS = {
+    "loop": ("Short alias for review-loop (multi-round internal review & revision)", review_revision_engine.main_review_loop),
     "init": ("Initialize a workspace with full explicit flags", init_project.main),
     "probe": ("Probe OS, hardware, TeX, solvers, and Python packages", env_probe.main),
     "setup-env": ("Alias for env (workspace .venv setup & Tier-2 system plan)", env_setup.main),
@@ -227,7 +239,9 @@ def _print_help() -> None:
     print('  easyaris infer "Find a feasible topic in optimal transport targeting ICML."')
     print('  easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"')
     print("  easyaris report")
-    print('  easyaris review "Tighten Theorem 2 assumptions before drafting" --action revise')
+    print("  easyaris peer-review")
+    print("  easyaris revise --mode internal   # or --mode external-prompt / --mode external --file rev.md")
+    print("  easyaris review-loop start --rounds 5")
     print("\nRun `easyaris <command> --help` for subcommand options.")
 
 

@@ -113,6 +113,7 @@ Load **only** the file listed for the active phase, plus the single active domai
 | Role-specific instructions (8 modular research roles) | [references/role-prompts.md](references/role-prompts.md) |
 | TikZ diagram design, Matplotlib decoupled plotting, 300 DPI QA loop | [references/figure-studio.md](references/figure-studio.md) |
 | Section-by-section drafting, proof-first order, whole-paper micro-typography | [references/paper-pipeline.md](references/paper-pipeline.md) |
+| Independent domain-routed paper review, 3-mode project-wide revision, & multi-round loop (default 5 rounds) | [references/review-revision-loop.md](references/review-revision-loop.md) |
 
 Starter templates (`custom_domain_spec.json` and `custom_venue_spec.json`) live under `assets/templates/`.
 
@@ -137,6 +138,11 @@ Inside a workspace (`state.json` auto-detected), `-w <dir>` can be omitted:
 # Inspect stage progress & deliverables, or record human approval / revision / backtrack
 easyaris report
 easyaris review "Tighten Theorem 2 assumptions before drafting" -a revise --claim CLM-002
+
+# Domain/venue-routed independent paper review, 3-mode project revision & 5-round loop
+easyaris peer-review
+easyaris revise --mode internal           # (a) internal review; or external-prompt (b) / external --file rev.md (c)
+easyaris review-loop start --rounds 5     # emits per-round Review Report; user can `continue` or `stop`
 
 # Validate ledgers/citations/seals, inspect tracks, seal runs, and build stripped review packets
 easyaris check

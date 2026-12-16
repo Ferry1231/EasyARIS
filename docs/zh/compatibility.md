@@ -12,7 +12,7 @@ EasyARIS 严格遵循如实标注原则：**除非在本地真实安装并运行
 
 | 模块 | 验证状态 | 验证依据 |
 | :--- | :---: | :--- |
-| **核心本地 Python 工具链**（`skills/autoresearch/scripts/` 下 18 个纯标准库模块） | **已本地实测通过** | 全量自动化测试（`pytest -v` 与 `unittest`）及纯标准库依赖静态检查 |
+| **核心本地 Python 工具链**（`skills/autoresearch/scripts/` 下 19 个纯标准库模块） | **已本地实测通过** | 全量自动化测试（`pytest -v` 与 `unittest`）及纯标准库依赖静态检查 |
 | **未内置领域与期刊会议识别及自动定制**（`mode_router.py`、`init_project.py`、`catalog_manager.py`） | **已本地实测通过** | 端到端测试：自动识别未收录领域与期刊、生成工作区局部配置与 `.md` 风格指南、`state resume` 断点恢复与 `release` 打包 |
 | **24 个内置一级学科 × 97 个顶会顶刊风格目录** | **已本地实测通过** | 自动化目录完整性与风格指南检查（`tests/test_modes_and_catalog.py`） |
 | **科研诚信校验机制**（`state_manager.py`、`ledger_validator.py`、`archive_sealer.py`、`handoff_builder.py`） | **已本地实测通过** | 回归测试：未解决严重问题拦截、拒绝虚构高分绕过、假设变更过期传播、哈希篡改检测、盲审材料去偏 |

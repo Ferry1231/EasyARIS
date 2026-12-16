@@ -51,6 +51,7 @@ WORKSPACE_DIRS = (
     "src",
     "runs",
     "reviews",
+    "revisions",
     "decisions",
     "evidence",
     "checkpoints",
@@ -414,6 +415,11 @@ def init_workspace(
         },
         "active_topic_id": None,
         "active_plan_id": None,
+        "review_revision_config": {
+            "default_rounds": 5,
+            "review_mode": "internal",
+            "require_user_continue_each_round": True,
+        },
         "checkpoints": [],
         "sealed_runs": [],
         "history": [

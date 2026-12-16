@@ -149,6 +149,9 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
                 )
 
     env_cap = load_json(ws / "environment_capabilities.json") if (ws / "environment_capabilities.json").exists() else {}
+    loop_file = ws / "revisions" / "loop_state.json"
+    loop_info = load_json(loop_file) if loop_file.is_file() else None
+    rr_cfg = state.get("review_revision_config") or {"default_rounds": 5, "review_mode": "internal"}
 
     return {
         "schema_version": "1.0",
@@ -180,10 +183,23 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
             "workspace_venv_ready": bool(
                 env_cap.get("workspace_venv", {}).get("exists", False)
             ),
+            "review_revision_default_rounds": rr_cfg.get("default_rounds", 5),
         },
         "budget": resume["budget"],
         "gates": state.get("gates", {}),
         "tracks": tracks_detail,
+        "review_loop": (
+            {
+                "loop_id": loop_info.get("loop_id"),
+                "status": loop_info.get("status"),
+                "current_round": loop_info.get("current_round"),
+                "max_rounds": loop_info.get("max_rounds"),
+                "rounds_remaining": loop_info.get("rounds_remaining"),
+                "awaiting_user_decision": bool(loop_info.get("awaiting_user_after_round", False)),
+            }
+            if isinstance(loop_info, dict)
+            else None
+        ),
         "deliverables": {
             "literature_count": len(lit_entries),
             "literature_by_status": lit_by_status,
@@ -192,6 +208,7 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
             "proofs": _list_rel_files(ws, "proofs"),
             "runs": runs_summary,
             "reviews": reviews_summary,
+            "revisions": _list_rel_files(ws, "revisions"),
             "decisions": _list_rel_files(ws, "decisions"),
             "checkpoints": _list_rel_files(ws, "checkpoints"),
             "manuscript": _list_rel_files(ws, "manuscript"),
@@ -266,11 +283,18 @@ def format_progress_markdown(report: dict[str, Any]) -> str:
             f"- **Claims:** {deliv['claims_count']} entries (stale: {len(health['stale_claims'])}, unverified theorem promotions: {len(health['unverified_theorem_promotions'])})",
             f"- **Proofs:** {len(deliv['proofs'])} file(s)" + (f" — {', '.join(deliv['proofs'][:5])}" if deliv["proofs"] else ""),
             f"- **Runs:** {len(deliv['runs'])} dir(s) (sealed: {sum(1 for r in deliv['runs'] if r['sealed'])}, tampered: {len(health['tampered_runs'])})",
-            f"- **Reviews:** {len(deliv['reviews'])} file(s) (open blockers: {len(health['open_blockers'])})",
+            f"- **Reviews:** {len(deliv['reviews'])} file(s) (open blockers: {len(health['open_blockers'])}) | **Revisions:** {len(deliv.get('revisions', []))} file(s)",
             f"- **Manuscript:** {len(deliv['manuscript'])} file(s)" + (f" — {', '.join(deliv['manuscript'][:5])}" if deliv["manuscript"] else ""),
             f"- **Checkpoints:** {len(deliv['checkpoints'])} file(s) | **Release:** {len(deliv['release'])} file(s)",
         ]
     )
+    rl = report.get("review_loop")
+    if isinstance(rl, dict):
+        lines.append(
+            f"- **Review/Revision Loop:** `{rl['loop_id']}` | status=`{rl['status']}` | "
+            f"round=`{rl['current_round']}/{rl['max_rounds']}` (remaining=`{rl['rounds_remaining']}`, "
+            f"awaiting_user=`{rl['awaiting_user_decision']}`)"
+        )
 
     if report["tracks"]:
         lines.extend(["", "## Research Branches", ""])

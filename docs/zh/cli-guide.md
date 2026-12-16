@@ -31,7 +31,10 @@ EasyARIS 本地命令行工具仅依赖 **Python 3.10 及以上版本标准库**
 | :--- | :--- | :--- |
 | **预览一句话推断结果** | `easyaris infer "帮我在最优传输方向找可控课题，目标 ICML。"` | 自动推断入口粒度、监督模式、推进策略、学科、会议与模板（追加 `--brief` 只输出单行摘要）。 |
 | **一句话启动并建环境** | `easyaris start "研究大模型 KV Cache 压缩，面向 ICML，用 ./icml.zip 模板"` | 初始化 `./research_workspace`（可用 `-w` 指定目录）、自动定制未内置领域、绑定模板并自动配置 `<ws>/.venv`。 |
-| **审查当前进度与产出** | `easyaris report` | 输出人类可读的 Markdown 审阅面板：12 阶段进度条、预算余量、门控 `G0`–`G7`、分支评分、文献/结论/证明/实验/审稿清单与阻塞项（支持 `--save` 与 `--json`）。 |
+| **审查当前进度与产出** | `easyaris report` | 输出人类可读的 Markdown 审阅面板：12 阶段进度条、预算余量、门控 `G0`–`G7`、分支评分、文献/结论/证明/实验/审稿/修订与多轮循环状态及阻塞项（支持 `--save` 与 `--json`）。 |
+| **论文/科研级独立审稿** | `easyaris peer-review` | 自动路由到当前学科与目标会议/期刊的审稿标准，审计完整项目产出、生成去偏盲审包并输出审稿报告（`reviews/PEER_REV-*.md`）。 |
+| **全项目修订（三种模式）** | `easyaris revise --mode internal` | 面向**整个研究项目**（问题设定、文献、证明、实验基线、代码运行、论文图表）修订：支持 `(a) internal`、`(b) external-prompt`、`(c) external --file <文件>`。 |
+| **自动多轮审修循环** | `easyaris review-loop start` | 默认 **5 轮**（可用 `config --default-rounds <N>` 修改默认轮数），轮内使用内部独立审稿，每轮结束后输出审稿报告，用户可手动停止或继续下一轮。 |
 | **记录人工审查与打回** | `easyaris review "收紧定理 2 的前置假设" -a revise` | 将人工意见结构化写入 `reviews/HUMAN_REV-*.json` 并写检查点；支持 `-a note`、`approve`、`revise`、`pause` 或 `backtrack --to <状态>`。 |
 | **查看简洁状态摘要** | `easyaris status` | 输出 JSON 续跑摘要（当前状态、剩余预算、阻塞数量与合法下一状态）。 |
 | **随时暂停 / 恢复** | `easyaris pause "先核对推导"` / `easyaris resume` | 在磁盘状态上安全挂起或恢复推进。 |
@@ -72,7 +75,74 @@ easyaris review "请把定理 1 的适用范围收窄到 Lipschitz 核。" -a ba
 
 ---
 
-## 四、一句话会议模板与分层环境自动配置
+## 四、论文 / 科研级独立审稿、全项目修订与多轮审修循环
+
+### 4.1 自动适配领域与期刊要求的独立审稿（`peer-review`）
+
+对整个工作区的**完整产出**（研究计划、文献台账、结论台账、证明文件、实验代码、SHA-256 封印运行与论文源码）执行独立同行级审稿，并根据当前学科（24 个内置学科或自动定制学科）与目标会议/期刊（97 个顶会顶刊或自定义期刊）自动切换审稿维度与淘汰标准：
+
+```bash
+# 按当前工作区的学科与目标会议/期刊自动路由审稿标准并输出审稿报告
+easyaris peer-review
+
+# 临时指定其他学科/会议标准，或直接查看自动路由后的审稿细则
+easyaris peer-review run --domain computer-systems --venue osdi
+easyaris peer-review rubric
+
+# 将独立盲审子代理给出的深度审稿意见合并写入审稿单并刷新报告
+easyaris peer-review record --review-id PEER_REV-001 --issues-file ./referee_findings.json
+```
+
+执行后自动产出三类文件：
+- 去偏盲审包：`reviews/packets/PEER_REV-001_packet.md`（与 `.json`）
+- 结构化审稿单：`reviews/PEER_REV-001.json`
+- 学术审稿报告：`reviews/PEER_REV-001_report.md`
+
+### 4.2 全项目修订（`revise`）—— 三种模式
+
+修订面向**整个研究项目**，严格按上游到下游顺序分层排期（`problem_scope` 问题设定 -> `literature` 文献 -> `theory_proofs` 理论证明 -> `experiments_baselines` 实验基线 -> `code_runs` 代码与封印运行 -> `manuscript_figures` 论文与图表），而不仅修改论文文字：
+
+```bash
+# 模式 a：直接使用内部独立审稿结果（功能 1）对整个项目生成修订计划并可自动回退阶段
+easyaris revise --mode internal --review-id PEER_REV-001 --apply-backtrack
+
+# 模式 b 第 1 步：导出可直接发给任意外部大模型的独立审稿提示词
+easyaris revise --mode external-prompt
+# -> 生成 reviews/external_prompts/EXT_PROMPT-001.md
+
+# 模式 b 第 2 步 & 模式 c：将外部模型的审稿意见（文件或文本）直接导入并驱动全项目修订
+easyaris revise --mode external --file ./external_model_review.md --model "外部审稿模型" --apply-backtrack
+# 也可直接粘贴文本：
+easyaris revise --mode external --text "严重问题：定理 2 缺少紧致性假设；主要问题：需要补充多种子强基线对比"
+
+# 完成上游项目修订与论文同步后，标记修订完成并触发全量校验与过期传播：
+easyaris revise complete --revision-id REVISION-001 --summary "补全引理 2 证明、新增封印实验 run_004 并同步论文" --resolve-all
+```
+
+### 4.3 可配置多轮审修循环（`review-loop`）
+
+默认执行 **5 轮**（用户可随时自定义默认轮数或单次轮数），轮内默认调用内部独立审稿（`peer-review`）。**每一轮结束后**都会自动输出该轮审稿报告（`reviews/LOOP-001_R0k_report.md`，含与上一轮的问题增减对比）并暂停，由用户自主决定**继续下一轮**还是**手动停止**：
+
+```bash
+# 可选：修改当前工作区的默认轮数（系统内置默认为 5 轮）
+easyaris review-loop config --default-rounds 3
+
+# 启动多轮审修循环（默认使用工作区默认轮数，也可用 --rounds N 覆盖本次轮数）
+easyaris review-loop start --rounds 5
+
+# 随时查看当前轮次、剩余轮数、各轮审稿报告与修订计划
+easyaris review-loop status
+
+# 完成本轮全项目修订后，继续进入下一轮并生成新一轮审稿报告
+easyaris review-loop continue --summary "已修复定理 2 证明漏洞并补跑消融实验 run_003" --resolve-all
+
+# 若对当前版本满意，随时手动停止剩余轮数（自动输出 reviews/LOOP-001_FINAL_SUMMARY.md）
+easyaris review-loop stop --reason "第 2 轮结束后阻塞项与主要问题已全部清零"
+```
+
+---
+
+## 五、一句话会议模板与分层环境自动配置
 
 ### 会议 / 期刊 LaTeX 模板绑定
 
@@ -105,7 +175,7 @@ easyaris env --plan
 
 ---
 
-## 五、进阶与底层子命令完整参考
+## 六、进阶与底层子命令完整参考
 
 原有全部底层命令与参数均保持 100% 向下兼容（通过 `easyaris`、`ar`、`autoresearch-kit`、`./easyaris` 或 `python3 skills/autoresearch/scripts/ar_cli.py` 调用效果一致）：
 
@@ -124,7 +194,7 @@ easyaris env --plan
 
 ---
 
-## 六、相关文档
+## 七、相关文档
 
 - [使用模式与 24 × 97 学科目录](modes-and-domains.md)
 - [中文安装中心（20 款软件 · 7 种方式）](install/README.md)

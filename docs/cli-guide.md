@@ -31,8 +31,11 @@ Once you `cd ./research_workspace`, commands shorten to `easyaris report`, `easy
 | :--- | :--- | :--- |
 | **Preview routing** | `easyaris infer "Find a topic in optimal transport targeting ICML."` | Auto-infers entry mode, oversight mode, progression strategy, domain, venue, and template (add `--brief` for a 1-line summary). |
 | **Start in one line** | `easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"` | Initializes `./research_workspace` (or `-w <dir>`), customizes unlisted domains/venues, binds the template, and auto-sets up `<ws>/.venv`. |
-| **Inspect progress & outputs** | `easyaris report` | Prints a human-readable Markdown dashboard of stage progress, budgets, gates `G0`–`G7`, branches, literature, claims, proofs, runs, reviews, and blockers (add `--save` or `--json`). |
-| **Record human review** | `easyaris review "Tighten Theorem 2 assumptions" -a revise` | Persists structured feedback in `reviews/HUMAN_REV-*.json` and a checkpoint; supports `-a note`, `approve`, `revise`, `pause`, or `backtrack --to <STATE>`. |
+| **Inspect progress & outputs** | `easyaris report` | Prints a human-readable Markdown dashboard of stage progress, budgets, gates `G0`–`G7`, branches, literature, claims, proofs, runs, reviews, revisions, active review loop, and blockers (add `--save` or `--json`). |
+| **Independent paper review** | `easyaris peer-review` | Auto-routes to your domain & target venue rubric, audits full project deliverables, builds a blind packet, and writes a scholarly Review Report (`reviews/PEER_REV-*.md`). |
+| **Project-wide revision (3 modes)** | `easyaris revise --mode internal` | Revises the **entire project** (scope, literature, proofs, baselines/experiments, code/runs, manuscript): `(a) internal`, `(b) external-prompt`, `(c) external --file <rev.md>`. |
+| **Multi-round review/revision loop** | `easyaris review-loop start` | Runs configurable internal review/revision rounds (**default 5**, customizable via `config --default-rounds <N>`), emitting a Review Report each round so you can `continue` or `stop`. |
+| **Record human review** | `easyaris review "Tighten Theorem 2 assumptions" -a revise` | Persists structured human feedback in `reviews/HUMAN_REV-*.json` and a checkpoint; supports `-a note`, `approve`, `revise`, `pause`, or `backtrack --to <STATE>`. |
 | **Check quick status** | `easyaris status` | Prints concise JSON resume summary (`current_state`, budget, blockers, `allowed_next_states`). |
 | **Pause / resume** | `easyaris pause "Reviewing proofs"` / `easyaris resume` | Suspends or resumes workflow execution cleanly on disk. |
 | **Validate & propagate stale** | `easyaris check` | Runs `validate --propagate-stale` across claims, literature, reviews, decisions, and SHA-256 run seals. |
@@ -72,7 +75,74 @@ Every `easyaris review` call writes a schema-validated `reviews/HUMAN_REV-*.json
 
 ---
 
-## 4. Prompt-Specified LaTeX Templates & Tiered Environment Setup
+## 4. Independent Paper Review, 3-Mode Project-Wide Revision & Multi-Round Loop
+
+### 4.1 Domain- & Venue-Routed Independent Review (`peer-review`)
+
+Audit the **complete project deliverable** (plans, literature, claims, proofs, code, sealed runs, and manuscript) using review standards automatically routed to your active discipline (24 built-in or auto-customized) and target conference/journal (97 built-in or custom):
+
+```bash
+# Run independent review automatically routed from workspace domain & venue
+easyaris peer-review
+
+# Override domain/venue or route from a natural prompt
+easyaris peer-review run --domain computer-systems --venue osdi
+easyaris peer-review rubric   # inspect the exact domain/venue criteria applied
+
+# Merge deep isolated-referee agent findings into the review record & regenerate report
+easyaris peer-review record --review-id PEER_REV-001 --issues-file ./referee_findings.json
+```
+
+Outputs saved automatically:
+- Bias-stripped blind packet: `reviews/packets/PEER_REV-001_packet.md` (and `.json`)
+- Schema-valid review record: `reviews/PEER_REV-001.json`
+- Scholarly Markdown Review Report: `reviews/PEER_REV-001_report.md`
+
+### 4.2 Project-Wide Revision (`revise`) — Three Choices
+
+Revision covers the **entire research project** in upstream-to-downstream order (`problem_scope` -> `literature` -> `theory_proofs` -> `experiments_baselines` -> `code_runs` -> `manuscript_figures`), not just manuscript wording:
+
+```bash
+# Choice (a): Revise the whole project from the internal independent review (Feature 1)
+easyaris revise --mode internal --review-id PEER_REV-001 --apply-backtrack
+
+# Choice (b) Step 1: Export a self-contained prompt to paste into any external model
+easyaris revise --mode external-prompt
+# -> saves reviews/external_prompts/EXT_PROMPT-001.md
+
+# Choice (b) Step 2 & Choice (c): Directly feed an external model's review to revise the whole project
+easyaris revise --mode external --file ./external_model_review.md --model "External-Frontier-Model" --apply-backtrack
+# Or pass inline text directly:
+easyaris revise --mode external --text "Blocker: Theorem 2 misses compactness assumption; Major: add multi-seed baseline on ImageNet-C"
+
+# After applying project-wide fixes (proofs/code/runs/manuscript), mark completed & re-validate:
+easyaris revise complete --revision-id REVISION-001 --summary "Fixed Lemma 2, sealed run_004, synced paper" --resolve-all
+```
+
+### 4.3 Configurable Multi-Round Review / Revision Loop (`review-loop`)
+
+Default is **5 rounds** using internal independent review (`peer-review`), fully user-customizable. After **every round**, EasyARIS emits a Review Report (`reviews/LOOP-001_R0k_report.md`) with round-over-round deltas and pauses cleanly so you can **continue** remaining rounds or **stop** manually:
+
+```bash
+# Optional: customize workspace default rounds (built-in default: 5)
+easyaris review-loop config --default-rounds 3
+
+# Start a loop (uses workspace default, or override with --rounds N)
+easyaris review-loop start --rounds 5
+
+# Inspect current round, remaining rounds, and round reports anytime
+easyaris review-loop status
+
+# After revising the project for Round 1, continue to Round 2 (emits Round 2 Review Report)
+easyaris review-loop continue --summary "Closed Theorem 2 gap and added sealed ablation run_003" --resolve-all
+
+# Or stop manually at any round (writes reviews/LOOP-001_FINAL_SUMMARY.md)
+easyaris review-loop stop --reason "All blockers and majors resolved after Round 2"
+```
+
+---
+
+## 5. Prompt-Specified LaTeX Templates & Tiered Environment Setup
 
 ### Binding Conference / Journal LaTeX Templates
 
@@ -105,7 +175,7 @@ easyaris env --plan
 
 ---
 
-## 5. Full Reference for Advanced Workflow Subcommands
+## 6. Full Reference for Advanced Workflow Subcommands
 
 All legacy and low-level commands remain 100% supported (whether invoked via `easyaris`, `ar`, `autoresearch-kit`, `./easyaris`, or `python3 skills/autoresearch/scripts/ar_cli.py`):
 
@@ -124,7 +194,7 @@ All legacy and low-level commands remain 100% supported (whether invoked via `ea
 
 ---
 
-## 6. Related Guides
+## 7. Related Guides
 
 - [Usage Modes & 24 × 97 Discipline Catalog](modes-and-domains.md)
 - [Installation Hub (20 Software Families · 7 Methods)](install/README.md)

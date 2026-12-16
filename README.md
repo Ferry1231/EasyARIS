@@ -39,11 +39,11 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope user
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
 
-### Per-Host Dedicated Installation Guides
+### Per-Host Dedicated Installation Guides (Desktop, IDE & CLI)
 
-- **Self-Hosted Marketplace Hosts:** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [GitHub Copilot CLI](docs/install/github-copilot.md) · [Factory Droid](docs/install/factory-droid.md) · [Grok Build CLI](docs/install/grok-build.md)
-- **Direct GitHub Plugin / Extension Hosts:** [Antigravity](docs/install/antigravity.md) · [Devin CLI](docs/install/devin.md) · [Gemini CLI](docs/install/gemini-cli.md) · [Kimi Code](docs/install/kimi-code.md) · [OpenCode](docs/install/opencode.md) · [Pi](docs/install/pi.md) · [Qwen Code](docs/install/qwen-code.md) · [Hermes Agent](docs/install/hermes.md) · [Muse](docs/install/muse.md)
-- **Skill-Directory, IDE & GUI-Upload Hosts:** [Cursor](docs/install/cursor.md) · [TRAE](docs/install/trae.md) · [DeepSeek Harness (`dsh`)](docs/install/dsh.md) · [WorkBuddy](docs/install/workbuddy.md)
+- **Self-Hosted Marketplace CLI / TUI Hosts:** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [Cursor / `cursor-agent`](docs/install/cursor.md) · [Factory Droid](docs/install/factory-droid.md) · [GitHub Copilot CLI](docs/install/github-copilot.md) · [Grok Build CLI](docs/install/grok-build.md) · [TRAE / `traecli`](docs/install/trae.md) · [WorkBuddy / `codebuddy`](docs/install/workbuddy.md)
+- **Direct GitHub Plugin / Extension CLI Hosts:** [Antigravity (`agy`)](docs/install/antigravity.md) · [Devin CLI (`devin`)](docs/install/devin.md) · [Gemini CLI (`gemini`)](docs/install/gemini-cli.md) · [Kimi Code (`kimi`)](docs/install/kimi-code.md) · [OpenCode (`opencode`)](docs/install/opencode.md) · [Pi (`pi`)](docs/install/pi.md) · [Qwen Code (`qwen`)](docs/install/qwen-code.md) · [Hermes Agent (`hermes`)](docs/install/hermes.md) · [Muse (`muse`)](docs/install/muse.md)
+- **CLI Skill-Directory & Bridge Hosts:** [DeepSeek Harness (`dsh`)](docs/install/dsh.md) (plus desktop ZIP upload in [WorkBuddy](docs/install/workbuddy.md))
 
 ---
 

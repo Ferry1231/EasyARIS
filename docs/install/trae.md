@@ -1,8 +1,9 @@
-# Installing EasyARIS AutoResearch on TRAE
+# Installing EasyARIS AutoResearch on TRAE / TRAE CLI
 
 **English** | [Chinese](../zh/install/trae.md) | [Back to Installation Hub](README.md)
 
-- **Repository Manifests Used:** `skills/autoresearch/SKILL.md` (standard Open Agent Skill layout)
+- **CLI Command / Binary:** `traecli` (`trae-cli`)
+- **Repository Manifests Used:** `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json` (for TRAE CLI 2.0), and `skills/autoresearch/SKILL.md`
 - **Global Skill Path:** `~/.trae/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.trae/skills/autoresearch`
 - **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
@@ -10,15 +11,30 @@
 
 ---
 
-## Option 1: Send an Installation Prompt to TRAE
+## Option 1: Self-Hosted Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Paste this single instruction directly into TRAE to let the agent install EasyARIS for you:
+Install directly from `Ferry1231/EasyARIS` via the host CLI or interactive plugin panel:
+
+```bash
+# TRAE CLI / TraeCode CLI 2.0 self-hosted marketplace install
+traecli plugin marketplace add Ferry1231/EasyARIS
+traecli plugin install autoresearch@easyaris-marketplace
+
+# Note: on some TraeCode CLI builds the binary is named `trae-cli`
+# trae-cli plugin list
+```
+
+TRAE CLI (`traecli` / TraeCode CLI 2.0) reuses the Codex plugin marketplace format (`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`), so it works immediately with this repository without official marketplace approval. TRAE IDE / SOLO users can use `npx skills add` or `./install.sh --host trae` below.
+
+## Option 2: Send an Installation Prompt to TRAE / TRAE CLI
+
+Paste this single instruction directly into TRAE / TRAE CLI to let the agent install EasyARIS for you:
 
 ```text
 Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/trae.md
 ```
 
-## Option 2: Install via `npx skills add`
+## Option 3: Install via `npx skills add`
 
 Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
 
@@ -26,7 +42,7 @@ Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a trae
 ```
 
-## Option 3: Install via `gh skill install`
+## Option 4: Install via `gh skill install`
 
 Install directly with GitHub CLI (`gh` v2.90+):
 
@@ -36,7 +52,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 Use `--scope repo` instead of `--scope user` to install into the current repository only.
 
-## Option 4: ZIP / Skill Archive GUI Import
+## Option 5: ZIP / Skill Archive GUI Import
 
 Export `./autoresearch-skill.zip` and import or extract into `~/.trae/skills/` or `<repo>/.trae/skills/`.
 
@@ -44,7 +60,7 @@ Export `./autoresearch-skill.zip` and import or extract into `~/.trae/skills/` o
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
 
-## Option 5: Manual & Project-Local Installation
+## Option 6: Manual & Project-Local Installation
 
 Clone the repository and copy the single source of truth (`skills/autoresearch/`) globally or into a specific project:
 
@@ -70,7 +86,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Open TRAE IDE, inspect Skills in the agent panel (or ask TRAE to list installed skills), and verify `autoresearch` is discovered.
+1. For TRAE CLI, run `traecli plugin list` (or `trae-cli plugin list`) and `/plugins` in a session; for TRAE IDE, open the Skills panel and confirm `autoresearch` is discovered.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -90,6 +106,16 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host trae --scope global --uninstall
 ```
 
-## Host-Specific Notes
+If installed via self-hosted marketplace / CLI plugin manager:
 
-- TRAE discovers skills from both `~/.trae/skills/autoresearch` (global) and `<repo>/.trae/skills/autoresearch` or `<repo>/.agents/skills/autoresearch` (project-local).
+```bash
+# Update
+traecli plugin marketplace upgrade easyaris-marketplace
+# Uninstall
+traecli plugin uninstall autoresearch@easyaris-marketplace
+```
+
+## Host & CLI Notes
+
+- Both TRAE IDE and TRAE CLI discover skills under `~/.trae/skills/autoresearch`, `<repo>/.trae/skills/autoresearch`, and `<repo>/.agents/skills/autoresearch`.
+- The universal installer accepts `--host trae-cli` and `--host traecli` as aliases for `--host trae`.

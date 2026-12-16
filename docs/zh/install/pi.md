@@ -2,6 +2,7 @@
 
 [英文版](../../install/pi.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `pi`
 - **本仓库内置清单：** `package.json`（含 `"pi": {"skills": ["./skills"]}` 字段）
 - **全局技能路径：** `~/.pi/agent/skills/autoresearch`
 - **项目内置路径：** `<repo>/.pi/skills/autoresearch`
@@ -10,13 +11,17 @@
 
 ---
 
-## 方式 1：原生 GitHub 扩展包直装（推荐）
+## 方式 1：原生命令行 GitHub 扩展包直装（`pi` CLI）（推荐）
 
 ```bash
+# 通过 Pi 命令行持久化安装自 GitHub
 pi install git:github.com/Ferry1231/EasyARIS
+
+# 或从本地克隆目录临时加载单次终端会话
+pi -e /path/to/EasyARIS
 ```
 
-Pi 会自动读取根目录 `package.json` 中的 `"pi"` 字段并直接注册 `skills/autoresearch/`；也可使用 `pi -e /path/to/EasyARIS` 在不全局安装的情况下直接试用本地克隆目录。
+Pi 命令行会自动读取根目录 `package.json` 中的 `"pi"` 字段并直接注册 `skills/autoresearch/`，无需发布至任何官方包仓库。
 
 ## 方式 2：将安装提示词直接发送给 Pi
 
@@ -78,7 +83,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 启动 `pi` 并查询可用技能，确认 `autoresearch` 已成功注册。
+1. 在终端启动 `pi` 并查询可用技能，确认 `autoresearch` 已成功注册。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -98,7 +103,7 @@ Windows PowerShell 命令：
 ./install.sh --host pi --scope global --uninstall
 ```
 
-若通过原生 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
+若通过原生命令行 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
@@ -107,6 +112,6 @@ pi update
 pi remove git:github.com/Ferry1231/EasyARIS
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
-- 根目录 `package.json` 已声明 `pi-package` 关键字与技能目录映射，无需发布至任何官方包仓库即可直接通过 Git 地址安装。
+- 根目录 `package.json` 已声明 `pi-package` 关键字与技能目录映射，开箱即用支持 Pi CLI 发现。

@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/claude-code.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `claude`
 - **Repository Manifests Used:** `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json` (includes `critical-reviewer` and `independent-verifier` isolated subagents)
 - **Global Skill Path:** `~/.claude/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.claude/skills/autoresearch`
@@ -10,14 +11,21 @@
 
 ---
 
-## Option 1: Self-Hosted Marketplace (Recommended — No Official Approval Needed)
+## Option 1: Self-Hosted Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Add `Ferry1231/EasyARIS` directly as a self-hosted GitHub marketplace and install `autoresearch`:
+Install directly from `Ferry1231/EasyARIS` via the host CLI or interactive plugin panel:
 
 ```bash
+# Non-interactive Claude Code CLI (from your terminal shell)
+claude plugin marketplace add Ferry1231/EasyARIS
+claude plugin install autoresearch@easyaris-marketplace
+
+# Or inside an interactive Claude Code session
 /plugin marketplace add Ferry1231/EasyARIS
 /plugin install autoresearch@easyaris-marketplace
 ```
+
+Pass `--scope project` (or `--scope local`) to `claude plugin install` to install per repository instead of user-wide. Use `claude --plugin-dir ./EasyARIS` to load a local clone for a single CLI session without installing.
 
 ## Option 2: Local Native Plugin Bundle (Skill + Isolated Subagents)
 
@@ -27,7 +35,7 @@ cd EasyARIS
 ./install.sh --host claude-code --scope global --install-plugin
 ```
 
-Installs the skill into `~/.claude/skills/autoresearch` and the full plugin bundle (including `agents/critical-reviewer.md` and `agents/independent-verifier.md`) into `~/.claude/plugins/autoresearch`.
+Copies the skill into `~/.claude/skills/autoresearch` and the plugin bundle (`agents/critical-reviewer.md` and `agents/independent-verifier.md`) into `~/.claude/plugins/autoresearch`.
 
 ## Option 3: Send an Installation Prompt to Claude Code
 
@@ -89,7 +97,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Start a new Claude Code session and run `/skills` (or ask Claude to list available skills) to confirm `autoresearch` is loaded.
+1. Run `claude plugin list` in your terminal, or start a Claude Code session and run `/skills` (or `/plugin`) to confirm `autoresearch` is enabled.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -109,16 +117,16 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host claude-code --scope global --uninstall
 ```
 
-If installed via self-hosted marketplace:
+If installed via self-hosted marketplace / CLI plugin manager:
 
 ```bash
 # Update
-/plugin update autoresearch@easyaris-marketplace
+claude plugin update autoresearch@easyaris-marketplace
 # Uninstall
-/plugin uninstall autoresearch@easyaris-marketplace
+claude plugin uninstall autoresearch@easyaris-marketplace
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
-- Blind-review isolation runs natively via the bundled `critical-reviewer` and `independent-verifier` subagents, or via a fresh headless session (`claude -p "..."`).
-- No Anthropic official marketplace review is required because `.claude-plugin/marketplace.json` makes this GitHub repository a self-hosted marketplace.
+- Blind-review isolation runs natively via the bundled `critical-reviewer` and `independent-verifier` subagents, or via a fresh headless CLI session (`claude -p "..."`).
+- Run `claude plugin validate ./EasyARIS` to validate the repository's `.claude-plugin/` manifests locally at any time.

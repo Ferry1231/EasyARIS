@@ -2,6 +2,7 @@
 
 [英文版](../../install/opencode.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `opencode` (`opencode2`)
 - **本仓库内置清单：** `package.json`、`.opencode/plugins/autoresearch.js` 与 `.opencode/INSTALL.md`
 - **全局技能路径：** `~/.config/opencode/skills/autoresearch`
 - **项目内置路径：** `<repo>/.opencode/skills/autoresearch`
@@ -10,17 +11,17 @@
 
 ---
 
-## 方式 1：通过 `opencode.json` 直接配置 GitHub 原生插件（兼容 V1 与 V2 2.0.4+）（推荐）
+## 方式 1：通过 `opencode.json` 配置 OpenCode CLI 原生插件（兼容 V1 与 V2 2.0.4+）（推荐）
 
 ```bash
-# OpenCode V1 (~/.config/opencode/opencode.json):
+# OpenCode V1 命令行配置（~/.config/opencode/opencode.json）：
 {"plugin": ["autoresearch@git+https://github.com/Ferry1231/EasyARIS.git"]}
 
-# OpenCode V2 (2.0.4 or later):
+# OpenCode V2 命令行配置（2.0.4 及以上版本）：
 {"plugins": ["autoresearch@git+https://github.com/Ferry1231/EasyARIS.git"]}
 ```
 
-修改 `opencode.json` 后重启 OpenCode。零外部依赖的插件 `.opencode/plugins/autoresearch.js` 会同时兼容 V1 与 V2 接口，自动注册 `skills/autoresearch/SKILL.md`。
+修改 `opencode.json` 后重启 `opencode`（或 `opencode2`）。零外部依赖的插件 `.opencode/plugins/autoresearch.js` 同时兼容 V1 与 V2 接口，自动注册 `skills/autoresearch/SKILL.md`。
 
 ## 方式 2：将安装提示词直接发送给 OpenCode
 
@@ -82,7 +83,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 重启 OpenCode 后询问当前已注册的技能列表，确认 `autoresearch` 已就绪。
+1. 在终端启动 `opencode` 后输入 `/skills`（或询问当前已注册技能列表），确认 `autoresearch` 已就绪。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -102,7 +103,7 @@ Windows PowerShell 命令：
 ./install.sh --host opencode --scope global --uninstall
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
 - 请注意区分 OpenCode V1 使用单数键名 `"plugin"`，而 OpenCode V2（2.0.4 及以上）使用复数键名 `"plugins"`。
 - 若在本地使用 V2 模式加载克隆仓库，请指向仓库根目录而非单个 `.js` 文件路径。

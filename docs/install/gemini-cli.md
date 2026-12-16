@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/gemini-cli.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `gemini`
 - **Repository Manifests Used:** `gemini-extension.json` and root `GEMINI.md`
 - **Global Skill Path:** `~/.gemini/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.gemini/skills/autoresearch`
@@ -10,10 +11,15 @@
 
 ---
 
-## Option 1: Native Extension Install Directly from GitHub (Recommended)
+## Option 1: Native CLI Extension Install Directly from GitHub (`gemini` CLI) (Recommended)
 
 ```bash
+# Install directly from GitHub via Gemini CLI
 gemini extensions install https://github.com/Ferry1231/EasyARIS
+
+# Or install from a local clone
+git clone https://github.com/Ferry1231/EasyARIS.git
+gemini extensions install ./EasyARIS
 ```
 
 Gemini CLI loads `gemini-extension.json` and `GEMINI.md`, which links directly to `skills/autoresearch/SKILL.md` with zero official marketplace review.
@@ -98,7 +104,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host gemini-cli --scope global --uninstall
 ```
 
-If installed via native GitHub plugin/extension:
+If installed via native CLI GitHub plugin/extension:
 
 ```bash
 # Update
@@ -107,6 +113,6 @@ gemini extensions update autoresearch
 gemini extensions uninstall autoresearch
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
 - Ensure Python 3.10+ is available in the same shell where you invoke `gemini` so `ar_cli.py` runs deterministically.

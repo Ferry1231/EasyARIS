@@ -2,6 +2,7 @@
 
 [英文版](../../install/claude-code.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `claude`
 - **本仓库内置清单：** `.claude-plugin/marketplace.json` 与 `.claude-plugin/plugin.json`（同时内置 `critical-reviewer` 与 `independent-verifier` 独立盲审子代理）
 - **全局技能路径：** `~/.claude/skills/autoresearch`
 - **项目内置路径：** `<repo>/.claude/skills/autoresearch`
@@ -10,14 +11,21 @@
 
 ---
 
-## 方式 1：自建插件市场安装（推荐，无需官方审核）
+## 方式 1：自建插件市场与命令行安装（推荐，无需官方审核）
 
-直接将 `Ferry1231/EasyARIS` 添加为自建 GitHub 插件市场并安装 `autoresearch`：
+直接通过终端命令行或会话内插件指令，将 `Ferry1231/EasyARIS` 注册为自建插件市场并安装 `autoresearch`：
 
 ```bash
+# 终端命令行直接安装（非交互式 Claude Code CLI）
+claude plugin marketplace add Ferry1231/EasyARIS
+claude plugin install autoresearch@easyaris-marketplace
+
+# 或在 Claude Code 交互式会话内输入
 /plugin marketplace add Ferry1231/EasyARIS
 /plugin install autoresearch@easyaris-marketplace
 ```
+
+给 `claude plugin install` 追加 `--scope project` 或 `--scope local` 可限定为当前项目生效；也可用 `claude --plugin-dir ./EasyARIS` 在单次终端会话中直接加载本地克隆目录。
 
 ## 方式 2：本地原生插件安装（技能与独立盲审子代理）
 
@@ -27,7 +35,7 @@ cd EasyARIS
 ./install.sh --host claude-code --scope global --install-plugin
 ```
 
-将技能安装至 `~/.claude/skills/autoresearch`，并把包含 `agents/critical-reviewer.md` 与 `agents/independent-verifier.md` 的完整插件包安装至 `~/.claude/plugins/autoresearch`。
+将技能安装至 `~/.claude/skills/autoresearch`，并把包含 `agents/critical-reviewer.md` 与 `agents/independent-verifier.md` 的插件包安装至 `~/.claude/plugins/autoresearch`。
 
 ## 方式 3：将安装提示词直接发送给 Claude Code
 
@@ -89,7 +97,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 重新启动 Claude Code 会话，输入 `/skills`（或询问已加载的技能列表），确认 `autoresearch` 已就绪。
+1. 在终端运行 `claude plugin list`，或启动会话后输入 `/skills`（或 `/plugin`）确认 `autoresearch` 已启用。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -109,16 +117,16 @@ Windows PowerShell 命令：
 ./install.sh --host claude-code --scope global --uninstall
 ```
 
-若通过自建插件市场安装，可使用以下命令更新或卸载：
+若通过自建插件市场或命令行插件管理器安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
-/plugin update autoresearch@easyaris-marketplace
+claude plugin update autoresearch@easyaris-marketplace
 # 卸载
-/plugin uninstall autoresearch@easyaris-marketplace
+claude plugin uninstall autoresearch@easyaris-marketplace
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
-- 盲审隔离可直接调用内置的 `critical-reviewer` 与 `independent-verifier` 独立子代理，也可使用全新无头会话（`claude -p "..."`）执行。
-- 由于仓库根目录自带 `.claude-plugin/marketplace.json`，无需等待官方商店审核即可直接作为自建插件市场使用。
+- 盲审隔离可直接调用内置的 `critical-reviewer` 与 `independent-verifier` 独立子代理，也可使用全新无头命令行会话（`claude -p "..."`）执行。
+- 随时可在本地运行 `claude plugin validate ./EasyARIS` 校验本仓库的 `.claude-plugin/` 插件清单。

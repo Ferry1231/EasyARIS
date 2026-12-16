@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/grok-build.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `grok`
 - **Repository Manifests Used:** `.grok-plugin/marketplace.json` and `.grok-plugin/plugin.json`
 - **Global Skill Path:** `~/.grok/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.grok/skills/autoresearch`
@@ -10,13 +11,17 @@
 
 ---
 
-## Option 1: Self-Hosted Marketplace (Recommended — No Official Approval Needed)
+## Option 1: Self-Hosted Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Add `Ferry1231/EasyARIS` directly as a self-hosted GitHub marketplace and install `autoresearch`:
+Install directly from `Ferry1231/EasyARIS` via the host CLI or interactive plugin panel:
 
 ```bash
+# Option A: Self-hosted marketplace via Grok Build CLI
 grok plugin marketplace add Ferry1231/EasyARIS
 grok plugin install autoresearch@easyaris-marketplace
+
+# Option B: Direct GitHub repository install
+grok plugin install Ferry1231/EasyARIS
 ```
 
 ## Option 2: Send an Installation Prompt to Grok Build CLI
@@ -99,7 +104,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host grok-build --scope global --uninstall
 ```
 
-If installed via self-hosted marketplace:
+If installed via self-hosted marketplace / CLI plugin manager:
 
 ```bash
 # Update
@@ -108,6 +113,6 @@ grok plugin update autoresearch@easyaris-marketplace
 grok plugin uninstall autoresearch@easyaris-marketplace
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
-- EasyARIS ships dedicated `.grok-plugin/marketplace.json` and `.grok-plugin/plugin.json` manifests at the repository root for immediate self-hosted installation.
+- EasyARIS ships dedicated `.grok-plugin/marketplace.json` and `.grok-plugin/plugin.json` manifests at the repository root for immediate self-hosted CLI installation.

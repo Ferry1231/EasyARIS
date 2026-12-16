@@ -2,6 +2,7 @@
 
 [英文版](../../install/antigravity.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `agy`
 - **本仓库内置清单：** `.antigravity-plugin/plugin.json`
 - **全局技能路径：** `~/.gemini/config/skills/autoresearch`
 - **项目内置路径：** `<repo>/.agents/skills/autoresearch`
@@ -10,13 +11,18 @@
 
 ---
 
-## 方式 1：原生插件直装（直接从 GitHub 仓库安装）（推荐）
+## 方式 1：原生命令行插件直装（`agy` 终端命令，直接从 GitHub 安装）（推荐）
 
 ```bash
+# 通过 Antigravity 命令行直接从 GitHub 安装
 agy plugin install https://github.com/Ferry1231/EasyARIS
+
+# 或从本地克隆目录安装
+git clone https://github.com/Ferry1231/EasyARIS.git
+agy plugin install ./EasyARIS
 ```
 
-Antigravity 会读取仓库根目录的 `.antigravity-plugin/plugin.json`，直接从 GitHub 注册 `skills/autoresearch`，无需任何官方市场审核。
+Antigravity 命令行工具（`agy`）会读取仓库根目录的 `.antigravity-plugin/plugin.json`，直接从 GitHub 注册 `skills/autoresearch`，无需官方商店审核。可通过 `agy plugin list`、`agy plugin enable autoresearch`、`agy plugin disable autoresearch` 或会话内 `/plugin` 管理。
 
 ## 方式 2：将安装提示词直接发送给 Antigravity
 
@@ -78,7 +84,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 打开 Antigravity 并查询当前可用技能，或运行 `python3 ~/.gemini/config/skills/autoresearch/scripts/ar_cli.py --version` 验证本地工具链。
+1. 在终端运行 `agy plugin list`（或在桌面端与终端中调用 `/autoresearch`），并运行 `python3 ~/.gemini/config/skills/autoresearch/scripts/ar_cli.py --version` 验证工具链。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -98,16 +104,16 @@ Windows PowerShell 命令：
 ./install.sh --host antigravity --scope global --uninstall
 ```
 
-若通过原生 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
+若通过原生命令行 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
-agy plugin update autoresearch
+agy plugin install https://github.com/Ferry1231/EasyARIS
 # 卸载
 agy plugin uninstall autoresearch
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
 - 进行长时间自主科研探索时，可将本技能与 `/goal` 配合使用，使智能体在 `state.json` 预算范围内持续推进并记录里程碑。
-- 项目内置安装默认放置在 `<repo>/.agents/skills/autoresearch`，团队成员克隆仓库即可获得一致的工具链。
+- 如需修改本地克隆目录后再安装，可先运行 `agy plugin validate ./EasyARIS` 校验清单格式。

@@ -2,7 +2,8 @@
 
 **English** | [Chinese](../zh/install/cursor.md) | [Back to Installation Hub](README.md)
 
-- **Repository Manifests Used:** `.cursor-plugin/plugin.json` and `skills/autoresearch/SKILL.md`
+- **CLI Command / Binary:** `cursor-agent` (`agent`)
+- **Repository Manifests Used:** `.cursor-plugin/marketplace.json`, `.cursor-plugin/plugin.json`, and `skills/autoresearch/SKILL.md`
 - **Global Skill Path:** `~/.cursor/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.cursor/skills/autoresearch`
 - **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
@@ -10,7 +11,22 @@
 
 ---
 
-## Option 1: Send an Installation Prompt to Cursor
+## Option 1: Self-Hosted Marketplace & CLI Commands (Recommended — No Official Approval Needed)
+
+Install directly from `Ferry1231/EasyARIS` via the host CLI or interactive plugin panel:
+
+```bash
+# Register this repository in Cursor CLI (cursor-agent)
+cursor-agent plugin marketplace add https://github.com/Ferry1231/EasyARIS
+
+# Then launch Cursor CLI interactively and install from the Marketplace tab
+cursor-agent
+# Inside cursor-agent: run /plugin -> Marketplace -> EasyARIS AutoResearch -> autoresearch
+```
+
+Cursor IDE users can also open Customize -> From GitHub Repository and enter `https://github.com/Ferry1231/EasyARIS` (backed by root `.cursor-plugin/marketplace.json`). For non-interactive/headless `cursor-agent --print` sessions, direct skill installation into `~/.cursor/skills/autoresearch` (Options 3–6 below) guarantees skills load automatically.
+
+## Option 2: Send an Installation Prompt to Cursor
 
 Paste this single instruction directly into Cursor to let the agent install EasyARIS for you:
 
@@ -18,7 +34,7 @@ Paste this single instruction directly into Cursor to let the agent install Easy
 Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/cursor.md
 ```
 
-## Option 2: Install via `npx skills add`
+## Option 3: Install via `npx skills add`
 
 Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
 
@@ -26,7 +42,7 @@ Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a cursor
 ```
 
-## Option 3: Install via `gh skill install`
+## Option 4: Install via `gh skill install`
 
 Install directly with GitHub CLI (`gh` v2.90+):
 
@@ -36,7 +52,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --agent cursor --scope user
 
 Use `--scope repo` instead of `--scope user` to install into the current repository only.
 
-## Option 4: ZIP / Skill Archive GUI Import
+## Option 5: ZIP / Skill Archive GUI Import
 
 Export `./autoresearch-skill.zip` and extract into `~/.cursor/skills/` or `<repo>/.cursor/skills/` on air-gapped machines.
 
@@ -44,7 +60,7 @@ Export `./autoresearch-skill.zip` and extract into `~/.cursor/skills/` or `<repo
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
 
-## Option 5: Manual & Project-Local Installation
+## Option 6: Manual & Project-Local Installation
 
 Clone the repository and copy the single source of truth (`skills/autoresearch/`) globally or into a specific project:
 
@@ -70,7 +86,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Open Cursor Agent chat, type `/autoresearch` (or ask Cursor to list discovered Agent Skills), and verify `autoresearch` is active.
+1. Open Cursor IDE Agent chat or run `cursor-agent` in your terminal, invoke `/autoresearch` (or list available skills), and verify `autoresearch` is active.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -90,7 +106,16 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host cursor --scope global --uninstall
 ```
 
-## Host-Specific Notes
+If installed via self-hosted marketplace / CLI plugin manager:
 
-- Cursor discovers Agent Skills from both `~/.cursor/skills/` (or `<repo>/.cursor/skills/`) and cross-agent `<repo>/.agents/skills/`.
-- The root `.cursor-plugin/plugin.json` manifest is included directly in the repository without requiring Cursor official marketplace approval.
+```bash
+# Update
+cursor-agent plugin marketplace add https://github.com/Ferry1231/EasyARIS
+# Uninstall
+# Uninstall from `/plugin` inside cursor-agent or remove ~/.cursor/skills/autoresearch
+```
+
+## Host & CLI Notes
+
+- Both Cursor IDE and Cursor CLI (`cursor-agent` / `agent`) discover skills from `~/.cursor/skills/`, `<repo>/.cursor/skills/`, and `<repo>/.agents/skills/`.
+- The universal installer accepts `--host cursor-agent` as a direct alias for `--host cursor`.

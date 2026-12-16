@@ -2,6 +2,7 @@
 
 [英文版](../../install/hermes.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `hermes`
 - **本仓库内置清单：** `.hermes-plugin/plugin.yaml` 与 `.hermes-plugin/__init__.py`
 - **全局技能路径：** `~/.hermes/skills/autoresearch`
 - **项目内置路径：** `<repo>/.hermes/skills/autoresearch`
@@ -10,13 +11,17 @@
 
 ---
 
-## 方式 1：原生插件直装（直接从 GitHub 仓库安装）（推荐）
+## 方式 1：原生命令行插件直装（`hermes` 终端命令，直接从 GitHub 安装）（推荐）
 
 ```bash
+# 通过 Hermes 命令行直接从 GitHub 安装并启用
 hermes plugins install Ferry1231/EasyARIS --enable
+
+# 或从本地克隆目录安装
+hermes plugins install ./EasyARIS --enable
 ```
 
-Hermes 会加载 `.hermes-plugin/plugin.yaml` 与 `.hermes-plugin/__init__.py`，使用 `pathlib.Path` 原生注册 `skills/autoresearch/SKILL.md`，并在顶层会话注入引导上下文（自动跳过子代理会话）。
+Hermes CLI 会加载 `.hermes-plugin/plugin.yaml` 与 `.hermes-plugin/__init__.py`，使用 `pathlib.Path` 原生注册 `skills/autoresearch/SKILL.md`，并在顶层会话注入引导上下文（自动跳过子代理会话）。
 
 ## 方式 2：将安装提示词直接发送给 Hermes Agent
 
@@ -78,7 +83,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 运行 `hermes plugins list` 确认 `autoresearch` 处于启用状态，或在会话中调用 `skill_view("autoresearch")` 验证。
+1. 运行 `hermes plugins list` 确认 `autoresearch` 处于启用状态，或在终端会话中调用 `skill_view("autoresearch")` 验证。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -98,7 +103,7 @@ Windows PowerShell 命令：
 ./install.sh --host hermes --scope global --uninstall
 ```
 
-若通过原生 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
+若通过原生命令行 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
@@ -107,6 +112,6 @@ hermes plugins update autoresearch
 hermes plugins uninstall autoresearch
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
 - Hermes 插件引导钩子会自动跳过子代理会话（`platform == "subagent"`），确保委派给子代理的盲审环节保持上下文隔离。

@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/muse.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `muse`
 - **Repository Manifests Used:** `.muse-plugin/plugin.json`
 - **Global Skill Path:** `~/.muse/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.muse/skills/autoresearch`
@@ -10,7 +11,7 @@
 
 ---
 
-## Option 1: Native Plugin Install from Local Git Clone (Recommended)
+## Option 1: Native CLI Plugin Install from Local Clone (`muse` CLI) (Recommended)
 
 ```bash
 git clone https://github.com/Ferry1231/EasyARIS.git
@@ -18,7 +19,7 @@ muse plugins install ./EasyARIS
 muse plugins approve autoresearch
 ```
 
-Muse reads `.muse-plugin/plugin.json` (`schemaVersion: 1`, `compat.source: "native"`) and exposes `skills/autoresearch/SKILL.md` immediately after approval.
+Muse CLI reads `.muse-plugin/plugin.json` (`schemaVersion: 1`, `compat.source: "native"`) and exposes `skills/autoresearch/SKILL.md` immediately after local approval.
 
 ## Option 2: Send an Installation Prompt to Muse
 
@@ -80,7 +81,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Run `muse plugins list` to confirm `autoresearch` is installed and approved.
+1. Run `muse plugins list` in your terminal to confirm `autoresearch` is installed and approved.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -100,7 +101,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host muse --scope global --uninstall
 ```
 
-If installed via native GitHub plugin/extension:
+If installed via native CLI GitHub plugin/extension:
 
 ```bash
 # Update
@@ -109,6 +110,6 @@ cd EasyARIS && git pull && muse plugins install ./EasyARIS
 muse plugins uninstall autoresearch
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
-- Because Muse verifies plugin manifests locally via `muse plugins approve`, no third-party store approval is required.
+- Because Muse CLI verifies plugin manifests locally via `muse plugins approve`, no third-party store approval is required.

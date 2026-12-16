@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/devin.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `devin`
 - **Repository Manifests Used:** `.devin-plugin/plugin.json`
 - **Global Skill Path:** `~/.config/devin/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.agents/skills/autoresearch`
@@ -10,13 +11,18 @@
 
 ---
 
-## Option 1: Native Plugin Install Directly from GitHub (Recommended)
+## Option 1: Native CLI Plugin Install Directly from GitHub (`devin` CLI) (Recommended)
 
 ```bash
-devin plugins install Ferry1231/EasyARIS
+# Personal scope (syncs across Devin CLI and cloud sessions)
+devin plugins install Ferry1231/EasyARIS -y
+
+# Or link a local clone live on this machine only
+git clone https://github.com/Ferry1231/EasyARIS.git
+devin plugins install --local ./EasyARIS
 ```
 
-Devin CLI reads `.devin-plugin/plugin.json` at the repository root and loads `skills/autoresearch/` directly from GitHub with no marketplace review.
+Devin CLI reads `.devin-plugin/plugin.json` at the repository root and loads `skills/autoresearch/` directly from GitHub or a local folder with no marketplace review.
 
 ## Option 2: Send an Installation Prompt to Devin CLI
 
@@ -98,7 +104,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host devin --scope global --uninstall
 ```
 
-If installed via native GitHub plugin/extension:
+If installed via native CLI GitHub plugin/extension:
 
 ```bash
 # Update
@@ -107,6 +113,6 @@ devin plugins update autoresearch
 devin plugins uninstall autoresearch
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
-- For workspace-scoped sharing across repositories, commit the skill under `<repo>/.agents/skills/autoresearch` via `./install.sh --host devin --scope workspace --workspace <repo>`.
+- Passing `--local ./EasyARIS` links directly to your local checkout so any custom domains you add take effect on the next session.

@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/factory-droid.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `droid`
 - **Repository Manifests Used:** `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`
 - **Global Skill Path:** `~/.factory/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.factory/skills/autoresearch`
@@ -10,14 +11,20 @@
 
 ---
 
-## Option 1: Self-Hosted Marketplace (Recommended — No Official Approval Needed)
+## Option 1: Self-Hosted Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Add `Ferry1231/EasyARIS` directly as a self-hosted GitHub marketplace and install `autoresearch`:
+Install directly from `Ferry1231/EasyARIS` via the host CLI or interactive plugin panel:
 
 ```bash
+# Non-interactive Droid CLI commands
 droid plugin marketplace add https://github.com/Ferry1231/EasyARIS
-droid plugin install autoresearch@easyaris-marketplace
+droid plugin install autoresearch@easyaris-marketplace --scope user
+
+# Or register from a local clone
+droid plugin marketplace add ./EasyARIS
 ```
+
+You can also manage installed plugins interactively inside a `droid` terminal session using `/plugins`.
 
 ## Option 2: Send an Installation Prompt to Factory Droid
 
@@ -79,7 +86,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Launch `droid` and check installed plugins or skills to verify `autoresearch` is enabled.
+1. Run `droid` and open `/plugins` (or ask Droid to list loaded skills) to verify `autoresearch` is enabled.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -99,7 +106,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host factory-droid --scope global --uninstall
 ```
 
-If installed via self-hosted marketplace:
+If installed via self-hosted marketplace / CLI plugin manager:
 
 ```bash
 # Update
@@ -108,6 +115,6 @@ droid plugin update autoresearch@easyaris-marketplace
 droid plugin uninstall autoresearch@easyaris-marketplace
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
-- Factory Droid natively supports Claude-compatible self-hosted GitHub marketplaces (`.claude-plugin/marketplace.json`), so no official catalog review is needed.
+- Factory Droid CLI natively reads `.claude-plugin/marketplace.json` from any GitHub URL or local directory, requiring zero official store approval.

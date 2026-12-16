@@ -2,6 +2,7 @@
 
 [英文版](../../install/gemini-cli.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `gemini`
 - **本仓库内置清单：** `gemini-extension.json` 与根目录 `GEMINI.md`
 - **全局技能路径：** `~/.gemini/skills/autoresearch`
 - **项目内置路径：** `<repo>/.gemini/skills/autoresearch`
@@ -10,10 +11,15 @@
 
 ---
 
-## 方式 1：原生扩展直装（直接从 GitHub 仓库安装）（推荐）
+## 方式 1：原生命令行扩展直装（`gemini` 终端命令，直接从 GitHub 安装）（推荐）
 
 ```bash
+# 通过 Gemini CLI 直接从 GitHub 安装
 gemini extensions install https://github.com/Ferry1231/EasyARIS
+
+# 或从本地克隆目录安装
+git clone https://github.com/Ferry1231/EasyARIS.git
+gemini extensions install ./EasyARIS
 ```
 
 Gemini CLI 会直接加载根目录的 `gemini-extension.json` 与 `GEMINI.md`，自动关联 `skills/autoresearch/SKILL.md`，无需官方市场审核。
@@ -98,7 +104,7 @@ Windows PowerShell 命令：
 ./install.sh --host gemini-cli --scope global --uninstall
 ```
 
-若通过原生 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
+若通过原生命令行 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
@@ -107,6 +113,6 @@ gemini extensions update autoresearch
 gemini extensions uninstall autoresearch
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
 - 请确保运行 `gemini` 的终端环境中已配置 Python 3.10 及以上版本，以便正常调用本地确定性工具 `ar_cli.py`。

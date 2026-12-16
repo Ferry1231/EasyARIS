@@ -2,6 +2,7 @@
 
 [英文版](../../install/muse.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `muse`
 - **本仓库内置清单：** `.muse-plugin/plugin.json`
 - **全局技能路径：** `~/.muse/skills/autoresearch`
 - **项目内置路径：** `<repo>/.muse/skills/autoresearch`
@@ -10,7 +11,7 @@
 
 ---
 
-## 方式 1：从本地克隆目录安装原生插件（推荐）
+## 方式 1：从本地克隆目录安装原生命令行插件（`muse` CLI）（推荐）
 
 ```bash
 git clone https://github.com/Ferry1231/EasyARIS.git
@@ -18,7 +19,7 @@ muse plugins install ./EasyARIS
 muse plugins approve autoresearch
 ```
 
-Muse 会读取根目录的 `.muse-plugin/plugin.json` 清单，执行批准命令后即可立即启用 `skills/autoresearch/SKILL.md`。
+Muse CLI 会读取根目录的 `.muse-plugin/plugin.json` 清单，执行本地批准命令后即可立即启用 `skills/autoresearch/SKILL.md`。
 
 ## 方式 2：将安装提示词直接发送给 Muse
 
@@ -80,7 +81,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 运行 `muse plugins list` 确认 `autoresearch` 已处于已安装且已批准状态。
+1. 在终端运行 `muse plugins list` 确认 `autoresearch` 已处于已安装且已批准状态。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -100,7 +101,7 @@ Windows PowerShell 命令：
 ./install.sh --host muse --scope global --uninstall
 ```
 
-若通过原生 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
+若通过原生命令行 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
@@ -109,6 +110,6 @@ cd EasyARIS && git pull && muse plugins install ./EasyARIS
 muse plugins uninstall autoresearch
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
-- Muse 通过本地 `muse plugins approve` 命令完成信任授权，无需任何官方商店审核。
+- Muse CLI 通过本地 `muse plugins approve` 命令完成信任授权，无需任何官方商店审核。

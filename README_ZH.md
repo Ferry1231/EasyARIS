@@ -38,11 +38,11 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope user
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
 
-### 各宿主独立安装文档
+### 各宿主独立安装文档（覆盖桌面端、编辑器与命令行版本）
 
-- **支持自建插件市场（无需官方审核）：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [GitHub Copilot CLI](docs/zh/install/github-copilot.md) · [Factory Droid](docs/zh/install/factory-droid.md) · [Grok Build CLI](docs/zh/install/grok-build.md)
-- **支持直接从 GitHub 安装原生插件或扩展：** [Antigravity](docs/zh/install/antigravity.md) · [Devin CLI](docs/zh/install/devin.md) · [Gemini CLI](docs/zh/install/gemini-cli.md) · [Kimi Code](docs/zh/install/kimi-code.md) · [OpenCode](docs/zh/install/opencode.md) · [Pi](docs/zh/install/pi.md) · [Qwen Code](docs/zh/install/qwen-code.md) · [Hermes Agent](docs/zh/install/hermes.md) · [Muse](docs/zh/install/muse.md)
-- **技能目录、集成开发环境与压缩包上传宿主：** [Cursor](docs/zh/install/cursor.md) · [TRAE](docs/zh/install/trae.md) · [DeepSeek Harness（`dsh`）](docs/zh/install/dsh.md) · [WorkBuddy](docs/zh/install/workbuddy.md)
+- **支持自建插件市场命令行安装（无需官方审核）：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [Cursor / `cursor-agent`](docs/zh/install/cursor.md) · [Factory Droid](docs/zh/install/factory-droid.md) · [GitHub Copilot CLI](docs/zh/install/github-copilot.md) · [Grok Build CLI](docs/zh/install/grok-build.md) · [TRAE / `traecli`](docs/zh/install/trae.md) · [WorkBuddy / `codebuddy`](docs/zh/install/workbuddy.md)
+- **支持直接从 GitHub 命令行安装原生插件或扩展：** [Antigravity（`agy`）](docs/zh/install/antigravity.md) · [Devin CLI（`devin`）](docs/zh/install/devin.md) · [Gemini CLI（`gemini`）](docs/zh/install/gemini-cli.md) · [Kimi Code（`kimi`）](docs/zh/install/kimi-code.md) · [OpenCode（`opencode`）](docs/zh/install/opencode.md) · [Pi（`pi`）](docs/zh/install/pi.md) · [Qwen Code（`qwen`）](docs/zh/install/qwen-code.md) · [Hermes Agent（`hermes`）](docs/zh/install/hermes.md) · [Muse（`muse`）](docs/zh/install/muse.md)
+- **命令行技能目录与桥接宿主：** [DeepSeek Harness（`dsh`）](docs/zh/install/dsh.md)（桌面端图形界面压缩包导入另见 [WorkBuddy](docs/zh/install/workbuddy.md)）
 
 ---
 

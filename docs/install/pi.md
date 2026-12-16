@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/pi.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `pi`
 - **Repository Manifests Used:** `package.json` (`"pi": {"skills": ["./skills"]}`)
 - **Global Skill Path:** `~/.pi/agent/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.pi/skills/autoresearch`
@@ -10,13 +11,17 @@
 
 ---
 
-## Option 1: Native GitHub Package Install (Recommended)
+## Option 1: Native CLI GitHub Package Install (`pi` CLI) (Recommended)
 
 ```bash
+# Install persistently from GitHub via Pi CLI
 pi install git:github.com/Ferry1231/EasyARIS
+
+# Or run a single ephemeral CLI session from a local clone
+pi -e /path/to/EasyARIS
 ```
 
-Pi reads the `"pi"` manifest block in root `package.json` and exposes `skills/autoresearch/` directly from GitHub. You can also test a local clone without global install via `pi -e /path/to/EasyARIS`.
+Pi CLI reads the `"pi"` block in root `package.json` and exposes `skills/autoresearch/` directly from Git without npm registry publication.
 
 ## Option 2: Send an Installation Prompt to Pi
 
@@ -78,7 +83,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Start `pi` and check available skills to confirm `autoresearch` is registered.
+1. Start `pi` in your terminal and check available skills to confirm `autoresearch` is registered.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -98,7 +103,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host pi --scope global --uninstall
 ```
 
-If installed via native GitHub plugin/extension:
+If installed via native CLI GitHub plugin/extension:
 
 ```bash
 # Update
@@ -107,6 +112,6 @@ pi update
 pi remove git:github.com/Ferry1231/EasyARIS
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
-- Because root `package.json` declares `"keywords": ["pi-package", ...]` and `"pi": {"skills": ["./skills"]}`, Pi installs directly from Git without npm registry publication.
+- Root `package.json` declares `"keywords": ["pi-package", ...]` and `"pi": {"skills": ["./skills"]}` for zero-configuration Pi CLI discovery.

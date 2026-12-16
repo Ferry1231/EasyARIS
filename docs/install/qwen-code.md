@@ -2,7 +2,8 @@
 
 **English** | [Chinese](../zh/install/qwen-code.md) | [Back to Installation Hub](README.md)
 
-- **Repository Manifests Used:** `.claude-plugin/plugin.json` and `skills/autoresearch/SKILL.md`
+- **CLI Command / Binary:** `qwen`
+- **Repository Manifests Used:** `qwen-extension.json` and `.claude-plugin/plugin.json`
 - **Global Skill Path:** `~/.qwen/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.qwen/skills/autoresearch`
 - **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
@@ -10,13 +11,18 @@
 
 ---
 
-## Option 1: Native Extension Install Directly from GitHub (Recommended)
+## Option 1: Native CLI Extension Install Directly from GitHub (`qwen` CLI) (Recommended)
 
 ```bash
-qwen extensions install Ferry1231/EasyARIS
+# Install directly from GitHub via Qwen Code CLI
+qwen extensions install https://github.com/Ferry1231/EasyARIS
+
+# Or link a local clone live for CLI development
+git clone https://github.com/Ferry1231/EasyARIS.git
+cd EasyARIS && qwen extensions link .
 ```
 
-Qwen Code installs extensions directly from GitHub repositories exposing `.claude-plugin/plugin.json` and `skills/` with no marketplace review.
+Qwen Code CLI reads native root `qwen-extension.json` (`"skills": "skills"`) and automatically registers `skills/autoresearch/SKILL.md` as `/autoresearch:autoresearch` (or `/autoresearch` when installed into `~/.qwen/skills/`) with zero official store review.
 
 ## Option 2: Send an Installation Prompt to Qwen Code
 
@@ -78,7 +84,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Run `qwen extensions list` or start Qwen Code and ask it to list loaded skills.
+1. Run `qwen extensions list` in your shell, or launch `qwen` and run `/skills` to confirm `autoresearch` is loaded.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -98,7 +104,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host qwen-code --scope global --uninstall
 ```
 
-If installed via native GitHub plugin/extension:
+If installed via native CLI GitHub plugin/extension:
 
 ```bash
 # Update
@@ -107,6 +113,6 @@ qwen extensions update autoresearch
 qwen extensions uninstall autoresearch
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
-- You can also install project-locally into `<repo>/.qwen/skills/autoresearch` with `./install.sh --host qwen-code --scope workspace --workspace <repo>`.
+- Personal and project skill directories (`~/.qwen/skills/autoresearch` and `<repo>/.qwen/skills/autoresearch`) work identically in Qwen Code CLI and IDE Companion.

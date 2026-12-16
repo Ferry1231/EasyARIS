@@ -1,0 +1,19 @@
+{
+  "name": "easyaris-marketplace",
+  "owner": {
+    "name": "EasyARIS Contributors",
+    "url": "https://github.com/Ferry1231/EasyARIS"
+  },
+  "metadata": {
+    "description": "Self-hosted GitHub marketplace for EasyARIS AutoResearch Skill and deterministic verification toolkit",
+    "version": "0.3.0"
+  },
+  "plugins": [
+    {
+      "name": "autoresearch",
+      "source": "./",
+      "description": "Subscription-first cross-host scientific research workflow across 24 academic domains and 97 venues with automatic custom-domain onboarding, proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
+      "version": "0.3.0"
+    }
+  ]
+}

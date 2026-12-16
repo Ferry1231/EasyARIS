@@ -2,7 +2,8 @@
 
 [英文版](../../install/dsh.md) | **中文版** | [返回安装中心](README.md)
 
-- **本仓库内置清单：** `skills/autoresearch/SKILL.md` 以及可选 Cordis 桥接插件 `plugins/dsh/`
+- **命令行入口：** `dsh`
+- **本仓库内置清单：** `skills/autoresearch/SKILL.md` 以及可选 Cordis 命令行桥接插件 `plugins/dsh/`
 - **全局技能路径：** `~/.agents/skills/autoresearch`
 - **项目内置路径：** `<repo>/.agents/skills/autoresearch`
 - **是否需要官方市场审核：** 否（全部基于 `Ferry1231/EasyARIS` 自建市场或直装）
@@ -10,16 +11,18 @@
 
 ---
 
-## 方式 1：可选原生 Cordis 工具桥接插件（`plugins/dsh/`）（推荐）
+## 方式 1：命令行技能部署与可选原生 Cordis 工具桥接插件（`plugins/dsh/`）（推荐）
 
 ```bash
 git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 ./install.sh --host dsh --target-dir ~/.dsh/skills
+
+# 可选：为 dsh 命令行构建 Cordis 工具桥接插件
 cd plugins/dsh && npm install && npm run build
 ```
 
-将 `skills/autoresearch/scripts/ar_cli.py` 封装为 `dsh` 内部的结构化 `autoresearch_cli` 工具，零重复实现。
+为 `dsh` 命令行部署技能目录，并可选编译 `plugins/dsh/` 将 `skills/autoresearch/scripts/ar_cli.py` 封装为结构化 `autoresearch_cli` 工具。
 
 ## 方式 2：将安装提示词直接发送给 DeepSeek Harness (dsh)
 
@@ -81,7 +84,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 若你的环境中装有 `dsh-skill-lint`，可运行 `dsh-skill-lint ~/.agents/skills/autoresearch`（或自定义目录）校验技能包规范。
+1. 若你的 `dsh` 命令行环境装有 `dsh-skill-lint`，可运行 `dsh-skill-lint ~/.agents/skills/autoresearch`（或自定义目录）校验技能包规范。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -101,6 +104,6 @@ Windows PowerShell 命令：
 ./install.sh --host dsh --scope global --uninstall
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
-- 若你的 `dsh` 使用自定义技能路径，可在安装时指定 `./install.sh --host dsh --target-dir <路径>`。
+- 若你的 `dsh` 命令行使用自定义技能路径，可在安装时通过 `./install.sh --host dsh --target-dir <路径>` 指定目标位置。

@@ -2,7 +2,8 @@
 
 **English** | [Chinese](../zh/install/dsh.md) | [Back to Installation Hub](README.md)
 
-- **Repository Manifests Used:** `skills/autoresearch/SKILL.md` plus optional Cordis bridge `plugins/dsh/`
+- **CLI Command / Binary:** `dsh`
+- **Repository Manifests Used:** `skills/autoresearch/SKILL.md` plus optional Cordis CLI bridge `plugins/dsh/`
 - **Global Skill Path:** `~/.agents/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.agents/skills/autoresearch`
 - **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
@@ -10,16 +11,18 @@
 
 ---
 
-## Option 1: Optional Native Cordis Tool Bridge (`plugins/dsh/`) (Recommended)
+## Option 1: CLI Skill Registration + Optional Native Cordis Tool Bridge (`plugins/dsh/`) (Recommended)
 
 ```bash
 git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 ./install.sh --host dsh --target-dir ~/.dsh/skills
+
+# Optional: build the Cordis defineTool bridge for dsh CLI
 cd plugins/dsh && npm install && npm run build
 ```
 
-Exposes `skills/autoresearch/scripts/ar_cli.py` as a typed `autoresearch_cli` tool inside `dsh` without duplicating any workflow logic.
+Installs the skill directory for `dsh` CLI and optionally exposes `skills/autoresearch/scripts/ar_cli.py` as a typed `autoresearch_cli` Cordis tool with zero duplicated workflow logic.
 
 ## Option 2: Send an Installation Prompt to DeepSeek Harness (dsh)
 
@@ -81,7 +84,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. If `dsh-skill-lint` is available in your `dsh` environment, run `dsh-skill-lint ~/.agents/skills/autoresearch` (or your custom `--target-dir`) to validate the skill bundle.
+1. If `dsh-skill-lint` is available in your `dsh` CLI environment, run `dsh-skill-lint ~/.agents/skills/autoresearch` (or your custom `--target-dir`) to validate the skill bundle.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -101,6 +104,6 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host dsh --scope global --uninstall
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
-- Pass `--target-dir <path>` to `./install.sh --host dsh` if your `dsh` configuration reads skills from a custom directory.
+- Pass `--target-dir <path>` to `./install.sh --host dsh` whenever your `dsh` CLI configuration reads skills from a custom directory.

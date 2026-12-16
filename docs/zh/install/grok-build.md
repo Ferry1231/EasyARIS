@@ -2,6 +2,7 @@
 
 [英文版](../../install/grok-build.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `grok`
 - **本仓库内置清单：** `.grok-plugin/marketplace.json` 与 `.grok-plugin/plugin.json`
 - **全局技能路径：** `~/.grok/skills/autoresearch`
 - **项目内置路径：** `<repo>/.grok/skills/autoresearch`
@@ -10,13 +11,17 @@
 
 ---
 
-## 方式 1：自建插件市场安装（推荐，无需官方审核）
+## 方式 1：自建插件市场与命令行安装（推荐，无需官方审核）
 
-直接将 `Ferry1231/EasyARIS` 添加为自建 GitHub 插件市场并安装 `autoresearch`：
+直接通过终端命令行或会话内插件指令，将 `Ferry1231/EasyARIS` 注册为自建插件市场并安装 `autoresearch`：
 
 ```bash
+# 方式 A：通过 Grok Build CLI 自建插件市场安装
 grok plugin marketplace add Ferry1231/EasyARIS
 grok plugin install autoresearch@easyaris-marketplace
+
+# 方式 B：直接从 GitHub 仓库安装插件
+grok plugin install Ferry1231/EasyARIS
 ```
 
 ## 方式 2：将安装提示词直接发送给 Grok Build CLI
@@ -99,7 +104,7 @@ Windows PowerShell 命令：
 ./install.sh --host grok-build --scope global --uninstall
 ```
 
-若通过自建插件市场安装，可使用以下命令更新或卸载：
+若通过自建插件市场或命令行插件管理器安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
@@ -108,6 +113,6 @@ grok plugin update autoresearch@easyaris-marketplace
 grok plugin uninstall autoresearch@easyaris-marketplace
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
-- 仓库根目录已配备独立的 `.grok-plugin/marketplace.json` 与 `.grok-plugin/plugin.json` 清单，无需官方商店审核即可直接自建市场安装。
+- 仓库根目录已配备独立的 `.grok-plugin/marketplace.json` 与 `.grok-plugin/plugin.json` 清单，无需官方商店审核即可直接通过命令行自建市场安装。

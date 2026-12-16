@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/codex.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `codex`
 - **Repository Manifests Used:** `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`
 - **Global Skill Path:** `~/.agents/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.agents/skills/autoresearch`
@@ -10,15 +11,19 @@
 
 ---
 
-## Option 1: Self-Hosted Marketplace (Recommended — No Official Approval Needed)
+## Option 1: Self-Hosted Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Add `Ferry1231/EasyARIS` directly as a self-hosted GitHub marketplace and install `autoresearch`:
+Install directly from `Ferry1231/EasyARIS` via the host CLI or interactive plugin panel:
 
 ```bash
+# Register this GitHub repository as a self-hosted marketplace via Codex CLI
 codex plugin marketplace add Ferry1231/EasyARIS
+
+# Or register from a local clone
+codex plugin marketplace add ./EasyARIS
 ```
 
-After adding the self-hosted marketplace, open `/plugins` in Codex App or CLI and install `autoresearch` from `EasyARIS AutoResearch` (no official marketplace submission needed).
+After adding the marketplace with `codex plugin marketplace add`, open `/plugins` in Codex CLI or Codex App and install `autoresearch` from `EasyARIS AutoResearch` (no official marketplace review needed).
 
 ## Option 2: Send an Installation Prompt to Codex
 
@@ -48,7 +53,7 @@ Use `--scope repo` instead of `--scope user` to install into the current reposit
 
 ## Option 5: ZIP / Skill Archive GUI Import
 
-Export `./autoresearch-skill.zip` for ChatGPT/Codex web or desktop skill-upload panels.
+Export `./autoresearch-skill.zip` for Codex/ChatGPT desktop or web skill-upload panels.
 
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
@@ -80,7 +85,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Restart Codex, run `/skills` or invoke `$autoresearch`, and confirm the skill description appears.
+1. Restart Codex CLI/App, run `/skills` (or invoke `$autoresearch`), and confirm the skill description appears.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -100,16 +105,16 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host codex --scope global --uninstall
 ```
 
-If installed via self-hosted marketplace:
+If installed via self-hosted marketplace / CLI plugin manager:
 
 ```bash
 # Update
-codex plugin update autoresearch
+codex plugin marketplace add Ferry1231/EasyARIS
 # Uninstall
-codex plugin uninstall autoresearch
+# Remove via `/plugins` in Codex CLI/App or uninstall skill copy below
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
-- If you use an older Codex build that still reads `~/.codex/skills`, add `--legacy-codex` to `./install.sh --host codex --scope global --legacy-codex`.
+- Older Codex CLI builds that still read `~/.codex/skills` are supported via `./install.sh --host codex --scope global --legacy-codex`.
 - For blind-review isolation in Codex CLI, run a fresh headless session with `codex exec` pointed solely at the stripped packet in `handoffs/`.

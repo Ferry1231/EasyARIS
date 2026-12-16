@@ -2,6 +2,7 @@
 
 [英文版](../../install/factory-droid.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `droid`
 - **本仓库内置清单：** `.claude-plugin/marketplace.json` 与 `.claude-plugin/plugin.json`
 - **全局技能路径：** `~/.factory/skills/autoresearch`
 - **项目内置路径：** `<repo>/.factory/skills/autoresearch`
@@ -10,14 +11,20 @@
 
 ---
 
-## 方式 1：自建插件市场安装（推荐，无需官方审核）
+## 方式 1：自建插件市场与命令行安装（推荐，无需官方审核）
 
-直接将 `Ferry1231/EasyARIS` 添加为自建 GitHub 插件市场并安装 `autoresearch`：
+直接通过终端命令行或会话内插件指令，将 `Ferry1231/EasyARIS` 注册为自建插件市场并安装 `autoresearch`：
 
 ```bash
+# 非交互式 Droid 命令行指令
 droid plugin marketplace add https://github.com/Ferry1231/EasyARIS
-droid plugin install autoresearch@easyaris-marketplace
+droid plugin install autoresearch@easyaris-marketplace --scope user
+
+# 或从本地克隆目录注册自建市场
+droid plugin marketplace add ./EasyARIS
 ```
+
+在交互式 `droid` 终端会话内同样可使用 `/plugins` 查看与管理已安装的插件。
 
 ## 方式 2：将安装提示词直接发送给 Factory Droid
 
@@ -79,7 +86,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 启动 `droid` 并检查已安装插件或技能列表，确认 `autoresearch` 已生效。
+1. 启动 `droid` 并打开 `/plugins`（或查询已加载技能列表），确认 `autoresearch` 已生效。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -99,7 +106,7 @@ Windows PowerShell 命令：
 ./install.sh --host factory-droid --scope global --uninstall
 ```
 
-若通过自建插件市场安装，可使用以下命令更新或卸载：
+若通过自建插件市场或命令行插件管理器安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
@@ -108,6 +115,6 @@ droid plugin update autoresearch@easyaris-marketplace
 droid plugin uninstall autoresearch@easyaris-marketplace
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
-- Factory Droid 原生兼容 `.claude-plugin/marketplace.json` 自建插件市场格式，无需官方审核即可直接添加本仓库并安装。
+- Factory Droid 命令行原生兼容 `.claude-plugin/marketplace.json` 自建市场格式，支持直接从任意 GitHub 链接或本地目录添加，无需官方审核。

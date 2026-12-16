@@ -45,80 +45,107 @@ SUPPORTED_HOSTS = (
     "trae",
     "dsh",
     "workbuddy",
+    "codebuddy",
     "agents",
 )
 
 HOST_ALIASES: dict[str, str] = {
     "claude": "claude-code",
     "agy": "antigravity",
+    "cursor-agent": "cursor",
     "droid": "factory-droid",
     "gemini": "gemini-cli",
     "copilot": "github-copilot",
     "grok": "grok-build",
     "kimi": "kimi-code",
     "qwen": "qwen-code",
+    "trae-cli": "trae",
+    "traecli": "trae",
+    "workbuddy-cli": "codebuddy",
 }
 
 HOST_NATIVE_TIPS: dict[str, str] = {
     "claude-code": (
-        "Claude Code also supports self-hosted marketplace install: "
-        "`/plugin marketplace add Ferry1231/EasyARIS` then `/plugin install autoresearch@easyaris-marketplace`."
+        "Claude Code CLI also supports non-interactive shell commands: "
+        "`claude plugin marketplace add Ferry1231/EasyARIS` then "
+        "`claude plugin install autoresearch@easyaris-marketplace` "
+        "(or `/plugin marketplace add Ferry1231/EasyARIS` inside a session)."
     ),
     "antigravity": (
-        "Antigravity also supports direct GitHub plugin install: "
-        "`agy plugin install https://github.com/Ferry1231/EasyARIS`."
+        "Antigravity CLI (`agy`) supports direct GitHub plugin install: "
+        "`agy plugin install https://github.com/Ferry1231/EasyARIS` "
+        "(manage via `agy plugin list|enable|disable|uninstall`)."
     ),
     "codex": (
-        "Codex also supports self-hosted marketplace install: "
-        "`codex plugin marketplace add Ferry1231/EasyARIS`."
+        "Codex CLI also supports self-hosted marketplace install: "
+        "`codex plugin marketplace add Ferry1231/EasyARIS`, then enable `autoresearch` in `/plugins`."
+    ),
+    "cursor": (
+        "Cursor CLI (`cursor-agent`) supports self-hosted marketplace registration via "
+        "`cursor-agent plugin marketplace add https://github.com/Ferry1231/EasyARIS` (then `/plugin` in CLI) "
+        "and reads `~/.cursor/skills/autoresearch` and `<repo>/.cursor/skills/autoresearch` directly."
     ),
     "devin": (
-        "Devin CLI also supports direct GitHub plugin install: "
-        "`devin plugins install Ferry1231/EasyARIS`."
+        "Devin CLI supports direct GitHub or local-linked plugin install: "
+        "`devin plugins install Ferry1231/EasyARIS` or `devin plugins install --local ./EasyARIS`."
     ),
     "factory-droid": (
-        "Factory Droid also supports self-hosted marketplace install: "
+        "Factory Droid CLI supports self-hosted marketplace install: "
         "`droid plugin marketplace add https://github.com/Ferry1231/EasyARIS` then "
-        "`droid plugin install autoresearch@easyaris-marketplace`."
+        "`droid plugin install autoresearch@easyaris-marketplace --scope user`."
     ),
     "gemini-cli": (
-        "Gemini CLI also supports direct GitHub extension install: "
-        "`gemini extensions install https://github.com/Ferry1231/EasyARIS`."
+        "Gemini CLI supports direct GitHub or local extension install: "
+        "`gemini extensions install https://github.com/Ferry1231/EasyARIS` or `gemini extensions install ./EasyARIS`."
     ),
     "github-copilot": (
-        "GitHub Copilot CLI also supports self-hosted marketplace install: "
-        "`copilot plugin marketplace add Ferry1231/EasyARIS` then "
-        "`copilot plugin install autoresearch@easyaris-marketplace`."
+        "GitHub Copilot CLI supports direct plugin install (`copilot plugin install Ferry1231/EasyARIS`), "
+        "self-hosted marketplace (`copilot plugin marketplace add Ferry1231/EasyARIS` + "
+        "`copilot plugin install autoresearch@easyaris-marketplace`), and direct skills (`copilot skill add ./skills/autoresearch`)."
     ),
     "grok-build": (
-        "Grok Build CLI also supports self-hosted marketplace install: "
-        "`grok plugin marketplace add Ferry1231/EasyARIS` then "
-        "`grok plugin install autoresearch@easyaris-marketplace`."
+        "Grok Build CLI supports direct plugin install (`grok plugin install Ferry1231/EasyARIS`) "
+        "or self-hosted marketplace (`grok plugin marketplace add Ferry1231/EasyARIS` + "
+        "`grok plugin install autoresearch@easyaris-marketplace`)."
     ),
     "kimi-code": (
-        "Kimi Code also supports direct GitHub plugin install: "
-        "`/plugins install https://github.com/Ferry1231/EasyARIS`."
+        "Kimi Code CLI supports shell install (`kimi plugin install https://github.com/Ferry1231/EasyARIS` "
+        "or `kimi plugin install ./EasyARIS`) as well as in-session `/plugins install https://github.com/Ferry1231/EasyARIS`."
     ),
     "opencode": (
-        "OpenCode also supports direct GitHub plugin loading via `opencode.json` "
+        "OpenCode CLI supports direct GitHub plugin loading via `opencode.json` "
         "(V1: `\"plugin\": [\"autoresearch@git+https://github.com/Ferry1231/EasyARIS.git\"]`; "
         "V2 2.0.4+: `\"plugins\": [\"autoresearch@git+https://github.com/Ferry1231/EasyARIS.git\"]`)."
     ),
     "pi": (
-        "Pi also supports direct GitHub package install: "
-        "`pi install git:github.com/Ferry1231/EasyARIS`."
+        "Pi CLI supports direct GitHub package install (`pi install git:github.com/Ferry1231/EasyARIS`) "
+        "and ephemeral local testing (`pi -e /path/to/EasyARIS`)."
     ),
     "qwen-code": (
-        "Qwen Code also supports direct GitHub extension install: "
-        "`qwen extensions install Ferry1231/EasyARIS`."
+        "Qwen Code CLI supports direct GitHub extension install (`qwen extensions install https://github.com/Ferry1231/EasyARIS`) "
+        "and local development linking (`qwen extensions link .`) via root `qwen-extension.json`."
     ),
     "hermes": (
-        "Hermes Agent also supports direct GitHub plugin install: "
+        "Hermes Agent CLI supports direct GitHub or local plugin install: "
         "`hermes plugins install Ferry1231/EasyARIS --enable`."
     ),
     "muse": (
-        "Muse also supports native plugin install from a local clone: "
+        "Muse CLI supports native plugin install from a local clone: "
         "`muse plugins install ./EasyARIS && muse plugins approve autoresearch`."
+    ),
+    "trae": (
+        "TRAE CLI (`traecli` / TraeCode CLI 2.0) also supports self-hosted marketplace install: "
+        "`traecli plugin marketplace add Ferry1231/EasyARIS` then `traecli plugin install autoresearch@easyaris-marketplace`."
+    ),
+    "workbuddy": (
+        "WorkBuddy Desktop supports GUI ZIP upload (`./install.sh --export-zip ./autoresearch-skill.zip`). "
+        "For WorkBuddy / CodeBuddy Code CLI (`codebuddy`), also run `--host codebuddy` or "
+        "`codebuddy plugin marketplace add Ferry1231/EasyARIS && codebuddy plugin install autoresearch@easyaris-marketplace`."
+    ),
+    "codebuddy": (
+        "CodeBuddy Code CLI (`codebuddy`, the companion CLI for WorkBuddy) supports self-hosted marketplace install: "
+        "`codebuddy plugin marketplace add Ferry1231/EasyARIS` then "
+        "`codebuddy plugin install autoresearch@easyaris-marketplace`, or local testing via `codebuddy --plugin-dir ./EasyARIS`."
     ),
 }
 
@@ -267,6 +294,14 @@ def resolve_target_paths(
             else (home_dir / ".workbuddy" / "skills" / "autoresearch")
         )
         targets.append({"host": "workbuddy", "kind": "skill", "path": dest})
+
+    elif host == "codebuddy":
+        dest = (
+            (ws / ".codebuddy" / "skills" / "autoresearch")
+            if ws
+            else (home_dir / ".codebuddy" / "skills" / "autoresearch")
+        )
+        targets.append({"host": "codebuddy", "kind": "skill", "path": dest})
 
     elif host == "dsh":
         if target_dir is not None:

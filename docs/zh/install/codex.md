@@ -2,6 +2,7 @@
 
 [英文版](../../install/codex.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `codex`
 - **本仓库内置清单：** `.agents/plugins/marketplace.json` 与 `.codex-plugin/plugin.json`
 - **全局技能路径：** `~/.agents/skills/autoresearch`
 - **项目内置路径：** `<repo>/.agents/skills/autoresearch`
@@ -10,15 +11,19 @@
 
 ---
 
-## 方式 1：自建插件市场安装（推荐，无需官方审核）
+## 方式 1：自建插件市场与命令行安装（推荐，无需官方审核）
 
-直接将 `Ferry1231/EasyARIS` 添加为自建 GitHub 插件市场并安装 `autoresearch`：
+直接通过终端命令行或会话内插件指令，将 `Ferry1231/EasyARIS` 注册为自建插件市场并安装 `autoresearch`：
 
 ```bash
+# 通过 Codex 命令行将本仓库注册为自建插件市场
 codex plugin marketplace add Ferry1231/EasyARIS
+
+# 或从本地克隆目录注册自建市场
+codex plugin marketplace add ./EasyARIS
 ```
 
-添加自建插件市场后，在 Codex 桌面端或命令行中打开 `/plugins`，从 `EasyARIS AutoResearch` 列表中安装 `autoresearch`（无需官方商店审核）。
+通过 `codex plugin marketplace add` 注册自建市场后，在 Codex 命令行或桌面应用中打开 `/plugins`，从 `EasyARIS AutoResearch` 安装 `autoresearch`（无需官方商店审核）。
 
 ## 方式 2：将安装提示词直接发送给 Codex
 
@@ -80,7 +85,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 重启 Codex，运行 `/skills` 或直接输入 `$autoresearch`，确认技能已被正常识别。
+1. 重启 Codex 命令行或桌面端，运行 `/skills`（或直接输入 `$autoresearch`），确认技能已被正常识别。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -100,16 +105,16 @@ Windows PowerShell 命令：
 ./install.sh --host codex --scope global --uninstall
 ```
 
-若通过自建插件市场安装，可使用以下命令更新或卸载：
+若通过自建插件市场或命令行插件管理器安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
-codex plugin update autoresearch
+codex plugin marketplace add Ferry1231/EasyARIS
 # 卸载
-codex plugin uninstall autoresearch
+# 可在 Codex 命令行或桌面端的 `/plugins` 面板中卸载，或使用上方脚本卸载目录副本
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
-- 若使用仍读取 `~/.codex/skills` 的旧版 Codex，可在手动安装时追加参数：`./install.sh --host codex --scope global --legacy-codex`。
+- 若使用仍读取 `~/.codex/skills` 的旧版 Codex 命令行，可追加 `--legacy-codex` 参数：`./install.sh --host codex --scope global --legacy-codex`。
 - 在 Codex 命令行中执行盲审时，可使用全新无头会话 `codex exec`，仅向评审会话提供 `handoffs/` 中的脱敏数据包。

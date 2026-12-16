@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/antigravity.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `agy`
 - **Repository Manifests Used:** `.antigravity-plugin/plugin.json`
 - **Global Skill Path:** `~/.gemini/config/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.agents/skills/autoresearch`
@@ -10,13 +11,18 @@
 
 ---
 
-## Option 1: Native Plugin Install Directly from GitHub (Recommended)
+## Option 1: Native CLI Plugin Install Directly from GitHub (`agy` CLI) (Recommended)
 
 ```bash
+# Install directly from GitHub via Antigravity CLI
 agy plugin install https://github.com/Ferry1231/EasyARIS
+
+# Or install from a local clone
+git clone https://github.com/Ferry1231/EasyARIS.git
+agy plugin install ./EasyARIS
 ```
 
-Antigravity reads `.antigravity-plugin/plugin.json` at the repository root and registers `skills/autoresearch` directly from GitHub with no marketplace approval required.
+Antigravity CLI (`agy`) reads `.antigravity-plugin/plugin.json` at the repository root and registers `skills/autoresearch` directly without official marketplace review. Manage installed plugins from your terminal via `agy plugin list`, `agy plugin enable autoresearch`, `agy plugin disable autoresearch`, or inside the TUI via `/plugin`.
 
 ## Option 2: Send an Installation Prompt to Antigravity
 
@@ -78,7 +84,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Open Antigravity and ask it to list active skills or run `python3 ~/.gemini/config/skills/autoresearch/scripts/ar_cli.py --version`.
+1. Run `agy plugin list` in your shell (or open Antigravity App/CLI and run `/autoresearch`), and verify the toolkit with `python3 ~/.gemini/config/skills/autoresearch/scripts/ar_cli.py --version`.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -98,16 +104,16 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host antigravity --scope global --uninstall
 ```
 
-If installed via native GitHub plugin/extension:
+If installed via native CLI GitHub plugin/extension:
 
 ```bash
 # Update
-agy plugin update autoresearch
+agy plugin install https://github.com/Ferry1231/EasyARIS
 # Uninstall
 agy plugin uninstall autoresearch
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
 - For long-running autonomous explorations, pair `autoresearch` with `/goal` so Antigravity continues through checkpoints inside your `state.json` budget.
-- Workspace-local installs live under `<repo>/.agents/skills/autoresearch` so every collaborator gets the same deterministic toolkit automatically.
+- Use `agy plugin validate ./EasyARIS` if you customize the local clone before installing.

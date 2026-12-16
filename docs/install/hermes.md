@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/hermes.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `hermes`
 - **Repository Manifests Used:** `.hermes-plugin/plugin.yaml` and `.hermes-plugin/__init__.py`
 - **Global Skill Path:** `~/.hermes/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.hermes/skills/autoresearch`
@@ -10,13 +11,17 @@
 
 ---
 
-## Option 1: Native Plugin Install Directly from GitHub (Recommended)
+## Option 1: Native CLI Plugin Install Directly from GitHub (`hermes` CLI) (Recommended)
 
 ```bash
+# Install and enable directly from GitHub via Hermes CLI
 hermes plugins install Ferry1231/EasyARIS --enable
+
+# Or install from a local clone
+hermes plugins install ./EasyARIS --enable
 ```
 
-Hermes loads `.hermes-plugin/plugin.yaml` and `.hermes-plugin/__init__.py`, which registers `skills/autoresearch/SKILL.md` with a real `pathlib.Path` and hooks `pre_llm_call` on top-level sessions (skipping subagent children).
+Hermes CLI loads `.hermes-plugin/plugin.yaml` and `.hermes-plugin/__init__.py`, registering `skills/autoresearch/SKILL.md` with a real `pathlib.Path` and attaching a top-level `pre_llm_call` hook (skipping subagent children).
 
 ## Option 2: Send an Installation Prompt to Hermes Agent
 
@@ -78,7 +83,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Run `hermes plugins list` and confirm `autoresearch` is enabled, or invoke `skill_view("autoresearch")` inside a Hermes session.
+1. Run `hermes plugins list` and confirm `autoresearch` is enabled, or invoke `skill_view("autoresearch")` inside a Hermes CLI session.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -98,7 +103,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host hermes --scope global --uninstall
 ```
 
-If installed via native GitHub plugin/extension:
+If installed via native CLI GitHub plugin/extension:
 
 ```bash
 # Update
@@ -107,6 +112,6 @@ hermes plugins update autoresearch
 hermes plugins uninstall autoresearch
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
 - The Hermes bootstrap explicitly skips child subagent turns (`platform == "subagent"`) so delegated blind-review sessions remain cleanly isolated.

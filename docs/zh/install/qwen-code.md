@@ -2,7 +2,8 @@
 
 [英文版](../../install/qwen-code.md) | **中文版** | [返回安装中心](README.md)
 
-- **本仓库内置清单：** `.claude-plugin/plugin.json` 与 `skills/autoresearch/SKILL.md`
+- **命令行入口：** `qwen`
+- **本仓库内置清单：** `qwen-extension.json` 与 `.claude-plugin/plugin.json`
 - **全局技能路径：** `~/.qwen/skills/autoresearch`
 - **项目内置路径：** `<repo>/.qwen/skills/autoresearch`
 - **是否需要官方市场审核：** 否（全部基于 `Ferry1231/EasyARIS` 自建市场或直装）
@@ -10,13 +11,18 @@
 
 ---
 
-## 方式 1：原生扩展直装（直接从 GitHub 仓库安装）（推荐）
+## 方式 1：原生命令行扩展直装（`qwen` 终端命令，直接从 GitHub 安装）（推荐）
 
 ```bash
-qwen extensions install Ferry1231/EasyARIS
+# 通过 Qwen Code 命令行直接从 GitHub 安装扩展
+qwen extensions install https://github.com/Ferry1231/EasyARIS
+
+# 或实时软链接本地克隆目录以便开发调试
+git clone https://github.com/Ferry1231/EasyARIS.git
+cd EasyARIS && qwen extensions link .
 ```
 
-Qwen Code 支持直接从包含 `.claude-plugin/plugin.json` 与 `skills/` 目录的 GitHub 仓库安装扩展，无需官方审核。
+Qwen Code CLI 会原生读取根目录的 `qwen-extension.json`（含 `"skills": "skills"`），自动注册 `skills/autoresearch/SKILL.md`（扩展模式调用名 `/autoresearch:autoresearch`，个人技能目录调用名 `/autoresearch`），无需任何官方审核。
 
 ## 方式 2：将安装提示词直接发送给 Qwen Code
 
@@ -78,7 +84,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 运行 `qwen extensions list`，或启动 Qwen Code 并查询已加载技能列表。
+1. 在终端运行 `qwen extensions list`，或启动 `qwen` 后输入 `/skills` 确认 `autoresearch` 已加载。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -98,7 +104,7 @@ Windows PowerShell 命令：
 ./install.sh --host qwen-code --scope global --uninstall
 ```
 
-若通过原生 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
+若通过原生命令行 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
@@ -107,6 +113,6 @@ qwen extensions update autoresearch
 qwen extensions uninstall autoresearch
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
-- 也可通过 `./install.sh --host qwen-code --scope workspace --workspace <repo>` 将技能内置到单个代码仓库中。
+- 个人目录 `~/.qwen/skills/autoresearch` 与项目目录 `<repo>/.qwen/skills/autoresearch` 在 Qwen Code 命令行与编辑器插件中通用。

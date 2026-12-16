@@ -71,33 +71,58 @@ class TestManifestsAndBilingual(unittest.TestCase):
             ".agents/plugins/marketplace.json",
             ".codex-plugin/plugin.json",
             ".cursor-plugin/plugin.json",
+            ".cursor-plugin/marketplace.json",
             ".devin-plugin/plugin.json",
+            ".github/plugin/plugin.json",
+            ".github/plugin/marketplace.json",
             ".grok-plugin/plugin.json",
             ".grok-plugin/marketplace.json",
             ".kimi-plugin/plugin.json",
             ".muse-plugin/plugin.json",
+            ".codebuddy-plugin/plugin.json",
+            ".codebuddy-plugin/marketplace.json",
             "gemini-extension.json",
+            "qwen-extension.json",
             "package.json",
         ]
+        self.assertEqual(len(json_manifests), 19)
         for rel in json_manifests:
             p = REPO_ROOT / rel
             self.assertTrue(p.is_file(), f"Missing manifest: {rel}")
             data = json.loads(p.read_text(encoding="utf-8"))
             self.assertIsInstance(data, dict)
 
-        # Verify self-hosted marketplaces reference autoresearch cleanly
+        # Verify all 6 self-hosted marketplaces reference autoresearch cleanly
         for mp_rel in (
             ".claude-plugin/marketplace.json",
             ".agents/plugins/marketplace.json",
+            ".cursor-plugin/marketplace.json",
+            ".github/plugin/marketplace.json",
             ".grok-plugin/marketplace.json",
+            ".codebuddy-plugin/marketplace.json",
         ):
             mp = json.loads((REPO_ROOT / mp_rel).read_text(encoding="utf-8"))
-            self.assertEqual(mp["name"], "easyaris-marketplace")
-            self.assertTrue(any(pl["name"] == "autoresearch" for pl in mp["plugins"]))
+            self.assertEqual(mp["name"], "easyaris-marketplace", f"Wrong marketplace name in {mp_rel}")
+            self.assertTrue(
+                any(pl["name"] == "autoresearch" for pl in mp["plugins"]),
+                f"Missing autoresearch entry in {mp_rel}",
+            )
 
-        # Verify referenced files exist on disk
+        # Verify referenced skill dirs and files exist on disk across plugin/extension manifests
+        for pl_rel in (
+            ".claude-plugin/plugin.json",
+            ".github/plugin/plugin.json",
+            ".codebuddy-plugin/plugin.json",
+            "qwen-extension.json",
+        ):
+            pl = json.loads((REPO_ROOT / pl_rel).read_text(encoding="utf-8"))
+            skills_rel = pl["skills"]
+            self.assertTrue(
+                (REPO_ROOT / skills_rel).is_dir(),
+                f"Missing skills dir {skills_rel!r} referenced in {pl_rel}",
+            )
+
         claude_pl = json.loads((REPO_ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
-        self.assertTrue((REPO_ROOT / claude_pl["skills"]).is_dir())
         for ag in claude_pl.get("agents", []):
             self.assertTrue((REPO_ROOT / ag).is_file(), f"Missing referenced agent: {ag}")
 
@@ -156,8 +181,12 @@ class TestManifestsAndBilingual(unittest.TestCase):
         self.assertTrue((REPO_ROOT / "docs/install/README.md").is_file())
         self.assertTrue((REPO_ROOT / "docs/zh/install/README.md").is_file())
         for slug in ALL_18_HOST_SLUGS:
-            self.assertTrue((REPO_ROOT / f"docs/install/{slug}.md").is_file(), f"Missing EN guide: {slug}")
-            self.assertTrue((REPO_ROOT / f"docs/zh/install/{slug}.md").is_file(), f"Missing ZH guide: {slug}")
+            en_path = REPO_ROOT / f"docs/install/{slug}.md"
+            zh_path = REPO_ROOT / f"docs/zh/install/{slug}.md"
+            self.assertTrue(en_path.is_file(), f"Missing EN guide: {slug}")
+            self.assertTrue(zh_path.is_file(), f"Missing ZH guide: {slug}")
+            self.assertIn("CLI Command / Binary:", en_path.read_text(encoding="utf-8"))
+            self.assertIn("命令行入口：", zh_path.read_text(encoding="utf-8"))
 
         for doc in (
             "compatibility.md",

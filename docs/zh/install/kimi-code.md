@@ -2,6 +2,7 @@
 
 [英文版](../../install/kimi-code.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `kimi`
 - **本仓库内置清单：** `.kimi-plugin/plugin.json`
 - **全局技能路径：** `~/.kimi/skills/autoresearch`
 - **项目内置路径：** `<repo>/.kimi/skills/autoresearch`
@@ -10,13 +11,21 @@
 
 ---
 
-## 方式 1：原生插件直装（直接从 GitHub 仓库安装）（推荐）
+## 方式 1：原生命令行与会话内插件直装（`kimi` CLI）（推荐）
 
 ```bash
+# 终端命令行直接安装（非交互式 Kimi Code CLI）
+kimi plugin install https://github.com/Ferry1231/EasyARIS
+
+# 或从本地克隆目录与导出的压缩包安装
+kimi plugin install ./EasyARIS
+kimi plugin install ./autoresearch-skill.zip
+
+# 或在 Kimi Code 交互式会话内输入
 /plugins install https://github.com/Ferry1231/EasyARIS
 ```
 
-在 Kimi Code 会话中直接输入上述斜杠命令，系统会读取仓库根目录的 `.kimi-plugin/plugin.json` 并加载 `skills/autoresearch/`，无需官方审核。
+Kimi Code CLI 可直接从 GitHub 仓库、本地目录或 ZIP 压缩包读取 `.kimi-plugin/plugin.json` 并安装至 `~/.kimi/plugins/`，无需任何官方审核。
 
 ## 方式 2：将安装提示词直接发送给 Kimi Code
 
@@ -46,7 +55,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 ## 方式 5：压缩包导入（图形界面上传）
 
-离线环境下可导出 `./autoresearch-skill.zip` 并解压至 `~/.kimi/skills/`。
+可导出 `./autoresearch-skill.zip`，直接运行 `kimi plugin install ./autoresearch-skill.zip` 或解压至 `~/.kimi/skills/`。
 
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
@@ -78,7 +87,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 在 Kimi Code 中运行 `/plugins` 或查询已加载技能，确认 `autoresearch` 已生效。
+1. 在终端运行 `kimi plugin list`（或在会话内输入 `/plugins`）确认 `autoresearch` 已生效。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -98,15 +107,15 @@ Windows PowerShell 命令：
 ./install.sh --host kimi-code --scope global --uninstall
 ```
 
-若通过原生 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
+若通过原生命令行 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
-/plugins update autoresearch
+kimi plugin update autoresearch
 # 卸载
-/plugins uninstall autoresearch
+kimi plugin uninstall autoresearch
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
 - `.kimi-plugin/plugin.json` 内置了 Kimi Code 工具映射说明，可在盲审阶段自动调度独立子代理完成对抗审查。

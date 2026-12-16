@@ -2,7 +2,8 @@
 
 [英文版](../../install/github-copilot.md) | **中文版** | [返回安装中心](README.md)
 
-- **本仓库内置清单：** `.claude-plugin/marketplace.json` 与 `.claude-plugin/plugin.json`
+- **命令行入口：** `copilot`
+- **本仓库内置清单：** `.github/plugin/marketplace.json`、`.github/plugin/plugin.json` 与 `.claude-plugin/marketplace.json`
 - **全局技能路径：** `~/.copilot/skills/autoresearch`
 - **项目内置路径：** `<repo>/.github/skills/autoresearch`
 - **是否需要官方市场审核：** 否（全部基于 `Ferry1231/EasyARIS` 自建市场或直装）
@@ -10,14 +11,24 @@
 
 ---
 
-## 方式 1：自建插件市场安装（推荐，无需官方审核）
+## 方式 1：自建插件市场与命令行安装（推荐，无需官方审核）
 
-直接将 `Ferry1231/EasyARIS` 添加为自建 GitHub 插件市场并安装 `autoresearch`：
+直接通过终端命令行或会话内插件指令，将 `Ferry1231/EasyARIS` 注册为自建插件市场并安装 `autoresearch`：
 
 ```bash
+# 方式 A：通过 Copilot CLI 自建插件市场安装（优先读取 .github/plugin/marketplace.json）
 copilot plugin marketplace add Ferry1231/EasyARIS
 copilot plugin install autoresearch@easyaris-marketplace
+
+# 方式 B：单条命令直接从 GitHub 仓库安装插件
+copilot plugin install Ferry1231/EasyARIS
+
+# 方式 C：通过 Copilot CLI 原生技能命令直接添加
+git clone https://github.com/Ferry1231/EasyARIS.git
+copilot skill add ./EasyARIS/skills/autoresearch
 ```
+
+可在终端运行 `copilot plugin list` 查看已安装插件，或运行 `copilot skill list` 查看直接添加的技能；在交互式会话内可运行 `/plugin` 或 `/skills list`。
 
 ## 方式 2：将安装提示词直接发送给 GitHub Copilot CLI
 
@@ -79,7 +90,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 运行 `copilot plugin list`，或在 Copilot CLI 会话中确认 `autoresearch` 技能已加载。
+1. 在终端运行 `copilot plugin list` 或 `copilot skill list`，或在 Copilot CLI 会话内输入 `/skills list` 确认 `autoresearch` 已加载。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -99,15 +110,16 @@ Windows PowerShell 命令：
 ./install.sh --host github-copilot --scope global --uninstall
 ```
 
-若通过自建插件市场安装，可使用以下命令更新或卸载：
+若通过自建插件市场或命令行插件管理器安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
-copilot plugin update autoresearch@easyaris-marketplace
+copilot plugin update autoresearch
 # 卸载
-copilot plugin uninstall autoresearch@easyaris-marketplace
+copilot plugin uninstall autoresearch
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
-- 采用项目内置安装到 `<repo>/.github/skills/autoresearch` 后，仓库内所有使用 GitHub Copilot 的成员都可直接共享该技能。
+- 项目内置技能放置在 `<repo>/.github/skills/autoresearch`（或 `<repo>/.agents/skills/autoresearch`）后，仓库协作者使用 Copilot 时会自动共享。
+- 本仓库在根目录同时配备 Copilot CLI 首选清单 `.github/plugin/marketplace.json` 与 `.github/plugin/plugin.json`。

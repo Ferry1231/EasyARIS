@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/opencode.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `opencode` (`opencode2`)
 - **Repository Manifests Used:** `package.json`, `.opencode/plugins/autoresearch.js`, and `.opencode/INSTALL.md`
 - **Global Skill Path:** `~/.config/opencode/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.opencode/skills/autoresearch`
@@ -10,17 +11,17 @@
 
 ---
 
-## Option 1: Native GitHub Plugin via `opencode.json` (V1 & V2 2.0.4+) (Recommended)
+## Option 1: Native GitHub Plugin for OpenCode CLI via `opencode.json` (V1 & V2 2.0.4+) (Recommended)
 
 ```bash
-# OpenCode V1 (~/.config/opencode/opencode.json):
+# OpenCode V1 CLI (~/.config/opencode/opencode.json):
 {"plugin": ["autoresearch@git+https://github.com/Ferry1231/EasyARIS.git"]}
 
-# OpenCode V2 (2.0.4 or later):
+# OpenCode V2 CLI (2.0.4 or later):
 {"plugins": ["autoresearch@git+https://github.com/Ferry1231/EasyARIS.git"]}
 ```
 
-Restart OpenCode after updating `opencode.json`. The zero-dependency ESM plugin `.opencode/plugins/autoresearch.js` registers `skills/autoresearch/SKILL.md` in both V1 and V2.
+Restart `opencode` (or `opencode2`) after updating `opencode.json`. The zero-dependency ESM plugin `.opencode/plugins/autoresearch.js` registers `skills/autoresearch/SKILL.md` cleanly in both V1 and V2.
 
 ## Option 2: Send an Installation Prompt to OpenCode
 
@@ -82,7 +83,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Restart OpenCode and ask it to list registered skills to confirm `autoresearch` is available.
+1. Launch `opencode` in your terminal and run `/skills` (or ask OpenCode to list registered skills) to confirm `autoresearch` is available.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -102,7 +103,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host opencode --scope global --uninstall
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
 - Notice the key name difference between OpenCode V1 (`"plugin"`) and OpenCode V2 2.0.4+ (`"plugins"`).
-- For local V2 plugin development, point OpenCode at the cloned repository directory rather than directly at a `.js` file path.
+- For local V2 plugin development, point `opencode.json` at the cloned repository directory rather than directly at a `.js` file path.

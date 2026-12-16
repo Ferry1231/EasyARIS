@@ -1,8 +1,9 @@
-# 在 TRAE 中安装 EasyARIS 自主科研技能
+# 在 TRAE / TRAE CLI 中安装 EasyARIS 自主科研技能
 
 [英文版](../../install/trae.md) | **中文版** | [返回安装中心](README.md)
 
-- **本仓库内置清单：** `skills/autoresearch/SKILL.md`（标准开放技能目录结构）
+- **命令行入口：** `traecli` (`trae-cli`)
+- **本仓库内置清单：** `.agents/plugins/marketplace.json`、`.codex-plugin/plugin.json`（供 TRAE CLI 2.0 使用）与 `skills/autoresearch/SKILL.md`
 - **全局技能路径：** `~/.trae/skills/autoresearch`
 - **项目内置路径：** `<repo>/.trae/skills/autoresearch`
 - **是否需要官方市场审核：** 否（全部基于 `Ferry1231/EasyARIS` 自建市场或直装）
@@ -10,15 +11,30 @@
 
 ---
 
-## 方式 1：将安装提示词直接发送给 TRAE
+## 方式 1：自建插件市场与命令行安装（推荐，无需官方审核）
 
-将下面这句话直接发给 TRAE，由智能体自动抓取指南并完成安装：
+直接通过终端命令行或会话内插件指令，将 `Ferry1231/EasyARIS` 注册为自建插件市场并安装 `autoresearch`：
+
+```bash
+# TRAE CLI / TraeCode CLI 2.0 自建插件市场安装
+traecli plugin marketplace add Ferry1231/EasyARIS
+traecli plugin install autoresearch@easyaris-marketplace
+
+# 说明：部分 TraeCode CLI 发行版的可执行文件名为 `trae-cli`
+# trae-cli plugin list
+```
+
+TRAE 命令行版（`traecli` / TraeCode CLI 2.0）兼容 Codex 插件市场规范（`.agents/plugins/marketplace.json` 与 `.codex-plugin/plugin.json`），可直接添加本仓库为自建市场安装而无需官方审核；TRAE IDE 与 SOLO 桌面用户可使用下方 `npx skills add` 或 `./install.sh --host trae`。
+
+## 方式 2：将安装提示词直接发送给 TRAE / TRAE CLI
+
+将下面这句话直接发给 TRAE / TRAE CLI，由智能体自动抓取指南并完成安装：
 
 ```text
 请获取并严格按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/trae.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
 ```
 
-## 方式 2：通过 `npx skills add` 安装
+## 方式 3：通过 `npx skills add` 安装
 
 使用跨宿主开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
 
@@ -26,7 +42,7 @@
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a trae
 ```
 
-## 方式 3：通过 `gh skill install` 安装
+## 方式 4：通过 `gh skill install` 安装
 
 使用 GitHub 官方命令行直接安装（需 `gh` 2.90 及以上版本）：
 
@@ -36,7 +52,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 若仅需安装到当前代码仓库，将 `--scope user` 替换为 `--scope repo` 即可。
 
-## 方式 4：压缩包导入（图形界面上传）
+## 方式 5：压缩包导入（图形界面上传）
 
 可导出 `./autoresearch-skill.zip`，在 TRAE 技能管理中导入或解压至 `~/.trae/skills/` 与 `<repo>/.trae/skills/`。
 
@@ -44,7 +60,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
 
-## 方式 5：手动安装与项目内置部署
+## 方式 6：手动安装与项目内置部署
 
 克隆仓库后，通过通用脚本将唯一源目录 `skills/autoresearch/` 部署到全局路径或单个研究项目中：
 
@@ -70,7 +86,7 @@ Windows PowerShell 命令：
 
 ## 验证安装与首次一句话启动
 
-1. 打开 TRAE 编辑器，在智能体技能面板查看（或直接询问已安装技能列表），确认 `autoresearch` 已被识别。
+1. TRAE CLI 用户运行 `traecli plugin list`（或 `trae-cli plugin list`）并在会话内查看 `/plugins`；TRAE IDE 用户在技能面板确认 `autoresearch` 已被识别。
 2. 使用一句话直接启动科研流程：
 
 ```text
@@ -90,6 +106,16 @@ Windows PowerShell 命令：
 ./install.sh --host trae --scope global --uninstall
 ```
 
-## 宿主专属说明
+若通过自建插件市场或命令行插件管理器安装，可使用以下命令更新或卸载：
 
-- TRAE 同时支持全局目录 `~/.trae/skills/autoresearch` 以及项目级目录 `<repo>/.trae/skills/autoresearch` 或 `<repo>/.agents/skills/autoresearch`。
+```bash
+# 更新
+traecli plugin marketplace upgrade easyaris-marketplace
+# 卸载
+traecli plugin uninstall autoresearch@easyaris-marketplace
+```
+
+## 宿主与命令行专属说明
+
+- TRAE 编辑器与 TRAE CLI 均支持读取 `~/.trae/skills/autoresearch`、`<repo>/.trae/skills/autoresearch` 与 `<repo>/.agents/skills/autoresearch`。
+- 通用安装脚本支持将 `--host trae-cli` 与 `--host traecli` 作为 `--host trae` 的别名。

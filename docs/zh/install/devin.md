@@ -2,6 +2,7 @@
 
 [英文版](../../install/devin.md) | **中文版** | [返回安装中心](README.md)
 
+- **命令行入口：** `devin`
 - **本仓库内置清单：** `.devin-plugin/plugin.json`
 - **全局技能路径：** `~/.config/devin/skills/autoresearch`
 - **项目内置路径：** `<repo>/.agents/skills/autoresearch`
@@ -10,13 +11,18 @@
 
 ---
 
-## 方式 1：原生插件直装（直接从 GitHub 仓库安装）（推荐）
+## 方式 1：原生命令行插件直装（`devin` 终端命令，直接从 GitHub 安装）（推荐）
 
 ```bash
-devin plugins install Ferry1231/EasyARIS
+# 个人范围安装（同步至 Devin CLI 与云端会话）
+devin plugins install Ferry1231/EasyARIS -y
+
+# 或仅在当前机器实时软链接本地克隆目录
+git clone https://github.com/Ferry1231/EasyARIS.git
+devin plugins install --local ./EasyARIS
 ```
 
-Devin CLI 会读取仓库根目录的 `.devin-plugin/plugin.json`，直接从 GitHub 加载 `skills/autoresearch/`，无需官方市场审核。
+Devin CLI 会读取仓库根目录的 `.devin-plugin/plugin.json`，直接从 GitHub 或本地克隆目录加载 `skills/autoresearch/`，无需官方市场审核。
 
 ## 方式 2：将安装提示词直接发送给 Devin CLI
 
@@ -98,7 +104,7 @@ Windows PowerShell 命令：
 ./install.sh --host devin --scope global --uninstall
 ```
 
-若通过原生 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
+若通过原生命令行 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
 
 ```bash
 # 更新
@@ -107,6 +113,6 @@ devin plugins update autoresearch
 devin plugins uninstall autoresearch
 ```
 
-## 宿主专属说明
+## 宿主与命令行专属说明
 
-- 如需在团队仓库中共享，可运行 `./install.sh --host devin --scope workspace --workspace <repo>` 将技能内置到 `<repo>/.agents/skills/autoresearch`。
+- 使用 `--local ./EasyARIS` 会直接软链接到本地仓库目录，修改自定义领域指南后下次会话即可实时生效。

@@ -49,10 +49,11 @@ echo "  15) Hermes Agent (~/.hermes/skills/autoresearch)"
 echo "  16) Muse (~/.muse/skills/autoresearch)"
 echo "  17) TRAE (~/.trae/skills/autoresearch)"
 echo "  18) DeepSeek Harness (dsh)"
-echo "  19) WorkBuddy (~/.workbuddy/skills/autoresearch)"
-echo "  20) All supported hosts"
-echo "  21) Export clean .zip bundle (for GUI Upload Skill)"
-read -rp "Choice [1-21] (default 1): " choice
+echo "  19) WorkBuddy Desktop (~/.workbuddy/skills/autoresearch)"
+echo "  20) CodeBuddy Code CLI / WorkBuddy CLI (~/.codebuddy/skills/autoresearch)"
+echo "  21) All supported hosts"
+echo "  22) Export clean .zip bundle (for GUI Upload Skill)"
+read -rp "Choice [1-22] (default 1): " choice
 choice="${choice:-1}"
 
 case "${choice}" in
@@ -75,8 +76,9 @@ case "${choice}" in
   17) exec python3 "${INSTALLER_PY}" --host trae --scope global ;;
   18) exec python3 "${INSTALLER_PY}" --host dsh --scope global ;;
   19) exec python3 "${INSTALLER_PY}" --host workbuddy --scope global ;;
-  20) exec python3 "${INSTALLER_PY}" --host all --scope global --install-plugin ;;
-  21)
+  20) exec python3 "${INSTALLER_PY}" --host codebuddy --scope global ;;
+  21) exec python3 "${INSTALLER_PY}" --host all --scope global --install-plugin ;;
+  22)
     read -rp "Output zip path (default ./autoresearch-skill.zip): " zpath
     zpath="${zpath:-./autoresearch-skill.zip}"
     exec python3 "${INSTALLER_PY}" --export-zip "${zpath}"

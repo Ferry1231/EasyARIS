@@ -2,7 +2,8 @@
 
 **English** | [Chinese](../zh/install/github-copilot.md) | [Back to Installation Hub](README.md)
 
-- **Repository Manifests Used:** `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`
+- **CLI Command / Binary:** `copilot`
+- **Repository Manifests Used:** `.github/plugin/marketplace.json`, `.github/plugin/plugin.json`, and `.claude-plugin/marketplace.json`
 - **Global Skill Path:** `~/.copilot/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.github/skills/autoresearch`
 - **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
@@ -10,14 +11,24 @@
 
 ---
 
-## Option 1: Self-Hosted Marketplace (Recommended — No Official Approval Needed)
+## Option 1: Self-Hosted Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Add `Ferry1231/EasyARIS` directly as a self-hosted GitHub marketplace and install `autoresearch`:
+Install directly from `Ferry1231/EasyARIS` via the host CLI or interactive plugin panel:
 
 ```bash
+# Option A: Self-hosted marketplace via Copilot CLI (reads .github/plugin/marketplace.json)
 copilot plugin marketplace add Ferry1231/EasyARIS
 copilot plugin install autoresearch@easyaris-marketplace
+
+# Option B: Direct GitHub repository plugin install (single command)
+copilot plugin install Ferry1231/EasyARIS
+
+# Option C: Direct skill install via Copilot CLI native skill command
+git clone https://github.com/Ferry1231/EasyARIS.git
+copilot skill add ./EasyARIS/skills/autoresearch
 ```
+
+Use `copilot plugin list` to inspect installed plugins or `copilot skill list` to inspect directly added skills. Inside an interactive session, run `/plugin` or `/skills list`.
 
 ## Option 2: Send an Installation Prompt to GitHub Copilot CLI
 
@@ -79,7 +90,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Run `copilot plugin list` or open Copilot CLI and ask whether the `autoresearch` skill is loaded.
+1. Run `copilot plugin list` or `copilot skill list` in your shell, or open Copilot CLI and run `/skills list` to confirm `autoresearch` is loaded.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -99,15 +110,16 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host github-copilot --scope global --uninstall
 ```
 
-If installed via self-hosted marketplace:
+If installed via self-hosted marketplace / CLI plugin manager:
 
 ```bash
 # Update
-copilot plugin update autoresearch@easyaris-marketplace
+copilot plugin update autoresearch
 # Uninstall
-copilot plugin uninstall autoresearch@easyaris-marketplace
+copilot plugin uninstall autoresearch
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
-- Repository-scoped skills under `<repo>/.github/skills/autoresearch` are shared automatically with everyone using GitHub Copilot on that repository.
+- Repository-scoped skills under `<repo>/.github/skills/autoresearch` (or `<repo>/.agents/skills/autoresearch`) are shared automatically with everyone using GitHub Copilot on that repository.
+- EasyARIS provides `.github/plugin/marketplace.json` and `.github/plugin/plugin.json` as primary Copilot CLI manifests alongside `.claude-plugin/`.

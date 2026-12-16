@@ -2,6 +2,7 @@
 
 **English** | [Chinese](../zh/install/kimi-code.md) | [Back to Installation Hub](README.md)
 
+- **CLI Command / Binary:** `kimi`
 - **Repository Manifests Used:** `.kimi-plugin/plugin.json`
 - **Global Skill Path:** `~/.kimi/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.kimi/skills/autoresearch`
@@ -10,13 +11,21 @@
 
 ---
 
-## Option 1: Native Plugin Install Directly from GitHub (Recommended)
+## Option 1: Native CLI & In-Session Plugin Install (`kimi` CLI) (Recommended)
 
 ```bash
+# Non-interactive Kimi Code CLI (from your terminal shell)
+kimi plugin install https://github.com/Ferry1231/EasyARIS
+
+# Or install from a local clone or exported ZIP archive
+kimi plugin install ./EasyARIS
+kimi plugin install ./autoresearch-skill.zip
+
+# Or inside an interactive Kimi Code session
 /plugins install https://github.com/Ferry1231/EasyARIS
 ```
 
-Run the slash command inside Kimi Code. It reads `.kimi-plugin/plugin.json` directly from GitHub and loads `skills/autoresearch/` without marketplace review.
+Kimi Code CLI reads `.kimi-plugin/plugin.json` directly from GitHub, a local folder, or a ZIP archive and installs into `~/.kimi/plugins/` without marketplace review.
 
 ## Option 2: Send an Installation Prompt to Kimi Code
 
@@ -46,7 +55,7 @@ Use `--scope repo` instead of `--scope user` to install into the current reposit
 
 ## Option 5: ZIP / Skill Archive GUI Import
 
-Export `./autoresearch-skill.zip` when copying the skill into offline Kimi Code installations.
+Export `./autoresearch-skill.zip` and install via `kimi plugin install ./autoresearch-skill.zip` or extract into `~/.kimi/skills/`.
 
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
@@ -78,7 +87,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Run `/plugins` or ask Kimi Code to list installed skills to confirm `autoresearch` is enabled.
+1. Run `kimi plugin list` in your shell (or `/plugins` inside a Kimi Code session) to confirm `autoresearch` is enabled.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -98,15 +107,15 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 ./install.sh --host kimi-code --scope global --uninstall
 ```
 
-If installed via native GitHub plugin/extension:
+If installed via native CLI GitHub plugin/extension:
 
 ```bash
 # Update
-/plugins update autoresearch
+kimi plugin update autoresearch
 # Uninstall
-/plugins uninstall autoresearch
+kimi plugin uninstall autoresearch
 ```
 
-## Host-Specific Notes
+## Host & CLI Notes
 
 - `.kimi-plugin/plugin.json` includes Kimi Code tool-mapping guidance so blind review dispatches isolated subagents whenever the Kimi Agent tool is available.

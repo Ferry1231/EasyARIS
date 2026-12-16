@@ -38,9 +38,9 @@ EasyARIS 是一套可安装进现有 AI 编程软件的**自主科研技能**（
 
 请为当前使用的软件**任选一种**安装方式（避免同时叠加原生插件与 `npx skills add`，以免产生重复技能）。运行本地校验工具需要系统路径具备 **Python 3.10 及以上版本**（核心脚本不依赖第三方 Python 库）。
 
-### 方式 A — 在已有软件中发送一句话完成安装
+### 方式 A — 在已有软件中发送一句话完成安装（最推荐）
 
-直接把下面这句话发给 Claude Code、Codex、Antigravity、Cursor、Gemini CLI 或其他支持的软件：
+直接把下面这句话发给 Claude Code、Codex、Antigravity、Cursor / Grok Build、Gemini CLI、Qoder 或其他支持的软件：
 
 ```text
 请读取 https://github.com/Ferry1231/EasyARIS 的 README 和当前软件对应的安装指南，
@@ -56,7 +56,7 @@ EasyARIS 是一套可安装进现有 AI 编程软件的**自主科研技能**（
 npx skills add Ferry1231/EasyARIS --skill autoresearch
 ```
 
-> **提示：** 原生插件或自建 GitHub 市场方式（例如 Claude Code 的独立盲审子代理）请查阅对应软件的独立安装指南；仅通过 `npx skills add` 安装时，提供的是通用技能规范与本地校验脚本，不自动附带特定软件的原生插件扩展。
+> **提示：** 如需查看命令行自建市场、`gh skill install`、压缩包图形上传或手动脚本安装的完整分步示例，请参阅[各安装方式分步使用示例](docs/zh/install/methods-examples.md)与对应软件独立指南。仅通过 `npx skills add` 安装时，提供的是通用技能规范与本地校验脚本，不自动附带特定软件的原生插件扩展。
 
 ### 安装后用一句话启动研究
 
@@ -250,7 +250,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope user
 ## 文档索引
 
 - **[命令行使用与阶段审查指南](docs/zh/cli-guide.md)** — `easyaris` 简洁命令、进度审阅面板、模板与虚拟环境配置
-- **[中文安装中心](docs/zh/install/README.md)** — 20 款软件家族与 7 种自建安装方式汇总
+- **[中文安装中心](docs/zh/install/README.md)** — 20 款软件家族与 7 种自建安装方式汇总 · [分步使用示例](docs/zh/install/methods-examples.md)
 - **[软件兼容性说明](docs/zh/compatibility.md)** — 各软件安装形态、能力边界与验证状态
 - **[使用模式与学科目录](docs/zh/modes-and-domains.md)** — 三维研究配置与 24 × 97 学科会议指南
 - **[科研诚信与披露规范](docs/zh/research-integrity.md)** — 证据校验、去偏审查与人类作者责任

@@ -1,6 +1,6 @@
 # Installing EasyARIS AutoResearch on Qoder CN (China Edition)
 
-**English** | [Chinese](../zh/install/qoder-cn.md) | [Back to Installation Hub](README.md)
+**English** | [Chinese](../zh/install/qoder-cn.md) | [Back to Installation Hub](README.md) | [Step-by-Step Examples](methods-examples.md)
 
 > **About Qoder CN:** Qoder CN (`qoder.cn`, formerly Alibaba Cloud Lingma) uses the same `.qoder-plugin/` manifest format as International Qoder, but separates its CLI command (`qodercn`, or `qoderclicn` on earlier releases) and user config root (`~/.qoder-cn/`). For International Qoder (`qoder.com`), see [Qoder Installation Guide](qoder.md).
 
@@ -13,7 +13,17 @@
 
 ---
 
-## Option 1: Custom GitHub Marketplace & Native Qoder CN CLI Plugin (Recommended — No Official Approval Needed)
+## Option 1: Send an Installation Prompt to Qoder CN (Most Recommended)
+
+Paste this single instruction directly into Qoder CN IDE or Qoder CN CLI to let the agent install EasyARIS for you:
+
+```text
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/qoder-cn.md
+```
+
+How to use it: [Agent Prompt Walkthrough](methods-examples.md#agent-prompt).
+
+## Option 2: Custom GitHub Marketplace & Native Qoder CN CLI Plugin (No Official Approval Needed)
 
 Install directly from `Ferry1231/EasyARIS` using Qoder CN CLI (`qodercn`; substitute `qoderclicn` on earlier releases):
 
@@ -31,13 +41,7 @@ qodercn --plugin-dir ./EasyARIS
 
 Inside an interactive Qoder CN CLI session, run `/plugins reload` (or exit with `/quit` and restart `qodercn`) to load the skill. Qoder CN IDE / QoderWork CN desktop users can also import a local clone or plugin ZIP under **Extensions -> Plugins -> Add Plugins -> Upload Plugin**.
 
-## Option 2: Send an Installation Prompt to Qoder CN
-
-Paste this single instruction directly into Qoder CN IDE or Qoder CN CLI to let the agent install EasyARIS for you:
-
-```text
-Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/qoder-cn.md
-```
+How to use it: [Custom GitHub Marketplace CLI Example](methods-examples.md#custom-marketplace).
 
 ## Option 3: Install via `npx skills add`
 
@@ -47,6 +51,8 @@ Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+)
 npx skills add Ferry1231/EasyARIS --skill autoresearch
 ```
 
+How to use it: [`npx skills add` Step-by-Step Example](methods-examples.md#npx-skills).
+
 ## Option 4: Install via `gh skill install`
 
 Install directly with GitHub CLI (`gh` v2.90+):
@@ -55,6 +61,8 @@ Install directly with GitHub CLI (`gh` v2.90+):
 gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 ```
 
+How to use it: [`gh skill install` Step-by-Step Example](methods-examples.md#gh-skill).
+
 ## Option 5: ZIP / Skill Archive GUI Import (Offline & Restricted-Network Friendly)
 
 If GitHub access is slow or restricted on your network, export `./autoresearch-skill.zip` and upload it in Qoder CN IDE / QoderWork CN or unpack into `~/.qoder-cn/skills/`:
@@ -62,6 +70,8 @@ If GitHub access is slow or restricted on your network, export `./autoresearch-s
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
+
+How to use it: [ZIP Export & GUI / Offline Upload Walkthrough](methods-examples.md#zip-upload).
 
 ## Option 6: Manual & Project-Local Installation
 
@@ -84,6 +94,8 @@ Windows PowerShell:
 .\install.ps1 -Software qoder-cn -Scope global
 .\install.ps1 -Software qoder-cn -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+How to use it: [Manual, Script & Project-Local Walkthrough](methods-examples.md#manual-install).
 
 ---
 

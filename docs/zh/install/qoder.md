@@ -1,6 +1,6 @@
 # 在 Qoder（国际版）上安装 EasyARIS 自主科研技能
 
-[英文版](../../install/qoder.md) | **中文版** | [返回中文安装中心](README.md)
+[英文版](../../install/qoder.md) | **中文版** | [返回中文安装中心](README.md) | [分步使用示例](methods-examples.md)
 
 > **如果你使用的是中国大陆版 Qoder CN（`qoder.cn`，原通义灵码升级）？** 请查看专属指南：[Qoder CN 中文安装指南](qoder-cn.md)（命令行 `qodercn`、目录 `~/.qoder-cn/skills/`）。
 
@@ -13,7 +13,17 @@
 
 ---
 
-## 方式一：自建 GitHub 插件市场与原生命令行插件（推荐，免官方审核）
+## 方式 1：发一句话安装提示词给 Qoder（最推荐）
+
+把下面这句话直接粘贴进 Qoder IDE 或 Qoder CLI 对话框，让智能体自动完成安装：
+
+```text
+请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/qoder.md 中的步骤完成安装，并验证 autoresearch 技能是否正常加载。
+```
+
+详细分步示例见：[向智能体发送安装提示词示例](methods-examples.md#agent-prompt)。
+
+## 方式 2：自建 GitHub 插件市场与原生命令行插件（免官方审核）
 
 使用 Qoder 命令行（`qoder` / `qodercli`）直接从本仓库添加自建市场或本地目录安装：
 
@@ -31,15 +41,9 @@ qoder --plugin-dir ./EasyARIS
 
 在交互式 Qoder CLI 会话中执行 `/plugins reload`（或重启会话）即可立即生效。Qoder IDE / 桌面端共享同一套 `.qoder-plugin/plugin.json` 规范，也可在界面 **Extensions -> Plugins -> Add Plugins -> Upload Plugin** 中导入本地插件目录或压缩包。
 
-## 方式二：发一句话安装提示词给 Qoder
+详细分步示例见：[自建插件市场命令行安装示例](methods-examples.md#custom-marketplace)。
 
-把下面这句话直接粘贴进 Qoder IDE 或 Qoder CLI 对话框，让智能体自动完成安装：
-
-```text
-请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/qoder.md 中的步骤完成安装，并验证 autoresearch 技能是否正常加载。
-```
-
-## 方式三：通过 `npx skills add` 安装
+## 方式 3：通过 `npx skills add` 安装
 
 使用通用开放技能命令行快速安装（需 Node.js 22.20 及以上版本）：
 
@@ -47,7 +51,9 @@ qoder --plugin-dir ./EasyARIS
 npx skills add Ferry1231/EasyARIS --skill autoresearch
 ```
 
-## 方式四：通过 `gh skill install` 安装
+详细分步示例见：[`npx skills add` 跨软件命令行示例](methods-examples.md#npx-skills)。
+
+## 方式 4：通过 `gh skill install` 安装
 
 使用 GitHub 官方命令行工具安装（需 `gh` 2.90 及以上版本）：
 
@@ -55,7 +61,9 @@ npx skills add Ferry1231/EasyARIS --skill autoresearch
 gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 ```
 
-## 方式五：导出压缩包图形界面导入
+详细分步示例见：[`gh skill install` 命令行示例](methods-examples.md#gh-skill)。
+
+## 方式 5：导出压缩包图形界面导入
 
 导出标准技能压缩包 `./autoresearch-skill.zip`，用于 Qoder IDE 界面上传或离线解压至 `~/.qoder/skills/`：
 
@@ -63,7 +71,9 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
 
-## 方式六：手动安装与项目内置部署
+详细分步示例见：[ZIP 压缩包导出、图形上传与离线导入示例](methods-examples.md#zip-upload)。
+
+## 方式 6：手动安装与项目内置部署
 
 克隆仓库并使用跨平台安装脚本将唯一核心目录 `skills/autoresearch/` 复制到全局或指定项目：
 
@@ -84,6 +94,8 @@ Windows PowerShell：
 .\install.ps1 -Software qoder -Scope global
 .\install.ps1 -Software qoder -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+详细分步示例见：[通用脚本、软链接与项目内置部署示例](methods-examples.md#manual-install)。
 
 ---
 

@@ -1,6 +1,6 @@
 # Installing EasyARIS AutoResearch on Pi
 
-**English** | [Chinese](../zh/install/pi.md) | [Back to Installation Hub](README.md)
+**English** | [Chinese](../zh/install/pi.md) | [Back to Installation Hub](README.md) | [Step-by-Step Examples](methods-examples.md)
 
 - **CLI Command / Binary:** `pi`
 - **Repository Manifests Used:** `package.json` (`"pi": {"skills": ["./skills"]}`)
@@ -11,7 +11,17 @@
 
 ---
 
-## Option 1: Native CLI GitHub Package Install (`pi` CLI) (Recommended)
+## Option 1: Send an Installation Prompt to Pi (Most Recommended)
+
+Paste this single instruction directly into Pi to let the agent install EasyARIS for you:
+
+```text
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/pi.md
+```
+
+How to use it: [Agent Prompt Walkthrough](methods-examples.md#agent-prompt).
+
+## Option 2: Native CLI GitHub Package Install (`pi` CLI)
 
 ```bash
 # Install persistently from GitHub via Pi CLI
@@ -23,21 +33,17 @@ pi -e /path/to/EasyARIS
 
 Pi CLI reads the `"pi"` block in root `package.json` and exposes `skills/autoresearch/` directly from Git without npm registry publication.
 
-## Option 2: Send an Installation Prompt to Pi
-
-Paste this single instruction directly into Pi to let the agent install EasyARIS for you:
-
-```text
-Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/pi.md
-```
+How to use it: [Direct GitHub Plugin / Extension CLI Example](methods-examples.md#direct-cli).
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a pi
 ```
+
+How to use it: [`npx skills add` Step-by-Step Example](methods-examples.md#npx-skills).
 
 ## Option 4: Install via `gh skill install`
 
@@ -49,6 +55,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 Use `--scope repo` instead of `--scope user` to install into the current repository only.
 
+How to use it: [`gh skill install` Step-by-Step Example](methods-examples.md#gh-skill).
+
 ## Option 5: ZIP / Skill Archive GUI Import
 
 Export `./autoresearch-skill.zip` if you need to deploy into `~/.pi/agent/skills/` offline.
@@ -56,6 +64,8 @@ Export `./autoresearch-skill.zip` if you need to deploy into `~/.pi/agent/skills
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
+
+How to use it: [ZIP Export & GUI / Offline Upload Walkthrough](methods-examples.md#zip-upload).
 
 ## Option 6: Manual & Project-Local Installation
 
@@ -78,6 +88,8 @@ Windows PowerShell:
 .\install.ps1 -Software pi -Scope global
 .\install.ps1 -Software pi -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+How to use it: [Manual, Script & Project-Local Walkthrough](methods-examples.md#manual-install).
 
 ---
 

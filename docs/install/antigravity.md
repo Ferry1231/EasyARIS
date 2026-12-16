@@ -1,6 +1,6 @@
 # Installing EasyARIS AutoResearch on Antigravity
 
-**English** | [Chinese](../zh/install/antigravity.md) | [Back to Installation Hub](README.md)
+**English** | [Chinese](../zh/install/antigravity.md) | [Back to Installation Hub](README.md) | [Step-by-Step Examples](methods-examples.md)
 
 - **CLI Command / Binary:** `agy`
 - **Repository Manifests Used:** `.antigravity-plugin/plugin.json`
@@ -11,7 +11,17 @@
 
 ---
 
-## Option 1: Native CLI Plugin Install Directly from GitHub (`agy` CLI) (Recommended)
+## Option 1: Send an Installation Prompt to Antigravity (Most Recommended)
+
+Paste this single instruction directly into Antigravity to let the agent install EasyARIS for you:
+
+```text
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/antigravity.md
+```
+
+How to use it: [Agent Prompt Walkthrough](methods-examples.md#agent-prompt).
+
+## Option 2: Native CLI Plugin Install Directly from GitHub (`agy` CLI)
 
 ```bash
 # Install directly from GitHub via Antigravity CLI
@@ -24,21 +34,17 @@ agy plugin install ./EasyARIS
 
 Antigravity CLI (`agy`) reads `.antigravity-plugin/plugin.json` at the repository root and registers `skills/autoresearch` directly without official marketplace review. Manage installed plugins from your terminal via `agy plugin list`, `agy plugin enable autoresearch`, `agy plugin disable autoresearch`, or inside the TUI via `/plugin`.
 
-## Option 2: Send an Installation Prompt to Antigravity
-
-Paste this single instruction directly into Antigravity to let the agent install EasyARIS for you:
-
-```text
-Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/antigravity.md
-```
+How to use it: [Direct GitHub Plugin / Extension CLI Example](methods-examples.md#direct-cli).
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a antigravity
 ```
+
+How to use it: [`npx skills add` Step-by-Step Example](methods-examples.md#npx-skills).
 
 ## Option 4: Install via `gh skill install`
 
@@ -50,6 +56,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --agent antigravity --scope use
 
 Use `--scope repo` instead of `--scope user` to install into the current repository only.
 
+How to use it: [`gh skill install` Step-by-Step Example](methods-examples.md#gh-skill).
+
 ## Option 5: ZIP / Skill Archive GUI Import
 
 Export a clean `.zip` archive when transferring the skill bundle into isolated or offline Antigravity workspaces.
@@ -57,6 +65,8 @@ Export a clean `.zip` archive when transferring the skill bundle into isolated o
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
+
+How to use it: [ZIP Export & GUI / Offline Upload Walkthrough](methods-examples.md#zip-upload).
 
 ## Option 6: Manual & Project-Local Installation
 
@@ -79,6 +89,8 @@ Windows PowerShell:
 .\install.ps1 -Software antigravity -Scope global
 .\install.ps1 -Software antigravity -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+How to use it: [Manual, Script & Project-Local Walkthrough](methods-examples.md#manual-install).
 
 ---
 

@@ -1,6 +1,6 @@
 # Installing EasyARIS AutoResearch on WorkBuddy / CodeBuddy Code CLI
 
-**English** | [Chinese](../zh/install/workbuddy.md) | [Back to Installation Hub](README.md)
+**English** | [Chinese](../zh/install/workbuddy.md) | [Back to Installation Hub](README.md) | [Step-by-Step Examples](methods-examples.md)
 
 - **CLI Command / Binary:** `codebuddy`
 - **Repository Manifests Used:** `.codebuddy-plugin/marketplace.json`, `.codebuddy-plugin/plugin.json` (for CodeBuddy Code CLI), and clean `.zip` bundle (for WorkBuddy Desktop)
@@ -11,7 +11,17 @@
 
 ---
 
-## Option 1: Custom GitHub Marketplace & CLI Commands (Recommended — No Official Approval Needed)
+## Option 1: Send an Installation Prompt to WorkBuddy / CodeBuddy Code CLI (Most Recommended)
+
+Paste this single instruction directly into WorkBuddy / CodeBuddy Code CLI to let the agent install EasyARIS for you:
+
+```text
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/workbuddy.md
+```
+
+How to use it: [Agent Prompt Walkthrough](methods-examples.md#agent-prompt).
+
+## Option 2: Custom GitHub Marketplace & CLI Commands (No Official Approval Needed)
 
 Install directly from `Ferry1231/EasyARIS` via the software CLI or interactive plugin panel:
 
@@ -31,7 +41,9 @@ codebuddy --plugin-dir ./EasyARIS
 
 WorkBuddy's terminal companion is **CodeBuddy Code CLI (`codebuddy`)**, which natively reads `.codebuddy-plugin/marketplace.json` and `.codebuddy-plugin/plugin.json` directly from GitHub with zero official store review. You can also install the standalone skill folder into `~/.codebuddy/skills/autoresearch` via `./install.sh --software codebuddy --scope global`.
 
-## Option 2: ZIP / Skill Archive GUI Import (Recommended for Desktop GUI)
+How to use it: [Custom GitHub Marketplace CLI Example](methods-examples.md#custom-marketplace).
+
+## Option 3: ZIP / Skill Archive GUI Import (Desktop GUI)
 
 Recommended for WorkBuddy Desktop GUI users: export `./autoresearch-skill.zip`, open WorkBuddy -> Skills -> Upload Skill, and select the generated `.zip` archive.
 
@@ -47,21 +59,17 @@ Windows PowerShell:
 .\install.ps1 -ExportZip .\autoresearch-skill.zip
 ```
 
-## Option 3: Send an Installation Prompt to WorkBuddy / CodeBuddy Code CLI
-
-Paste this single instruction directly into WorkBuddy / CodeBuddy Code CLI to let the agent install EasyARIS for you:
-
-```text
-Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/workbuddy.md
-```
+How to use it: [ZIP Export & GUI / Offline Upload Walkthrough](methods-examples.md#zip-upload).
 
 ## Option 4: Install via `npx skills add`
 
-Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch
 ```
+
+How to use it: [`npx skills add` Step-by-Step Example](methods-examples.md#npx-skills).
 
 ## Option 5: Manual & Project-Local Installation
 
@@ -86,6 +94,8 @@ Windows PowerShell:
 .\install.ps1 -Software workbuddy -Scope global
 .\install.ps1 -Software workbuddy -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+How to use it: [Manual, Script & Project-Local Walkthrough](methods-examples.md#manual-install).
 
 ---
 
@@ -122,5 +132,5 @@ codebuddy plugin uninstall autoresearch@easyaris-marketplace
 
 ## Software & CLI Notes
 
-- The exported `.zip` excludes `__pycache__`, `.pyc`, and `.DS_Store` while bundling `SKILL.md`, all 14 Python stdlib scripts, 24 domain guides, and 97 venue guides.
+- The exported `.zip` excludes `__pycache__`, `.pyc`, and `.DS_Store` while bundling `SKILL.md`, all 18 Python stdlib scripts, 24 domain guides, and 97 venue guides.
 - Use `--software workbuddy` for `~/.workbuddy/skills/autoresearch` (Desktop) and `--software codebuddy` (alias `--software workbuddy-cli`) for `~/.codebuddy/skills/autoresearch` (CLI).

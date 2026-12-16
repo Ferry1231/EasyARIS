@@ -1,6 +1,6 @@
 # Installing EasyARIS AutoResearch on DeepSeek Harness (dsh)
 
-**English** | [Chinese](../zh/install/dsh.md) | [Back to Installation Hub](README.md)
+**English** | [Chinese](../zh/install/dsh.md) | [Back to Installation Hub](README.md) | [Step-by-Step Examples](methods-examples.md)
 
 - **CLI Command / Binary:** `dsh`
 - **Repository Manifests Used:** `skills/autoresearch/SKILL.md` plus optional Cordis CLI bridge `plugins/dsh/`
@@ -11,7 +11,17 @@
 
 ---
 
-## Option 1: CLI Skill Registration + Optional Native Cordis Tool Bridge (`plugins/dsh/`) (Recommended)
+## Option 1: Send an Installation Prompt to DeepSeek Harness (dsh) (Most Recommended)
+
+Paste this single instruction directly into DeepSeek Harness (dsh) to let the agent install EasyARIS for you:
+
+```text
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/dsh.md
+```
+
+How to use it: [Agent Prompt Walkthrough](methods-examples.md#agent-prompt).
+
+## Option 2: CLI Skill Registration + Optional Native Cordis Tool Bridge (`plugins/dsh/`)
 
 ```bash
 git clone https://github.com/Ferry1231/EasyARIS.git
@@ -24,21 +34,17 @@ cd plugins/dsh && npm install && npm run build
 
 Installs the skill directory for `dsh` CLI and optionally exposes `skills/autoresearch/scripts/ar_cli.py` as a typed `autoresearch_cli` Cordis tool with zero duplicated workflow logic.
 
-## Option 2: Send an Installation Prompt to DeepSeek Harness (dsh)
-
-Paste this single instruction directly into DeepSeek Harness (dsh) to let the agent install EasyARIS for you:
-
-```text
-Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/dsh.md
-```
+How to use it: [Direct GitHub Plugin / Extension CLI Example](methods-examples.md#direct-cli).
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch
 ```
+
+How to use it: [`npx skills add` Step-by-Step Example](methods-examples.md#npx-skills).
 
 ## Option 4: Install via `gh skill install`
 
@@ -50,6 +56,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 Use `--scope repo` instead of `--scope user` to install into the current repository only.
 
+How to use it: [`gh skill install` Step-by-Step Example](methods-examples.md#gh-skill).
+
 ## Option 5: ZIP / Skill Archive GUI Import
 
 Export `./autoresearch-skill.zip` and unpack into your configured `dsh` skills path.
@@ -57,6 +65,8 @@ Export `./autoresearch-skill.zip` and unpack into your configured `dsh` skills p
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
+
+How to use it: [ZIP Export & GUI / Offline Upload Walkthrough](methods-examples.md#zip-upload).
 
 ## Option 6: Manual & Project-Local Installation
 
@@ -79,6 +89,8 @@ Windows PowerShell:
 .\install.ps1 -Software dsh -Scope global
 .\install.ps1 -Software dsh -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+How to use it: [Manual, Script & Project-Local Walkthrough](methods-examples.md#manual-install).
 
 ---
 

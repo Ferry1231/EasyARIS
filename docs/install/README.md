@@ -4,21 +4,23 @@
 
 EasyARIS (`Ferry1231/EasyARIS`) supports **20 AI coding software tools** with **no dependency on official marketplace approval**. Every plugin manifest and custom GitHub marketplace catalog lives directly in this repository pointing to the single source of truth: `skills/autoresearch/`.
 
+> **New to installing skills?** See [How to Use Each Installation Method (Step-by-Step Examples)](methods-examples.md) for complete walkthroughs covering Agent Prompt (**Most Recommended**), CLI commands, ZIP GUI uploads, offline unpacking, and manual scripts.
+
 ---
 
 ## 1. Seven Supported Installation Methods
 
-Choose whichever method fits your software and workflow:
+Choose **one** method that fits your software and workflow:
 
-| # | Method | Command / Mechanism | Best For |
-| :-: | :--- | :--- | :--- |
-| **1** | **Custom GitHub Marketplace (CLI / Interactive)** | Add `Ferry1231/EasyARIS` as a custom GitHub marketplace, then install `autoresearch@easyaris-marketplace` | Claude Code (`claude`), Codex (`codex`), Cursor / Grok Build Desktop (`cursor-agent`), Factory Droid (`droid`), GitHub Copilot CLI (`copilot`), Grok Build CLI (`grok`), Qoder (`qoder`), Qoder CN (`qodercn`), TRAE CLI (`traecli`), WorkBuddy / CodeBuddy Code CLI (`codebuddy`) |
-| **2** | **Direct GitHub Plugin / Extension CLI** | Install directly from `https://github.com/Ferry1231/EasyARIS` or a local clone using the software CLI | Antigravity (`agy`), Devin CLI (`devin`), Gemini CLI (`gemini`), Kimi Code (`kimi`), OpenCode (`opencode`), Pi (`pi`), Qwen Code (`qwen`), Hermes Agent (`hermes`), Muse (`muse`) |
-| **3** | **Send Install Prompt to the Agent** | Paste a single prompt instructing your agent to read and follow your software's raw GitHub install guide | Quick setup in any CLI or IDE software with web/shell access |
-| **4** | **`npx skills add`** | `npx skills add Ferry1231/EasyARIS --skill autoresearch` | Fast cross-software installation via the Open Agent Skills CLI (Node.js 22.20+) |
-| **5** | **`gh skill install`** | `gh skill install Ferry1231/EasyARIS autoresearch --scope user` (GitHub CLI v2.90+) | GitHub CLI users (`--agent` + `--scope user\|repo`) |
-| **6** | **ZIP / Skill Archive GUI Upload** | `./install.sh --export-zip ./autoresearch-skill.zip` then upload in your app's Skill / Plugin Upload UI | WorkBuddy Desktop, Qoder / Qoder CN IDE (`Upload Plugin`), Codex desktop/web uploaders, air-gapped teams |
-| **7** | **Manual / Project-Local Install** | `git clone`, `./install.sh --software <name>`, `.\install.ps1 -Software <name>`, or commit `.agents/skills/autoresearch` inside a repo | Shared team repositories, offline machines, custom paths |
+| # | Method | Command / Mechanism | Best For | Step-by-Step Example |
+| :-: | :--- | :--- | :--- | :--- |
+| **1** | **Send Install Prompt to the Agent (Most Recommended)** | Paste a single prompt instructing your agent to read and follow your software's GitHub install guide | Fastest zero-friction setup in any CLI or IDE software with web/shell access | [How to use it](methods-examples.md#agent-prompt) |
+| **2** | **Custom GitHub Marketplace (CLI / Interactive)** | Add `Ferry1231/EasyARIS` as a custom GitHub marketplace, then install `autoresearch@easyaris-marketplace` | Claude Code (`claude`), Codex (`codex`), Cursor / Grok Build Desktop (`cursor-agent`), Factory Droid (`droid`), GitHub Copilot CLI (`copilot`), Grok Build CLI (`grok`), Qoder (`qoder`), Qoder CN (`qodercn`), TRAE CLI (`traecli`), WorkBuddy / CodeBuddy Code CLI (`codebuddy`) | [How to use it](methods-examples.md#custom-marketplace) |
+| **3** | **Direct GitHub Plugin / Extension CLI** | Install directly from `https://github.com/Ferry1231/EasyARIS` or a local clone using the software CLI | Antigravity (`agy`), Devin CLI (`devin`), Gemini CLI (`gemini`), Kimi Code (`kimi`), OpenCode (`opencode`), Pi (`pi`), Qwen Code (`qwen`), Hermes Agent (`hermes`), Muse (`muse`) | [How to use it](methods-examples.md#direct-cli) |
+| **4** | **`npx skills add`** | `npx skills add Ferry1231/EasyARIS --skill autoresearch` | Fast cross-software installation via the Open Agent Skills CLI (Node.js 22.20+) | [How to use it](methods-examples.md#npx-skills) |
+| **5** | **`gh skill install`** | `gh skill install Ferry1231/EasyARIS autoresearch --scope user` (GitHub CLI v2.90+) | GitHub CLI users (`--agent` + `--scope user\|repo`) | [How to use it](methods-examples.md#gh-skill) |
+| **6** | **ZIP / Skill Archive GUI Upload** | `./install.sh --export-zip ./autoresearch-skill.zip` then upload in your app's Skill / Plugin Upload UI | WorkBuddy Desktop, Qoder / Qoder CN IDE (`Upload Plugin`), Codex desktop/web uploaders, air-gapped teams | [How to use it](methods-examples.md#zip-upload) |
+| **7** | **Manual / Project-Local Install** | `git clone`, `./install.sh --software <name>`, `.\install.ps1 -Software <name>`, or commit `.agents/skills/autoresearch` inside a repo | Shared team repositories, offline machines, custom paths | [How to use it](methods-examples.md#manual-install) |
 
 ---
 

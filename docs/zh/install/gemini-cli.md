@@ -1,6 +1,6 @@
 # 在 Gemini CLI 中安装 EasyARIS 自主科研技能
 
-[英文版](../../install/gemini-cli.md) | **中文版** | [返回安装中心](README.md)
+[英文版](../../install/gemini-cli.md) | **中文版** | [返回安装中心](README.md) | [分步使用示例](methods-examples.md)
 
 - **命令行入口：** `gemini`
 - **本仓库内置清单：** `gemini-extension.json` 与根目录 `GEMINI.md`
@@ -11,7 +11,17 @@
 
 ---
 
-## 方式 1：从 GitHub 安装原生命令行扩展（`gemini` 终端命令，直接从 GitHub 安装）（推荐）
+## 方式 1：将安装提示词直接发送给 Gemini CLI（最推荐）
+
+将下面这句话直接发给 Gemini CLI，由智能体自动读取指南并完成安装：
+
+```text
+请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/gemini-cli.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
+```
+
+详细分步示例见：[向智能体发送安装提示词示例](methods-examples.md#agent-prompt)。
+
+## 方式 2：从 GitHub 安装原生命令行扩展（`gemini` 终端命令，直接从 GitHub 安装）
 
 ```bash
 # 通过 Gemini CLI 直接从 GitHub 安装
@@ -27,13 +37,7 @@ gemini extensions install ./EasyARIS
 
 Gemini CLI 会直接加载仓库根目录的 `gemini-extension.json` 与 `GEMINI.md`（其中通过 `@./skills/autoresearch/SKILL.md` 引入科研技能），并自动发现根目录下的 `skills/` 目录，无需官方市场审核。
 
-## 方式 2：将安装提示词直接发送给 Gemini CLI
-
-将下面这句话直接发给 Gemini CLI，由智能体自动读取指南并完成安装：
-
-```text
-请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/gemini-cli.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
-```
+详细分步示例见：[从 GitHub 安装原生插件命令行示例](methods-examples.md#direct-cli)。
 
 ## 方式 3：通过 `npx skills add` 安装
 
@@ -42,6 +46,8 @@ Gemini CLI 会直接加载仓库根目录的 `gemini-extension.json` 与 `GEMINI
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a gemini-cli
 ```
+
+详细分步示例见：[`npx skills add` 跨软件命令行示例](methods-examples.md#npx-skills)。
 
 ## 方式 4：通过 `gh skill install` 安装
 
@@ -53,6 +59,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --agent gemini-cli --scope user
 
 若仅需安装到当前代码仓库，将 `--scope user` 替换为 `--scope repo` 即可。
 
+详细分步示例见：[`gh skill install` 命令行示例](methods-examples.md#gh-skill)。
+
 ## 方式 5：上传压缩包导入（图形界面）
 
 离线环境下可导出 `./autoresearch-skill.zip` 并解压至 `~/.gemini/skills/`。
@@ -60,6 +68,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --agent gemini-cli --scope user
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
+
+详细分步示例见：[ZIP 压缩包导出、图形上传与离线导入示例](methods-examples.md#zip-upload)。
 
 ## 方式 6：手动安装与项目内置部署
 
@@ -82,6 +92,8 @@ Windows PowerShell 命令：
 .\install.ps1 -Software gemini-cli -Scope global
 .\install.ps1 -Software gemini-cli -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+详细分步示例见：[通用脚本、软链接与项目内置部署示例](methods-examples.md#manual-install)。
 
 ---
 

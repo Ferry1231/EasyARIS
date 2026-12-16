@@ -1,6 +1,6 @@
 # Installing EasyARIS AutoResearch on Devin CLI
 
-**English** | [Chinese](../zh/install/devin.md) | [Back to Installation Hub](README.md)
+**English** | [Chinese](../zh/install/devin.md) | [Back to Installation Hub](README.md) | [Step-by-Step Examples](methods-examples.md)
 
 - **CLI Command / Binary:** `devin`
 - **Repository Manifests Used:** `.devin-plugin/plugin.json`
@@ -11,7 +11,17 @@
 
 ---
 
-## Option 1: Native CLI Plugin Install Directly from GitHub (`devin` CLI) (Recommended)
+## Option 1: Send an Installation Prompt to Devin CLI (Most Recommended)
+
+Paste this single instruction directly into Devin CLI to let the agent install EasyARIS for you:
+
+```text
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/devin.md
+```
+
+How to use it: [Agent Prompt Walkthrough](methods-examples.md#agent-prompt).
+
+## Option 2: Native CLI Plugin Install Directly from GitHub (`devin` CLI)
 
 ```bash
 # Personal scope (syncs across Devin CLI and cloud sessions)
@@ -24,21 +34,17 @@ devin plugins install --local ./EasyARIS
 
 Devin CLI reads `.devin-plugin/plugin.json` at the repository root and loads `skills/autoresearch/` directly from GitHub or a local folder with no marketplace review.
 
-## Option 2: Send an Installation Prompt to Devin CLI
-
-Paste this single instruction directly into Devin CLI to let the agent install EasyARIS for you:
-
-```text
-Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/devin.md
-```
+How to use it: [Direct GitHub Plugin / Extension CLI Example](methods-examples.md#direct-cli).
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch
 ```
+
+How to use it: [`npx skills add` Step-by-Step Example](methods-examples.md#npx-skills).
 
 ## Option 4: Install via `gh skill install`
 
@@ -50,6 +56,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 Use `--scope repo` instead of `--scope user` to install into the current repository only.
 
+How to use it: [`gh skill install` Step-by-Step Example](methods-examples.md#gh-skill).
+
 ## Option 5: ZIP / Skill Archive GUI Import
 
 Export `./autoresearch-skill.zip` when deploying into restricted CI or enterprise sandboxes.
@@ -57,6 +65,8 @@ Export `./autoresearch-skill.zip` when deploying into restricted CI or enterpris
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
+
+How to use it: [ZIP Export & GUI / Offline Upload Walkthrough](methods-examples.md#zip-upload).
 
 ## Option 6: Manual & Project-Local Installation
 
@@ -79,6 +89,8 @@ Windows PowerShell:
 .\install.ps1 -Software devin -Scope global
 .\install.ps1 -Software devin -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+How to use it: [Manual, Script & Project-Local Walkthrough](methods-examples.md#manual-install).
 
 ---
 

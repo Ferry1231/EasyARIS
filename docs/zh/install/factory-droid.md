@@ -1,6 +1,6 @@
 # 在 Factory Droid 中安装 EasyARIS 自主科研技能
 
-[英文版](../../install/factory-droid.md) | **中文版** | [返回安装中心](README.md)
+[英文版](../../install/factory-droid.md) | **中文版** | [返回安装中心](README.md) | [分步使用示例](methods-examples.md)
 
 - **命令行入口：** `droid`
 - **本仓库内置清单：** `.claude-plugin/marketplace.json` 与 `.claude-plugin/plugin.json`
@@ -11,7 +11,17 @@
 
 ---
 
-## 方式 1：自建插件市场与命令行安装（推荐，无需官方审核）
+## 方式 1：将安装提示词直接发送给 Factory Droid（最推荐）
+
+将下面这句话直接发给 Factory Droid，由智能体自动读取指南并完成安装：
+
+```text
+请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/factory-droid.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
+```
+
+详细分步示例见：[向智能体发送安装提示词示例](methods-examples.md#agent-prompt)。
+
+## 方式 2：自建插件市场与命令行安装（无需官方审核）
 
 直接通过终端命令行或会话内插件指令，将 `Ferry1231/EasyARIS` 注册为自建插件市场并安装 `autoresearch`：
 
@@ -26,21 +36,17 @@ droid plugin marketplace add ./EasyARIS
 
 在交互式 `droid` 终端会话内同样可使用 `/plugins` 查看与管理已安装的插件。
 
-## 方式 2：将安装提示词直接发送给 Factory Droid
-
-将下面这句话直接发给 Factory Droid，由智能体自动读取指南并完成安装：
-
-```text
-请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/factory-droid.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
-```
+详细分步示例见：[自建插件市场命令行安装示例](methods-examples.md#custom-marketplace)。
 
 ## 方式 3：通过 `npx skills add` 安装
 
-使用跨软件开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
+使用跨软件开放技能命令行安装（需本地已安装 Node.js 22.20 及以上版本）：
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a droid
 ```
+
+详细分步示例见：[`npx skills add` 跨软件命令行示例](methods-examples.md#npx-skills)。
 
 ## 方式 4：通过 `gh skill install` 安装
 
@@ -52,6 +58,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 若仅需安装到当前代码仓库，将 `--scope user` 替换为 `--scope repo` 即可。
 
+详细分步示例见：[`gh skill install` 命令行示例](methods-examples.md#gh-skill)。
+
 ## 方式 5：上传压缩包导入（图形界面）
 
 如需离线部署，可导出 `./autoresearch-skill.zip` 并解压至 `~/.factory/skills/`。
@@ -59,6 +67,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
+
+详细分步示例见：[ZIP 压缩包导出、图形上传与离线导入示例](methods-examples.md#zip-upload)。
 
 ## 方式 6：手动安装与项目内置部署
 
@@ -81,6 +91,8 @@ Windows PowerShell 命令：
 .\install.ps1 -Software factory-droid -Scope global
 .\install.ps1 -Software factory-droid -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+详细分步示例见：[通用脚本、软链接与项目内置部署示例](methods-examples.md#manual-install)。
 
 ---
 

@@ -1,6 +1,6 @@
 # Installing EasyARIS AutoResearch on OpenCode
 
-**English** | [Chinese](../zh/install/opencode.md) | [Back to Installation Hub](README.md)
+**English** | [Chinese](../zh/install/opencode.md) | [Back to Installation Hub](README.md) | [Step-by-Step Examples](methods-examples.md)
 
 - **CLI Command / Binary:** `opencode` (`opencode2`)
 - **Repository Manifests Used:** `package.json`, `.opencode/plugins/autoresearch.js`, and `.opencode/INSTALL.md`
@@ -11,7 +11,17 @@
 
 ---
 
-## Option 1: Native GitHub Plugin for OpenCode CLI via `opencode.json` (V1 & V2 2.0.4+) (Recommended)
+## Option 1: Send an Installation Prompt to OpenCode (Most Recommended)
+
+Paste this single instruction directly into OpenCode to let the agent install EasyARIS for you:
+
+```text
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/.opencode/INSTALL.md
+```
+
+How to use it: [Agent Prompt Walkthrough](methods-examples.md#agent-prompt).
+
+## Option 2: Native GitHub Plugin for OpenCode CLI via `opencode.json` (V1 & V2 2.0.4+)
 
 ```bash
 # OpenCode V1 CLI (~/.config/opencode/opencode.json):
@@ -23,21 +33,17 @@
 
 Restart `opencode` (or `opencode2`) after updating `opencode.json`. The zero-dependency ESM plugin `.opencode/plugins/autoresearch.js` registers `skills/autoresearch/SKILL.md` cleanly in both V1 and V2.
 
-## Option 2: Send an Installation Prompt to OpenCode
-
-Paste this single instruction directly into OpenCode to let the agent install EasyARIS for you:
-
-```text
-Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/.opencode/INSTALL.md
-```
+How to use it: [Direct GitHub Plugin / Extension CLI Example](methods-examples.md#direct-cli).
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a opencode
 ```
+
+How to use it: [`npx skills add` Step-by-Step Example](methods-examples.md#npx-skills).
 
 ## Option 4: Install via `gh skill install`
 
@@ -49,6 +55,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 Use `--scope repo` instead of `--scope user` to install into the current repository only.
 
+How to use it: [`gh skill install` Step-by-Step Example](methods-examples.md#gh-skill).
+
 ## Option 5: ZIP / Skill Archive GUI Import
 
 Export `./autoresearch-skill.zip` if you prefer unpacking into `~/.config/opencode/skills/` manually.
@@ -56,6 +64,8 @@ Export `./autoresearch-skill.zip` if you prefer unpacking into `~/.config/openco
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
+
+How to use it: [ZIP Export & GUI / Offline Upload Walkthrough](methods-examples.md#zip-upload).
 
 ## Option 6: Manual & Project-Local Installation
 
@@ -78,6 +88,8 @@ Windows PowerShell:
 .\install.ps1 -Software opencode -Scope global
 .\install.ps1 -Software opencode -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+How to use it: [Manual, Script & Project-Local Walkthrough](methods-examples.md#manual-install).
 
 ---
 

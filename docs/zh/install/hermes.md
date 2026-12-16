@@ -1,6 +1,6 @@
 # 在 Hermes Agent 中安装 EasyARIS 自主科研技能
 
-[英文版](../../install/hermes.md) | **中文版** | [返回安装中心](README.md)
+[英文版](../../install/hermes.md) | **中文版** | [返回安装中心](README.md) | [分步使用示例](methods-examples.md)
 
 - **命令行入口：** `hermes`
 - **本仓库内置清单：** `.hermes-plugin/plugin.yaml` 与 `.hermes-plugin/__init__.py`
@@ -11,7 +11,17 @@
 
 ---
 
-## 方式 1：从 GitHub 安装原生命令行插件（`hermes` 终端命令，直接从 GitHub 安装）（推荐）
+## 方式 1：将安装提示词直接发送给 Hermes Agent（最推荐）
+
+将下面这句话直接发给 Hermes Agent，由智能体自动读取指南并完成安装：
+
+```text
+请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/hermes.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
+```
+
+详细分步示例见：[向智能体发送安装提示词示例](methods-examples.md#agent-prompt)。
+
+## 方式 2：从 GitHub 安装原生命令行插件（`hermes` 终端命令，直接从 GitHub 安装）
 
 ```bash
 # 通过 Hermes 命令行直接从 GitHub 安装并启用
@@ -23,21 +33,17 @@ hermes plugins install ./EasyARIS --enable
 
 Hermes CLI 会加载 `.hermes-plugin/plugin.yaml` 与 `.hermes-plugin/__init__.py`，使用 `pathlib.Path` 原生注册 `skills/autoresearch/SKILL.md`，并在顶层会话注入引导上下文（自动跳过子代理会话）。
 
-## 方式 2：将安装提示词直接发送给 Hermes Agent
-
-将下面这句话直接发给 Hermes Agent，由智能体自动读取指南并完成安装：
-
-```text
-请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/hermes.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
-```
+详细分步示例见：[从 GitHub 安装原生插件命令行示例](methods-examples.md#direct-cli)。
 
 ## 方式 3：通过 `npx skills add` 安装
 
-使用跨软件开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
+使用跨软件开放技能命令行安装（需本地已安装 Node.js 22.20 及以上版本）：
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch
 ```
+
+详细分步示例见：[`npx skills add` 跨软件命令行示例](methods-examples.md#npx-skills)。
 
 ## 方式 4：通过 `gh skill install` 安装
 
@@ -49,6 +55,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 若仅需安装到当前代码仓库，将 `--scope user` 替换为 `--scope repo` 即可。
 
+详细分步示例见：[`gh skill install` 命令行示例](methods-examples.md#gh-skill)。
+
 ## 方式 5：上传压缩包导入（图形界面）
 
 离线部署 Hermes 时可导出 `./autoresearch-skill.zip` 并解压到技能目录。
@@ -56,6 +64,8 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
+
+详细分步示例见：[ZIP 压缩包导出、图形上传与离线导入示例](methods-examples.md#zip-upload)。
 
 ## 方式 6：手动安装与项目内置部署
 
@@ -78,6 +88,8 @@ Windows PowerShell 命令：
 .\install.ps1 -Software hermes -Scope global
 .\install.ps1 -Software hermes -Scope workspace -Workspace C:\path\to\your-project
 ```
+
+详细分步示例见：[通用脚本、软链接与项目内置部署示例](methods-examples.md#manual-install)。
 
 ---
 

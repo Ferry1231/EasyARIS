@@ -199,13 +199,41 @@ class TestManifestsAndBilingual(unittest.TestCase):
     def test_all_20_hosts_have_bilingual_install_guides_and_core_docs(self) -> None:
         self.assertTrue((REPO_ROOT / "docs/install/README.md").is_file())
         self.assertTrue((REPO_ROOT / "docs/zh/install/README.md").is_file())
+
+        expected_method_anchors = [
+            "agent-prompt",
+            "custom-marketplace",
+            "direct-cli",
+            "npx-skills",
+            "gh-skill",
+            "zip-upload",
+            "manual-install",
+        ]
+        anchor_re = re.compile(r'<a\s+id="([a-z0-9_-]+)"\s*></a>')
+        for rel in ("docs/install/methods-examples.md", "docs/zh/install/methods-examples.md"):
+            ex_path = REPO_ROOT / rel
+            self.assertTrue(ex_path.is_file(), f"Missing examples doc: {rel}")
+            found_anchors = anchor_re.findall(ex_path.read_text(encoding="utf-8"))
+            self.assertEqual(found_anchors, expected_method_anchors, f"Anchor mismatch in {rel}")
+
+        valid_anchor_set = set(expected_method_anchors)
+        ex_anchor_ref_re = re.compile(r"methods-examples\.md#([a-z0-9_-]+)")
         for slug in ALL_20_HOST_SLUGS:
             en_path = REPO_ROOT / f"docs/install/{slug}.md"
             zh_path = REPO_ROOT / f"docs/zh/install/{slug}.md"
             self.assertTrue(en_path.is_file(), f"Missing EN guide: {slug}")
             self.assertTrue(zh_path.is_file(), f"Missing ZH guide: {slug}")
-            self.assertIn("CLI Command / Binary:", en_path.read_text(encoding="utf-8"))
-            self.assertIn("命令行入口：", zh_path.read_text(encoding="utf-8"))
+            en_txt = en_path.read_text(encoding="utf-8")
+            zh_txt = zh_path.read_text(encoding="utf-8")
+            self.assertIn("CLI Command / Binary:", en_txt)
+            self.assertIn("命令行入口：", zh_txt)
+            self.assertRegex(en_txt, r"(?m)^## Option 1:.*Prompt.*\(Most Recommended\)$")
+            self.assertRegex(zh_txt, r"(?m)^## 方式 1：.*提示词.*（最推荐）$")
+            self.assertIn("methods-examples.md", en_txt)
+            self.assertIn("methods-examples.md", zh_txt)
+            for label, txt in ((en_path, en_txt), (zh_path, zh_txt)):
+                for ref in ex_anchor_ref_re.findall(txt):
+                    self.assertIn(ref, valid_anchor_set, f"Invalid example anchor #{ref} in {label}")
 
         for doc in (
             "cli-guide.md",

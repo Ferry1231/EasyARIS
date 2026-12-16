@@ -38,9 +38,9 @@ EasyARIS is an installable **Agent Skill** (`skills/autoresearch/SKILL.md`) pair
 
 Choose **one** installation method for your software (do not stack native plugin installation and `npx skills add` together, to avoid duplicate skills). Running the local verification CLI requires **Python 3.10+** on `PATH` (no third-party Python packages required).
 
-### Option A — Ask your current agent to install it
+### Option A — Ask your current agent to install it (Most Recommended)
 
-Paste this prompt into Claude Code, Codex, Antigravity, Cursor, Gemini CLI, or any compatible coding software:
+Paste this prompt into Claude Code, Codex, Antigravity, Cursor / Grok Build, Gemini CLI, Qoder, or any compatible coding software:
 
 ```text
 Install EasyARIS from https://github.com/Ferry1231/EasyARIS.
@@ -56,7 +56,7 @@ Requires **Node.js 22.20 or later** (`vercel-labs/skills`). Installs into the cu
 npx skills add Ferry1231/EasyARIS --skill autoresearch
 ```
 
-> **Note:** Native plugin or custom GitHub marketplace setup (such as Claude Code's isolated subagents) is covered in each software's dedicated guide; installing only via `npx skills add` provides the portable skill instructions and local scripts without software-specific plugin extensions.
+> **Note:** Need step-by-step examples for CLI plugin commands, `gh skill install`, ZIP GUI upload, or manual installation? See [How to Use Each Installation Method](docs/install/methods-examples.md) and your software's dedicated guide. Installing only via `npx skills add` provides portable skill instructions and local scripts without software-specific native plugin extensions.
 
 ### Start a research session in one sentence
 
@@ -252,7 +252,7 @@ Full 7-method hub & compatibility breakdown: [docs/install/README.md](docs/insta
 ## Documentation
 
 - **CLI Usage & Progress Review Guide:** [docs/cli-guide.md](docs/cli-guide.md)
-- **Installation Hub (20 Software Tools · 7 Methods):** [docs/install/README.md](docs/install/README.md)
+- **Installation Hub (20 Software Tools · 7 Methods):** [docs/install/README.md](docs/install/README.md) · [Step-by-Step Examples](docs/install/methods-examples.md)
 - **Compatibility & Verification Matrix:** [docs/compatibility.md](docs/compatibility.md)
 - **Usage Modes & 24 × 97 Discipline Catalog:** [docs/modes-and-domains.md](docs/modes-and-domains.md)
 - **Research Integrity & AI Disclosure Policy:** [docs/research-integrity.md](docs/research-integrity.md)

@@ -1,68 +1,124 @@
-# Installing & Using `autoresearch-skill` on Anthropic Claude Code (CLI, IDE & Desktop)
+# Installing EasyARIS AutoResearch on Claude Code
 
-> **Compatibility Status:** `spec-aligned / awaiting local host verification` (see [../compatibility.md](../compatibility.md)).
+**English** | [Chinese](../zh/install/claude-code.md) | [Back to Installation Hub](README.md)
 
-Claude Code supports both direct Agent Skills (`~/.claude/skills/autoresearch`) AND native plugins (`plugins/claude-code/`) bundling isolated `critical-reviewer` and `independent-verifier` subagents for true single-subscription blind review!
+- **Repository Manifests Used:** `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json` (includes `critical-reviewer` and `independent-verifier` isolated subagents)
+- **Global Skill Path:** `~/.claude/skills/autoresearch`
+- **Project-Local Skill Path:** `<repo>/.claude/skills/autoresearch`
+- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
 
 ---
 
-## 1. Installation
+## Option 1: Self-Hosted Marketplace (Recommended — No Official Approval Needed)
 
-### Option A: One-Line Installer — Skill + Isolated Blind-Review Plugin (Recommended)
+Add `Ferry1231/EasyARIS` directly as a self-hosted GitHub marketplace and install `autoresearch`:
+
 ```bash
-# macOS / Linux — installs ~/.claude/skills/autoresearch AND ~/.claude/plugins/autoresearch
-./install.sh --host claude-code --scope global --install-plugin
+/plugin marketplace add Ferry1231/EasyARIS
+/plugin install autoresearch@easyaris-marketplace
+```
 
-# Workspace-only install (into <project>/.claude/)
-./install.sh --host claude-code --scope workspace --workspace /path/to/your/project --install-plugin
+## Option 2: Local Native Plugin Bundle (Skill + Isolated Subagents)
+
+```bash
+git clone https://github.com/Ferry1231/EasyARIS.git
+cd EasyARIS
+./install.sh --host claude-code --scope global --install-plugin
+```
+
+Installs the skill into `~/.claude/skills/autoresearch` and the full plugin bundle (including `agents/critical-reviewer.md` and `agents/independent-verifier.md`) into `~/.claude/plugins/autoresearch`.
+
+## Option 3: Send an Installation Prompt to Claude Code
+
+Paste this single instruction directly into Claude Code to let the agent install EasyARIS for you:
+
+```text
+Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/claude-code.md
+```
+
+## Option 4: Install via `npx skills add`
+
+Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+
+```bash
+npx skills add Ferry1231/EasyARIS --skill autoresearch -a claude-code
+```
+
+## Option 5: Install via `gh skill install`
+
+Install directly with GitHub CLI (`gh` v2.90+):
+
+```bash
+gh skill install Ferry1231/EasyARIS autoresearch --agent claude-code --scope user
+```
+
+Use `--scope repo` instead of `--scope user` to install into the current repository only.
+
+## Option 6: ZIP / Skill Archive GUI Import
+
+Export a portable skill archive if you distribute skills across offline or managed Claude teams.
+
+```bash
+./install.sh --export-zip ./autoresearch-skill.zip
+```
+
+## Option 7: Manual & Project-Local Installation
+
+Clone the repository and copy the single source of truth (`skills/autoresearch/`) globally or into a specific project:
+
+```bash
+git clone https://github.com/Ferry1231/EasyARIS.git
+cd EasyARIS
+
+# Global install (~/.claude/skills/autoresearch)
+./install.sh --host claude-code --scope global
+
+# Project-local install (<repo>/.claude/skills/autoresearch)
+./install.sh --host claude-code --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
+
 ```powershell
-.\install.ps1 -HostName claude-code -Scope global -InstallPlugin
-```
-
-### Option B: Skill-Only Manual Copy
-```bash
-mkdir -p ~/.claude/skills
-cp -R skills/autoresearch ~/.claude/skills/autoresearch
+.\install.ps1 -HostName claude-code -Scope global
+.\install.ps1 -HostName claude-code -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
 
-## 2. Invoking the Skill
+## Verification & First Research Run
 
-### Claude Code CLI
-Launch `claude` inside your working directory and start with one sentence:
+1. Start a new Claude Code session and run `/skills` (or ask Claude to list available skills) to confirm `autoresearch` is loaded.
+2. Start any research workflow with a single sentence:
+
 ```text
-Use the autoresearch skill: 帮我在数学的组合数学方向研究极值超图理论，面向 Advances in Mathematics。
+Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
-### Claude Code IDE Extension (VS Code / JetBrains) & Desktop App
-1. Install globally (`~/.claude/skills/autoresearch` + `--install-plugin`) or inside your repo's `.claude/` directory.
-2. Start a new Claude Code session in the IDE panel and reference the `autoresearch` skill with your 3 inputs (domain, optional profile/budget, mode).
+3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
 
----
+```text
+Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
+```
 
-## 3. Isolated Blind Review & Verification (Two Native Options)
+## Updating & Uninstalling
 
-### Option 1: Bundled Subagents (`isolation_mode: "subagent"`)
-When installed with `--install-plugin`, Claude Code loads `plugins/claude-code/agents/critical-reviewer.md` and `independent-verifier.md`:
-1. Build the stripped handoff packet:
-   ```bash
-   python3 ~/.claude/skills/autoresearch/scripts/ar_cli.py handoff build \
-     --workspace ./research_workspace --role critical_reviewer --round 1
-   ```
-2. Ask Claude Code to delegate review strictly to the `critical-reviewer` subagent pointing ONLY to `handoffs/r01_critical_reviewer.md`.
-
-### Option 2: Fresh Headless CLI (`isolation_mode: "headless_cli"`)
 ```bash
-claude -p "Act strictly as an adversarial Critical Reviewer. Read ONLY ./research_workspace/handoffs/r01_critical_reviewer.md and artifacts listed inside it. Output ./research_workspace/reviews/REV-001.json with isolation_mode='headless_cli' and simulated_score_disallowed=true."
+# Uninstall directory copy via universal installer
+./install.sh --host claude-code --scope global --uninstall
 ```
 
----
+If installed via self-hosted marketplace:
 
-## 4. Quirks & Resumption
-- **Context Compaction:** Because Claude Code compacts long sessions automatically, always rely on `state.json`, `claims/ledger.jsonl`, and `checkpoints/CP_*.md` on disk rather than chat memory.
-- **Resume After Restart:** Run `python3 ~/.claude/skills/autoresearch/scripts/ar_cli.py state resume --workspace ./research_workspace`.
-- **Permissions:** For unattended `autonomous` loops, pre-approve Python stdlib script execution within your workspace directory only — never enable unrestricted network or auto-submit permissions.
+```bash
+# Update
+/plugin update autoresearch@easyaris-marketplace
+# Uninstall
+/plugin uninstall autoresearch@easyaris-marketplace
+```
+
+## Host-Specific Notes
+
+- Blind-review isolation runs natively via the bundled `critical-reviewer` and `independent-verifier` subagents, or via a fresh headless session (`claude -p "..."`).
+- No Anthropic official marketplace review is required because `.claude-plugin/marketplace.json` makes this GitHub repository a self-hosted marketplace.

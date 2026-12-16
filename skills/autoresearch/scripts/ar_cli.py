@@ -55,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
         _print_help()
         return 0
     if args[0] in ("-V", "--version"):
-        print("autoresearch-kit 0.2.0")
+        print("autoresearch-kit 0.3.0")
         return 0
 
     cmd = args[0]

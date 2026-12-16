@@ -204,11 +204,13 @@ def build_handoff_packet(
     artifact_hashes = _collect_artifact_hashes(ws, artifact_paths)
 
     dom_label = state.get("domain_id") or state.get("domain_profile")
+    active_guides = list(state.get("mode_guides") or [])
     packet_body: dict[str, Any] = {
         "schema_version": "1.0",
         "project_id": state.get("project_id"),
         "domain_id": dom_label,
         "venue_id": state.get("venue_id"),
+        "mode_guides": active_guides,
         "current_state": state.get("current_state"),
         "round": rnd,
         "target_role": role,
@@ -229,10 +231,12 @@ def build_handoff_packet(
         "stripping_audit": strip_counter if is_blind else None,
     }
 
+    guides_line = ", ".join(f"`{g}`" for g in active_guides) if active_guides else "_none_"
     md_lines = [
         f"# Handoff Packet: `{role}` (Round {rnd})",
         "",
         f"- **Project:** `{state.get('project_id')}` | **Domain:** `{dom_label}` | **Venue:** `{state.get('venue_id') or 'generic-preprint'}` | **State:** `{state.get('current_state')}`",
+        f"- **Active Mode Guides:** {guides_line}",
         f"- **Blind Review Isolation:** `{is_blind}`",
         "",
         "## Mandate",

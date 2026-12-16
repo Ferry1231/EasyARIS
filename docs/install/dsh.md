@@ -1,56 +1,106 @@
-# Installing & Using `autoresearch-skill` on DeepSeek Harness (`dsh`)
+# Installing EasyARIS AutoResearch on DeepSeek Harness (dsh)
 
-> **Compatibility Status:** `spec-aligned / awaiting local host verification` (see [../compatibility.md](../compatibility.md)).
+**English** | [Chinese](../zh/install/dsh.md) | [Back to Installation Hub](README.md)
 
-DeepSeek Harness (`dsh`) supports both standard Agent Skills (`SKILL.md` + `references/` + `scripts/`) and Cordis plugins (`@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`). We ship a thin TypeScript Cordis bridge in `plugins/dsh/` that invokes `skills/autoresearch/scripts/ar_cli.py` without duplicating any logic.
+- **Repository Manifests Used:** `skills/autoresearch/SKILL.md` plus optional Cordis bridge `plugins/dsh/`
+- **Global Skill Path:** `~/.agents/skills/autoresearch`
+- **Project-Local Skill Path:** `<repo>/.agents/skills/autoresearch`
+- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
 
 ---
 
-## 1. Installation
+## Option 1: Optional Native Cordis Tool Bridge (`plugins/dsh/`) (Recommended)
 
-### Option A: Install Skill Bundle via Universal Installer
 ```bash
-# Default cross-tool target (~/.agents/skills/autoresearch) + prints dsh registration guidance
+git clone https://github.com/Ferry1231/EasyARIS.git
+cd EasyARIS
+./install.sh --host dsh --target-dir ~/.dsh/skills
+cd plugins/dsh && npm install && npm run build
+```
+
+Exposes `skills/autoresearch/scripts/ar_cli.py` as a typed `autoresearch_cli` tool inside `dsh` without duplicating any workflow logic.
+
+## Option 2: Send an Installation Prompt to DeepSeek Harness (dsh)
+
+Paste this single instruction directly into DeepSeek Harness (dsh) to let the agent install EasyARIS for you:
+
+```text
+Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/dsh.md
+```
+
+## Option 3: Install via `npx skills add`
+
+Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+
+```bash
+npx skills add Ferry1231/EasyARIS --skill autoresearch
+```
+
+## Option 4: Install via `gh skill install`
+
+Install directly with GitHub CLI (`gh` v2.90+):
+
+```bash
+gh skill install Ferry1231/EasyARIS autoresearch --scope repo
+```
+
+Use `--scope repo` instead of `--scope user` to install into the current repository only.
+
+## Option 5: ZIP / Skill Archive GUI Import
+
+Export `./autoresearch-skill.zip` and unpack into your configured `dsh` skills path.
+
+```bash
+./install.sh --export-zip ./autoresearch-skill.zip
+```
+
+## Option 6: Manual & Project-Local Installation
+
+Clone the repository and copy the single source of truth (`skills/autoresearch/`) globally or into a specific project:
+
+```bash
+git clone https://github.com/Ferry1231/EasyARIS.git
+cd EasyARIS
+
+# Global install (~/.agents/skills/autoresearch)
 ./install.sh --host dsh --scope global
 
-# Custom dsh skills directory (e.g., ~/.dsh/skills/autoresearch)
-./install.sh --host dsh --target-dir ~/.dsh/skills
-
-# Workspace-only install
-./install.sh --host dsh --scope workspace --workspace /path/to/your/project
+# Project-local install (<repo>/.agents/skills/autoresearch)
+./install.sh --host dsh --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
+
 ```powershell
-.\install.ps1 -HostName dsh -TargetDir "$HOME\.dsh\skills"
+.\install.ps1 -HostName dsh -Scope global
+.\install.ps1 -HostName dsh -Scope workspace -Workspace C:\path\to\your-project
 ```
-
-### Option B: Validate Skill Format with `dsh-skill-lint`
-If your local `dsh` toolchain includes `dsh-skill-lint`, lint the installed skill folder before launching:
-```bash
-dsh-skill-lint ~/.agents/skills/autoresearch
-```
-
-### Option C: Optional Cordis Tool Wrapper (`plugins/dsh/`)
-Inside a `dsh` installation where `@deepseek-ai/cordis` and `@deepseek-ai/dsh-tools` are available:
-```bash
-cd plugins/dsh
-npm install
-npm run build
-```
-Register `@autoresearch-skill/dsh-cordis-bridge` in your `dsh` Cordis configuration so agents can call the `autoresearch_cli` tool directly.
 
 ---
 
-## 2. Invoking the Skill (`dsh` CLI & UI)
+## Verification & First Research Run
 
-Start a `dsh` session pointing to your workspace and prompt with one sentence:
+1. If `dsh-skill-lint` is available in your `dsh` environment, run `dsh-skill-lint ~/.agents/skills/autoresearch` (or your custom `--target-dir`) to validate the skill bundle.
+2. Start any research workflow with a single sentence:
+
 ```text
-Use the autoresearch skill: 帮我在理论物理的量子信息方向研究量子纠缠度量，面向 PRL。
+Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
----
+3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
 
-## 3. Blind-Review Isolation & Resume Tips
-- **Clean Worker Review:** Generate `handoffs/r01_critical_reviewer.md` via `ar_cli.py handoff build` (or the `autoresearch_cli` Cordis tool) and run an isolated `dsh` worker turn given ONLY that handoff path.
-- **Resuming:** Run `python3 ~/.agents/skills/autoresearch/scripts/ar_cli.py state resume --workspace ./research_workspace` in any new `dsh` session.
+```text
+Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
+```
+
+## Updating & Uninstalling
+
+```bash
+# Uninstall directory copy via universal installer
+./install.sh --host dsh --scope global --uninstall
+```
+
+## Host-Specific Notes
+
+- Pass `--target-dir <path>` to `./install.sh --host dsh` if your `dsh` configuration reads skills from a custom directory.

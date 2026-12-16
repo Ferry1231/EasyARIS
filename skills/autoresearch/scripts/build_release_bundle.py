@@ -217,12 +217,23 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
     # 3. disclosure.md
     dom_label = state.get("domain_id") or state.get("domain_profile") or "unspecified"
     venue_label = state.get("venue_id") or cfg.get("target_venue", "generic-preprint")
+    custom_note = []
+    if state.get("custom_domain_auto_created"):
+        custom_note.append("auto-customized domain")
+    if state.get("custom_venue_auto_created"):
+        custom_note.append("auto-customized venue")
+    custom_line = (
+        f"- **Custom Mode Provenance:** {', '.join(custom_note)} (`{state.get('custom_registry_dir')}`)"
+        if custom_note
+        else "- **Custom Mode Provenance:** Built-in or user-registered catalog mode"
+    )
     disclosure_lines = [
         "# AI Assistance & Scientific Integrity Disclosure",
         "",
         f"- **Project:** `{state.get('project_id')}` — {cfg.get('title', state.get('title', ''))}",
         f"- **Domain / Venue:** `{dom_label}` / `{venue_label}`",
         f"- **Modes:** entry=`{state.get('entry_mode', 'domain-driven')}` | oversight=`{state.get('mode')}` | progression=`{state.get('progression_mode', 'adaptive')}`",
+        custom_line,
         f"- **Host / Model:** `{host_model}`",
         f"- **Bundle Status:** `{bundle_status}`",
         "",

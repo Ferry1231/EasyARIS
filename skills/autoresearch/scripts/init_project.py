@@ -4,7 +4,9 @@
 Supports both:
   1. Zero-friction single-sentence initialization via `--prompt "..."` (auto-infers
      4-level entry_mode, oversight mode, progression_mode, domain, direction_hint,
-     venue, and style guides).
+     venue, and style guides — and automatically scaffolds custom domain/venue
+     templates & guides when the prompt falls outside the 24 built-in domains or
+     97 built-in venues).
   2. Explicit structured flags (`--entry-mode`, `--mode`, `--progression`, `--domain`, `--venue`).
 """
 
@@ -80,6 +82,16 @@ def _auto_project_id(prompt: str, domain_id: str, venue_id: str | None) -> str:
     return f"{clean}-{suffix}"
 
 
+def _format_guide_ref(guide_path: str, is_custom_in_dir: bool, custom_dir: Path | None, ws: Path) -> str:
+    if not is_custom_in_dir or custom_dir is None:
+        return guide_path
+    abs_guide = (custom_dir / guide_path).resolve()
+    try:
+        return abs_guide.relative_to(ws).as_posix()
+    except ValueError:
+        return str(abs_guide)
+
+
 def init_workspace(
     workspace: str | Path,
     project_id: str | None = None,
@@ -97,23 +109,57 @@ def init_workspace(
     max_wall_seconds: int = 14400,
     max_execution_runs: int = 25,
     custom_dir: Path | None = None,
+    auto_customize: bool = True,
     skip_probe: bool = False,
     force: bool = False,
 ) -> dict[str, Any]:
     """Scaffold a clean autoresearch workspace with 3-axis modes, 24-domain/venue style guides, and state."""
+    ws = Path(workspace).resolve()
+    if (ws / "state.json").exists() and not force:
+        raise FileExistsError(
+            f"Workspace already initialized at {ws} (pass --force to reinitialize)"
+        )
+
     inferred: dict[str, Any] | None = None
-    cat = load_catalog(custom_dir=custom_dir)
+    effective_custom_dir: Path | None = custom_dir.expanduser().resolve() if custom_dir else None
+    domain_in_catalog = True
+    venue_in_catalog = True
+    custom_domain_auto_created = False
+    custom_venue_auto_created = False
+    custom_guides_created: list[str] = []
 
     if prompt:
-        inferred = infer_research_config(
+        preview = infer_research_config(
             prompt,
             entry_mode=entry_mode,
             oversight_mode=mode,
             progression_mode=progression_mode,
             domain_id=domain,
             venue_id=venue,
-            custom_dir=custom_dir,
+            custom_dir=effective_custom_dir,
+            auto_create_custom=False,
         )
+        needs_auto_custom = auto_customize and (
+            preview.get("needs_custom_domain") or preview.get("needs_custom_venue")
+        )
+        if needs_auto_custom:
+            if effective_custom_dir is None:
+                effective_custom_dir = (ws / ".autoresearch" / "custom_registry").resolve()
+            ws.mkdir(parents=True, exist_ok=True)
+            inferred = infer_research_config(
+                prompt,
+                entry_mode=entry_mode,
+                oversight_mode=mode,
+                progression_mode=progression_mode,
+                domain_id=domain,
+                venue_id=venue,
+                custom_dir=effective_custom_dir,
+                auto_create_custom=True,
+            )
+        else:
+            inferred = preview
+
+        cat = load_catalog(custom_dir=effective_custom_dir)
         resolved_entry = inferred["entry_mode"]
         resolved_mode = inferred["oversight_mode"]
         resolved_progression = inferred["progression_mode"]
@@ -122,9 +168,41 @@ def init_workspace(
         resolved_venue = inferred["venue_id"]
         resolved_page_limit = page_limit if page_limit is not None else inferred["page_limit"]
         resolved_target_venue = target_venue or resolved_venue or "generic-preprint"
-        resolved_guides = list(inferred["mode_guides"])
+        domain_in_catalog = bool(inferred.get("domain_in_catalog", True))
+        venue_in_catalog = bool(inferred.get("venue_in_catalog", True))
+        custom_domain_auto_created = bool(inferred.get("custom_domain_auto_created", False))
+        custom_venue_auto_created = bool(inferred.get("custom_venue_auto_created", False))
+        custom_guides_created = list(inferred.get("custom_guides_created", []))
+
+        resolved_guides = ["references/usage-modes.md"]
+        dom_meta = cat["domains"].get(resolved_domain)
+        if dom_meta:
+            resolved_guides.append(
+                _format_guide_ref(
+                    dom_meta["guide_path"],
+                    dom_meta.get("source") == "custom" and effective_custom_dir is not None,
+                    effective_custom_dir,
+                    ws,
+                )
+            )
+        elif inferred.get("mode_guides"):
+            resolved_guides.extend(g for g in inferred["mode_guides"] if g not in resolved_guides)
+
+        if resolved_venue:
+            ven_meta = cat["venues"].get(resolved_venue)
+            if ven_meta:
+                v_ref = _format_guide_ref(
+                    ven_meta["guide_path"],
+                    ven_meta.get("source") == "custom" and effective_custom_dir is not None,
+                    effective_custom_dir,
+                    ws,
+                )
+                if v_ref not in resolved_guides:
+                    resolved_guides.append(v_ref)
+
         resolved_request = research_request or prompt
     else:
+        cat = load_catalog(custom_dir=effective_custom_dir)
         resolved_entry = entry_mode or "domain-driven"
         resolved_mode = mode or "review-on-demand"
         resolved_direction = None
@@ -161,9 +239,24 @@ def init_workspace(
             else (v_obj.get("typical_page_limit") if v_obj and v_obj.get("typical_page_limit") else 9)
         )
         resolved_target_venue = target_venue or resolved_venue or "generic-preprint"
-        resolved_guides = ["references/usage-modes.md", dom_obj["guide_path"]]
+        resolved_guides = [
+            "references/usage-modes.md",
+            _format_guide_ref(
+                dom_obj["guide_path"],
+                dom_obj.get("source") == "custom" and effective_custom_dir is not None,
+                effective_custom_dir,
+                ws,
+            ),
+        ]
         if v_obj:
-            resolved_guides.append(v_obj["guide_path"])
+            resolved_guides.append(
+                _format_guide_ref(
+                    v_obj["guide_path"],
+                    v_obj.get("source") == "custom" and effective_custom_dir is not None,
+                    effective_custom_dir,
+                    ws,
+                )
+            )
         resolved_request = research_request
 
     if resolved_mode not in VALID_MODES:
@@ -175,23 +268,37 @@ def init_workspace(
             f"Unsupported progression_mode {resolved_progression!r}; choose from {VALID_PROGRESSION_MODES}"
         )
 
+    dom_name_for_title = (
+        cat["domains"][resolved_domain]["name_en"]
+        if resolved_domain in cat["domains"]
+        else (inferred["domain_name_en"] if inferred else resolved_domain)
+    )
+    venue_short_for_title = (
+        cat["venues"][resolved_venue]["short_name"]
+        if (resolved_venue and resolved_venue in cat["venues"])
+        else (inferred["venue_short_name"] if (inferred and resolved_venue) else None)
+    )
+
     resolved_project_id = project_id or _auto_project_id(
         resolved_request or "research", resolved_domain, resolved_venue
     )
     resolved_title = title or (
-        f"{cat['domains'][resolved_domain]['name_en']} Research Study"
-        + (f" ({cat['venues'][resolved_venue]['short_name']})" if resolved_venue else "")
+        f"{dom_name_for_title} Research Study"
+        + (f" ({venue_short_for_title})" if venue_short_for_title else "")
     )
-
-    ws = Path(workspace).resolve()
-    if (ws / "state.json").exists() and not force:
-        raise FileExistsError(
-            f"Workspace already initialized at {ws} (pass --force to reinitialize)"
-        )
 
     ws.mkdir(parents=True, exist_ok=True)
     for rel in WORKSPACE_DIRS:
         (ws / rel).mkdir(parents=True, exist_ok=True)
+
+    custom_registry_rel: str | None = None
+    if effective_custom_dir is not None and (
+        custom_domain_auto_created or custom_venue_auto_created or custom_dir is not None
+    ):
+        try:
+            custom_registry_rel = effective_custom_dir.relative_to(ws).as_posix()
+        except ValueError:
+            custom_registry_rel = str(effective_custom_dir)
 
     now = utc_now()
     config: dict[str, Any] = {
@@ -203,10 +310,15 @@ def init_workspace(
         "mode": resolved_mode,
         "progression_mode": resolved_progression,
         "domain_id": resolved_domain,
+        "domain_in_catalog": domain_in_catalog,
+        "custom_domain_auto_created": custom_domain_auto_created,
         "direction_hint": resolved_direction,
         "venue_id": resolved_venue,
+        "venue_in_catalog": venue_in_catalog,
+        "custom_venue_auto_created": custom_venue_auto_created,
         "target_venue": resolved_target_venue,
         "page_limit": resolved_page_limit,
+        "custom_registry_dir": custom_registry_rel,
         "mode_guides": resolved_guides,
         "created_at": now,
         "budgets": {
@@ -258,8 +370,13 @@ def init_workspace(
         "mode": resolved_mode,
         "progression_mode": resolved_progression,
         "domain_id": resolved_domain,
+        "domain_in_catalog": domain_in_catalog,
+        "custom_domain_auto_created": custom_domain_auto_created,
         "direction_hint": resolved_direction,
         "venue_id": resolved_venue,
+        "venue_in_catalog": venue_in_catalog,
+        "custom_venue_auto_created": custom_venue_auto_created,
+        "custom_registry_dir": custom_registry_rel,
         "mode_guides": resolved_guides,
         "round": 0,
         "started_at": now,
@@ -314,11 +431,27 @@ def init_workspace(
             "mode": resolved_mode,
             "progression_mode": resolved_progression,
             "domain_id": resolved_domain,
+            "domain_in_catalog": domain_in_catalog,
+            "custom_domain_auto_created": custom_domain_auto_created,
             "direction_hint": resolved_direction,
             "venue_id": resolved_venue,
+            "venue_in_catalog": venue_in_catalog,
+            "custom_venue_auto_created": custom_venue_auto_created,
+            "custom_registry_dir": custom_registry_rel,
             "probed": probe_report is not None,
         },
     )
+    if custom_domain_auto_created or custom_venue_auto_created:
+        append_event(
+            ws,
+            "custom_mode_auto_created",
+            {
+                "domain_id": resolved_domain,
+                "venue_id": resolved_venue,
+                "custom_registry_dir": custom_registry_rel,
+                "custom_guides_created": custom_guides_created,
+            },
+        )
 
     return {
         "workspace": str(ws),
@@ -327,8 +460,14 @@ def init_workspace(
         "mode": resolved_mode,
         "progression_mode": resolved_progression,
         "domain_id": resolved_domain,
+        "domain_in_catalog": domain_in_catalog,
+        "custom_domain_auto_created": custom_domain_auto_created,
         "direction_hint": resolved_direction,
         "venue_id": resolved_venue,
+        "venue_in_catalog": venue_in_catalog,
+        "custom_venue_auto_created": custom_venue_auto_created,
+        "custom_registry_dir": custom_registry_rel,
+        "custom_guides_created": custom_guides_created,
         "page_limit": resolved_page_limit,
         "mode_guides": resolved_guides,
         "current_state": "INIT",
@@ -343,7 +482,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--prompt",
         default=None,
-        help="Optional single-sentence CN/EN request; auto-infers 4-level entry mode, modes, domain, and venue",
+        help="Optional single-sentence CN/EN request; auto-infers modes, domain, and venue (auto-customizing unlisted fields)",
     )
     parser.add_argument("--project-id", default=None, help="Short slug identifier (auto-derived if omitted)")
     parser.add_argument("--title", default=None, help="Working project title")
@@ -359,6 +498,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-wall-seconds", type=int, default=14400)
     parser.add_argument("--max-execution-runs", type=int, default=25)
     parser.add_argument("--custom-dir", type=Path, default=None)
+    parser.add_argument(
+        "--no-auto-customize",
+        action="store_true",
+        help="Disable automatic custom domain/venue guide creation for out-of-catalog prompts",
+    )
     parser.add_argument("--skip-probe", action="store_true")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
@@ -380,6 +524,7 @@ def main(argv: list[str] | None = None) -> int:
         max_wall_seconds=args.max_wall_seconds,
         max_execution_runs=args.max_execution_runs,
         custom_dir=args.custom_dir,
+        auto_customize=not args.no_auto_customize,
         skip_probe=args.skip_probe,
         force=args.force,
     )

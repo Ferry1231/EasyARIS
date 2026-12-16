@@ -256,6 +256,12 @@ def init_portfolio_subproject(
     parent_state = load_json(ws / "state.json")
 
     sub_ws = ws / "tracks" / track_id
+    raw_custom_dir = parent_state.get("custom_registry_dir")
+    parent_custom_dir: Path | None = None
+    if raw_custom_dir:
+        cpath = Path(raw_custom_dir)
+        parent_custom_dir = cpath.resolve() if cpath.is_absolute() else (ws / cpath).resolve()
+
     summary = init_workspace(
         workspace=sub_ws,
         project_id=f"{parent_state['project_id']}-{track_id.lower()}",
@@ -267,6 +273,7 @@ def init_portfolio_subproject(
         mode=parent_state.get("mode", "review-on-demand"),
         progression_mode="focused",
         max_rounds=max(2, int(parent_state["budget"]["max_rounds"] // max(1, len(reg["tracks"])))),
+        custom_dir=parent_custom_dir,
         skip_probe=skip_probe,
         force=False,
     )

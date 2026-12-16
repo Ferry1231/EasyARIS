@@ -390,6 +390,14 @@ def get_resume_summary(workspace: str | Path) -> dict[str, Any]:
             f"Resolve {len(audit['reviews']['open_blockers'])} open blocker issue(s) "
             "or downgrade affected claims honestly."
         )
+    elif (
+        cur == "INIT"
+        and (state.get("custom_domain_auto_created") or state.get("custom_venue_auto_created"))
+    ):
+        recommendation = (
+            "Auto-customized domain/venue guide(s) were scaffolded in INIT. Review and enrich "
+            f"the active guide(s) in {state.get('mode_guides', [])}, then transition to SCOUT."
+        )
     else:
         allowed = sorted(ALLOWED_TRANSITIONS[cur])
         recommendation = f"Continue from state {cur}. Valid next transitions: {allowed}."
@@ -403,8 +411,13 @@ def get_resume_summary(workspace: str | Path) -> dict[str, Any]:
         "mode": state["mode"],
         "progression_mode": state.get("progression_mode", "adaptive"),
         "domain_id": state.get("domain_id") or state.get("domain_profile"),
+        "domain_in_catalog": state.get("domain_in_catalog", True),
+        "custom_domain_auto_created": state.get("custom_domain_auto_created", False),
         "direction_hint": state.get("direction_hint"),
         "venue_id": state.get("venue_id"),
+        "venue_in_catalog": state.get("venue_in_catalog", True),
+        "custom_venue_auto_created": state.get("custom_venue_auto_created", False),
+        "custom_registry_dir": state.get("custom_registry_dir"),
         "mode_guides": state.get("mode_guides", []),
         "paused": state.get("paused", False),
         "pause_reason": state.get("pause_reason"),

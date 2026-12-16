@@ -1,0 +1,41 @@
+{
+  "name": "autoresearch",
+  "version": "0.3.0",
+  "description": "Subscription-first scientific research workflow across 24 domains and 97 venues with automatic custom-domain onboarding, proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
+  "author": {
+    "name": "EasyARIS Contributors",
+    "url": "https://github.com/Ferry1231/EasyARIS"
+  },
+  "homepage": "https://github.com/Ferry1231/EasyARIS",
+  "repository": "https://github.com/Ferry1231/EasyARIS",
+  "license": "MIT",
+  "keywords": [
+    "autoresearch",
+    "scientific-research",
+    "agent-skills",
+    "reproducible-research",
+    "blind-review",
+    "latex",
+    "tikz"
+  ],
+  "skills": "./skills/",
+  "hooks": {},
+  "interface": {
+    "displayName": "EasyARIS AutoResearch",
+    "shortDescription": "Single-sentence auditable scientific research workflow",
+    "longDescription": "Run an end-to-end, auditable scientific research workflow from one sentence across 24 academic domains, 97 conferences and journals, and automatically generated custom domains with deterministic local verification gates.",
+    "developerName": "EasyARIS Contributors",
+    "category": "Research & Science",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Help me conduct research in artificial intelligence targeting NeurIPS.",
+      "Help me study KV cache scheduling in LLM inference systems targeting OSDI."
+    ],
+    "websiteURL": "https://github.com/Ferry1231/EasyARIS",
+    "supportURL": "https://github.com/Ferry1231/EasyARIS/issues"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "autoresearch",
+  "version": "0.3.0",
+  "description": "EasyARIS AutoResearch Skill and runtime bootstrap for OpenCode and Pi coding agents",
+  "type": "module",
+  "main": ".opencode/plugins/autoresearch.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ferry1231/EasyARIS.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "agent-skills",
+    "autoresearch",
+    "scientific-research",
+    "reproducible-research",
+    "workflow"
+  ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  }
+}

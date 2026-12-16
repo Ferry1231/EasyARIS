@@ -1,51 +1,93 @@
-# Installing & Using `autoresearch-skill` on WorkBuddy (Desktop App & Local Workspace)
+# Installing EasyARIS AutoResearch on WorkBuddy
 
-> **Compatibility Status:** `spec-aligned / awaiting local host verification` (see [../compatibility.md](../compatibility.md)).
+**English** | [Chinese](../zh/install/workbuddy.md) | [Back to Installation Hub](README.md)
 
-WorkBuddy discovers skills in `~/.workbuddy/skills/` and also supports one-click GUI import via **Upload Skill** using a `.zip` package.
+- **Repository Manifests Used:** `skills/autoresearch/SKILL.md` (clean `.zip` bundle via `--export-zip`)
+- **Global Skill Path:** `~/.workbuddy/skills/autoresearch`
+- **Project-Local Skill Path:** `<repo>/.workbuddy/skills/autoresearch`
+- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
 
 ---
 
-## 1. Installation
+## Option 1: ZIP / Skill Archive GUI Import (Recommended)
 
-### Option A: One-Line Local Install (Recommended)
+Recommended method for WorkBuddy desktop/GUI users: export `./autoresearch-skill.zip`, open WorkBuddy -> Skills -> Upload Skill, and select the generated `.zip` file.
+
 ```bash
-# macOS / Linux -> ~/.workbuddy/skills/autoresearch
-./install.sh --host workbuddy --scope global
+git clone https://github.com/Ferry1231/EasyARIS.git
+cd EasyARIS
+./install.sh --export-zip ./autoresearch-skill.zip
 ```
 
 Windows PowerShell:
+
 ```powershell
-.\install.ps1 -HostName workbuddy -Scope global
-```
-
-### Option B: Export Clean `.zip` for WorkBuddy GUI "Upload Skill"
-```bash
-# macOS / Linux
-./install.sh --export-zip ./autoresearch-skill.zip
-
-# Windows PowerShell
 .\install.ps1 -ExportZip .\autoresearch-skill.zip
 ```
-Then open **WorkBuddy** -> **Skills** -> **Upload Skill**, choose `autoresearch-skill.zip`, and enable `autoresearch`.
 
-### Option C: Manual Copy
-```bash
-mkdir -p ~/.workbuddy/skills
-cp -R skills/autoresearch ~/.workbuddy/skills/autoresearch
-```
+## Option 2: Send an Installation Prompt to WorkBuddy
 
----
+Paste this single instruction directly into WorkBuddy to let the agent install EasyARIS for you:
 
-## 2. Invoking the Skill
-
-Open WorkBuddy in your project workspace and start a task with one sentence:
 ```text
-Use the autoresearch skill: 引导模式，帮我在人工智能的 Agent 方向研究持续学习，面向 ICML。
+Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/workbuddy.md
+```
+
+## Option 3: Install via `npx skills add`
+
+Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+
+```bash
+npx skills add Ferry1231/EasyARIS --skill autoresearch
+```
+
+## Option 4: Manual & Project-Local Installation
+
+Clone the repository and copy the single source of truth (`skills/autoresearch/`) globally or into a specific project:
+
+```bash
+git clone https://github.com/Ferry1231/EasyARIS.git
+cd EasyARIS
+
+# Global install (~/.workbuddy/skills/autoresearch)
+./install.sh --host workbuddy --scope global
+
+# Project-local install (<repo>/.workbuddy/skills/autoresearch)
+./install.sh --host workbuddy --scope workspace --workspace /path/to/your-project
+```
+
+Windows PowerShell:
+
+```powershell
+.\install.ps1 -HostName workbuddy -Scope global
+.\install.ps1 -HostName workbuddy -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
 
-## 3. Blind-Review Isolation & Resume Tips
-- **GUI Blind Review:** After running `ar_cli.py handoff build --workspace ./research_workspace --role critical_reviewer --round 1`, open a **fresh WorkBuddy conversation** (no prior author thread) and attach ONLY `handoffs/r01_critical_reviewer.md` plus referenced artifacts. If staying inside one thread, enforce the 5-probe Counterexample-First Adversarial Reset in `references/handoff-protocol.md`.
-- **Resuming:** Start any new WorkBuddy session with `python3 ~/.workbuddy/skills/autoresearch/scripts/ar_cli.py state resume --workspace ./research_workspace`.
+## Verification & First Research Run
+
+1. Open WorkBuddy -> Skills and confirm `autoresearch` is listed and toggled on, then start a chat with a single research sentence.
+2. Start any research workflow with a single sentence:
+
+```text
+Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
+```
+
+3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
+
+```text
+Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
+```
+
+## Updating & Uninstalling
+
+```bash
+# Uninstall directory copy via universal installer
+./install.sh --host workbuddy --scope global --uninstall
+```
+
+## Host-Specific Notes
+
+- The exported `.zip` automatically excludes `__pycache__`, `.pyc`, and `.DS_Store` files while preserving `SKILL.md`, all 14 Python stdlib scripts, 24 domain guides, and 97 venue guides.

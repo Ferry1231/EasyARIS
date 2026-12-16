@@ -123,6 +123,45 @@ class TestInstaller(unittest.TestCase):
             self.assertIn("autoresearch/assets/templates/tikz_teaser_starter.tex", names)
             self.assertFalse(any("__pycache__" in n or n.endswith(".pyc") for n in names))
 
+    def test_all_18_hosts_and_aliases_install_and_uninstall_cleanly(self) -> None:
+        expected_new_hosts = {
+            "cursor": self.fake_home / ".cursor" / "skills" / "autoresearch",
+            "devin": self.fake_home / ".config" / "devin" / "skills" / "autoresearch",
+            "factory-droid": self.fake_home / ".factory" / "skills" / "autoresearch",
+            "gemini-cli": self.fake_home / ".gemini" / "skills" / "autoresearch",
+            "github-copilot": self.fake_home / ".copilot" / "skills" / "autoresearch",
+            "grok-build": self.fake_home / ".grok" / "skills" / "autoresearch",
+            "kimi-code": self.fake_home / ".kimi" / "skills" / "autoresearch",
+            "opencode": self.fake_home / ".config" / "opencode" / "skills" / "autoresearch",
+            "pi": self.fake_home / ".pi" / "agent" / "skills" / "autoresearch",
+            "qwen-code": self.fake_home / ".qwen" / "skills" / "autoresearch",
+            "hermes": self.fake_home / ".hermes" / "skills" / "autoresearch",
+            "muse": self.fake_home / ".muse" / "skills" / "autoresearch",
+        }
+        self.assertEqual(len(install_skill.SUPPORTED_HOSTS), 19)  # 18 hosts + agents
+
+        for host, expected_dir in expected_new_hosts.items():
+            res = install_skill.run_installer(hosts=[host], scope="global", home=self.fake_home)
+            self.assertTrue(res["ok"])
+            self.assertTrue((expected_dir / "SKILL.md").is_file(), f"Missing SKILL.md for {host}")
+
+            unres = install_skill.run_installer(
+                hosts=[host], scope="global", home=self.fake_home, uninstall=True
+            )
+            self.assertTrue(unres["ok"])
+            self.assertFalse(expected_dir.exists(), f"Failed to uninstall {host}")
+
+        # Verify short alias normalization works
+        res_alias = install_skill.run_installer(
+            hosts=["copilot", "droid", "grok"], scope="workspace", workspace=self.fake_ws, dry_run=True
+        )
+        self.assertTrue(res_alias["ok"])
+        dests = [op["destination"] for op in res_alias["operations"]]
+        self.assertTrue(any(".github/skills/autoresearch" in d for d in dests))
+        self.assertTrue(any(".factory/skills/autoresearch" in d for d in dests))
+        self.assertTrue(any(".grok/skills/autoresearch" in d for d in dests))
+        self.assertTrue(any("marketplace add" in n for n in res_alias["notes"]))
+
 
 if __name__ == "__main__":
     unittest.main()

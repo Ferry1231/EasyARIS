@@ -1,0 +1,6 @@
+{
+  "name": "autoresearch",
+  "description": "Subscription-first cross-host scientific research workflow across 24 domains and 97 venues with deterministic verification gates, blind review, and automatic custom-domain onboarding.",
+  "version": "0.3.0",
+  "contextFileName": "GEMINI.md"
+}

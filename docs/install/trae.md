@@ -1,55 +1,95 @@
-# Installing & Using `autoresearch-skill` on TRAE (IDE & CLI)
+# Installing EasyARIS AutoResearch on TRAE
 
-> **Compatibility Status:** `spec-aligned / awaiting local host verification` (see [../compatibility.md](../compatibility.md)).
+**English** | [Chinese](../zh/install/trae.md) | [Back to Installation Hub](README.md)
 
-TRAE discovers skills from `.trae/skills/` (primary) and `.agents/skills/` (cross-tool standard).
+- **Repository Manifests Used:** `skills/autoresearch/SKILL.md` (standard Open Agent Skill layout)
+- **Global Skill Path:** `~/.trae/skills/autoresearch`
+- **Project-Local Skill Path:** `<repo>/.trae/skills/autoresearch`
+- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
 
 ---
 
-## 1. Installation
+## Option 1: Send an Installation Prompt to TRAE
 
-### Option A: One-Line Installer (Recommended)
+Paste this single instruction directly into TRAE to let the agent install EasyARIS for you:
+
+```text
+Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/trae.md
+```
+
+## Option 2: Install via `npx skills add`
+
+Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+
 ```bash
-# macOS / Linux — global install (~/.trae/skills/autoresearch)
+npx skills add Ferry1231/EasyARIS --skill autoresearch -a trae
+```
+
+## Option 3: Install via `gh skill install`
+
+Install directly with GitHub CLI (`gh` v2.90+):
+
+```bash
+gh skill install Ferry1231/EasyARIS autoresearch --scope repo
+```
+
+Use `--scope repo` instead of `--scope user` to install into the current repository only.
+
+## Option 4: ZIP / Skill Archive GUI Import
+
+Export `./autoresearch-skill.zip` and import or extract into `~/.trae/skills/` or `<repo>/.trae/skills/`.
+
+```bash
+./install.sh --export-zip ./autoresearch-skill.zip
+```
+
+## Option 5: Manual & Project-Local Installation
+
+Clone the repository and copy the single source of truth (`skills/autoresearch/`) globally or into a specific project:
+
+```bash
+git clone https://github.com/Ferry1231/EasyARIS.git
+cd EasyARIS
+
+# Global install (~/.trae/skills/autoresearch)
 ./install.sh --host trae --scope global
 
-# Workspace install (<project>/.trae/skills/autoresearch)
-./install.sh --host trae --scope workspace --workspace /path/to/your/project
-
-# Optional: also install into <project>/.agents/skills/autoresearch for multi-IDE teams
-./install.sh --host agents --scope workspace --workspace /path/to/your/project
+# Project-local install (<repo>/.trae/skills/autoresearch)
+./install.sh --host trae --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
+
 ```powershell
 .\install.ps1 -HostName trae -Scope global
-```
-
-### Option B: Manual Copy
-```bash
-mkdir -p ~/.trae/skills
-cp -R skills/autoresearch ~/.trae/skills/autoresearch
+.\install.ps1 -HostName trae -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
 
-## 2. Invoking the Skill
+## Verification & First Research Run
 
-### TRAE IDE (Builder / Solo / Chat)
-1. Open your project folder in TRAE IDE (confirm `.trae/skills/autoresearch/SKILL.md` or `~/.trae/skills/autoresearch/SKILL.md` exists).
-2. In the TRAE agent pane, prompt with one sentence:
-   ```text
-   Activate the autoresearch skill: 帮我在计算机系统的 LLM 推理系统方向研究 KV Cache 管理，面向 OSDI。
-   ```
+1. Open TRAE IDE, inspect Skills in the agent panel (or ask TRAE to list installed skills), and verify `autoresearch` is discovered.
+2. Start any research workflow with a single sentence:
 
-### TRAE CLI
-From your repository directory:
 ```text
-Use the autoresearch skill installed in .trae/skills/autoresearch to initialize ./research_workspace and run the 11-state research loop.
+Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
----
+3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
 
-## 3. Blind-Review Isolation & Resume Tips
-- **Single-Tab Isolation:** After running `ar_cli.py handoff build --workspace ./research_workspace --role critical_reviewer --round 1`, open a **new clean TRAE chat/agent tab** and pass ONLY `handoffs/r01_critical_reviewer.md` (or follow the 5-probe Counterexample-First Adversarial Reset in `references/handoff-protocol.md`).
-- **Session Recovery:** Run `python3 ~/.trae/skills/autoresearch/scripts/ar_cli.py state resume --workspace ./research_workspace` whenever starting a fresh IDE tab.
+```text
+Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
+```
+
+## Updating & Uninstalling
+
+```bash
+# Uninstall directory copy via universal installer
+./install.sh --host trae --scope global --uninstall
+```
+
+## Host-Specific Notes
+
+- TRAE discovers skills from both `~/.trae/skills/autoresearch` (global) and `<repo>/.trae/skills/autoresearch` or `<repo>/.agents/skills/autoresearch` (project-local).

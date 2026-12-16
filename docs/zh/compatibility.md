@@ -1,0 +1,56 @@
+# 跨宿主兼容性与诚实实测状态矩阵
+
+[英文版](../compatibility.md) | **中文版**
+
+EasyARIS 严格遵循诚实声明原则：**除非在本地真实安装并运行过某款第三方宿主程序，否则绝不宣称该宿主已完成真机实测验证。**
+
+---
+
+## 一、本环境中已完成本地验证的组件
+
+以下模块均已在 Linux（Ubuntu 24.04、Python 3.12、Node 22、`pytest`）环境中完成端到端自动化测试验证：
+
+| 组件 | 验证状态 | 验证依据 |
+| :--- | :---: | :--- |
+| **核心确定性 Python 工具链**（`skills/autoresearch/scripts/` 下 14 个模块） | **已本地实测通过** | 全量自动化测试（`pytest -v` 与 `unittest`）及抽象语法树纯标准库依赖检查 |
+| **目录外领域与期刊会议识别及自动定制引擎**（`mode_router.py`、`init_project.py`、`catalog_manager.py`） | **已本地实测通过** | 端到端测试：自动识别未收录领域与期刊、生成工作区局部配置与 `.md` 指南、`state resume` 续跑与 `release` 发布 |
+| **24 个内置一级学科 × 97 个顶会顶刊风格目录** | **已本地实测通过** | 自动化目录完整性与引导文件校验（`tests/test_modes_and_catalog.py`） |
+| **科研诚信硬门控引擎**（`state_manager.py`、`ledger_validator.py`、`archive_sealer.py`、`handoff_builder.py`） | **已本地实测通过** | 离线回放测试：阻塞审查拦截、拒绝模拟评分绕过、假设变更过期传播、封印篡改检测、盲审脱敏 |
+| **18 宿主跨平台安装器与压缩包导出**（`installers/install_skill.py`、`install.sh`、`install.ps1`） | **已本地实测通过** | 覆盖全部 18 款宿主的预演、复制、软链接、路径去重、卸载与纯净压缩包导出测试 |
+| **仓库根目录全部插件与自建市场清单**（12 套宿主清单文件） | **已完成本地语法与路径校验** | JSON / YAML / JS / Python 语法检查及引用路径存在性测试（`tests/test_manifests_and_bilingual.py`） |
+
+---
+
+## 二、18 款编程智能体宿主兼容性矩阵
+
+> **诚实说明：** 当前隔离测试容器内未安装以下 18 款第三方智能体宿主程序，因此其运行时真机状态均如实标注为**“按规范对齐（未本地真机运行）”**；仓库内的所有插件清单、目录结构与安装脚本路径均已通过本地自动化校验。
+
+| 序号 | 宿主软件 | 自建市场 / 原生插件清单 | 技能目录（全局 / 项目内置） | 盲审隔离能力 | 真机状态 | 中文安装指南 |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Claude Code** | `.claude-plugin/marketplace.json` + `plugin.json` | `~/.claude/skills/` · `.claude/skills/` | 原生独立子代理或全新无头会话 `claude -p` | 按规范对齐（未本地真机运行） | [安装文档](install/claude-code.md) |
+| 2 | **Antigravity** | `.antigravity-plugin/plugin.json` | `~/.gemini/config/skills/` · `.agents/skills/` | 独立子代理与 `/goal` 长任务会话 | 按规范对齐（未本地真机运行） | [安装文档](install/antigravity.md) |
+| 3 | **Codex** | `.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json` | `~/.agents/skills/` · `.agents/skills/` | 全新无头会话 `codex exec` | 按规范对齐（未本地真机运行） | [安装文档](install/codex.md) |
+| 4 | **Cursor** | `.cursor-plugin/plugin.json` | `~/.cursor/skills/` · `.cursor/skills/` | 新建隔离会话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/cursor.md) |
+| 5 | **Devin CLI** | `.devin-plugin/plugin.json` | `~/.config/devin/skills/` · `.agents/skills/` | 全新会话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/devin.md) |
+| 6 | **Factory Droid** | `.claude-plugin/marketplace.json` + `plugin.json` | `~/.factory/skills/` · `.factory/skills/` | 全新会话或子代理委派 | 按规范对齐（未本地真机运行） | [安装文档](install/factory-droid.md) |
+| 7 | **Gemini CLI** | `gemini-extension.json` + `GEMINI.md` | `~/.gemini/skills/` · `.gemini/skills/` | 全新无头会话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/gemini-cli.md) |
+| 8 | **GitHub Copilot CLI** | `.claude-plugin/marketplace.json` + `plugin.json` | `~/.copilot/skills/` · `.github/skills/` | 全新会话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/github-copilot.md) |
+| 9 | **Grok Build CLI** | `.grok-plugin/marketplace.json` + `plugin.json` | `~/.grok/skills/` · `.grok/skills/` | 全新会话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/grok-build.md) |
+| 10 | **Kimi Code** | `.kimi-plugin/plugin.json` | `~/.kimi/skills/` · `.kimi/skills/` | Kimi 子代理或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/kimi-code.md) |
+| 11 | **OpenCode** | `package.json` + `.opencode/plugins/autoresearch.js` | `~/.config/opencode/skills/` · `.opencode/skills/` | 子任务会话或全新会话 | 按规范对齐（未本地真机运行） | [安装文档](install/opencode.md) |
+| 12 | **Pi** | `package.json`（`pi.skills` 映射） | `~/.pi/agent/skills/` · `.pi/skills/` | 全新会话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/pi.md) |
+| 13 | **Qwen Code** | `.claude-plugin/plugin.json` | `~/.qwen/skills/` · `.qwen/skills/` | 全新会话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/qwen-code.md) |
+| 14 | **Hermes Agent** | `.hermes-plugin/plugin.yaml` + `__init__.py` | `~/.hermes/skills/` · `.hermes/skills/` | 子代理隔离（自动跳过子代理引导注入） | 按规范对齐（未本地真机运行） | [安装文档](install/hermes.md) |
+| 15 | **Muse** | `.muse-plugin/plugin.json` | `~/.muse/skills/` · `.muse/skills/` | 全新会话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/muse.md) |
+| 16 | **TRAE** | 标准开放技能结构 | `~/.trae/skills/` · `.trae/skills/` | 新建隔离对话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/trae.md) |
+| 17 | **DeepSeek Harness（`dsh`）** | 标准技能结构 + 可选 `plugins/dsh/` 桥接 | `--target-dir` 或 `~/.agents/skills/` | 全新会话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/dsh.md) |
+| 18 | **WorkBuddy** | 纯净上传压缩包（`--export-zip`） | `~/.workbuddy/skills/` · `.workbuddy/skills/` | 新建隔离对话或反例优先重置 | 按规范对齐（未本地真机运行） | [安装文档](install/workbuddy.md) |
+
+---
+
+## 三、可选工具缺失时的优雅降级
+
+在初始化阶段运行 `ar_cli.py probe` 会把本机工具情况写入 `environment_capabilities.json`：
+- 缺少 `pdflatex` 或 `latexmk`：仍可完成论文源码生成与 `paper-audit` 静态审计，编译步骤如实标记为跳过而不造假。
+- 缺少 `pdftoppm`：仍可运行绘图脚本与源码检查，300 DPI 栅格巡检会清晰提示缺失渲染器。
+- 缺少 `matplotlib`、`sympy` 或 `numpy`：纯标准库精确计算、账本审计、实验封印与发布打包全部正常运行。

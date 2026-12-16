@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "autoresearch",
+  "displayName": "EasyARIS AutoResearch",
+  "version": "0.3.0",
+  "description": "Subscription-first scientific research workflow across 24 domains and 97 venues with automatic custom-domain onboarding, proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "autoresearch",
+        "path": "skills/autoresearch/SKILL.md"
+      }
+    ],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [],
+    "reminders": []
+  }
+}

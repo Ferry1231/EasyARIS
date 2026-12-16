@@ -116,28 +116,46 @@ def render_domain_guide_md(
 ) -> str:
     """Render a high-craft Domain Research & Progression Style Guide."""
     num_tag = f"#{domain['number']} · " if domain.get("number") else "Custom · "
-    source_label = (
-        "Built-in First-Level Domain"
-        if domain.get("source", "builtin") == "builtin"
-        else "User-Defined Custom Domain"
-    )
+    if domain.get("source", "builtin") == "builtin":
+        source_label = "Built-in First-Level Domain"
+    elif domain.get("auto_generated"):
+        source_label = "Auto-Customized Domain (Generated from Prompt)"
+    else:
+        source_label = "User-Defined Custom Domain"
     directions = domain.get("example_directions", [])
     dir_line = ", ".join(f"`{x}`" for x in directions[:10]) if directions else "_Agent-identified sub-directions_"
 
+    title_suffix = (
+        f" ({domain['name_zh']})"
+        if domain.get("name_zh") and domain["name_zh"].strip() != domain["name_en"].strip()
+        else ""
+    )
+
     lines = [
-        f"# Domain Research & Style Guide: {domain['name_en']} ({domain['name_zh']})",
+        f"# Domain Research & Style Guide: {domain['name_en']}{title_suffix}",
         "",
         f"> **{num_tag}`{domain['id']}`** | **Origin:** {source_label}",
         "",
         "**Role of This Guide:** The agent itself drives scientific discovery, direction scouting, hypothesis formulation, and technical execution. Use this guide strictly to calibrate the **research style, progression discipline, verification rigor, baseline standards, and presentation norms** characteristic of this domain, paired with the selected venue guide below.",
         "",
-        "---",
-        "",
-        "## 1. Research Style & Typical Artifacts",
-        f"- **Research & Progression Style:** {domain['research_paradigm']}",
-        f"- **Illustrative Sub-Directions (`direction-driven` examples):** {dir_line}",
-        "- **Expected Verification Artifacts:**",
     ]
+    if domain.get("auto_generated"):
+        lines.extend(
+            [
+                "> **Auto-Customization Refinement Protocol (`INIT` -> `SCOUT`):** This domain guide was automatically scaffolded because the requested field lies outside the 24 built-in domains. Before leaving `INIT`, review and enrich its domain-specific baselines, evaluation metrics, landmark verification standards, and scope boundaries (via `ar_cli.py catalog add-domain --overwrite` or direct guide refinement) without fabricating unverified citations.",
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            "---",
+            "",
+            "## 1. Research Style & Typical Artifacts",
+            f"- **Research & Progression Style:** {domain['research_paradigm']}",
+            f"- **Illustrative Sub-Directions (`direction-driven` examples):** {dir_line}",
+            "- **Expected Verification Artifacts:**",
+        ]
+    )
     for art in domain.get("primary_artifacts", []):
         lines.append(f"  - {art}")
 
@@ -193,42 +211,60 @@ def render_venue_guide_md(
         if venue.get("typical_page_limit")
         else "Flexible / Archival journal length"
     )
-    source_label = (
-        "Built-in Venue Mode"
-        if venue.get("source", "builtin") == "builtin"
-        else "User-Defined Custom Venue Mode"
+    if venue.get("source", "builtin") == "builtin":
+        source_label = "Built-in Venue Mode"
+    elif venue.get("auto_generated"):
+        source_label = "Auto-Customized Venue Mode (Generated from Prompt)"
+    else:
+        source_label = "User-Defined Custom Venue Mode"
+
+    dom_label = (
+        f"{domain['name_en']} ({domain['name_zh']})"
+        if domain.get("name_zh") and domain["name_zh"].strip() != domain["name_en"].strip()
+        else domain["name_en"]
     )
 
     lines = [
         f"# Venue Style Guide: {venue['name']} (`{venue['short_name']}`)",
         "",
-        f"> **Venue ID:** `{venue['id']}` | **Domain:** [{domain['name_en']} ({domain['name_zh']})](../../domains/{domain['id']}.md) | **Origin:** {source_label}",
+        f"> **Venue ID:** `{venue['id']}` | **Domain:** [{dom_label}](../../domains/{domain['id']}.md) | **Origin:** {source_label}",
         "",
-        "---",
-        "",
-        "## 1. Venue Profile",
-        "",
-        "| Dimension | Specification |",
-        "| :--- | :--- |",
-        f"| **Venue Type** | `{venue['venue_type']}` |",
-        f"| **Typical Main Page Budget** | {pages} |",
-        f"| **Review Model** | `{venue['review_style']}` |",
-        f"| **Parent Domain** | `{domain['id']}` ({domain['name_en']}) |",
-        f"| **Core Editorial Focus** | {venue['focus']} |",
-        "",
-        "---",
-        "",
-        "## 2. Research Design & Acceptance Bar",
-        f"- **What Wins Acceptance:** {venue['acceptance_bar']}",
-        f"- **Evidence & Verification Emphasis:** {venue['research_emphasis']}",
-        f"- **Artifact & Reproducibility Expectations:** {venue['artifact_policy']}",
-        "",
-        "## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)",
-        f"- **Manuscript Structure & Pacing:** {venue['writing_style']}",
-        "- **Non-Negotiable Formatting Discipline:** Follow `references/paper-pipeline.md` (Unit 0 notation lock -> Unit 1 appendix proofs -> Unit 2 programmatic tables with captions strictly ABOVE tabular + Figure Studio 300 DPI QA -> Unit 3 section-by-section drafting with Title & Abstract LAST -> Unit 4 micro-typography with zero font/margin/negative-`\\vspace` hacks).",
-        "",
-        "## 4. Common Rejection Modes to Pre-Empt in `RED_TEAM` & `VERIFY`",
     ]
+    if venue.get("auto_generated"):
+        lines.extend(
+            [
+                "> **Auto-Customization Refinement Protocol (`INIT` -> `SCOUT`):** This venue guide was automatically scaffolded because the requested conference or journal is not in the 97 built-in venues. Confirm actual submission page limits, review style, and domain-specific evaluation norms before entering `WRITE_MODULAR`.",
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            "---",
+            "",
+            "## 1. Venue Profile",
+            "",
+            "| Dimension | Specification |",
+            "| :--- | :--- |",
+            f"| **Venue Type** | `{venue['venue_type']}` |",
+            f"| **Typical Main Page Budget** | {pages} |",
+            f"| **Review Model** | `{venue['review_style']}` |",
+            f"| **Parent Domain** | `{domain['id']}` ({domain['name_en']}) |",
+            f"| **Core Editorial Focus** | {venue['focus']} |",
+            "",
+            "---",
+            "",
+            "## 2. Research Design & Acceptance Bar",
+            f"- **What Wins Acceptance:** {venue['acceptance_bar']}",
+            f"- **Evidence & Verification Emphasis:** {venue['research_emphasis']}",
+            f"- **Artifact & Reproducibility Expectations:** {venue['artifact_policy']}",
+            "",
+            "## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)",
+            f"- **Manuscript Structure & Pacing:** {venue['writing_style']}",
+            "- **Non-Negotiable Formatting Discipline:** Follow `references/paper-pipeline.md` (Unit 0 notation lock -> Unit 1 appendix proofs -> Unit 2 programmatic tables with captions strictly ABOVE tabular + Figure Studio 300 DPI QA -> Unit 3 section-by-section drafting with Title & Abstract LAST -> Unit 4 micro-typography with zero font/margin/negative-`\\vspace` hacks).",
+            "",
+            "## 4. Common Rejection Modes to Pre-Empt in `RED_TEAM` & `VERIFY`",
+        ]
+    )
     for rej in venue.get("common_rejections", []):
         lines.append(f"- **Risk:** {rej}")
 
@@ -295,6 +331,7 @@ def add_custom_domain(
     default_venue: str | None = None,
     custom_dir: Path | None = None,
     overwrite: bool = False,
+    auto_generated: bool = False,
 ) -> dict[str, Any]:
     """Register a user-defined custom domain and generate its complete style guidance Markdown."""
     did = slugify(domain_id)
@@ -353,6 +390,7 @@ def add_custom_domain(
         "venue_ids": [],
         "guide_path": f"references/domains/{did}.md",
         "source": "custom",
+        "auto_generated": bool(auto_generated),
     }
 
     existing.append(entry)
@@ -390,6 +428,7 @@ def add_custom_venue(
     artifact_policy: str = "",
     custom_dir: Path | None = None,
     overwrite: bool = False,
+    auto_generated: bool = False,
 ) -> dict[str, Any]:
     """Register a user-defined custom venue (conference/journal) and generate its mode guide."""
     vid = slugify(venue_id)
@@ -449,6 +488,7 @@ def add_custom_venue(
         or "Reproducible code, deterministic seeds, and SHA-256 sealed run archives.",
         "guide_path": f"references/venues/{did}/{vid}.md",
         "source": "custom",
+        "auto_generated": bool(auto_generated),
     }
 
     existing_venues.append(entry)

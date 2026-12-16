@@ -1,6 +1,10 @@
-# Example: Adding a Custom Domain & Custom Journal/Conference Mode
+# Example: Registering a Reusable Custom Domain & Custom Journal/Conference Mode
 
-This example registers a new user-defined domain (`quantum-information-engineering`) and a target journal (`prx-quantum`), automatically generating complete mode guidance Markdown files and wiring both into one-sentence auto-inference.
+**English** | [Chinese](README_ZH.md)
+
+This example explicitly registers a reusable user-defined domain (`quantum-information-engineering`) and target journal (`prx-quantum`), automatically generating complete mode guidance Markdown files and wiring both into one-sentence auto-inference.
+
+> Note: When you initialize a workspace with `ar_cli.py init --prompt "..."` for an unlisted domain or venue, EasyARIS also auto-scaffolds workspace-local custom templates automatically inside `<workspace>/.autoresearch/custom_registry/`. Use the commands below when you want to register reusable custom modes across multiple projects.
 
 ## Run in an Isolated Custom Directory (Zero Repo Mutation)
 
@@ -18,7 +22,7 @@ python3 skills/autoresearch/scripts/ar_cli.py catalog \
 # 3. Verify single-sentence auto-inference recognizes your new custom mode immediately
 python3 skills/autoresearch/scripts/ar_cli.py infer \
   --custom-dir ./my_custom_modes \
-  --prompt "帮我在量子纠错方向，完成一项面向 PRX Quantum 的研究"
+  --prompt "Help me conduct research in the direction of quantum error correction targeting PRX Quantum"
 ```
 
 Omit `--custom-dir` to install the custom mode directly into `skills/autoresearch/registry/custom/` for global reuse.

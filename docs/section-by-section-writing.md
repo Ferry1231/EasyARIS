@@ -1,5 +1,7 @@
 # Section-by-Section -> Whole-Paper Modular Writing Guide
 
+**English** | [Chinese](zh/section-by-section-writing.md)
+
 A standalone guide to the two-tier manuscript optimization workflow enforced by `autoresearch-skill` (canonical agent reference: [skills/autoresearch/references/paper-pipeline.md](../skills/autoresearch/references/paper-pipeline.md)).
 
 ---

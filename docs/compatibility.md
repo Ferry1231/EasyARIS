@@ -1,49 +1,56 @@
-# Host Compatibility & Qualification Test Matrix
+# Cross-Host Compatibility & Honest Verification Matrix
 
-In accordance with **Scientific Integrity Law #6**, we never mark a third-party host as "verified" unless it was actually executed and verified in the current test environment. Every host entry below explicitly distinguishes what was tested locally from what is spec-aligned and awaiting local host qualification.
+**English** | [Chinese](zh/compatibility.md)
 
----
-
-## 1. Current Verification Matrix
-
-| Component / Host | Surfaces Covered | Skill / Plugin Target Paths | Blind-Review Isolation Mode | Current Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Deterministic Local Toolkit (`ar_cli.py`, `install_skill.py`)** | Linux / macOS / Windows (Python 3.10+ stdlib) | `skills/autoresearch/scripts/`, `installers/` | Deterministic packet stripping (`handoff_builder.py`) | **Verified locally** (Linux x86_64, Python 3.12.16, `pytest` + end-to-end smoke run) |
-| **Google Antigravity** | App, IDE, `agy` CLI | Global: `~/.gemini/config/skills/autoresearch`<br>Workspace: `<ws>/.agents/skills/autoresearch` | Subagent / `agy -p` headless / adversarial reset | **Spec-aligned / awaiting local `agy` CLI verification** (discovery paths confirmed against Antigravity customization spec; `agy` binary not installed in this CI container) |
-| **OpenAI Codex** | ChatGPT/Codex App, IDE Extension, `codex` CLI | Global: `~/.agents/skills/autoresearch` (optional `--legacy-codex` -> `~/.codex/skills/autoresearch`)<br>Workspace: `<ws>/.agents/skills/autoresearch` | `codex exec` fresh session / adversarial reset | **Spec-aligned / awaiting local host verification** (`codex` binary not installed in this container) |
-| **Anthropic Claude Code** | Claude Code CLI, IDE Extension, Desktop | Skill: `~/.claude/skills/autoresearch` or `<ws>/.claude/skills/autoresearch`<br>Plugin: `~/.claude/plugins/autoresearch` | Native isolated subagents (`critical-reviewer`, `independent-verifier`) / `claude -p` | **Spec-aligned / awaiting local host verification** (`claude` binary not installed in this container) |
-| **TRAE** | TRAE IDE, TRAE CLI | Global: `~/.trae/skills/autoresearch`<br>Workspace: `<ws>/.trae/skills/autoresearch` (or `.agents/skills/`) | Isolated agent tab / adversarial reset | **Spec-aligned / awaiting local host verification** (`trae` binary not installed in this container) |
-| **DeepSeek Harness (`dsh`)** | `dsh` CLI + Cordis Plugin | Skill: `~/.agents/skills/autoresearch` or `--target-dir`<br>Bridge: `plugins/dsh/` (`@deepseek-ai/cordis`) | Clean worker turn / adversarial reset | **Spec-aligned / awaiting local host verification** (`dsh` binary not installed in this container) |
-| **WorkBuddy** | WorkBuddy Desktop App, Local Workspace | Global: `~/.workbuddy/skills/autoresearch`<br>UI Import: `--export-zip autoresearch-skill.zip` | Fresh review tab / adversarial reset | **Spec-aligned / awaiting local host verification** (`workbuddy` binary not installed in this container) |
+`EasyARIS` (`autoresearch-skill`) enforces a strict honesty policy: **we never claim third-party host CLI compatibility as verified unless that host binary was actually installed and executed in a live local test.**
 
 ---
 
-## 2. Qualification Test Protocol (Run Locally on Your Host)
+## 1. What Was Verified Locally in This Environment
 
-To qualify any host locally before promoting its badge to **Verified**, run these 5 deterministic checks on a machine where that host is installed:
+Every component below was executed and verified end-to-end on Linux (`Ubuntu 24.04`, Python `3.12`, Node `22`, `pytest`):
 
-1. **Install & Discovery Check:**
-   - Install with `./install.sh --host <host> --scope global` (or `--scope workspace --workspace <repo>`).
-   - Confirm the host discovers `autoresearch` without truncation (`SKILL.md` description is 416 chars, well under Codex's 2% / 8,000-char skill discovery budget).
-2. **Progressive Disclosure Check:**
-   - Invoke `autoresearch` on a trivial domain and confirm it reads ONLY `SKILL.md` initially and loads `references/*.md` on demand when entering each state.
-3. **Deterministic CLI Invocation Check:**
-   - Confirm the host can execute `python3 <skill_dir>/scripts/ar_cli.py probe` and `ar_cli.py init` inside its sandbox/terminal.
-4. **Blind-Review Isolation Check:**
-   - Run `ar_cli.py handoff build --workspace <ws> --role critical_reviewer --round 1` and verify your host's isolated subagent / headless CLI (`agy -p`, `claude -p`, `codex exec`) or adversarial reset produces valid `reviews/REV-001.json` matching `packet_sha256`.
-5. **Interrupted-Session Resume Check:**
-   - Close the host session mid-run, open a fresh session, and verify `ar_cli.py state resume --workspace <ws>` cleanly restores exact state, open blockers, and remaining budgets.
+| Component | Verification Status | Evidence |
+| :--- | :---: | :--- |
+| **Core Deterministic Python Toolkit** (`14` modules under `skills/autoresearch/scripts/`) | **Verified Locally** | Full unit & integration test suite (`pytest -v` and `python3 -m unittest discover -s tests -v`), AST stdlib-only import audit |
+| **Out-of-Catalog Domain & Venue Detection + Auto-Customization** (`mode_router.py`, `init_project.py`, `catalog_manager.py`) | **Verified Locally** | End-to-end tests creating workspace-local custom domains, custom venues, generated `.md` style guides, `state resume`, and `release` bundles |
+| **24 Built-In Domains × 97 Built-In Venues & Style Guides** | **Verified Locally** | Automated catalog and guide presence checks (`tests/test_modes_and_catalog.py`) |
+| **Hard Scientific Integrity Gates** (`state_manager.py`, `ledger_validator.py`, `archive_sealer.py`, `handoff_builder.py`) | **Verified Locally** | Replay tests covering open blockers, simulated score rejection, transitive stale claim propagation, tamper detection, and blind-review stripping |
+| **Universal Multi-Host Installer & ZIP Exporter** (`installers/install_skill.py`, `install.sh`, `install.ps1`) | **Verified Locally** | Automated dry-run, copy, symlink, deduplication, uninstall, and clean `.zip` export tests across all 18 hosts (`tests/test_installer.py`) |
+| **All Root Plugin & Self-Hosted Marketplace Manifests** (`.claude-plugin/`, `.antigravity-plugin/`, `.agents/plugins/`, `.codex-plugin/`, `.cursor-plugin/`, `.devin-plugin/`, `.grok-plugin/`, `.kimi-plugin/`, `.muse-plugin/`, `.hermes-plugin/`, `gemini-extension.json`, `package.json`, `.opencode/`) | **Syntax & Schema Validated Locally** | JSON/YAML/JS/Python parse & path integrity checks (`tests/test_manifests_and_bilingual.py`, `node --check`, `py_compile`) |
 
 ---
 
-## 3. Optional Local Toolchain Dependencies
+## 2. Host Runtime Compatibility Matrix (18 Coding-Agent Hosts)
 
-All core scripts under `skills/autoresearch/scripts/` require **Python 3.10+ standard library only** (`dependencies = []`). Optional capabilities are automatically detected via `ar_cli.py probe`:
+> **Important Honesty Note:** None of the 18 third-party host CLIs/IDEs are installed inside the isolated Linux test container. Therefore, their live runtime invocation is transparently marked **`Spec-aligned (not locally run)`**, while all repository manifests, file layouts, and installer paths have been verified locally.
 
-| Optional Tool | Used For | Graceful Behavior When Missing |
-| :--- | :--- | :--- |
-| `pdflatex` / `latexmk` | Compiling standalone TikZ figures & LaTeX manuscripts | `figure_qa.py` logs `tool_missing: ["pdflatex"]` without crashing; static TeX linting in `paper_auditor.py` still runs. |
-| `pdftoppm` / `pdfinfo` / `pdftotext` (`poppler-utils`) | 300 DPI PNG QA rendering, PDF page counts, dangling-line scan | Gracefully skipped with explicit warning in QA/audit JSON. |
-| `matplotlib` / `numpy` | Publication-grade quantitative plots | Decoupled `plot_data/*.json` files are still generated and sealed by stdlib Python. |
-| `sympy` | Symbolic algebra & physics limit checks | Exact stdlib `fractions.Fraction` verification works out of the box. |
-| `pytest` | Running unit & replay test suite | Full test suite also runs cleanly via stdlib `python3 -m unittest discover -s tests -v`. |
+| # | Host | Self-Hosted / Native Manifest | Skill Discovery Path (Global / Project) | Blind-Review Isolation Capability | Live Host Status | Install Guide |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Claude Code** | `.claude-plugin/marketplace.json` + `plugin.json` | `~/.claude/skills/` · `.claude/skills/` | Native subagents (`critical-reviewer`, `independent-verifier`) or headless `claude -p` | Spec-aligned (not locally run) | [claude-code.md](install/claude-code.md) |
+| 2 | **Antigravity** | `.antigravity-plugin/plugin.json` | `~/.gemini/config/skills/` · `.agents/skills/` | Isolated subagents / `/goal` sessions | Spec-aligned (not locally run) | [antigravity.md](install/antigravity.md) |
+| 3 | **Codex** | `.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json` | `~/.agents/skills/` · `.agents/skills/` | Fresh headless `codex exec` session | Spec-aligned (not locally run) | [codex.md](install/codex.md) |
+| 4 | **Cursor** | `.cursor-plugin/plugin.json` | `~/.cursor/skills/` · `.cursor/skills/` | New isolated Agent tab or Counterexample Reset | Spec-aligned (not locally run) | [cursor.md](install/cursor.md) |
+| 5 | **Devin CLI** | `.devin-plugin/plugin.json` | `~/.config/devin/skills/` · `.agents/skills/` | Fresh session or Counterexample Reset | Spec-aligned (not locally run) | [devin.md](install/devin.md) |
+| 6 | **Factory Droid** | `.claude-plugin/marketplace.json` + `plugin.json` | `~/.factory/skills/` · `.factory/skills/` | Fresh session or subagent delegation | Spec-aligned (not locally run) | [factory-droid.md](install/factory-droid.md) |
+| 7 | **Gemini CLI** | `gemini-extension.json` + `GEMINI.md` | `~/.gemini/skills/` · `.gemini/skills/` | Fresh headless session or Counterexample Reset | Spec-aligned (not locally run) | [gemini-cli.md](install/gemini-cli.md) |
+| 8 | **GitHub Copilot CLI** | `.claude-plugin/marketplace.json` + `plugin.json` | `~/.copilot/skills/` · `.github/skills/` | Fresh session or Counterexample Reset | Spec-aligned (not locally run) | [github-copilot.md](install/github-copilot.md) |
+| 9 | **Grok Build CLI** | `.grok-plugin/marketplace.json` + `plugin.json` | `~/.grok/skills/` · `.grok/skills/` | Fresh session or Counterexample Reset | Spec-aligned (not locally run) | [grok-build.md](install/grok-build.md) |
+| 10 | **Kimi Code** | `.kimi-plugin/plugin.json` | `~/.kimi/skills/` · `.kimi/skills/` | Kimi Agent subagent or Counterexample Reset | Spec-aligned (not locally run) | [kimi-code.md](install/kimi-code.md) |
+| 11 | **OpenCode** | `package.json` + `.opencode/plugins/autoresearch.js` | `~/.config/opencode/skills/` · `.opencode/skills/` | Child task subagent or fresh session | Spec-aligned (not locally run) | [opencode.md](install/opencode.md) |
+| 12 | **Pi** | `package.json` (`"pi": {"skills": ["./skills"]}`) | `~/.pi/agent/skills/` · `.pi/skills/` | Fresh session or Counterexample Reset | Spec-aligned (not locally run) | [pi.md](install/pi.md) |
+| 13 | **Qwen Code** | `.claude-plugin/plugin.json` | `~/.qwen/skills/` · `.qwen/skills/` | Fresh session or Counterexample Reset | Spec-aligned (not locally run) | [qwen-code.md](install/qwen-code.md) |
+| 14 | **Hermes Agent** | `.hermes-plugin/plugin.yaml` + `__init__.py` | `~/.hermes/skills/` · `.hermes/skills/` | Delegated subagent (`platform="subagent"`) | Spec-aligned (not locally run) | [hermes.md](install/hermes.md) |
+| 15 | **Muse** | `.muse-plugin/plugin.json` | `~/.muse/skills/` · `.muse/skills/` | Fresh session or Counterexample Reset | Spec-aligned (not locally run) | [muse.md](install/muse.md) |
+| 16 | **TRAE** | Standard Open Agent Skill | `~/.trae/skills/` · `.trae/skills/` | Fresh chat or Counterexample Reset | Spec-aligned (not locally run) | [trae.md](install/trae.md) |
+| 17 | **DeepSeek Harness (`dsh`)** | Standard Skill + optional `plugins/dsh/` Cordis bridge | `--target-dir` or `~/.agents/skills/` | Fresh session or Counterexample Reset | Spec-aligned (not locally run) | [dsh.md](install/dsh.md) |
+| 18 | **WorkBuddy** | Clean `.zip` upload bundle (`--export-zip`) | `~/.workbuddy/skills/` · `.workbuddy/skills/` | Fresh chat or Counterexample Reset | Spec-aligned (not locally run) | [workbuddy.md](install/workbuddy.md) |
+
+---
+
+## 3. Graceful Degradation When Optional Tools Are Absent
+
+`ar_cli.py probe` records local binary availability in `environment_capabilities.json` on `INIT`:
+- Missing `pdflatex` / `latexmk`: manuscript `.tex` sources and `paper-audit` still run; PDF compilation is recorded honestly as skipped rather than faked.
+- Missing `pdftoppm`: TikZ/Matplotlib source checks still run; 300 DPI raster QA reports missing renderer cleanly.
+- Missing `matplotlib` / `sympy` / `numpy`: pure-Python stdlib verification, rational checks, ledger audits, seals, and release packaging continue unaffected.

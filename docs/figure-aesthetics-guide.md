@@ -1,5 +1,7 @@
 # Oral-Grade Figure Aesthetics Guide (TikZ + Decoupled Matplotlib)
 
+**English** | [Chinese](zh/figure-aesthetics-guide.md)
+
 A standalone visual handbook summarizing the `autoresearch-skill` Figure Studio workflow (canonical agent reference: [skills/autoresearch/references/figure-studio.md](../skills/autoresearch/references/figure-studio.md)).
 
 ---

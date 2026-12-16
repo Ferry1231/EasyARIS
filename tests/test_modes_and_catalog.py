@@ -262,6 +262,114 @@ class TestModesAndCatalog(unittest.TestCase):
             self.assertFalse(any("references/profiles/" in n for n in names))
             self.assertFalse(any("references/disciplines/" in n for n in names))
 
+    def test_out_of_catalog_domain_and_venue_detection_and_auto_customization_e2e(self) -> None:
+        from build_release_bundle import build_release_bundle
+        from handoff_builder import build_handoff_packet
+        from ledger_validator import validate_workspace
+        from state_manager import get_resume_summary
+        from track_manager import add_track, init_portfolio_subproject
+
+        # 1. Read-only infer detects unlisted CN domain + unlisted journal cleanly
+        r_cn = infer_research_config(
+            "帮我在精准农业领域研究作物病害光谱监测，面向 Computers and Electronics in Agriculture"
+        )
+        self.assertFalse(r_cn["domain_in_catalog"])
+        self.assertTrue(r_cn["needs_custom_domain"])
+        self.assertEqual(r_cn["domain_id"], "precision-agriculture")
+        self.assertFalse(r_cn["venue_in_catalog"])
+        self.assertTrue(r_cn["needs_custom_venue"])
+        self.assertEqual(r_cn["venue_id"], "computers-and-electronics-in-agriculture")
+        self.assertEqual(r_cn["entry_mode"], "topic-driven")
+        self.assertEqual(r_cn["progression_mode"], "multi-candidate")
+
+        # 2. Pure non-ASCII unseen domain generates stable ASCII slug + preserves Chinese alias
+        r_unseen = infer_research_config(
+            "帮我在敦煌文献数字化保护领域完成一项面向 Digital Scholarship in the Humanities 的研究"
+        )
+        self.assertFalse(r_unseen["domain_in_catalog"])
+        self.assertTrue(r_unseen["domain_id"].startswith("custom-domain-"))
+        self.assertFalse(r_unseen["venue_in_catalog"])
+        self.assertEqual(r_unseen["venue_id"], "digital-scholarship-in-the-humanities")
+
+        # 3. Built-in domain + unlisted venue auto-detects ONLY venue as unlisted
+        r_ven_only = infer_research_config("Help me do research in robotics targeting CoRL")
+        self.assertTrue(r_ven_only["domain_in_catalog"])
+        self.assertEqual(r_ven_only["domain_id"], "robotics-engineering")
+        self.assertFalse(r_ven_only["venue_in_catalog"])
+        self.assertEqual(r_ven_only["venue_id"], "corl")
+
+        # 4. Compound unlisted domain overlapping a built-in substring ("机器人") is NOT misclassified
+        r_overlap = infer_research_config(
+            "帮我在精准农业与农业机器人领域，完成一项面向 Computers and Electronics in Agriculture 的研究"
+        )
+        self.assertFalse(r_overlap["domain_in_catalog"])
+        self.assertNotEqual(r_overlap["domain_id"], "robotics-engineering")
+
+        # 5. Zero-friction init automatically scaffolds workspace-local custom templates & guides
+        ws = self.tmp_root / "agri_auto_ws"
+        summary = init_workspace(
+            workspace=ws,
+            prompt="Help me conduct research in precision agriculture on crop disease hyperspectral monitoring targeting Computers and Electronics in Agriculture",
+            progression_mode="portfolio",
+            skip_probe=True,
+        )
+        self.assertFalse(summary["domain_in_catalog"])
+        self.assertTrue(summary["custom_domain_auto_created"])
+        self.assertFalse(summary["venue_in_catalog"])
+        self.assertTrue(summary["custom_venue_auto_created"])
+        self.assertEqual(summary["custom_registry_dir"], ".autoresearch/custom_registry")
+
+        dom_guide = ws / ".autoresearch/custom_registry/references/domains/precision-agriculture.md"
+        ven_guide = (
+            ws
+            / ".autoresearch/custom_registry/references/venues/precision-agriculture/computers-and-electronics-in-agriculture.md"
+        )
+        self.assertTrue(dom_guide.is_file())
+        self.assertTrue(ven_guide.is_file())
+        self.assertIn("Auto-Customization Refinement Protocol", dom_guide.read_text(encoding="utf-8"))
+        self.assertIn("Auto-Customization Refinement Protocol", ven_guide.read_text(encoding="utf-8"))
+
+        # 6. Validate, resume, blind handoff, portfolio subproject, and release work seamlessly
+        audit = validate_workspace(ws)
+        self.assertTrue(audit["ok"])
+        self.assertFalse(any("mode_guide file not found" in w for w in audit["warnings"]))
+
+        resume = get_resume_summary(ws)
+        self.assertEqual(resume["custom_registry_dir"], ".autoresearch/custom_registry")
+        self.assertTrue(resume["custom_domain_auto_created"])
+        self.assertIn("Review and enrich", resume["recommended_next_action"])
+
+        import json
+
+        pkt = build_handoff_packet(ws, role="critical_reviewer", round_num=1)
+        pkt_body = json.loads(Path(pkt["json_path"]).read_text(encoding="utf-8"))
+        self.assertIn(
+            ".autoresearch/custom_registry/references/domains/precision-agriculture.md",
+            pkt_body["mode_guides"],
+        )
+        self.assertIn(
+            ".autoresearch/custom_registry/references/domains/precision-agriculture.md",
+            Path(pkt["md_path"]).read_text(encoding="utf-8"),
+        )
+
+        add_track(
+            ws,
+            track_id="TRK-001",
+            title="Hyperspectral Red-Edge Index",
+            hypothesis="Early leaf-blight detection via sparse band selection",
+        )
+        sub = init_portfolio_subproject(ws, track_id="TRK-001", skip_probe=True)
+        self.assertTrue(sub["ok"])
+        self.assertEqual(sub["subproject"]["domain_id"], "precision-agriculture")
+        self.assertEqual(sub["subproject"]["venue_id"], "computers-and-electronics-in-agriculture")
+
+        rel = build_release_bundle(ws)
+        self.assertTrue((ws / "release/disclosure.md").is_file())
+        disc = (ws / "release/disclosure.md").read_text(encoding="utf-8")
+        self.assertIn("auto-customized domain", disc)
+        self.assertIn("auto-customized venue", disc)
+        self.assertEqual(rel["bundle_status"], "incomplete_budget_stop")
+
 
 if __name__ == "__main__":
     unittest.main()

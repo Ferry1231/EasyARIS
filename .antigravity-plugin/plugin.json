@@ -1,0 +1,27 @@
+{
+  "name": "autoresearch",
+  "displayName": "EasyARIS AutoResearch",
+  "version": "0.3.0",
+  "description": "Single-sentence scientific research workflow across 24 domains and 97 venues with deterministic verification gates, blind review, and automatic custom-domain onboarding.",
+  "suggestedPrompts": [
+    "Help me conduct research in artificial intelligence targeting NeurIPS",
+    "Help me study KV cache scheduling in LLM inference systems targeting OSDI",
+    "Use a sparse sum-of-squares certificate to improve Turan density bounds targeting JAMS"
+  ],
+  "category": "Research & Science",
+  "keywords": [
+    "autoresearch",
+    "scientific-research",
+    "agent-skills",
+    "reproducible-research",
+    "blind-review",
+    "latex"
+  ],
+  "author": {
+    "name": "EasyARIS Contributors",
+    "url": "https://github.com/Ferry1231/EasyARIS"
+  },
+  "homepage": "https://github.com/Ferry1231/EasyARIS",
+  "repository": "https://github.com/Ferry1231/EasyARIS",
+  "license": "MIT"
+}

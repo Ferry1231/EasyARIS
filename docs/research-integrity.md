@@ -1,5 +1,7 @@
 # Research Integrity, Human Oversight & AI Disclosure Policy
 
+**English** | [Chinese](zh/research-integrity.md)
+
 Automated research tools are useful only if they **raise** rather than lower scientific rigor. This document specifies the non-negotiable integrity boundaries built into both the skill prompts and the deterministic Python toolkit (`skills/autoresearch/scripts/`).
 
 ---

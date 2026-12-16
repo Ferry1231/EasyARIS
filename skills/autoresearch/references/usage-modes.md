@@ -1,18 +1,18 @@
 # Usage Modes, Four-Level Entry Hierarchy & 24-Domain Style Catalog
 
-`autoresearch-skill` organizes every research session along **three orthogonal operational axes** plus **24 first-level Domain style guides × 97 flagship Venue playbooks** (extensible with user-defined custom domains and venues) — while requiring **only a single natural-language sentence** from the user.
+`autoresearch-skill` organizes every research session along **three orthogonal operational axes** plus **24 first-level Domain style guides × 97 flagship Venue playbooks** — with **automatic out-of-catalog custom domain/venue onboarding** — while requiring **only a single natural-language sentence** from the user.
 
-> **Core Design Principle:** The **agent itself drives scientific discovery, topic ideation, hypothesis formulation, and technical execution**. The 24 Domain guides and 97 Venue guides exist specifically to calibrate **research style, progression discipline, baseline/verification rigor, and manuscript conventions**, because each academic domain and target venue has distinct norms.
+> **Core Design Principle:** The **agent itself drives scientific discovery, topic ideation, hypothesis formulation, and technical execution**. The 24 Domain guides and 97 Venue guides (and any auto-customized guides) exist specifically to calibrate **research style, progression discipline, baseline/verification rigor, and manuscript conventions**, because each academic domain and target venue has distinct norms.
 
 ---
 
 ## 1. Zero-Friction Single-Sentence Contract
 
 **NEVER force the user to fill out a multi-field configuration form.** A single sentence at any level of clarity is sufficient:
-- *"帮我在人工智能领域，并完成一项面向 NeurIPS 的研究。"*
-- *"帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究。"*
-- *"帮我研究极值超图理论，面向 Advances in Mathematics。"*
-- *"基于链式稀疏 SOS 的多边际鞅最优传输数据驱动可认证界，面向 Mathematical Programming。"*
+- *"Help me conduct research in artificial intelligence targeting NeurIPS."*
+- *"Help me work in the LLM inference systems direction of computer systems targeting OSDI."*
+- *"Help me study extremal hypergraph theory targeting Advances in Mathematics."*
+- *"Use chained sparse sum-of-squares certificates for data-driven certified bounds in multi-marginal martingale optimal transport targeting Mathematical Programming."*
 
 Run deterministic inference or direct initialization:
 ```bash
@@ -26,14 +26,14 @@ python3 <skill_dir>/scripts/ar_cli.py init --workspace ./research_workspace --pr
 
 Research requests naturally sit along a **4-level granularity hierarchy (`Domain -> Direction -> Topic -> Idea`)**:
 
-| Domain（一级学科） | Direction（研究方向） | Topic（具体课题） | Idea（具体方案/假设） |
+| Domain (First-Level Discipline) | Direction (Research Sub-Field) | Topic (Concrete Research Problem) | Idea (Proposed Method / Proof) |
 | :--- | :--- | :--- | :--- |
-| 人工智能 | 多模态大模型 | 视觉幻觉 | 基于跨模态一致性的幻觉抑制方法 |
-| 人工智能 | Agent | 持续学习 | 基于历史交互反馈的自适应经验选择 |
-| 数学 | 组合数学 | 极值超图理论 | 利用稀疏 SOS 证书改进特定超图的 Turán 密度上界 |
-| 理论物理 | 量子信息 | 量子纠缠度量 | 构造特定量子态纠缠度的可计算上下界 |
-| 计算机系统 | LLM 推理系统 | KV Cache 管理 | 基于访问模式预测的动态缓存调度 |
-| 运筹学 | 最优传输 | 多边际鞅最优传输 | 基于链式稀疏 SOS 的数据驱动可认证界 |
+| Artificial Intelligence | Multimodal LLMs | Visual Hallucination | Cross-modal consistency gating for hallucination suppression |
+| Artificial Intelligence | AI Agents | Continual Learning | Adaptive experience selection from historical interaction feedback |
+| Mathematics | Combinatorics | Extremal Hypergraph Theory | Sparse SOS certificates improving Turan density upper bounds |
+| Theoretical Physics | Quantum Information | Entanglement Measures | Computable upper and lower entanglement bounds for structured states |
+| Computer Systems | LLM Inference Systems | KV Cache Management | Access-pattern-predictive dynamic KV cache scheduling |
+| Operations Research | Optimal Transport | Multi-Marginal Martingale OT | Data-driven certified bounds via chained sparse SOS hierarchies |
 
 | Entry Mode | Granularity | How `SCOUT` & `SELECT` Adapt | Auto-Paired Progression |
 | :--- | :--- | :--- | :--- |
@@ -73,40 +73,47 @@ Managed deterministically by `scripts/track_manager.py` (`ar_cli.py track ...`) 
 
 Every built-in domain lives in `registry/domains.json` with a dedicated style guide in `references/domains/<domain-id>.md`, and every built-in conference/journal lives in `registry/venues.json` with a dedicated guide in `references/venues/<domain-id>/<venue-id>.md`.
 
-| # | Domain ID | Domain (EN / ZH) | Built-In Venue Options |
+| # | Domain ID | First-Level Domain | Built-In Venue Options |
 | :-: | :--- | :--- | :--- |
-| 1 | `mathematics` | Mathematics / 数学 | `annals-of-mathematics`, `jams`, `inventiones`, `advances-in-mathematics` |
-| 2 | `physics` | Theoretical & Computational Physics / 理论与计算物理 | `prl`, `jhep`, `prd`, `jcp-physics` |
-| 3 | `artificial-intelligence` | Artificial Intelligence / 人工智能 | `neurips`, `icml`, `iclr`, `acl`, `cvpr` |
-| 4 | `computer-systems` | Computer Systems & Networking / 网络与计算机系统 | `osdi`, `sosp`, `sigcomm`, `nsdi` |
-| 5 | `data-mining-databases` | Data Mining & Databases / 数据挖掘与数据库 | `sigmod`, `vldb`, `kdd`, `icde` |
-| 6 | `algorithms-learning-theory` | Algorithms & Learning Theory / 算法与学习理论 | `stoc`, `focs`, `soda`, `colt` |
-| 7 | `operations-research` | Operations Research & Optimization / 运筹学与优化 | `operations-research`, `management-science`, `mathematical-programming`, `siam-jopt` |
-| 8 | `statistics-causal-inference` | Statistics & Causal Inference / 统计学与因果推断 | `annals-of-statistics`, `jasa`, `jrssb`, `biometrika` |
-| 9 | `numerical-analysis` | Computational Math & Numerical Analysis / 计算数学与数值分析 | `siam-jnum`, `siam-sisc`, `math-comp`, `numerische-mathematik` |
-| 10 | `information-theory-communications` | Information Theory & Communications / 信息论与通信理论 | `ieee-tit`, `isit`, `ieee-jsac`, `ieee-tcom` |
-| 11 | `control-theory` | Control Theory / 控制理论 | `ieee-tac`, `automatica`, `siam-jco`, `cdc` |
-| 12 | `pl-software-engineering` | PL & Software Engineering / 程序语言与软件工程 | `popl`, `pldi`, `icse`, `fse` |
-| 13 | `formal-methods` | Formal Methods & Automated Reasoning / 形式化验证与自动推理 | `cav`, `lics`, `itp`, `tacas` |
-| 14 | `cryptography-security` | Cryptography & Security / 密码学与安全 | `crypto`, `eurocrypt`, `ieee-sp`, `ccs` |
-| 15 | `computational-economics` | Computational Economics & Game Theory / 计算经济学与博弈论 | `acm-ec`, `econometrica`, `games-econ-behavior`, `wine` |
-| 16 | `computational-finance` | Computational Finance / 计算金融 | `mathematical-finance`, `finance-and-stochastics`, `siam-jfm`, `journal-of-finance` |
-| 17 | `computer-graphics` | Computer Graphics / 计算机图形学 | `siggraph`, `tog`, `eurographics`, `ieee-tvcg` |
-| 18 | `chemistry-materials` | Computational Chemistry & Materials / 计算化学与材料科学 | `jctc`, `jcp-chem`, `npj-computational-materials`, `jacs` |
-| 19 | `computational-biology-medicine` | Computational Biology & Medicine / 计算生物学与医学 | `nature-methods`, `nature-medicine`, `ismb-bioinformatics`, `recomb` |
-| 20 | `computational-neuroscience` | Computational Neuroscience / 计算神经科学 | `nature-neuroscience`, `plos-comp-bio`, `journal-of-neuroscience`, `neural-computation` |
-| 21 | `eda-architecture` | EDA & Computer Architecture / 芯片设计与计算机体系结构 | `isca`, `micro`, `asplos`, `dac` |
-| 22 | `robotics-engineering` | Robotics & Engineering Simulation / 机器人与工程仿真 | `rss`, `icra`, `ijrr`, `ieee-tro` |
-| 23 | `earth-space-sciences` | Computational Earth & Space Sciences / 计算地球与空间科学 | `james`, `grl`, `apj`, `gmd` |
-| 24 | `computational-social-science` | Computational Social Science & Humanities / 计算社会科学与人文 | `pnas`, `nature-human-behaviour`, `icwsm`, `cscw` |
+| 1 | `mathematics` | Mathematics | `annals-of-mathematics`, `jams`, `inventiones`, `advances-in-mathematics` |
+| 2 | `physics` | Theoretical & Computational Physics | `prl`, `jhep`, `prd`, `jcp-physics` |
+| 3 | `artificial-intelligence` | Artificial Intelligence | `neurips`, `icml`, `iclr`, `acl`, `cvpr` |
+| 4 | `computer-systems` | Computer Systems & Networking | `osdi`, `sosp`, `sigcomm`, `nsdi` |
+| 5 | `data-mining-databases` | Data Mining & Databases | `sigmod`, `vldb`, `kdd`, `icde` |
+| 6 | `algorithms-learning-theory` | Algorithms & Learning Theory | `stoc`, `focs`, `soda`, `colt` |
+| 7 | `operations-research` | Operations Research & Optimization | `operations-research`, `management-science`, `mathematical-programming`, `siam-jopt` |
+| 8 | `statistics-causal-inference` | Statistics & Causal Inference | `annals-of-statistics`, `jasa`, `jrssb`, `biometrika` |
+| 9 | `numerical-analysis` | Computational Math & Numerical Analysis | `siam-jnum`, `siam-sisc`, `math-comp`, `numerische-mathematik` |
+| 10 | `information-theory-communications` | Information Theory & Communications | `ieee-tit`, `isit`, `ieee-jsac`, `ieee-tcom` |
+| 11 | `control-theory` | Control Theory | `ieee-tac`, `automatica`, `siam-jco`, `cdc` |
+| 12 | `pl-software-engineering` | PL & Software Engineering | `popl`, `pldi`, `icse`, `fse` |
+| 13 | `formal-methods` | Formal Methods & Automated Reasoning | `cav`, `lics`, `itp`, `tacas` |
+| 14 | `cryptography-security` | Cryptography & Security | `crypto`, `eurocrypt`, `ieee-sp`, `ccs` |
+| 15 | `computational-economics` | Computational Economics & Game Theory | `acm-ec`, `econometrica`, `games-econ-behavior`, `wine` |
+| 16 | `computational-finance` | Computational Finance | `mathematical-finance`, `finance-and-stochastics`, `siam-jfm`, `journal-of-finance` |
+| 17 | `computer-graphics` | Computer Graphics | `siggraph`, `tog`, `eurographics`, `ieee-tvcg` |
+| 18 | `chemistry-materials` | Computational Chemistry & Materials | `jctc`, `jcp-chem`, `npj-computational-materials`, `jacs` |
+| 19 | `computational-biology-medicine` | Computational Biology & Medicine | `nature-methods`, `nature-medicine`, `ismb-bioinformatics`, `recomb` |
+| 20 | `computational-neuroscience` | Computational Neuroscience | `nature-neuroscience`, `plos-comp-bio`, `journal-of-neuroscience`, `neural-computation` |
+| 21 | `eda-architecture` | EDA & Computer Architecture | `isca`, `micro`, `asplos`, `dac` |
+| 22 | `robotics-engineering` | Robotics & Engineering Simulation | `rss`, `icra`, `ijrr`, `ieee-tro` |
+| 23 | `earth-space-sciences` | Computational Earth & Space Sciences | `james`, `grl`, `apj`, `gmd` |
+| 24 | `computational-social-science` | Computational Social Science & Humanities | `pnas`, `nature-human-behaviour`, `icwsm`, `cscw` |
 
-Always load **ONLY** the 1 active domain style guide (`references/domains/<id>.md`) and 1 active venue style guide (`references/venues/<domain>/<venue>.md`) listed in `state.json["mode_guides"]`.
+Always load **ONLY** the 1 active domain style guide and 1 active venue style guide listed in `state.json["mode_guides"]`.
 
 ---
 
-## 6. Adding User-Defined Custom Domains & Venues
+## 6. Automatic Out-of-Catalog Detection & User-Defined Custom Modes
 
-Promote ANY custom field or target journal/conference into a **first-class mode** (complete with auto-inference aliases, `example_directions`, and an automatically generated `.md` style guide):
+### A. Automatic Detection & Scaffolding (`init --prompt "..."`)
+When a user's prompt specifies a domain not among the 24 built-in (or registered custom) domains — or a target conference/journal not among the 97 built-in venues:
+1. `ar_cli.py infer --prompt "..."` sets `domain_in_catalog: false` and/or `venue_in_catalog: false` and returns structured `detected_unlisted_domain` / `detected_unlisted_venue` proposals instead of silently falling back to `artificial-intelligence`.
+2. `ar_cli.py init --workspace <ws> --prompt "..."` (or `infer --auto-create-custom`) automatically writes a tailored custom domain/venue JSON entry and complete Markdown style guide into `<ws>/.autoresearch/custom_registry/` (or `--custom-dir`), recording `custom_registry_dir` and `mode_guides` in both `research.yaml` and `state.json`.
+3. During `INIT` (before `SCOUT`), the agent inspects the auto-scaffolded guide(s), refines domain-specific baselines, evaluation metrics, verification gates, and genuine venue conventions, and notifies the user cleanly.
+
+### B. Explicit Reusable Registration (`catalog add-domain` / `add-venue`)
+Promote any custom field or target journal/conference into a reusable mode manually:
 
 ```bash
 # Add a custom domain (via flags or --from-json assets/templates/custom_domain_spec.json)

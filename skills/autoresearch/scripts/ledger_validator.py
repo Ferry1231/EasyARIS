@@ -564,6 +564,29 @@ def validate_workspace(
         except Exception as exc:
             config_errors.append(f"research.yaml: parse error ({exc})")
 
+    config_warnings: list[str] = []
+    state_json = ws / "state.json"
+    if state_json.exists():
+        try:
+            st = load_json(state_json)
+            from _common import SKILL_DIR  # local import avoids import-order fragility
+
+            cdir_raw = st.get("custom_registry_dir")
+            cdir_path = (
+                (Path(cdir_raw) if Path(cdir_raw).is_absolute() else (ws / cdir_raw))
+                if cdir_raw
+                else None
+            )
+            for g in st.get("mode_guides") or []:
+                gp = Path(g)
+                candidates = [gp] if gp.is_absolute() else [ws / gp, SKILL_DIR / gp]
+                if cdir_path is not None and not gp.is_absolute():
+                    candidates.append(cdir_path / gp)
+                if not any(cand.is_file() for cand in candidates):
+                    config_warnings.append(f"state.json: mode_guide file not found on disk: {g!r}")
+        except Exception as exc:
+            config_errors.append(f"state.json: parse error ({exc})")
+
     claims_res = validate_claims(ws, propagate_stale=propagate_stale)
     lit_res = validate_literature(ws)
     rev_res = validate_reviews(ws)
@@ -579,7 +602,8 @@ def validate_workspace(
         + runs_res["errors"]
     )
     all_warnings = (
-        claims_res["warnings"]
+        config_warnings
+        + claims_res["warnings"]
         + lit_res["warnings"]
         + rev_res["warnings"]
         + dec_res["warnings"]

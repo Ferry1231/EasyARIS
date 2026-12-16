@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Cross-platform universal installer for autoresearch-skill across 6+ AI hosts.
+"""Cross-platform universal installer for EasyARIS AutoResearch Skill across 18 AI hosts.
 
 Python 3.10+ standard library only. Supports:
-  - Hosts: codex, claude-code, antigravity, trae, dsh, workbuddy, agents, all
+  - Hosts: claude-code, antigravity, codex, cursor, devin, factory-droid, gemini-cli,
+           github-copilot, grok-build, kimi-code, opencode, pi, qwen-code, hermes,
+           muse, trae, dsh, workbuddy, agents, all
   - Scopes: global, workspace
   - Modes: copy (default; safest on Windows/sandboxes), symlink (optional on Unix)
   - Extras: --legacy-codex, --install-plugin (Claude Code), --target-dir (dsh/custom)
@@ -25,14 +27,100 @@ SKILL_SOURCE = REPO_ROOT / "skills" / "autoresearch"
 CLAUDE_PLUGIN_SOURCE = REPO_ROOT / "plugins" / "claude-code"
 
 SUPPORTED_HOSTS = (
-    "codex",
     "claude-code",
     "antigravity",
+    "codex",
+    "cursor",
+    "devin",
+    "factory-droid",
+    "gemini-cli",
+    "github-copilot",
+    "grok-build",
+    "kimi-code",
+    "opencode",
+    "pi",
+    "qwen-code",
+    "hermes",
+    "muse",
     "trae",
     "dsh",
     "workbuddy",
     "agents",
 )
+
+HOST_ALIASES: dict[str, str] = {
+    "claude": "claude-code",
+    "agy": "antigravity",
+    "droid": "factory-droid",
+    "gemini": "gemini-cli",
+    "copilot": "github-copilot",
+    "grok": "grok-build",
+    "kimi": "kimi-code",
+    "qwen": "qwen-code",
+}
+
+HOST_NATIVE_TIPS: dict[str, str] = {
+    "claude-code": (
+        "Claude Code also supports self-hosted marketplace install: "
+        "`/plugin marketplace add Ferry1231/EasyARIS` then `/plugin install autoresearch@easyaris-marketplace`."
+    ),
+    "antigravity": (
+        "Antigravity also supports direct GitHub plugin install: "
+        "`agy plugin install https://github.com/Ferry1231/EasyARIS`."
+    ),
+    "codex": (
+        "Codex also supports self-hosted marketplace install: "
+        "`codex plugin marketplace add Ferry1231/EasyARIS`."
+    ),
+    "devin": (
+        "Devin CLI also supports direct GitHub plugin install: "
+        "`devin plugins install Ferry1231/EasyARIS`."
+    ),
+    "factory-droid": (
+        "Factory Droid also supports self-hosted marketplace install: "
+        "`droid plugin marketplace add https://github.com/Ferry1231/EasyARIS` then "
+        "`droid plugin install autoresearch@easyaris-marketplace`."
+    ),
+    "gemini-cli": (
+        "Gemini CLI also supports direct GitHub extension install: "
+        "`gemini extensions install https://github.com/Ferry1231/EasyARIS`."
+    ),
+    "github-copilot": (
+        "GitHub Copilot CLI also supports self-hosted marketplace install: "
+        "`copilot plugin marketplace add Ferry1231/EasyARIS` then "
+        "`copilot plugin install autoresearch@easyaris-marketplace`."
+    ),
+    "grok-build": (
+        "Grok Build CLI also supports self-hosted marketplace install: "
+        "`grok plugin marketplace add Ferry1231/EasyARIS` then "
+        "`grok plugin install autoresearch@easyaris-marketplace`."
+    ),
+    "kimi-code": (
+        "Kimi Code also supports direct GitHub plugin install: "
+        "`/plugins install https://github.com/Ferry1231/EasyARIS`."
+    ),
+    "opencode": (
+        "OpenCode also supports direct GitHub plugin loading via `opencode.json` "
+        "(V1: `\"plugin\": [\"autoresearch@git+https://github.com/Ferry1231/EasyARIS.git\"]`; "
+        "V2 2.0.4+: `\"plugins\": [\"autoresearch@git+https://github.com/Ferry1231/EasyARIS.git\"]`)."
+    ),
+    "pi": (
+        "Pi also supports direct GitHub package install: "
+        "`pi install git:github.com/Ferry1231/EasyARIS`."
+    ),
+    "qwen-code": (
+        "Qwen Code also supports direct GitHub extension install: "
+        "`qwen extensions install Ferry1231/EasyARIS`."
+    ),
+    "hermes": (
+        "Hermes Agent also supports direct GitHub plugin install: "
+        "`hermes plugins install Ferry1231/EasyARIS --enable`."
+    ),
+    "muse": (
+        "Muse also supports native plugin install from a local clone: "
+        "`muse plugins install ./EasyARIS && muse plugins approve autoresearch`."
+    ),
+}
 
 IGNORE_PATTERNS = shutil.ignore_patterns(
     "__pycache__",
@@ -41,6 +129,11 @@ IGNORE_PATTERNS = shutil.ignore_patterns(
     ".DS_Store",
     "*.tmp",
 )
+
+
+def normalize_host(host: str) -> str:
+    key = host.strip().lower()
+    return HOST_ALIASES.get(key, key)
 
 
 def _resolve_home(home_override: Path | None) -> Path:
@@ -61,6 +154,7 @@ def resolve_target_paths(
     target_dir: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Compute exact destination paths for a given host and scope."""
+    host = normalize_host(host)
     if scope == "workspace":
         if workspace_dir is None:
             raise ValueError("--workspace is required when --scope workspace is used")
@@ -97,6 +191,70 @@ def resolve_target_paths(
             else (home_dir / ".gemini" / "config" / "skills" / "autoresearch")
         )
         targets.append({"host": "antigravity", "kind": "skill", "path": dest})
+
+    elif host == "cursor":
+        dest = (ws / ".cursor" / "skills" / "autoresearch") if ws else (home_dir / ".cursor" / "skills" / "autoresearch")
+        targets.append({"host": "cursor", "kind": "skill", "path": dest})
+
+    elif host == "devin":
+        dest = (
+            (ws / ".agents" / "skills" / "autoresearch")
+            if ws
+            else (home_dir / ".config" / "devin" / "skills" / "autoresearch")
+        )
+        targets.append({"host": "devin", "kind": "skill", "path": dest})
+
+    elif host == "factory-droid":
+        dest = (ws / ".factory" / "skills" / "autoresearch") if ws else (home_dir / ".factory" / "skills" / "autoresearch")
+        targets.append({"host": "factory-droid", "kind": "skill", "path": dest})
+
+    elif host == "gemini-cli":
+        dest = (ws / ".gemini" / "skills" / "autoresearch") if ws else (home_dir / ".gemini" / "skills" / "autoresearch")
+        targets.append({"host": "gemini-cli", "kind": "skill", "path": dest})
+
+    elif host == "github-copilot":
+        dest = (
+            (ws / ".github" / "skills" / "autoresearch")
+            if ws
+            else (home_dir / ".copilot" / "skills" / "autoresearch")
+        )
+        targets.append({"host": "github-copilot", "kind": "skill", "path": dest})
+
+    elif host == "grok-build":
+        dest = (ws / ".grok" / "skills" / "autoresearch") if ws else (home_dir / ".grok" / "skills" / "autoresearch")
+        targets.append({"host": "grok-build", "kind": "skill", "path": dest})
+
+    elif host == "kimi-code":
+        dest = (ws / ".kimi" / "skills" / "autoresearch") if ws else (home_dir / ".kimi" / "skills" / "autoresearch")
+        targets.append({"host": "kimi-code", "kind": "skill", "path": dest})
+
+    elif host == "opencode":
+        dest = (
+            (ws / ".opencode" / "skills" / "autoresearch")
+            if ws
+            else (home_dir / ".config" / "opencode" / "skills" / "autoresearch")
+        )
+        targets.append({"host": "opencode", "kind": "skill", "path": dest})
+
+    elif host == "pi":
+        dest = (
+            (ws / ".pi" / "skills" / "autoresearch")
+            if ws
+            else (home_dir / ".pi" / "agent" / "skills" / "autoresearch")
+        )
+        targets.append({"host": "pi", "kind": "skill", "path": dest})
+
+    elif host == "qwen-code":
+        dest = (ws / ".qwen" / "skills" / "autoresearch") if ws else (home_dir / ".qwen" / "skills" / "autoresearch")
+        targets.append({"host": "qwen-code", "kind": "skill", "path": dest})
+
+    elif host == "hermes":
+        dest = (ws / ".hermes" / "skills" / "autoresearch") if ws else (home_dir / ".hermes" / "skills" / "autoresearch")
+        targets.append({"host": "hermes", "kind": "skill", "path": dest})
+
+    elif host == "muse":
+        dest = (ws / ".muse" / "skills" / "autoresearch") if ws else (home_dir / ".muse" / "skills" / "autoresearch")
+        targets.append({"host": "muse", "kind": "skill", "path": dest})
 
     elif host == "trae":
         dest = (ws / ".trae" / "skills" / "autoresearch") if ws else (home_dir / ".trae" / "skills" / "autoresearch")
@@ -150,7 +308,6 @@ def _install_one(src: Path, dest: Path, mode: str, dry_run: bool) -> dict[str, A
 
     if mode == "symlink":
         if os.name == "nt":
-            # Fallback safely if Windows symlink privilege is unavailable
             try:
                 dest.symlink_to(src, target_is_directory=True)
             except OSError:
@@ -175,7 +332,11 @@ def _install_claude_plugin(
     workspace_dir: Path | None,
     dry_run: bool,
 ) -> dict[str, Any]:
-    base = (workspace_dir.expanduser().resolve() / ".claude") if (scope == "workspace" and workspace_dir) else (home_dir / ".claude")
+    base = (
+        (workspace_dir.expanduser().resolve() / ".claude")
+        if (scope == "workspace" and workspace_dir)
+        else (home_dir / ".claude")
+    )
     dest = base / "plugins" / "autoresearch"
     if dry_run:
         return {
@@ -189,7 +350,6 @@ def _install_claude_plugin(
         _remove_path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(CLAUDE_PLUGIN_SOURCE, dest, ignore=IGNORE_PATTERNS)
-    # Sync single-source-of-truth skill inside the installed plugin bundle
     synced_skill = dest / "skills" / "autoresearch"
     if synced_skill.exists() or synced_skill.is_symlink():
         _remove_path(synced_skill)
@@ -205,7 +365,7 @@ def _install_claude_plugin(
 
 
 def export_skill_zip(zip_path: str | Path, dry_run: bool = False) -> dict[str, Any]:
-    """Export a clean autoresearch skill .zip archive (for WorkBuddy / ChatGPT / Codex upload)."""
+    """Export a clean autoresearch skill .zip archive for GUI skill upload."""
     out = Path(zip_path).expanduser().resolve()
     files_added: list[str] = []
 
@@ -265,7 +425,8 @@ def run_installer(
         operations.append(export_skill_zip(export_zip, dry_run=dry_run))
 
     expanded_hosts: list[str] = []
-    for h in hosts:
+    for raw_h in hosts:
+        h = normalize_host(raw_h)
         if h == "all":
             expanded_hosts.extend(SUPPORTED_HOSTS)
         else:
@@ -317,10 +478,18 @@ def run_installer(
                     f"({dest}) and optionally install the Cordis bridge plugin in plugins/dsh/ "
                     "(`cd plugins/dsh && npm install && npm run build`)."
                 )
+            elif host in HOST_NATIVE_TIPS and not uninstall:
+                tip = HOST_NATIVE_TIPS[host]
+                if tip not in notes:
+                    notes.append(tip)
 
         if host == "claude-code" and install_plugin:
             if uninstall:
-                base = (workspace.expanduser().resolve() / ".claude") if (scope == "workspace" and workspace) else (home_dir / ".claude")
+                base = (
+                    (workspace.expanduser().resolve() / ".claude")
+                    if (scope == "workspace" and workspace)
+                    else (home_dir / ".claude")
+                )
                 p_dest = base / "plugins" / "autoresearch"
                 existed = p_dest.exists() or p_dest.is_symlink()
                 if not dry_run and existed:
@@ -349,13 +518,14 @@ def run_installer(
 
 
 def main(argv: list[str] | None = None) -> int:
+    valid_choices = sorted(set(SUPPORTED_HOSTS) | set(HOST_ALIASES.keys()) | {"all"})
     parser = argparse.ArgumentParser(
-        description="Install, uninstall, or package autoresearch-skill across AI coding hosts."
+        description="Install, uninstall, or package EasyARIS AutoResearch Skill across 18 AI coding hosts."
     )
     parser.add_argument(
         "--host",
         action="append",
-        choices=list(SUPPORTED_HOSTS) + ["all"],
+        choices=valid_choices,
         help="Target host(s). May be specified multiple times. Use 'all' for all hosts.",
     )
     parser.add_argument("--scope", choices=("global", "workspace"), default="global")
@@ -387,7 +557,7 @@ def main(argv: list[str] | None = None) -> int:
         "--export-zip",
         type=Path,
         default=None,
-        help="Build a clean .zip bundle for WorkBuddy / ChatGPT / Codex skill upload",
+        help="Build a clean .zip bundle for WorkBuddy / GUI skill upload",
     )
     parser.add_argument("--dry-run", action="store_true", help="Print planned operations without writing files")
     parser.add_argument("--uninstall", action="store_true", help="Remove installed skill from target host(s)")

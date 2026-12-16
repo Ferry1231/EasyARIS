@@ -1,75 +1,115 @@
-# Installing & Using `autoresearch-skill` on OpenAI Codex (App, IDE & CLI)
+# Installing EasyARIS AutoResearch on Codex
 
-> **Compatibility Status:** `spec-aligned / awaiting local host verification` (see [../compatibility.md](../compatibility.md)).
+**English** | [Chinese](../zh/install/codex.md) | [Back to Installation Hub](README.md)
 
-OpenAI Codex discovers skills following the Open Agent Skills directory layout (`~/.agents/skills/` globally and `<workspace>/.agents/skills/` per repository). `SKILL.md` keeps its description under 450 characters so it fits comfortably inside Codex's skill discovery budget.
+- **Repository Manifests Used:** `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`
+- **Global Skill Path:** `~/.agents/skills/autoresearch`
+- **Project-Local Skill Path:** `<repo>/.agents/skills/autoresearch`
+- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
 
 ---
 
-## 1. Installation
+## Option 1: Self-Hosted Marketplace (Recommended — No Official Approval Needed)
 
-### Option A: One-Line Installer (Recommended)
+Add `Ferry1231/EasyARIS` directly as a self-hosted GitHub marketplace and install `autoresearch`:
+
 ```bash
-# macOS / Linux — global install (~/.agents/skills/autoresearch)
-./install.sh --host codex --scope global
-
-# Include legacy ~/.codex/skills/autoresearch path if your Codex build checks it
-./install.sh --host codex --scope global --legacy-codex
-
-# Workspace-only install (checked into or scoped to one project)
-./install.sh --host codex --scope workspace --workspace /path/to/your/project
+codex plugin marketplace add Ferry1231/EasyARIS
 ```
 
-Windows PowerShell:
-```powershell
-.\install.ps1 -HostName codex -Scope global
-# Or with legacy path:
-.\install.ps1 -HostName codex -Scope global -LegacyCodex
+After adding the self-hosted marketplace, open `/plugins` in Codex App or CLI and install `autoresearch` from `EasyARIS AutoResearch` (no official marketplace submission needed).
+
+## Option 2: Send an Installation Prompt to Codex
+
+Paste this single instruction directly into Codex to let the agent install EasyARIS for you:
+
+```text
+Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/codex.md
 ```
 
-### Option B: Manual Copy
+## Option 3: Install via `npx skills add`
+
+Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+
 ```bash
-mkdir -p ~/.agents/skills
-cp -R skills/autoresearch ~/.agents/skills/autoresearch
+npx skills add Ferry1231/EasyARIS --skill autoresearch -a codex
 ```
 
-### Option C: Export `.zip` for ChatGPT / Codex Web Upload
+## Option 4: Install via `gh skill install`
+
+Install directly with GitHub CLI (`gh` v2.90+):
+
+```bash
+gh skill install Ferry1231/EasyARIS autoresearch --agent codex --scope user
+```
+
+Use `--scope repo` instead of `--scope user` to install into the current repository only.
+
+## Option 5: ZIP / Skill Archive GUI Import
+
+Export `./autoresearch-skill.zip` for ChatGPT/Codex web or desktop skill-upload panels.
+
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
 
+## Option 6: Manual & Project-Local Installation
+
+Clone the repository and copy the single source of truth (`skills/autoresearch/`) globally or into a specific project:
+
+```bash
+git clone https://github.com/Ferry1231/EasyARIS.git
+cd EasyARIS
+
+# Global install (~/.agents/skills/autoresearch)
+./install.sh --host codex --scope global
+
+# Project-local install (<repo>/.agents/skills/autoresearch)
+./install.sh --host codex --scope workspace --workspace /path/to/your-project
+```
+
+Windows PowerShell:
+
+```powershell
+.\install.ps1 -HostName codex -Scope global
+.\install.ps1 -HostName codex -Scope workspace -Workspace C:\path\to\your-project
+```
+
 ---
 
-## 2. Invoking the Skill
+## Verification & First Research Run
 
-### Codex CLI
-1. Verify skill discovery with `/skills`.
-2. Start a research workflow explicitly using `$autoresearch` with a single sentence:
-   ```text
-   $autoresearch
-   帮我在运筹学的最优传输方向，完成一项面向 Mathematical Programming 的研究。
-   ```
+1. Restart Codex, run `/skills` or invoke `$autoresearch`, and confirm the skill description appears.
+2. Start any research workflow with a single sentence:
 
-### Codex Desktop App & IDE Extension
-1. Ensure the skill is installed globally (`~/.agents/skills/autoresearch`) or in the open repository's `.agents/skills/autoresearch/`.
-2. Open a new Codex task/thread and invoke `$autoresearch` with your coarse domain, optional profile/venue, and oversight mode (`guided`, `review-on-demand`, or `autonomous`).
+```text
+Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
+```
 
----
+3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
 
-## 3. Host-Specific Tips & Blind-Review Isolation
+```text
+Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
+```
 
-- **Headless Isolated Blind Review (CLI):**
-  First generate a stripped handoff packet:
-  ```bash
-  python3 ~/.agents/skills/autoresearch/scripts/ar_cli.py handoff build \
-    --workspace ./research_workspace --role critical_reviewer --round 1
-  ```
-  Then invoke a fresh, context-isolated Codex CLI run reading ONLY that packet:
-  ```bash
-  codex exec "Act strictly as an adversarial Critical Reviewer. Read ONLY ./research_workspace/handoffs/r01_critical_reviewer.md and artifacts listed inside it. Write ./research_workspace/reviews/REV-001.json with simulated_score_disallowed=true and isolation_mode='headless_cli'."
-  ```
-- **Sandbox Permissions:** If running in Codex's workspace-write sandbox, keep the research workspace inside the active project directory so `ar_cli.py` can seal runs and write `state.json` cleanly.
-- **Resuming After Disconnect:** Open a fresh Codex thread and run:
-  ```bash
-  python3 ~/.agents/skills/autoresearch/scripts/ar_cli.py state resume --workspace ./research_workspace
-  ```
+## Updating & Uninstalling
+
+```bash
+# Uninstall directory copy via universal installer
+./install.sh --host codex --scope global --uninstall
+```
+
+If installed via self-hosted marketplace:
+
+```bash
+# Update
+codex plugin update autoresearch
+# Uninstall
+codex plugin uninstall autoresearch
+```
+
+## Host-Specific Notes
+
+- If you use an older Codex build that still reads `~/.codex/skills`, add `--legacy-codex` to `./install.sh --host codex --scope global --legacy-codex`.
+- For blind-review isolation in Codex CLI, run a fresh headless session with `codex exec` pointed solely at the stripped packet in `handoffs/`.

@@ -1,109 +1,121 @@
-# Usage Modes, Four-Level Granularity (`Domain -> Direction -> Topic -> Idea`) & 24-Domain Style Catalog
+# Usage Modes, Four-Level Entry Hierarchy & 24-Domain Style Catalog
 
-A user-facing guide to the three-axis mode matrix, zero-friction single-sentence inference, the 4-level entry spectrum, 24 first-level domain style guides × 97 venue playbooks, and custom domain/venue registration (canonical skill reference: [skills/autoresearch/references/usage-modes.md](../skills/autoresearch/references/usage-modes.md)).
+**English** | [Chinese](zh/modes-and-domains.md)
 
-> **Design Philosophy:** The **agent itself drives the research** (literature discovery, direction scouting, hypothesis formulation, proofs, experiments, and writing). The **24 Domain guides** and **97 Venue guides** exist to guide **research style, progression discipline, baseline/verification rigor, and presentation conventions**, because each domain and venue evaluates work differently.
+EasyARIS separates **how you start** (`entry_mode`), **how closely you supervise** (`mode`), **how many idea tracks run** (`progression_mode`), and **which discipline/venue style applies** (`domain_id` + `venue_id`) — while requiring **only one natural-language sentence** from the user.
 
----
-
-## 1. Zero-Friction One-Sentence Usage
-
-Start with one natural sentence at whatever granularity you currently have — no configuration forms required:
-
-```text
-帮我在人工智能领域，并完成一项面向 NeurIPS 的研究。
-```
-```text
-帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究。
-```
-```text
-帮我在 LLM 推理系统中研究 KV Cache 管理问题，面向 OSDI。
-```
-```text
-基于访问模式预测的动态 KV Cache 缓存调度，面向 OSDI。
-```
-
-`ar_cli.py infer` and `ar_cli.py init --prompt "..."` automatically resolve all three mode axes plus the exact domain and venue style guides. Every inferred field can still be overridden explicitly if desired.
+> **Core Philosophy:** The **agent itself drives genuine scientific discovery, ideation, proof construction, and execution**. The 24 Domain style guides and 97 Venue style guides (plus any automatically customized guides) calibrate research style, verification gates, baseline standards, and manuscript rhythm.
 
 ---
 
-## 2. Three Orthogonal Mode Axes
+## 1. Single-Sentence Zero-Friction Contract
 
-### Axis A: Four-Level User Entry Mode (`entry_mode`)
+Never fill out a multi-field configuration form. Any single sentence at any clarity level works immediately:
 
-| Domain（一级学科） | Direction（研究方向） | Topic（具体课题） | Idea（具体方案/假设） |
+```bash
+# Inspect auto-inferred modes without writing files
+python3 skills/autoresearch/scripts/ar_cli.py infer \
+  --prompt "Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI"
+
+# Initialize workspace directly from one sentence (auto-customizes unlisted domains/venues)
+python3 skills/autoresearch/scripts/ar_cli.py init \
+  --workspace ./my_research \
+  --prompt "Help me conduct research in artificial intelligence targeting NeurIPS"
+```
+
+---
+
+## 2. Four-Level Entry Hierarchy (`Domain -> Direction -> Topic -> Idea`)
+
+| Domain (First-Level Discipline) | Direction (Sub-Field) | Topic (Concrete Problem) | Idea (Proposed Method / Proof) |
 | :--- | :--- | :--- | :--- |
-| 人工智能 | 多模态大模型 | 视觉幻觉 | 基于跨模态一致性的幻觉抑制方法 |
-| 人工智能 | Agent | 持续学习 | 基于历史交互反馈的自适应经验选择 |
-| 数学 | 组合数学 | 极值超图理论 | 利用稀疏 SOS 证书改进特定超图的 Turán 密度上界 |
-| 理论物理 | 量子信息 | 量子纠缠度量 | 构造特定量子态纠缠度的可计算上下界 |
-| 计算机系统 | LLM 推理系统 | KV Cache 管理 | 基于访问模式预测的动态缓存调度 |
-| 运筹学 | 最优传输 | 多边际鞅最优传输 | 基于链式稀疏 SOS 的数据驱动可认证界 |
+| Artificial Intelligence | Multimodal LLMs | Visual Hallucination | Cross-modal consistency gating for hallucination suppression |
+| Artificial Intelligence | AI Agents | Continual Learning | Adaptive experience selection from historical interaction feedback |
+| Mathematics | Combinatorics | Extremal Hypergraph Theory | Sparse SOS certificates improving Turan density upper bounds |
+| Theoretical Physics | Quantum Information | Entanglement Measures | Computable upper and lower entanglement bounds for structured states |
+| Computer Systems | LLM Inference Systems | KV Cache Management | Access-pattern-predictive dynamic KV cache scheduling |
+| Operations Research | Optimal Transport | Multi-Marginal Martingale OT | Data-driven certified bounds via chained sparse SOS hierarchies |
 
-- **`domain-driven` (L1):** Broad academic domain -> agent scouts promising Directions & Topics calibrated to the target venue (auto-pairs with `adaptive`).
-- **`direction-driven` (L2):** Specific sub-field / direction -> agent skips broad domain scouting and maps 3–6 sharp open Topics within that direction (auto-pairs with `adaptive`).
-- **`topic-driven` (L3):** Concrete research problem -> agent formulates and stress-tests 2–4 competing Ideas for that exact topic (auto-pairs with `multi-candidate`).
-- **`idea-driven` (L4):** Concrete proposed method/proof -> agent audits novelty & trivial baselines directly on your idea, then fast-tracks to `SPECIFY -> RED_TEAM` (auto-pairs with `focused`).
+### How Each Entry Mode Adapts the Pipeline
 
-### Axis B: Human Oversight Mode (`mode`)
-- **`guided`**: Pauses for human approval after topic/track lock (`SELECT`), before major pivots/pruning, and before final `PACKAGE`.
-- **`review-on-demand`** *(default)*: Runs autonomously while writing readable `checkpoints/CP_*.md` milestones so you can inspect or steer anytime.
-- **`autonomous`**: Runs end-to-end inside strict compute/round/time budgets, stopping gracefully on exhaustion or blockers.
-
-### Axis C: Idea Progression Strategy (`progression_mode`)
-- **`focused`**: Lock 1 idea and go deep end-to-end.
-- **`multi-candidate`**: Explore multiple candidate ideas (`tracks/tracks.json`) and prune weaker/refuted ones by early objective evidence (`ar_cli.py track score/prune`).
-- **`adaptive`**: Explore multiple candidates early, score objectively, then concentrate all remaining budget onto the single winning direction (`ar_cli.py track focus`).
-- **`portfolio`**: Maintain multiple independent research projects simultaneously under `tracks/<track-id>/` (`ar_cli.py track init-subproject`), each with its own isolated state machine, claim ledger, sealed runs, and release bundle.
+| Entry Mode | Granularity | `SCOUT` & `SELECT` Behavior | Default Progression |
+| :--- | :--- | :--- | :--- |
+| **`domain-driven`** | L1: Broad first-level domain | Scouts promising **Directions** and **Topics** calibrated to the domain and venue; runs cheap baseline/resource triage before narrowing. | `adaptive` |
+| **`direction-driven`** | L2: Research sub-field / direction | Skips broad discipline scouting; maps 3–6 sharp open **Topics** and early **Ideas** inside that direction, auditing closest prior art. | `adaptive` |
+| **`topic-driven`** | L3: Specific research problem | Formulates and stress-tests 2–4 competing **Ideas** targeting that exact problem, pruning weaker approaches via early objective evidence. | `multi-candidate` |
+| **`idea-driven`** | L4: Concrete proposed idea | Skips unrelated brainstorming; runs targeted novelty + trivial-baseline checks directly on your idea and fast-tracks to `SPECIFY -> RED_TEAM`. | `focused` |
 
 ---
 
-## 3. All 24 First-Level Domains & Dedicated Venue Style Guides
+## 3. Human Oversight Modes (`mode`)
 
-Each domain has its own style guide under `skills/autoresearch/references/domains/<id>.md`, and each venue has its own tailored guide under `skills/autoresearch/references/venues/<domain>/<venue>.md`:
-
-1. **Mathematics (数学)** — Annals of Mathematics, JAMS, Inventiones Mathematicae, Advances in Mathematics
-2. **Theoretical & Computational Physics (理论与计算物理)** — PRL, JHEP, PRD, JCP
-3. **Artificial Intelligence (人工智能)** — NeurIPS, ICML, ICLR, ACL, CVPR
-4. **Computer Systems & Networking (网络与计算机系统)** — OSDI, SOSP, SIGCOMM, NSDI
-5. **Data Mining & Databases (数据挖掘与数据库)** — SIGMOD, VLDB/PVLDB, KDD, ICDE
-6. **Algorithms & Learning Theory (算法与学习理论)** — STOC, FOCS, SODA, COLT
-7. **Operations Research & Optimization (运筹学与优化)** — Operations Research, Management Science, Mathematical Programming, SIOPT
-8. **Statistics & Causal Inference (统计学与因果推断)** — Annals of Statistics, JASA, JRSS-B, Biometrika
-9. **Computational Mathematics & Numerical Analysis (计算数学与数值分析)** — SINUM, SISC, Mathematics of Computation, Numerische Mathematik
-10. **Information Theory & Communications (信息论与通信理论)** — IEEE TIT, ISIT, IEEE JSAC, IEEE TCOM
-11. **Control Theory (控制理论)** — IEEE TAC, Automatica, SICON, IEEE CDC
-12. **PL & Software Engineering (程序语言与软件工程)** — POPL, PLDI, ICSE, FSE
-13. **Formal Methods & Automated Reasoning (形式化验证与自动推理)** — CAV, LICS, ITP, TACAS
-14. **Cryptography & Security (密码学与安全)** — CRYPTO, EUROCRYPT, IEEE S&P, ACM CCS
-15. **Computational Economics & Game Theory (计算经济学与博弈论)** — ACM EC, Econometrica, GEB, WINE
-16. **Computational Finance (计算金融)** — Mathematical Finance, Finance & Stochastics, SIFIN, Journal of Finance
-17. **Computer Graphics (计算机图形学)** — SIGGRAPH, ACM TOG, Eurographics, IEEE TVCG
-18. **Computational Chemistry & Materials Science (计算化学与材料科学)** — JCTC, J. Chem. Phys., npj Computational Materials, JACS
-19. **Computational Biology & Medicine (计算生物学与医学)** — Nature Methods, Nature Medicine, ISMB/Bioinformatics, RECOMB
-20. **Computational Neuroscience (计算神经科学)** — Nature Neuroscience, PLOS Comp. Biol., J. Neurosci., Neural Computation
-21. **EDA & Computer Architecture (芯片设计与计算机体系结构)** — ISCA, MICRO, ASPLOS, DAC
-22. **Robotics & Engineering Simulation (机器人与工程仿真)** — RSS, ICRA, IJRR, IEEE T-RO
-23. **Computational Earth & Space Sciences (计算地球与空间科学)** — JAMES, GRL, ApJ, GMD
-24. **Computational Social Science & Humanities (计算社会科学与人文)** — PNAS, Nature Human Behaviour, ICWSM, CSCW
-
-Browse live via CLI:
-```bash
-python3 skills/autoresearch/scripts/ar_cli.py catalog list-domains
-python3 skills/autoresearch/scripts/ar_cli.py catalog list-venues --domain computer-systems
-python3 skills/autoresearch/scripts/ar_cli.py catalog show --domain formal-methods --venue cav
-```
+| Oversight Mode | Human Interaction Pattern | Best For |
+| :--- | :--- | :--- |
+| **`guided`** | Writes `checkpoints/CP_*.md` and **pauses** for human sign-off after `SELECT`, before major pivots/pruning, and before `PACKAGE`. | High-stakes theory or papers where you actively steer direction. |
+| **`review-on-demand`** *(default)* | Runs autonomously while emitting crisp milestone checkpoints after `SELECT`, `SPECIFY`, `VERIFY`, and `PACKAGE`. | Everyday research: inspect or intervene whenever convenient. |
+| **`autonomous`** | Runs end-to-end inside hard budgets (`max_rounds`, `max_wall_seconds`, `max_execution_runs`); halts only on exhaustion or external blockers. | Overnight unattended exploration inside deterministic guardrails. |
 
 ---
 
-## 4. Adding Your Own Custom Domain or Conference/Journal Mode
+## 4. Idea Progression Strategies (`progression_mode`)
 
-Register any custom field or target venue as a **first-class mode** (complete with auto-inference keywords, `example_directions`, and an auto-generated `.md` style guide — see [examples/custom_mode_example/](../examples/custom_mode_example/README.md)):
+Managed deterministically via `ar_cli.py track` (`tracks/tracks.json`):
+
+| Strategy | Working Style | CLI Lifecycle |
+| :--- | :--- | :--- |
+| **`focused`** | Locks 1 idea track (`TRK-001`) and drills deep end-to-end. | `track add` (blocks > 1 active track) |
+| **`multi-candidate`** | Explores multiple candidate ideas concurrently and prunes weaker/refuted ones strictly by objective early evidence. | `track add` -> `track score` -> `track prune` |
+| **`adaptive`** | Explores multiple candidates with bounded budget, scores objectively, prunes weak candidates, then focuses 100% of remaining resources on the winner. | `track add` -> `track score` -> `track prune` -> `track focus` |
+| **`portfolio`** | Maintains multiple independent research projects simultaneously under `tracks/<track-id>/` with isolated ledgers, seals, and release bundles. | `track add` -> `track init-subproject` |
+
+---
+
+## 5. Automatic Out-of-Catalog Domain & Venue Onboarding
+
+If your prompt specifies a field outside the 24 built-in domains (e.g., *Precision Agriculture*, *Astrobiology*, *Computational Archaeology*, *Food Science*, *Aerospace Propulsion*) or a conference/journal outside the 97 built-in venues (e.g., *Computers and Electronics in Agriculture*, *AAAI*, *CoRL*):
+
+1. **`ar_cli.py infer` detects it cleanly:** Sets `domain_in_catalog: false` and/or `venue_in_catalog: false`, extracts the requested domain/venue phrase, infers an appropriate starter methodological paradigm (analytical-formal, engineering-systems, humanities-social, or natural-empirical), and outputs structured `detected_unlisted_domain` / `detected_unlisted_venue` proposals instead of misrouting into `artificial-intelligence`.
+2. **`ar_cli.py init --prompt "..."` auto-scaffolds complete templates & guides:** Automatically creates tailored JSON specs and complete Markdown style guides inside `<workspace>/.autoresearch/custom_registry/` (without mutating the global skill installation), wires their paths into `research.yaml` and `state.json["mode_guides"]`, and logs a `custom_mode_auto_created` event.
+3. **Agent refinement during `INIT`:** Before leaving `INIT` for `SCOUT`, the agent reviews and enriches the auto-generated `.md` guide with domain-specific baselines, evaluation metrics, verification rigor, and real venue norms (without fabricating citations).
+
+### Manual Reusable Custom Registration
+
+To register a reusable custom domain or venue globally (or in a shared `--custom-dir`), use:
 
 ```bash
-python3 skills/autoresearch/scripts/ar_cli.py catalog add-domain \
-  --from-json examples/custom_mode_example/custom_domain_spec.json
-
-python3 skills/autoresearch/scripts/ar_cli.py catalog add-venue \
-  --from-json examples/custom_mode_example/custom_venue_spec.json
+python3 skills/autoresearch/scripts/ar_cli.py catalog add-domain --from-json examples/custom_mode_example/custom_domain_spec.json
+python3 skills/autoresearch/scripts/ar_cli.py catalog add-venue --from-json examples/custom_mode_example/custom_venue_spec.json
 ```
+
+See [examples/custom_mode_example/README.md](../examples/custom_mode_example/README.md) for a complete walkthrough.
+
+---
+
+## 6. All 24 Built-In First-Level Domains & 97 Flagship Venues
+
+| # | Domain ID | Domain | Flagship Conference / Journal Modes |
+| :-: | :--- | :--- | :--- |
+| 1 | `mathematics` | Mathematics | `annals-of-mathematics`, `jams`, `inventiones`, `advances-in-mathematics` |
+| 2 | `physics` | Theoretical & Computational Physics | `prl`, `jhep`, `prd`, `jcp-physics` |
+| 3 | `artificial-intelligence` | Artificial Intelligence | `neurips`, `icml`, `iclr`, `acl`, `cvpr` |
+| 4 | `computer-systems` | Computer Systems & Networking | `osdi`, `sosp`, `sigcomm`, `nsdi` |
+| 5 | `data-mining-databases` | Data Mining & Databases | `sigmod`, `vldb`, `kdd`, `icde` |
+| 6 | `algorithms-learning-theory` | Algorithms & Learning Theory | `stoc`, `focs`, `soda`, `colt` |
+| 7 | `operations-research` | Operations Research & Optimization | `operations-research`, `management-science`, `mathematical-programming`, `siam-jopt` |
+| 8 | `statistics-causal-inference` | Statistics & Causal Inference | `annals-of-statistics`, `jasa`, `jrssb`, `biometrika` |
+| 9 | `numerical-analysis` | Computational Math & Numerical Analysis | `siam-jnum`, `siam-sisc`, `math-comp`, `numerische-mathematik` |
+| 10 | `information-theory-communications` | Information Theory & Communications | `ieee-tit`, `isit`, `ieee-jsac`, `ieee-tcom` |
+| 11 | `control-theory` | Control Theory | `ieee-tac`, `automatica`, `siam-jco`, `cdc` |
+| 12 | `pl-software-engineering` | PL & Software Engineering | `popl`, `pldi`, `icse`, `fse` |
+| 13 | `formal-methods` | Formal Methods & Automated Reasoning | `cav`, `lics`, `itp`, `tacas` |
+| 14 | `cryptography-security` | Cryptography & Security | `crypto`, `eurocrypt`, `ieee-sp`, `ccs` |
+| 15 | `computational-economics` | Computational Economics & Game Theory | `acm-ec`, `econometrica`, `games-econ-behavior`, `wine` |
+| 16 | `computational-finance` | Computational Finance | `mathematical-finance`, `finance-and-stochastics`, `siam-jfm`, `journal-of-finance` |
+| 17 | `computer-graphics` | Computer Graphics | `siggraph`, `tog`, `eurographics`, `ieee-tvcg` |
+| 18 | `chemistry-materials` | Computational Chemistry & Materials | `jctc`, `jcp-chem`, `npj-computational-materials`, `jacs` |
+| 19 | `computational-biology-medicine` | Computational Biology & Medicine | `nature-methods`, `nature-medicine`, `ismb-bioinformatics`, `recomb` |
+| 20 | `computational-neuroscience` | Computational Neuroscience | `nature-neuroscience`, `plos-comp-bio`, `journal-of-neuroscience`, `neural-computation` |
+| 21 | `eda-architecture` | EDA & Computer Architecture | `isca`, `micro`, `asplos`, `dac` |
+| 22 | `robotics-engineering` | Robotics & Engineering Simulation | `rss`, `icra`, `ijrr`, `ieee-tro` |
+| 23 | `earth-space-sciences` | Computational Earth & Space Sciences | `james`, `grl`, `apj`, `gmd` |
+| 24 | `computational-social-science` | Computational Social Science & Humanities | `pnas`, `nature-human-behaviour`, `icwsm`, `cscw` |

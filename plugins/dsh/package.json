@@ -1,6 +1,6 @@
 {
   "name": "@autoresearch-skill/dsh-cordis-bridge",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Thin DeepSeek Harness (dsh) Cordis plugin wrapper bridging defineTool calls to skills/autoresearch/scripts/ar_cli.py with zero duplicated logic.",
   "type": "module",
   "main": "dist/index.js",

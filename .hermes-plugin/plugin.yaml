@@ -1,0 +1,6 @@
+name: autoresearch
+version: 0.3.0
+description: EasyARIS AutoResearch skill and workflow bootstrap for Hermes Agent
+author: EasyARIS Contributors
+provides_hooks:
+  - pre_llm_call

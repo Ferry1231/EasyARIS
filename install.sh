@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Universal macOS/Linux installer for EasyARIS AutoResearch Skill (18 AI coding tools)
+# Universal macOS/Linux installer for EasyARIS AutoResearch Skill (20 AI coding tools)
 # Usage (non-interactive):
 #   ./install.sh --software claude-code --scope global --install-plugin
-#   ./install.sh --software codex --scope global
-#   ./install.sh --software cursor --scope global
+#   ./install.sh --software qoder --scope global
+#   ./install.sh --software qoder-cn --scope global
 #   ./install.sh --software all --dry-run
 #   ./install.sh --export-zip ./autoresearch-skill.zip
 # Usage (interactive):
@@ -35,7 +35,7 @@ echo "   1) Cross-software standard (~/.agents/skills/autoresearch)"
 echo "   2) Claude Code (Skill + Blind-Review Subagent Plugin)"
 echo "   3) Antigravity (~/.gemini/config/skills/autoresearch)"
 echo "   4) Codex (App / CLI / IDE)"
-echo "   5) Cursor (~/.cursor/skills/autoresearch)"
+echo "   5) Cursor / Grok Build Desktop (~/.cursor/skills/autoresearch)"
 echo "   6) Devin CLI (~/.config/devin/skills/autoresearch)"
 echo "   7) Factory Droid (~/.factory/skills/autoresearch)"
 echo "   8) Gemini CLI (~/.gemini/skills/autoresearch)"
@@ -51,9 +51,11 @@ echo "  17) TRAE (~/.trae/skills/autoresearch)"
 echo "  18) DeepSeek Harness (dsh)"
 echo "  19) WorkBuddy Desktop (~/.workbuddy/skills/autoresearch)"
 echo "  20) CodeBuddy Code CLI / WorkBuddy CLI (~/.codebuddy/skills/autoresearch)"
-echo "  21) All supported software"
-echo "  22) Export clean .zip bundle (for GUI Upload Skill)"
-read -rp "Choice [1-22] (default 1): " choice
+echo "  21) Qoder International (~/.qoder/skills/autoresearch)"
+echo "  22) Qoder CN / China Edition (~/.qoder-cn/skills/autoresearch)"
+echo "  23) All supported software"
+echo "  24) Export clean .zip bundle (for GUI Upload Skill)"
+read -rp "Choice [1-24] (default 1): " choice
 choice="${choice:-1}"
 
 case "${choice}" in
@@ -77,8 +79,10 @@ case "${choice}" in
   18) exec python3 "${INSTALLER_PY}" --software dsh --scope global ;;
   19) exec python3 "${INSTALLER_PY}" --software workbuddy --scope global ;;
   20) exec python3 "${INSTALLER_PY}" --software codebuddy --scope global ;;
-  21) exec python3 "${INSTALLER_PY}" --software all --scope global --install-plugin ;;
-  22)
+  21) exec python3 "${INSTALLER_PY}" --software qoder --scope global ;;
+  22) exec python3 "${INSTALLER_PY}" --software qoder-cn --scope global ;;
+  23) exec python3 "${INSTALLER_PY}" --software all --scope global --install-plugin ;;
+  24)
     read -rp "Output zip path (default ./autoresearch-skill.zip): " zpath
     zpath="${zpath:-./autoresearch-skill.zip}"
     exec python3 "${INSTALLER_PY}" --export-zip "${zpath}"

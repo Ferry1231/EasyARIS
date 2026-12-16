@@ -22,7 +22,7 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS && qwen extensions link .
 ```
 
-Qwen Code CLI 会原生读取根目录的 `qwen-extension.json`（含 `"skills": "skills"`），自动注册 `skills/autoresearch/SKILL.md`（扩展模式调用名 `/autoresearch:autoresearch`，个人技能目录调用名 `/autoresearch`），无需任何官方审核。
+Qwen Code CLI 会原生读取仓库根目录的 `qwen-extension.json`（含 `"displayName": "EasyARIS AutoResearch"` 与 `"skills": "skills"`），自动注册 `skills/autoresearch/SKILL.md`（扩展模式调用名 `/autoresearch:autoresearch`，个人技能目录调用名 `/autoresearch`），无需任何官方审核。
 
 ## 方式 2：将安装提示词直接发送给 Qwen Code
 
@@ -34,7 +34,7 @@ Qwen Code CLI 会原生读取根目录的 `qwen-extension.json`（含 `"skills":
 
 ## 方式 3：通过 `npx skills add` 安装
 
-使用跨软件开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
+使用跨软件开放技能命令行安装（需本地已安装 Node.js 22.20 及以上版本）：
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a qwen-code
@@ -115,4 +115,5 @@ qwen extensions uninstall autoresearch
 
 ## 软件与命令行说明
 
+- **为什么 `qwen-extension.json` 必须位于仓库根目录，而不能单独放进子文件夹？** Qwen Code 官方扩展规范明确要求通过 `qwen extensions install https://github.com/Ferry1231/EasyARIS` 安装时，直接读取仓库根目录的 `<repo>/qwen-extension.json`；若移至独立子文件夹，直接按仓库地址安装将无法识别。
 - 个人目录 `~/.qwen/skills/autoresearch` 与项目目录 `<repo>/.qwen/skills/autoresearch` 在 Qwen Code 命令行与编辑器插件中通用。

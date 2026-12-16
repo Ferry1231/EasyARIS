@@ -2,8 +2,8 @@
 
 **English** | [Chinese](../zh/install/grok-build.md) | [Back to Installation Hub](README.md)
 
-- **CLI Command / Binary:** `grok`
-- **Repository Manifests Used:** `.grok-plugin/marketplace.json` and `.grok-plugin/plugin.json`
+- **CLI Command / Binary:** `grok` (Grok Build 2.0 unified CLI)
+- **Repository Manifests Used:** `.grok-plugin/marketplace.json`, `.grok-plugin/plugin.json`, `.grok-plugin/plugin-index.json` (plus `.cursor-plugin/` for Grok Build Desktop / Agents Window & Grok Bot)
 - **Global Skill Path:** `~/.grok/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.grok/skills/autoresearch`
 - **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
@@ -13,16 +13,18 @@
 
 ## Option 1: Custom GitHub Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Install directly from `Ferry1231/EasyARIS` via the software CLI or interactive plugin panel:
+Install directly from `Ferry1231/EasyARIS` via the Grok Build CLI (`--trust` is required to activate plugin skills):
 
 ```bash
 # Option A: Custom GitHub marketplace via Grok Build CLI
 grok plugin marketplace add Ferry1231/EasyARIS
-grok plugin install autoresearch@easyaris-marketplace
+grok plugin install autoresearch@easyaris-marketplace --trust
 
 # Option B: Direct GitHub repository install
-grok plugin install Ferry1231/EasyARIS
+grok plugin install Ferry1231/EasyARIS --trust
 ```
+
+> **Note on Grok Build Desktop (formerly Cursor):** On November 30, 2026, Cursor was renamed to **Grok Build** and merged with Grok CLI into Grok Build 2.0. The terminal CLI (`grok`) reads `.grok-plugin/` (and also accepts `.cursor-plugin/`), while Grok Build Desktop / Agents Window and Grok Bot still require `.cursor-plugin/plugin.json`. See also [Cursor / Grok Build Desktop Guide](cursor.md).
 
 ## Option 2: Send an Installation Prompt to Grok Build CLI
 
@@ -34,7 +36,7 @@ Read and follow the installation instructions from https://raw.githubusercontent
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch
@@ -84,7 +86,7 @@ Windows PowerShell:
 
 ## Verification & First Research Run
 
-1. Run `grok plugin list` or start a Grok Build session and confirm `autoresearch` appears in your active skills.
+1. Run `grok plugin list` and `grok inspect` (or press `/plugins` inside the TUI and enable `autoresearch` if disabled) to confirm `autoresearch` is loaded and trusted.
 2. Start any research workflow with a single sentence:
 
 ```text
@@ -108,6 +110,7 @@ If installed via custom GitHub marketplace or CLI plugin manager:
 
 ```bash
 # Update
+grok plugin marketplace update
 grok plugin update autoresearch@easyaris-marketplace
 # Uninstall
 grok plugin uninstall autoresearch@easyaris-marketplace
@@ -115,4 +118,5 @@ grok plugin uninstall autoresearch@easyaris-marketplace
 
 ## Software & CLI Notes
 
-- EasyARIS ships dedicated `.grok-plugin/marketplace.json` and `.grok-plugin/plugin.json` manifests at the repository root for immediate direct GitHub CLI installation.
+- EasyARIS ships `.grok-plugin/marketplace.json`, `.grok-plugin/plugin.json`, and `.grok-plugin/plugin-index.json` (for `/marketplace` TUI component previews) at the repository root alongside `.cursor-plugin/` for full Grok Build CLI + Desktop + Grok Bot coverage.
+- Remember to pass `--trust` on `grok plugin install` and enable the plugin (`grok plugin enable autoresearch` or `Space` in `/plugins`) so skills activate cleanly.

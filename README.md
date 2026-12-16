@@ -76,7 +76,7 @@ Or try the concise local CLI directly without an external model (run `pip instal
 ./easyaris report ./tests/fixtures/smoke_math_project
 ```
 
-**Software guides:** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [Antigravity](docs/install/antigravity.md) · [Cursor](docs/install/cursor.md) · [Gemini CLI](docs/install/gemini-cli.md) · [WorkBuddy / CodeBuddy](docs/install/workbuddy.md) · [TRAE](docs/install/trae.md) · [DeepSeek Harness](docs/install/dsh.md) · [All 18 software guides](docs/install/README.md)
+**Software guides:** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [Antigravity](docs/install/antigravity.md) · [Cursor / Grok Build](docs/install/cursor.md) · [Gemini CLI](docs/install/gemini-cli.md) · [Qoder](docs/install/qoder.md) · [WorkBuddy / CodeBuddy](docs/install/workbuddy.md) · [TRAE](docs/install/trae.md) · [All 20 software guides](docs/install/README.md)
 
 ---
 
@@ -196,23 +196,23 @@ Human authors remain responsible for verifying claims, novelty, and venue rules.
 <a id="install"></a>
 ## Installation and compatibility
 
-EasyARIS supports **18 AI coding software families** directly from GitHub (no official store review required). Choose **one** method per software to avoid duplicates.
+EasyARIS supports **20 AI coding software families** directly from GitHub (no official store review required). Choose **one** method per software to avoid duplicates.
 
-**Compatibility status:** Local Python scripts, all 19 JSON manifests + Hermes/OpenCode/Gemini adapters, and `install.sh` / `install.ps1` are **verified locally**. None of the 18 third-party tools is installed in our isolated test container, so **all 18 below are `Manifest / installer checked (not locally run)`** — none is claimed `Runtime verified`.
+**Compatibility status:** Local Python scripts, all 22 JSON manifests + Hermes/OpenCode/Gemini adapters, and `install.sh` / `install.ps1` are **verified locally**. None of the 20 third-party tools is installed in our isolated test container, so **all 20 below are `Manifest / installer checked (not locally run)`** — none is claimed `Runtime verified`.
 
 | Software | CLI | Guide | Status |
 | :--- | :--- | :--- | :--- |
 | **Claude Code** | `claude` | [Install](docs/install/claude-code.md) | Manifest / installer checked |
 | **Codex (App / CLI / IDE)** | `codex` | [Install](docs/install/codex.md) | Manifest / installer checked |
 | **Antigravity** | `agy` | [Install](docs/install/antigravity.md) | Manifest / installer checked |
-| **Cursor (IDE / CLI)** | `cursor-agent` | [Install](docs/install/cursor.md) | Manifest / installer checked |
+| **Cursor / Grok Build Desktop** | `cursor-agent` | [Install](docs/install/cursor.md) | Manifest / installer checked |
 | **Gemini CLI** | `gemini` | [Install](docs/install/gemini-cli.md) | Manifest / installer checked |
 | **GitHub Copilot CLI** | `copilot` | [Install](docs/install/github-copilot.md) | Manifest / installer checked |
 | **WorkBuddy / CodeBuddy CLI** | `codebuddy` | [Install](docs/install/workbuddy.md) | Manifest / installer checked |
 | **TRAE / TRAE CLI** | `traecli` | [Install](docs/install/trae.md) | Manifest / installer checked |
 
 <details>
-<summary>View all 18 supported software families, alternative CLI installers, and uninstall commands</summary>
+<summary>View all 20 supported software families, alternative CLI installers, and uninstall commands</summary>
 
 | Software | CLI | Dedicated Guide | Verification Status |
 | :--- | :--- | :--- | :--- |
@@ -226,6 +226,8 @@ EasyARIS supports **18 AI coding software families** directly from GitHub (no of
 | **Hermes Agent** | `hermes` | [docs/install/hermes.md](docs/install/hermes.md) | Manifest / installer checked |
 | **Muse** | `muse` | [docs/install/muse.md](docs/install/muse.md) | Manifest / installer checked |
 | **DeepSeek Harness** | `dsh` | [docs/install/dsh.md](docs/install/dsh.md) | Manifest / installer checked |
+| **Qoder (International)** | `qoder` | [docs/install/qoder.md](docs/install/qoder.md) | Manifest / installer checked |
+| **Qoder CN (China Edition)** | `qodercn` | [docs/install/qoder-cn.md](docs/install/qoder-cn.md) | Manifest / installer checked |
 
 Alternative cross-software channels:
 
@@ -250,7 +252,7 @@ Full 7-method hub & compatibility breakdown: [docs/install/README.md](docs/insta
 ## Documentation
 
 - **CLI Usage & Progress Review Guide:** [docs/cli-guide.md](docs/cli-guide.md)
-- **Installation Hub (18 Software Tools · 7 Methods):** [docs/install/README.md](docs/install/README.md)
+- **Installation Hub (20 Software Tools · 7 Methods):** [docs/install/README.md](docs/install/README.md)
 - **Compatibility & Verification Matrix:** [docs/compatibility.md](docs/compatibility.md)
 - **Usage Modes & 24 × 97 Discipline Catalog:** [docs/modes-and-domains.md](docs/modes-and-domains.md)
 - **Research Integrity & AI Disclosure Policy:** [docs/research-integrity.md](docs/research-integrity.md)

@@ -22,7 +22,7 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS && qwen extensions link .
 ```
 
-Qwen Code CLI reads native root `qwen-extension.json` (`"skills": "skills"`) and automatically registers `skills/autoresearch/SKILL.md` as `/autoresearch:autoresearch` (or `/autoresearch` when installed into `~/.qwen/skills/`) with zero official store review.
+Qwen Code CLI requires `qwen-extension.json` directly at the extension root (not inside a subfolder). It reads `"skills": "skills"` and `"displayName": "EasyARIS AutoResearch"`, automatically registering `skills/autoresearch/SKILL.md` as `/autoresearch:autoresearch` (or `/autoresearch` when installed directly into `~/.qwen/skills/`) with zero official store review.
 
 ## Option 2: Send an Installation Prompt to Qwen Code
 
@@ -34,7 +34,7 @@ Read and follow the installation instructions from https://raw.githubusercontent
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a qwen-code

@@ -10,7 +10,17 @@
       "name": "autoresearch",
       "description": "Subscription-based cross-software scientific research workflow across 24 academic domains and 97 venues with automatic custom domain onboarding, proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
       "version": "0.3.0",
+      "category": "research",
       "source": "./",
+      "homepage": "https://github.com/Ferry1231/EasyARIS",
+      "keywords": [
+        "autoresearch",
+        "scientific-research",
+        "agent-skills",
+        "reproducible-research",
+        "blind-review",
+        "latex"
+      ],
       "author": {
         "name": "EasyARIS Contributors",
         "url": "https://github.com/Ferry1231/EasyARIS"

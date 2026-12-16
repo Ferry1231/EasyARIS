@@ -1,8 +1,8 @@
-# Installation Hub: 18 AI Coding Software Tools & 7 Installation Methods
+# Installation Hub: 20 AI Coding Software Tools & 7 Installation Methods
 
 **English** | [Chinese](../zh/install/README.md)
 
-EasyARIS (`Ferry1231/EasyARIS`) supports **18 AI coding software tools** with **no dependency on official marketplace approval**. Every plugin manifest and custom GitHub marketplace catalog lives directly in this repository pointing to the single source of truth: `skills/autoresearch/`.
+EasyARIS (`Ferry1231/EasyARIS`) supports **20 AI coding software tools** with **no dependency on official marketplace approval**. Every plugin manifest and custom GitHub marketplace catalog lives directly in this repository pointing to the single source of truth: `skills/autoresearch/`.
 
 ---
 
@@ -12,17 +12,17 @@ Choose whichever method fits your software and workflow:
 
 | # | Method | Command / Mechanism | Best For |
 | :-: | :--- | :--- | :--- |
-| **1** | **Custom GitHub Marketplace (CLI / Interactive)** | Add `Ferry1231/EasyARIS` as a custom GitHub marketplace, then install `autoresearch@easyaris-marketplace` | Claude Code (`claude`), Codex (`codex`), Cursor (`cursor-agent`), Factory Droid (`droid`), GitHub Copilot CLI (`copilot`), Grok Build CLI (`grok`), TRAE CLI (`traecli`), WorkBuddy / CodeBuddy Code CLI (`codebuddy`) |
+| **1** | **Custom GitHub Marketplace (CLI / Interactive)** | Add `Ferry1231/EasyARIS` as a custom GitHub marketplace, then install `autoresearch@easyaris-marketplace` | Claude Code (`claude`), Codex (`codex`), Cursor / Grok Build Desktop (`cursor-agent`), Factory Droid (`droid`), GitHub Copilot CLI (`copilot`), Grok Build CLI (`grok`), Qoder (`qoder`), Qoder CN (`qodercn`), TRAE CLI (`traecli`), WorkBuddy / CodeBuddy Code CLI (`codebuddy`) |
 | **2** | **Direct GitHub Plugin / Extension CLI** | Install directly from `https://github.com/Ferry1231/EasyARIS` or a local clone using the software CLI | Antigravity (`agy`), Devin CLI (`devin`), Gemini CLI (`gemini`), Kimi Code (`kimi`), OpenCode (`opencode`), Pi (`pi`), Qwen Code (`qwen`), Hermes Agent (`hermes`), Muse (`muse`) |
 | **3** | **Send Install Prompt to the Agent** | Paste a single prompt instructing your agent to read and follow your software's raw GitHub install guide | Quick setup in any CLI or IDE software with web/shell access |
-| **4** | **`npx skills add`** | `npx skills add Ferry1231/EasyARIS --skill autoresearch` | Fast cross-software installation via the Open Agent Skills CLI |
+| **4** | **`npx skills add`** | `npx skills add Ferry1231/EasyARIS --skill autoresearch` | Fast cross-software installation via the Open Agent Skills CLI (Node.js 22.20+) |
 | **5** | **`gh skill install`** | `gh skill install Ferry1231/EasyARIS autoresearch --scope user` (GitHub CLI v2.90+) | GitHub CLI users (`--agent` + `--scope user\|repo`) |
-| **6** | **ZIP / Skill Archive GUI Upload** | `./install.sh --export-zip ./autoresearch-skill.zip` then upload in your app's Skill Upload UI | WorkBuddy Desktop, Codex desktop/web uploaders, air-gapped teams |
+| **6** | **ZIP / Skill Archive GUI Upload** | `./install.sh --export-zip ./autoresearch-skill.zip` then upload in your app's Skill / Plugin Upload UI | WorkBuddy Desktop, Qoder / Qoder CN IDE (`Upload Plugin`), Codex desktop/web uploaders, air-gapped teams |
 | **7** | **Manual / Project-Local Install** | `git clone`, `./install.sh --software <name>`, `.\install.ps1 -Software <name>`, or commit `.agents/skills/autoresearch` inside a repo | Shared team repositories, offline machines, custom paths |
 
 ---
 
-## 2. 18-Software Installation Index (Desktop, IDE & CLI)
+## 2. 20-Software Installation Index (Desktop, IDE & CLI)
 
 Every supported software tool below has a dedicated guide covering its CLI commands (where a CLI version exists), custom GitHub marketplace or native plugin install, verification, updating, and troubleshooting:
 
@@ -31,12 +31,12 @@ Every supported software tool below has a dedicated guide covering its CLI comma
 | 1 | **Claude Code** | `claude` | `claude plugin marketplace add Ferry1231/EasyARIS && claude plugin install autoresearch@easyaris-marketplace` | [claude-code.md](claude-code.md) |
 | 2 | **Antigravity** | `agy` | `agy plugin install https://github.com/Ferry1231/EasyARIS` | [antigravity.md](antigravity.md) |
 | 3 | **Codex (App / CLI / IDE)** | `codex` | `codex plugin marketplace add Ferry1231/EasyARIS` (then `/plugins`) | [codex.md](codex.md) |
-| 4 | **Cursor (IDE / CLI)** | `cursor-agent` (`agent`) | `cursor-agent plugin marketplace add https://github.com/Ferry1231/EasyARIS` or `npx skills add ... -a cursor` | [cursor.md](cursor.md) |
+| 4 | **Cursor / Grok Build Desktop** | `cursor-agent` (`agent` / `grok`) | `cursor-agent plugin marketplace add https://github.com/Ferry1231/EasyARIS` (Grok Build 2.0 CLI: `grok plugin install ... --trust`) | [cursor.md](cursor.md) |
 | 5 | **Devin CLI** | `devin` | `devin plugins install Ferry1231/EasyARIS -y` | [devin.md](devin.md) |
 | 6 | **Factory Droid** | `droid` | `droid plugin marketplace add https://github.com/Ferry1231/EasyARIS && droid plugin install autoresearch@easyaris-marketplace --scope user` | [factory-droid.md](factory-droid.md) |
 | 7 | **Gemini CLI** | `gemini` | `gemini extensions install https://github.com/Ferry1231/EasyARIS` | [gemini-cli.md](gemini-cli.md) |
 | 8 | **GitHub Copilot CLI** | `copilot` | `copilot plugin marketplace add Ferry1231/EasyARIS && copilot plugin install autoresearch@easyaris-marketplace` (or `copilot plugin install Ferry1231/EasyARIS`) | [github-copilot.md](github-copilot.md) |
-| 9 | **Grok Build CLI** | `grok` | `grok plugin marketplace add Ferry1231/EasyARIS && grok plugin install autoresearch@easyaris-marketplace` | [grok-build.md](grok-build.md) |
+| 9 | **Grok Build CLI** | `grok` | `grok plugin marketplace add Ferry1231/EasyARIS && grok plugin install autoresearch@easyaris-marketplace --trust` | [grok-build.md](grok-build.md) |
 | 10 | **Kimi Code** | `kimi` | `kimi plugin install https://github.com/Ferry1231/EasyARIS` | [kimi-code.md](kimi-code.md) |
 | 11 | **OpenCode** | `opencode` (`opencode2`) | Direct GitHub plugin via `opencode.json` (`"plugin"` V1 / `"plugins"` V2 2.0.4+) | [opencode.md](opencode.md) |
 | 12 | **Pi** | `pi` | `pi install git:github.com/Ferry1231/EasyARIS` | [pi.md](pi.md) |
@@ -46,11 +46,13 @@ Every supported software tool below has a dedicated guide covering its CLI comma
 | 16 | **TRAE / TRAE CLI** | `traecli` (`trae-cli`) | `traecli plugin marketplace add Ferry1231/EasyARIS && traecli plugin install autoresearch@easyaris-marketplace` | [trae.md](trae.md) |
 | 17 | **DeepSeek Harness (`dsh`)** | `dsh` | `./install.sh --software dsh --target-dir ~/.dsh/skills` + optional Cordis wrapper (`plugins/dsh/`) | [dsh.md](dsh.md) |
 | 18 | **WorkBuddy / CodeBuddy Code CLI** | `codebuddy` | `codebuddy plugin marketplace add Ferry1231/EasyARIS && codebuddy plugin install autoresearch@easyaris-marketplace` (Desktop: ZIP upload) | [workbuddy.md](workbuddy.md) |
+| 19 | **Qoder (International — IDE / CLI)** | `qoder` (`qodercli`) | `qoder plugins marketplace add https://github.com/Ferry1231/EasyARIS.git && qoder plugins install autoresearch@easyaris-marketplace` | [qoder.md](qoder.md) |
+| 20 | **Qoder CN (China Edition — IDE / CLI)** | `qodercn` (`qoderclicn`) | `qodercn plugins marketplace add https://github.com/Ferry1231/EasyARIS.git && qodercn plugins install autoresearch@easyaris-marketplace` | [qoder-cn.md](qoder-cn.md) |
 
 ---
 
 ## 3. Prerequisites Across All Software
 
-- **Python 3.10+** on `PATH` (all 14 toolkit scripts use the Python standard library only; no `pip install` required).
+- **Python 3.10+** on `PATH` (all core toolkit scripts under `skills/autoresearch/scripts/` use the Python standard library only; no `pip install` required).
 - Optional tools (detected automatically on `init`): `pdflatex`/`latexmk`, `pdftoppm`, `matplotlib`, `numpy`, `sympy`, `pytest`.
 - Compatibility and honest testing status across every software tool: [docs/compatibility.md](../compatibility.md).

@@ -127,7 +127,7 @@ All legacy and low-level commands remain 100% supported (whether invoked via `ea
 ## 6. Related Guides
 
 - [Usage Modes & 24 × 97 Discipline Catalog](modes-and-domains.md)
-- [Installation Hub (18 Software Families · 7 Methods)](install/README.md)
+- [Installation Hub (20 Software Families · 7 Methods)](install/README.md)
 - [Research Integrity & AI Disclosure Policy](research-integrity.md)
 - [Publication-Grade Figure Guide](figure-aesthetics-guide.md)
 - [Modular Section-by-Section Writing Guide](section-by-section-writing.md)

@@ -17,12 +17,15 @@
 # Install directly from GitHub via Gemini CLI
 gemini extensions install https://github.com/Ferry1231/EasyARIS
 
+# If your Gemini CLI version checks for a GitHub Release first, specify --ref=main:
+gemini extensions install https://github.com/Ferry1231/EasyARIS --ref=main
+
 # Or install from a local clone
 git clone https://github.com/Ferry1231/EasyARIS.git
 gemini extensions install ./EasyARIS
 ```
 
-Gemini CLI loads `gemini-extension.json` and `GEMINI.md`, which links directly to `skills/autoresearch/SKILL.md` with zero official marketplace review.
+Gemini CLI requires `gemini-extension.json` directly at the repository root (not inside a subfolder), paired with root `GEMINI.md` (`@./skills/autoresearch/SKILL.md`) and auto-discovered `skills/autoresearch/SKILL.md`.
 
 ## Option 2: Send an Installation Prompt to Gemini CLI
 
@@ -34,7 +37,7 @@ Read and follow the installation instructions from https://raw.githubusercontent
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a gemini-cli

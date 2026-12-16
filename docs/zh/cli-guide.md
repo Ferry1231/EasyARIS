@@ -127,7 +127,7 @@ easyaris env --plan
 ## 六、相关文档
 
 - [使用模式与 24 × 97 学科目录](modes-and-domains.md)
-- [中文安装中心（18 款软件 · 7 种方式）](install/README.md)
+- [中文安装中心（20 款软件 · 7 种方式）](install/README.md)
 - [科研诚信与 AI 辅助披露规范](research-integrity.md)
 - [出版级科研配图美学指南](figure-aesthetics-guide.md)
 - [分节起草与统稿写作指南](section-by-section-writing.md)

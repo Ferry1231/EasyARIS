@@ -5,7 +5,7 @@
     "url": "https://github.com/Ferry1231/EasyARIS"
   },
   "metadata": {
-    "description": "Custom GitHub marketplace for EasyARIS AutoResearch Skill and deterministic verification toolkit",
+    "description": "Custom GitHub marketplace for EasyARIS AutoResearch Skill and deterministic verification toolkit (Cursor / Grok Build Desktop & Agents Window)",
     "version": "0.3.0"
   },
   "plugins": [
@@ -13,7 +13,16 @@
       "name": "autoresearch",
       "source": "./",
       "description": "Subscription-based cross-software scientific research workflow across 24 academic domains and 97 venues with automatic custom-domain setup, proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
-      "version": "0.3.0"
+      "version": "0.3.0",
+      "category": "research",
+      "keywords": [
+        "autoresearch",
+        "scientific-research",
+        "agent-skills",
+        "reproducible-research",
+        "blind-review",
+        "latex"
+      ]
     }
   ]
 }

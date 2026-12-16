@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Cross-platform universal installer for EasyARIS AutoResearch Skill across 18 AI coding tools.
+"""Cross-platform universal installer for EasyARIS AutoResearch Skill across 20 AI coding tools.
 
 Python 3.10+ standard library only. Supports:
   - Software: claude-code, antigravity, codex, cursor, devin, factory-droid, gemini-cli,
               github-copilot, grok-build, kimi-code, opencode, pi, qwen-code, hermes,
-              muse, trae, dsh, workbuddy, codebuddy, agents, all
+              muse, trae, dsh, workbuddy, codebuddy, qoder, qoder-cn, agents, all
   - Scopes: global, workspace
   - Modes: copy (default; safest on Windows/sandboxes), symlink (optional on Unix)
   - Extras: --legacy-codex, --install-plugin (Claude Code), --target-dir (dsh/custom)
@@ -46,6 +46,8 @@ SUPPORTED_HOSTS = (
     "dsh",
     "workbuddy",
     "codebuddy",
+    "qoder",
+    "qoder-cn",
     "agents",
 )
 SUPPORTED_SOFTWARE = SUPPORTED_HOSTS
@@ -63,6 +65,9 @@ HOST_ALIASES: dict[str, str] = {
     "trae-cli": "trae",
     "traecli": "trae",
     "workbuddy-cli": "codebuddy",
+    "qodercli": "qoder",
+    "qodercn": "qoder-cn",
+    "qoderclicn": "qoder-cn",
 }
 
 HOST_NATIVE_TIPS: dict[str, str] = {
@@ -82,9 +87,10 @@ HOST_NATIVE_TIPS: dict[str, str] = {
         "`codex plugin marketplace add Ferry1231/EasyARIS`, then enable `autoresearch` in `/plugins`."
     ),
     "cursor": (
-        "Cursor CLI (`cursor-agent`) supports custom GitHub marketplace registration via "
-        "`cursor-agent plugin marketplace add https://github.com/Ferry1231/EasyARIS` (then `/plugin` in CLI) "
-        "and reads `~/.cursor/skills/autoresearch` and `<repo>/.cursor/skills/autoresearch` directly."
+        "Cursor Desktop (renamed to Grok Build Desktop / Agents Window on Nov 30, 2026) and Grok Bot "
+        "still use `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json`. "
+        "Legacy `cursor-agent` and `~/.cursor/skills/autoresearch` keep working; for the unified Grok Build 2.0 CLI, "
+        "use `grok plugin install Ferry1231/EasyARIS --trust`."
     ),
     "devin": (
         "Devin CLI supports direct GitHub or local-linked plugin install: "
@@ -96,7 +102,7 @@ HOST_NATIVE_TIPS: dict[str, str] = {
         "`droid plugin install autoresearch@easyaris-marketplace --scope user`."
     ),
     "gemini-cli": (
-        "Gemini CLI supports direct GitHub or local extension install: "
+        "Gemini CLI supports direct GitHub or local extension install via root `gemini-extension.json`: "
         "`gemini extensions install https://github.com/Ferry1231/EasyARIS` or `gemini extensions install ./EasyARIS`."
     ),
     "github-copilot": (
@@ -105,9 +111,9 @@ HOST_NATIVE_TIPS: dict[str, str] = {
         "`copilot plugin install autoresearch@easyaris-marketplace`), and direct skills (`copilot skill add ./skills/autoresearch`)."
     ),
     "grok-build": (
-        "Grok Build CLI supports direct plugin install (`grok plugin install Ferry1231/EasyARIS`) "
-        "or custom GitHub marketplace (`grok plugin marketplace add Ferry1231/EasyARIS` + "
-        "`grok plugin install autoresearch@easyaris-marketplace`)."
+        "Grok Build CLI (`grok`) requires `--trust` to activate plugin skills: "
+        "`grok plugin marketplace add Ferry1231/EasyARIS && grok plugin install autoresearch@easyaris-marketplace --trust` "
+        "(or `grok plugin install Ferry1231/EasyARIS --trust`). Verify with `grok inspect`."
     ),
     "kimi-code": (
         "Kimi Code CLI supports shell install (`kimi plugin install https://github.com/Ferry1231/EasyARIS` "
@@ -147,6 +153,16 @@ HOST_NATIVE_TIPS: dict[str, str] = {
         "CodeBuddy Code CLI (`codebuddy`, the companion CLI for WorkBuddy) supports custom GitHub marketplace install: "
         "`codebuddy plugin marketplace add Ferry1231/EasyARIS` then "
         "`codebuddy plugin install autoresearch@easyaris-marketplace`, or local testing via `codebuddy --plugin-dir ./EasyARIS`."
+    ),
+    "qoder": (
+        "Qoder (International, qoder.com) uses `.qoder-plugin/plugin.json` & `.qoder-plugin/marketplace.json`: "
+        "`qoder plugins marketplace add https://github.com/Ferry1231/EasyARIS.git && "
+        "qoder plugins install autoresearch@easyaris-marketplace` (or `qoder plugins install ./EasyARIS` / `qoder --plugin-dir ./EasyARIS`)."
+    ),
+    "qoder-cn": (
+        "Qoder CN (China Edition, qoder.cn, formerly Lingma) shares `.qoder-plugin/` manifests and uses `~/.qoder-cn/skills/`: "
+        "`qodercn plugins marketplace add https://github.com/Ferry1231/EasyARIS.git && "
+        "qodercn plugins install autoresearch@easyaris-marketplace` (or `qoderclicn` on earlier releases / local clone `./EasyARIS`)."
     ),
 }
 
@@ -303,6 +319,22 @@ def resolve_target_paths(
             else (home_dir / ".codebuddy" / "skills" / "autoresearch")
         )
         targets.append({"host": "codebuddy", "kind": "skill", "path": dest})
+
+    elif host == "qoder":
+        dest = (
+            (ws / ".qoder" / "skills" / "autoresearch")
+            if ws
+            else (home_dir / ".qoder" / "skills" / "autoresearch")
+        )
+        targets.append({"host": "qoder", "kind": "skill", "path": dest})
+
+    elif host == "qoder-cn":
+        dest = (
+            (ws / ".qoder" / "skills" / "autoresearch")
+            if ws
+            else (home_dir / ".qoder-cn" / "skills" / "autoresearch")
+        )
+        targets.append({"host": "qoder-cn", "kind": "skill", "path": dest})
 
     elif host == "dsh":
         if target_dir is not None:

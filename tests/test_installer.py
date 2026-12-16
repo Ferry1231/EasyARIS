@@ -123,7 +123,7 @@ class TestInstaller(unittest.TestCase):
             self.assertIn("autoresearch/assets/templates/tikz_teaser_starter.tex", names)
             self.assertFalse(any("__pycache__" in n or n.endswith(".pyc") for n in names))
 
-    def test_all_hosts_including_codebuddy_and_cli_aliases_install_cleanly(self) -> None:
+    def test_all_hosts_including_codebuddy_qoder_and_cli_aliases_install_cleanly(self) -> None:
         expected_new_hosts = {
             "cursor": self.fake_home / ".cursor" / "skills" / "autoresearch",
             "devin": self.fake_home / ".config" / "devin" / "skills" / "autoresearch",
@@ -138,8 +138,10 @@ class TestInstaller(unittest.TestCase):
             "hermes": self.fake_home / ".hermes" / "skills" / "autoresearch",
             "muse": self.fake_home / ".muse" / "skills" / "autoresearch",
             "codebuddy": self.fake_home / ".codebuddy" / "skills" / "autoresearch",
+            "qoder": self.fake_home / ".qoder" / "skills" / "autoresearch",
+            "qoder-cn": self.fake_home / ".qoder-cn" / "skills" / "autoresearch",
         }
-        self.assertEqual(len(install_skill.SUPPORTED_HOSTS), 20)  # 19 host targets (incl. codebuddy) + agents
+        self.assertEqual(len(install_skill.SUPPORTED_HOSTS), 22)  # 21 software targets (incl. codebuddy, qoder, qoder-cn) + agents
 
         for host, expected_dir in expected_new_hosts.items():
             res = install_skill.run_installer(hosts=[host], scope="global", home=self.fake_home)
@@ -152,22 +154,38 @@ class TestInstaller(unittest.TestCase):
             self.assertTrue(unres["ok"])
             self.assertFalse(expected_dir.exists(), f"Failed to uninstall {host}")
 
-        # Verify workspace install/uninstall for CodeBuddy Code CLI
-        cb_ws = install_skill.run_installer(
-            hosts=["codebuddy"], scope="workspace", workspace=self.fake_ws
-        )
-        self.assertTrue(cb_ws["ok"])
-        cb_ws_dir = self.fake_ws / ".codebuddy" / "skills" / "autoresearch"
-        self.assertTrue((cb_ws_dir / "SKILL.md").is_file())
-        cb_ws_un = install_skill.run_installer(
-            hosts=["codebuddy"], scope="workspace", workspace=self.fake_ws, uninstall=True
-        )
-        self.assertTrue(cb_ws_un["ok"])
-        self.assertFalse(cb_ws_dir.exists())
+        # Verify workspace install/uninstall for CodeBuddy Code CLI and Qoder / Qoder CN
+        for ws_host, ws_rel in (
+            ("codebuddy", ".codebuddy"),
+            ("qoder", ".qoder"),
+            ("qoder-cn", ".qoder"),
+        ):
+            ws_res = install_skill.run_installer(
+                hosts=[ws_host], scope="workspace", workspace=self.fake_ws
+            )
+            self.assertTrue(ws_res["ok"])
+            ws_dir = self.fake_ws / ws_rel / "skills" / "autoresearch"
+            self.assertTrue((ws_dir / "SKILL.md").is_file(), f"Missing workspace SKILL.md for {ws_host}")
+            ws_un = install_skill.run_installer(
+                hosts=[ws_host], scope="workspace", workspace=self.fake_ws, uninstall=True
+            )
+            self.assertTrue(ws_un["ok"])
+            self.assertFalse(ws_dir.exists(), f"Failed to uninstall workspace {ws_host}")
 
         # Verify short and CLI-binary alias normalization works
         res_alias = install_skill.run_installer(
-            hosts=["copilot", "droid", "grok", "cursor-agent", "trae-cli", "traecli", "workbuddy-cli"],
+            hosts=[
+                "copilot",
+                "droid",
+                "grok",
+                "cursor-agent",
+                "trae-cli",
+                "traecli",
+                "workbuddy-cli",
+                "qodercli",
+                "qodercn",
+                "qoderclicn",
+            ],
             scope="workspace",
             workspace=self.fake_ws,
             dry_run=True,
@@ -180,13 +198,17 @@ class TestInstaller(unittest.TestCase):
         self.assertTrue(any(".cursor/skills/autoresearch" in d for d in dests))
         self.assertTrue(any(".trae/skills/autoresearch" in d for d in dests))
         self.assertTrue(any(".codebuddy/skills/autoresearch" in d for d in dests))
+        self.assertTrue(any(".qoder/skills/autoresearch" in d for d in dests))
         self.assertTrue(any("marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any("traecli plugin marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any("codebuddy plugin marketplace add" in n for n in res_alias["notes"]))
+        self.assertTrue(any("qoder plugins marketplace add" in n for n in res_alias["notes"]))
+        self.assertTrue(any("qodercn plugins marketplace add" in n for n in res_alias["notes"]))
+        self.assertTrue(any("--trust" in n for n in res_alias["notes"]))
 
     def test_cli_accepts_both_software_and_legacy_host_flags(self) -> None:
         rc_sw = install_skill.main(
-            ["--software", "codebuddy", "--scope", "global", "--home", str(self.fake_home), "--dry-run"]
+            ["--software", "qoder-cn", "--scope", "global", "--home", str(self.fake_home), "--dry-run"]
         )
         rc_legacy = install_skill.main(
             ["--host", "claude-code", "--scope", "global", "--home", str(self.fake_home), "--dry-run"]

@@ -17,12 +17,15 @@
 # 通过 Gemini CLI 直接从 GitHub 安装
 gemini extensions install https://github.com/Ferry1231/EasyARIS
 
-# 或从本地克隆目录安装
+# 若尚未发布 GitHub 发行版本，可显式指定主分支
+gemini extensions install https://github.com/Ferry1231/EasyARIS --ref=main
+
+# 或从本地克隆目录安装（开发调试可用 `gemini extensions link ./EasyARIS`）
 git clone https://github.com/Ferry1231/EasyARIS.git
 gemini extensions install ./EasyARIS
 ```
 
-Gemini CLI 会直接加载根目录的 `gemini-extension.json` 与 `GEMINI.md`，自动关联 `skills/autoresearch/SKILL.md`，无需官方市场审核。
+Gemini CLI 会直接加载仓库根目录的 `gemini-extension.json` 与 `GEMINI.md`（其中通过 `@./skills/autoresearch/SKILL.md` 引入科研技能），并自动发现根目录下的 `skills/` 目录，无需官方市场审核。
 
 ## 方式 2：将安装提示词直接发送给 Gemini CLI
 
@@ -34,7 +37,7 @@ Gemini CLI 会直接加载根目录的 `gemini-extension.json` 与 `GEMINI.md`�
 
 ## 方式 3：通过 `npx skills add` 安装
 
-使用跨软件开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
+使用跨软件开放技能命令行安装（需本地已安装 Node.js 22.20 及以上版本）：
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a gemini-cli
@@ -115,4 +118,5 @@ gemini extensions uninstall autoresearch
 
 ## 软件与命令行说明
 
+- **为什么 `gemini-extension.json` 必须位于仓库根目录，而不能单独放进子文件夹？** Gemini CLI 官方扩展规范强制要求直接安装 GitHub 仓库时，清单文件位于 `<repo>/gemini-extension.json`（与根目录 `GEMINI.md` 及 `skills/` 同级）；一旦移入 `.gemini-plugin/` 等子文件夹，直接执行 `gemini extensions install https://github.com/Ferry1231/EasyARIS` 将因找不到清单而失败。
 - 请确保运行 `gemini` 的终端环境中已配置 Python 3.10 及以上版本，以便正常调用本地校验工具 `ar_cli.py`。

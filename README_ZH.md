@@ -74,7 +74,7 @@ npx skills add Ferry1231/EasyARIS --skill autoresearch
 ./easyaris report ./tests/fixtures/smoke_math_project
 ```
 
-**常用软件指南：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [Antigravity](docs/zh/install/antigravity.md) · [Cursor](docs/zh/install/cursor.md) · [Gemini CLI](docs/zh/install/gemini-cli.md) · [WorkBuddy / CodeBuddy](docs/zh/install/workbuddy.md) · [TRAE](docs/zh/install/trae.md) · [DeepSeek Harness](docs/zh/install/dsh.md) · [全部 18 款软件指南](docs/zh/install/README.md)
+**常用软件指南：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [Antigravity](docs/zh/install/antigravity.md) · [Cursor / Grok Build](docs/zh/install/cursor.md) · [Gemini CLI](docs/zh/install/gemini-cli.md) · [Qoder / Qoder CN](docs/zh/install/qoder-cn.md) · [WorkBuddy / CodeBuddy](docs/zh/install/workbuddy.md) · [TRAE](docs/zh/install/trae.md) · [全部 20 款软件指南](docs/zh/install/README.md)
 
 ---
 
@@ -194,23 +194,23 @@ EasyARIS 采用由 `scripts/state_manager.py` 约束的 **12 状态工作流**�
 <a id="install"></a>
 ## 安装与兼容性
 
-支持 **18 款主流 AI 编程软件家族**直接从本 GitHub 仓库安装（无需官方审核）。每款软件请**只选一种**方式以免重复。
+支持 **20 款主流 AI 编程软件家族**直接从本 GitHub 仓库安装（无需官方审核）。每款软件请**只选一种**方式以免重复。
 
-**验证边界：** 本地 Python 工具、19 份根目录 JSON 清单与 Hermes / OpenCode / Gemini 适配、以及 `install.sh` / `install.ps1` 均已本地验证。隔离容器内未安装第三方软件，因此**下方 18 款软件均为“清单与安装器已校（未本地实测）”**，未宣称真实端到端实测通过。
+**验证边界：** 本地 Python 工具、22 份根目录 JSON 清单与 Hermes / OpenCode / Gemini 适配、以及 `install.sh` / `install.ps1` 均已本地验证。隔离容器内未安装第三方软件，因此**下方 20 款软件均为“清单与安装器已校（未本地实测）”**，未宣称真实端到端实测通过。
 
 | 软件 | 命令行 | 指南 | 验证状态 |
 | :--- | :--- | :--- | :--- |
 | **Claude Code** | `claude` | [安装](docs/zh/install/claude-code.md) | 清单与安装器已校 |
 | **Codex（桌面 / 命令行 / 编辑器）** | `codex` | [安装](docs/zh/install/codex.md) | 清单与安装器已校 |
 | **Antigravity** | `agy` | [安装](docs/zh/install/antigravity.md) | 清单与安装器已校 |
-| **Cursor（编辑器 / 命令行）** | `cursor-agent` | [安装](docs/zh/install/cursor.md) | 清单与安装器已校 |
+| **Cursor / Grok Build 桌面端** | `cursor-agent` | [安装](docs/zh/install/cursor.md) | 清单与安装器已校 |
 | **Gemini CLI** | `gemini` | [安装](docs/zh/install/gemini-cli.md) | 清单与安装器已校 |
 | **GitHub Copilot CLI** | `copilot` | [安装](docs/zh/install/github-copilot.md) | 清单与安装器已校 |
 | **WorkBuddy / CodeBuddy CLI** | `codebuddy` | [安装](docs/zh/install/workbuddy.md) | 清单与安装器已校 |
 | **TRAE / TRAE CLI** | `traecli` | [安装](docs/zh/install/trae.md) | 清单与安装器已校 |
 
 <details>
-<summary>展开查看全部 18 款软件家族、其他通用命令行安装与卸载方法</summary>
+<summary>展开查看全部 20 款软件家族、其他通用命令行安装与卸载方法</summary>
 
 | 软件 | 命令行 | 指南 | 验证状态 |
 | :--- | :--- | :--- | :--- |
@@ -224,6 +224,8 @@ EasyARIS 采用由 `scripts/state_manager.py` 约束的 **12 状态工作流**�
 | **Hermes Agent** | `hermes` | [安装指南](docs/zh/install/hermes.md) | 清单与安装器已校（未本地实测） |
 | **Muse** | `muse` | [安装指南](docs/zh/install/muse.md) | 清单与安装器已校（未本地实测） |
 | **DeepSeek Harness** | `dsh` | [安装指南](docs/zh/install/dsh.md) | 清单与安装器已校（未本地实测） |
+| **Qoder 国际版** | `qoder` | [安装指南](docs/zh/install/qoder.md) | 清单与安装器已校（未本地实测） |
+| **Qoder CN 国内版** | `qodercn` | [安装指南](docs/zh/install/qoder-cn.md) | 清单与安装器已校（未本地实测） |
 
 其他跨软件通用安装与卸载方式：
 
@@ -248,7 +250,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope user
 ## 文档索引
 
 - **[命令行使用与阶段审查指南](docs/zh/cli-guide.md)** — `easyaris` 简洁命令、进度审阅面板、模板与虚拟环境配置
-- **[中文安装中心](docs/zh/install/README.md)** — 18 款软件家族与 7 种自建安装方式汇总
+- **[中文安装中心](docs/zh/install/README.md)** — 20 款软件家族与 7 种自建安装方式汇总
 - **[软件兼容性说明](docs/zh/compatibility.md)** — 各软件安装形态、能力边界与验证状态
 - **[使用模式与学科目录](docs/zh/modes-and-domains.md)** — 三维研究配置与 24 × 97 学科会议指南
 - **[科研诚信与披露规范](docs/zh/research-integrity.md)** — 证据校验、去偏审查与人类作者责任

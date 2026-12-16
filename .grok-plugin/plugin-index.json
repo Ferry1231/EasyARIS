@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "plugins": {
+    "autoresearch": {
+      "components": {
+        "skills": [
+          {
+            "name": "autoresearch",
+            "description": "Run an automated or semi-automated scientific research workflow from one sentence across 24 domains and 97 venues with deterministic verification gates, sealed runs, blind review, and modular LaTeX writing."
+          }
+        ]
+      }
+    }
+  }
+}

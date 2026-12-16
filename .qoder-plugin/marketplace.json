@@ -1,0 +1,28 @@
+{
+  "name": "easyaris-marketplace",
+  "owner": {
+    "name": "EasyARIS Contributors",
+    "url": "https://github.com/Ferry1231/EasyARIS"
+  },
+  "metadata": {
+    "version": "0.3.0",
+    "description": "Custom GitHub marketplace for EasyARIS AutoResearch Skill and deterministic verification toolkit (Qoder & Qoder CN)"
+  },
+  "plugins": [
+    {
+      "name": "autoresearch",
+      "source": "./",
+      "description": "Subscription-based cross-software scientific research workflow across 24 academic domains and 97 venues with automatic custom-domain setup, proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
+      "version": "0.3.0",
+      "category": "research",
+      "tags": [
+        "autoresearch",
+        "scientific-research",
+        "agent-skills",
+        "reproducible-research",
+        "latex"
+      ],
+      "strict": true
+    }
+  ]
+}

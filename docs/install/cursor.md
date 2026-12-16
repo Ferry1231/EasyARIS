@@ -1,8 +1,10 @@
-# Installing EasyARIS AutoResearch on Cursor
+# Installing EasyARIS AutoResearch on Cursor / Grok Build Desktop
 
 **English** | [Chinese](../zh/install/cursor.md) | [Back to Installation Hub](README.md)
 
-- **CLI Command / Binary:** `cursor-agent` (`agent`)
+> **Rename Notice (Nov 30, 2026):** Cursor Desktop was officially renamed to **Grok Build** (Agents Window / Desktop), and Grok Build 2.0 merged `cursor-agent` (`agent`) into the unified `grok` CLI. Per SpaceXSI's official plugin reference, **Grok Build Desktop / Agents Window and Grok Bot still require `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json`**, so EasyARIS maintains both `.cursor-plugin/` (Desktop / Grok Bot / legacy Cursor) and `.grok-plugin/` (CLI). For the unified `grok` terminal CLI, also see [Grok Build CLI Guide](grok-build.md).
+
+- **CLI Command / Binary:** `cursor-agent` (`agent`; unified into `grok` in Grok Build 2.0)
 - **Repository Manifests Used:** `.cursor-plugin/marketplace.json`, `.cursor-plugin/plugin.json`, and `skills/autoresearch/SKILL.md`
 - **Global Skill Path:** `~/.cursor/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.cursor/skills/autoresearch`
@@ -13,22 +15,25 @@
 
 ## Option 1: Custom GitHub Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Install directly from `Ferry1231/EasyARIS` via the software CLI or interactive plugin panel:
+Install directly from `Ferry1231/EasyARIS` via Grok Build Desktop / Cursor or CLI:
 
 ```bash
-# Register this repository in Cursor CLI (cursor-agent)
+# Register this repository in Cursor / Grok Build CLI
 cursor-agent plugin marketplace add https://github.com/Ferry1231/EasyARIS
+# Or in the unified Grok Build 2.0 terminal CLI:
+grok plugin marketplace add Ferry1231/EasyARIS
+grok plugin install autoresearch@easyaris-marketplace --trust
 
-# Then launch Cursor CLI interactively and install from the Marketplace tab
+# Launch interactively and install from the Marketplace tab
 cursor-agent
-# Inside cursor-agent: run /plugin -> Marketplace -> EasyARIS AutoResearch -> autoresearch
+# Inside session: run /plugin -> Marketplace -> EasyARIS AutoResearch -> autoresearch
 ```
 
-Cursor IDE users can also open Customize -> From GitHub Repository and enter `https://github.com/Ferry1231/EasyARIS` (backed by root `.cursor-plugin/marketplace.json`). For non-interactive `cursor-agent --print` sessions, direct skill installation into `~/.cursor/skills/autoresearch` (Options 3–6 below) guarantees skills load automatically.
+Grok Build Desktop (formerly Cursor IDE) users can also open **Customize -> From GitHub Repository** (or `/add-plugin https://github.com/Ferry1231/EasyARIS`) backed by root `.cursor-plugin/marketplace.json` and `.cursor-plugin/plugin.json`. For non-interactive `cursor-agent --print` sessions, direct skill installation into `~/.cursor/skills/autoresearch` (Options 3–6 below) guarantees skills load automatically.
 
-## Option 2: Send an Installation Prompt to Cursor
+## Option 2: Send an Installation Prompt to Cursor / Grok Build Desktop
 
-Paste this single instruction directly into Cursor to let the agent install EasyARIS for you:
+Paste this single instruction directly into the editor chat to let the agent install EasyARIS for you:
 
 ```text
 Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/cursor.md
@@ -36,7 +41,7 @@ Read and follow the installation instructions from https://raw.githubusercontent
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 22.20+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a cursor

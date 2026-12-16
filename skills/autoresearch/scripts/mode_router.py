@@ -344,6 +344,92 @@ def extract_explicit_venue_phrase(prompt: str) -> str | None:
     return None
 
 
+TEMPLATE_URL_RE = re.compile(
+    r"(?:(?:使用|用|按|套用|采用)\s*|template\s*[:=]\s*|using\s+(?:the\s+)?(?:latex\s+)?template\s+)"
+    r"(https?://[^\s，。；;\"'<>()（）]+)",
+    re.IGNORECASE,
+)
+TEMPLATE_LOCAL_PATH_RE = re.compile(
+    r"(?:(?:使用|用|按|套用|采用)\s*(?:我(?:本地|桌面)?的\s*)?|template\s*[:=]\s*|using\s+(?:the\s+)?(?:local\s+)?(?:latex\s+)?template\s+)"
+    r"([~./A-Za-z0-9_\\:-]+?\.(?:zip|tex|cls|sty)|(?:\.{1,2}/|~/|/)[^\s，。；;\"'<>()（）]+)",
+    re.IGNORECASE,
+)
+TEMPLATE_NAMED_PATTERNS = (
+    re.compile(
+        r"(?:使用|用|按|套用|采用)\s*([A-Za-z0-9][A-Za-z0-9 ._-]{1,36}?)\s*(?:官方)?(?:LaTeX\s*)?(?:会议|期刊|论文)?(?:模板|模版)",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:using|use|with|format(?:ted)?\s+with)\s+(?:the\s+)?([A-Za-z0-9][A-Za-z0-9 ._-]{1,36}?)\s+(?:official\s+)?(?:latex\s+)?template\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\btemplate\s*[:=]\s*([A-Za-z0-9][A-Za-z0-9 ._-]{1,36}?)(?=[.,;:\n]|$)",
+        re.IGNORECASE,
+    ),
+)
+GENERIC_TEMPLATE_WORDS = {"a", "an", "the", "official", "conference", "journal", "latex", "paper", "会议", "期刊", "论文", "官方", "默认"}
+
+
+def extract_template_request(prompt: str) -> dict[str, Any] | None:
+    """Detect optional conference/journal LaTeX template specifications in a single-sentence prompt."""
+    m_url = TEMPLATE_URL_RE.search(prompt)
+    if m_url:
+        url = m_url.group(1).rstrip(".,;:)")
+        return {
+            "kind": "url",
+            "source": url,
+            "requires_network_confirmation": True,
+            "raw_phrase": m_url.group(0).strip(),
+        }
+
+    m_path = TEMPLATE_LOCAL_PATH_RE.search(prompt)
+    if m_path:
+        raw_path = m_path.group(1).strip().strip("\"'`()[]（）")
+        if raw_path and not raw_path.startswith(("http://", "https://")):
+            return {
+                "kind": "local_path",
+                "source": raw_path,
+                "requires_network_confirmation": False,
+                "raw_phrase": m_path.group(0).strip(),
+            }
+
+    for pat in TEMPLATE_NAMED_PATTERNS:
+        m_name = pat.search(prompt)
+        if not m_name:
+            continue
+        cand = m_name.group(1).strip().strip("\"'`()[]（）")
+        cand = re.sub(r"\s+", " ", cand)
+        if len(cand) >= 2 and cand.lower() not in GENERIC_TEMPLATE_WORDS:
+            return {
+                "kind": "named",
+                "source": cand,
+                "requires_network_confirmation": False,
+                "raw_phrase": m_name.group(0).strip(),
+            }
+
+    # Catch standalone local .zip/.cls/.sty path when "模板/模版/template" is mentioned anywhere
+    if re.search(r"(?:模板|模版|\btemplate\b)", prompt, re.IGNORECASE):
+        m_any_zip = re.search(r"([~./A-Za-z0-9_\\:-]+\.(?:zip|cls|sty))", prompt, re.IGNORECASE)
+        if m_any_zip:
+            return {
+                "kind": "local_path",
+                "source": m_any_zip.group(1).strip(),
+                "requires_network_confirmation": False,
+                "raw_phrase": m_any_zip.group(1).strip(),
+            }
+        m_any_url = re.search(r"(https?://[^\s，。；;\"'<>()（）]+)", prompt, re.IGNORECASE)
+        if m_any_url:
+            return {
+                "kind": "url",
+                "source": m_any_url.group(1).rstrip(".,;:)"),
+                "requires_network_confirmation": True,
+                "raw_phrase": m_any_url.group(1).rstrip(".,;:)"),
+            }
+
+    return None
+
+
 def _match_alias(prompt: str, prompt_lower: str, alias: str) -> int:
     a = alias.strip().lower()
     if not a:
@@ -1114,8 +1200,15 @@ def infer_research_config(
     if matched_venue:
         mode_guides.append(matched_venue["guide_path"])
 
+    template_req = extract_template_request(text)
+    if template_req is not None:
+        reasons.append(
+            f"Detected LaTeX template request ({template_req['kind']}: '{template_req['source']}')"
+        )
+
     venue_label = f"{matched_venue['short_name']} ({matched_venue['id']})" if matched_venue else "generic-preprint"
     dir_suffix = f" | direction={matched_direction}" if matched_direction else ""
+    tmpl_suffix = f" | template={template_req['source']}" if template_req else ""
     custom_tags: list[str] = []
     if not domain_in_catalog:
         custom_tags.append("auto-customized-domain" if custom_domain_auto_created else "unlisted-domain")
@@ -1131,7 +1224,7 @@ def infer_research_config(
     human_summary = (
         f"Inferred Mode: entry={resolved_entry} | oversight={resolved_oversight} | "
         f"progression={resolved_progression} | domain={dom_name_display}{dir_suffix} | "
-        f"venue={venue_label}{custom_suffix}"
+        f"venue={venue_label}{tmpl_suffix}{custom_suffix}"
     )
 
     return {
@@ -1158,6 +1251,7 @@ def infer_research_config(
         "custom_venue_auto_created": custom_venue_auto_created,
         "auto_customization_recommended": (not domain_in_catalog) or (not venue_in_catalog),
         "custom_guides_created": custom_guides_created,
+        "template_request": template_req,
         "page_limit": page_limit,
         "available_venues_in_domain": matched_dom.get("venue_ids", []),
         "mode_guides": mode_guides,

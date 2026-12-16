@@ -41,27 +41,32 @@ Whenever `custom_domain_auto_created` or `custom_venue_auto_created` is `true`, 
 
 ---
 
-## 2. Immediate Bootstrap: Infer, Probe & Initialize
+## 2. Immediate Bootstrap: Infer, Auto-Setup `.venv` & Bind Template
 
-Never assume optional binaries (`pdflatex`, `pdftoppm`, `nvidia-smi`, `matplotlib`, `sympy`, `pytest`) exist. Run the local stdlib-only CLI (`<skill_dir>/scripts/ar_cli.py`, or `autoresearch-kit` if installed):
+Run the stdlib-only CLI (`<skill_dir>/scripts/ar_cli.py`, or `autoresearch-kit`) immediately during `INIT`:
 
 ```bash
-# 1. One-sentence initialization (probes env, infers modes, auto-customizes unlisted domains/venues)
+# 1. One-sentence init: infer modes/domain/venue/template, probe tools & auto-setup <ws>/.venv
 python3 <skill_dir>/scripts/ar_cli.py init \
   --workspace ./research_workspace \
-  --prompt "Help me work in the LLM inference systems direction of computer systems targeting OSDI"
+  --prompt "Research KV cache compression targeting ICML using ./icml2026.zip template" \
+  --auto-setup-venv
 
-# 2. Browse 24 domains & 97 venues, or explicitly register reusable custom modes
+# 2. Standalone workspace .venv setup or conference LaTeX template binding
+python3 <skill_dir>/scripts/ar_cli.py setup-env --workspace ./research_workspace
+python3 <skill_dir>/scripts/ar_cli.py template apply --workspace ./research_workspace --source ./icml2026.zip
+
+# 3. Browse/register 24 domains & 97 venues, or resume an interrupted session from disk
 python3 <skill_dir>/scripts/ar_cli.py catalog list-domains
-python3 <skill_dir>/scripts/ar_cli.py catalog list-venues --domain computer-systems
-python3 <skill_dir>/scripts/ar_cli.py catalog add-domain --id <slug> --name-en "<Name>"
-python3 <skill_dir>/scripts/ar_cli.py catalog add-venue --id <slug> --domain <dom> --name "<Venue>"
-
-# 3. Inspect or resume an interrupted session from disk (never guess from chat memory)
 python3 <skill_dir>/scripts/ar_cli.py state resume --workspace ./research_workspace
 ```
 
-Every workspace persists canonical state atomically in `state.json` (including resolved `mode_guides` and `custom_registry_dir`), multi-idea branches in `tracks/tracks.json`, and an append-only audit trail in `events.jsonl`.
+**Zero-Friction Permission & Fallback Policy:**
+- **Semantic routing fallback:** If a colloquial or cross-disciplinary prompt falls back to a default domain, override explicitly via `--domain` / `--venue` / `--template`.
+- **Tier 1 (Automatic):** Missing Python packages (`numpy`, `scipy`, `matplotlib`, `pytest`, domain solvers, and `pypdfium2` when `pdftoppm` is absent) are auto-installed **only inside `<workspace>/.venv`** without touching global Python. Prefer `<workspace>/.venv/bin/python` for experiments and plots.
+- **Tier 2 (Ask Once):** Never run `sudo`, `apt`, `brew`, `winget`, TeX Live/Tectonic installs, or remote template URL downloads (`template apply --allow-network`) silently. Present the exact plan from `environment_plan` / `template` once for user approval; if declined or offline, continue smoothly with graceful fallback (stdlib scripts + layout-matched LaTeX/Markdown).
+
+Every workspace persists canonical state in `state.json`, branches in `tracks/tracks.json`, and an append-only log in `events.jsonl`.
 
 ---
 

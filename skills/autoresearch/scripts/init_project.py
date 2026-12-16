@@ -36,7 +36,9 @@ from _common import (  # noqa: E402
 )
 from catalog_manager import load_catalog  # noqa: E402
 from env_probe import probe_environment  # noqa: E402
+from env_setup import plan_environment_setup, setup_workspace_environment  # noqa: E402
 from mode_router import infer_research_config  # noqa: E402
+from template_manager import apply_template  # noqa: E402
 
 WORKSPACE_DIRS = (
     "topics",
@@ -62,6 +64,7 @@ WORKSPACE_DIRS = (
 WORKSPACE_GITIGNORE = """# Autoresearch workspace scratch artifacts
 __pycache__/
 *.py[cod]
+.venv/
 *.aux
 *.bbl
 *.blg
@@ -105,6 +108,9 @@ def init_workspace(
     progression_mode: str | None = None,
     target_venue: str | None = None,
     page_limit: int | None = None,
+    template_source: str | None = None,
+    allow_template_network: bool = False,
+    auto_setup_venv: bool = False,
     max_rounds: int = 12,
     max_wall_seconds: int = 14400,
     max_execution_runs: int = 25,
@@ -113,7 +119,7 @@ def init_workspace(
     skip_probe: bool = False,
     force: bool = False,
 ) -> dict[str, Any]:
-    """Scaffold a clean autoresearch workspace with 3-axis modes, 24-domain/venue style guides, and state."""
+    """Scaffold a clean autoresearch workspace with 3-axis modes, 24-domain/venue style guides, template binding, and state."""
     ws = Path(workspace).resolve()
     if (ws / "state.json").exists() and not force:
         raise FileExistsError(
@@ -357,7 +363,7 @@ def init_workspace(
 
     probe_report = None
     if not skip_probe:
-        probe_report = probe_environment()
+        probe_report = probe_environment(workspace=ws)
         atomic_write_json(ws / "environment_capabilities.json", probe_report)
 
     state: dict[str, Any] = {
@@ -378,6 +384,7 @@ def init_workspace(
         "custom_venue_auto_created": custom_venue_auto_created,
         "custom_registry_dir": custom_registry_rel,
         "mode_guides": resolved_guides,
+        "template": None,
         "round": 0,
         "started_at": now,
         "updated_at": now,
@@ -453,6 +460,45 @@ def init_workspace(
             },
         )
 
+    effective_template = template_source or (
+        inferred["template_request"]["source"]
+        if (inferred and inferred.get("template_request"))
+        else None
+    )
+    template_result: dict[str, Any] | None = None
+    if effective_template:
+        template_result = apply_template(
+            workspace=ws,
+            source=effective_template,
+            venue_id=resolved_venue,
+            title=resolved_title,
+            page_limit=resolved_page_limit,
+            allow_network=allow_template_network,
+            overwrite=force,
+        )
+        config["template"] = {
+            "status": template_result["status"],
+            "source_kind": template_result["source_kind"],
+            "source": template_result["source"],
+            "main_tex": template_result.get("main_tex"),
+            "document_class": template_result.get("document_class"),
+            "column_layout": template_result.get("column_layout"),
+        }
+        atomic_write_text(ws / "research.yaml", dump_simple_yaml(config))
+
+    env_setup_result: dict[str, Any] | None = None
+    env_plan: dict[str, Any] | None = None
+    if auto_setup_venv:
+        env_setup_result = setup_workspace_environment(ws, domain_id=resolved_domain)
+        env_plan = {
+            "tier1_workspace_venv": env_setup_result["tier1_workspace_venv"],
+            "tier2_system_actions_requiring_confirmation": env_setup_result[
+                "tier2_system_actions_requiring_confirmation"
+            ],
+        }
+    elif probe_report is not None:
+        env_plan = plan_environment_setup(ws, domain_id=resolved_domain, probe_report=probe_report)
+
     return {
         "workspace": str(ws),
         "project_id": resolved_project_id,
@@ -468,6 +514,9 @@ def init_workspace(
         "custom_venue_auto_created": custom_venue_auto_created,
         "custom_registry_dir": custom_registry_rel,
         "custom_guides_created": custom_guides_created,
+        "template": template_result,
+        "environment_plan": env_plan,
+        "environment_setup": env_setup_result,
         "page_limit": resolved_page_limit,
         "mode_guides": resolved_guides,
         "current_state": "INIT",
@@ -482,7 +531,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--prompt",
         default=None,
-        help="Optional single-sentence CN/EN request; auto-infers modes, domain, and venue (auto-customizing unlisted fields)",
+        help="Optional single-sentence CN/EN request; auto-infers modes, domain, venue & template (auto-customizing unlisted fields)",
     )
     parser.add_argument("--project-id", default=None, help="Short slug identifier (auto-derived if omitted)")
     parser.add_argument("--title", default=None, help="Working project title")
@@ -494,6 +543,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--venue", default=None, help="Target conference/journal venue ID")
     parser.add_argument("--target-venue", default=None)
     parser.add_argument("--page-limit", type=int, default=None)
+    parser.add_argument(
+        "--template",
+        dest="template_source",
+        default=None,
+        help="Optional LaTeX template source: local path/.zip/dir, venue/class name, or remote URL",
+    )
+    parser.add_argument(
+        "--allow-template-network",
+        action="store_true",
+        help="Explicit user approval to download a remote http(s) LaTeX template URL during init",
+    )
+    parser.add_argument(
+        "--auto-setup-venv",
+        action="store_true",
+        help="Automatically create <workspace>/.venv and install missing Tier-1 Python packages during init",
+    )
     parser.add_argument("--max-rounds", type=int, default=12)
     parser.add_argument("--max-wall-seconds", type=int, default=14400)
     parser.add_argument("--max-execution-runs", type=int, default=25)
@@ -520,6 +585,9 @@ def main(argv: list[str] | None = None) -> int:
         progression_mode=args.progression_mode,
         target_venue=args.target_venue,
         page_limit=args.page_limit,
+        template_source=args.template_source,
+        allow_template_network=args.allow_template_network,
+        auto_setup_venv=args.auto_setup_venv,
         max_rounds=args.max_rounds,
         max_wall_seconds=args.max_wall_seconds,
         max_execution_runs=args.max_execution_runs,

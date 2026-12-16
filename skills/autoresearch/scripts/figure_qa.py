@@ -71,23 +71,77 @@ def inspect_pdf_info(pdf_path: Path) -> dict[str, Any]:
     }
 
 
-def render_pdf_to_pngs(pdf_path: Path, out_dir: Path, dpi: int = 300) -> dict[str, Any]:
-    """Render a PDF into high-DPI PNG images using pdftoppm when available."""
-    pdftoppm = shutil.which("pdftoppm")
-    if not pdftoppm:
-        return {"available": False, "pngs": [], "message": "pdftoppm not installed"}
+def _discover_workspace_python(start_path: Path) -> str:
+    """Prefer `<workspace>/.venv` Python when running inside an initialized workspace."""
+    cur = start_path.resolve().parent
+    for _ in range(6):
+        venv_py = (
+            cur / ".venv" / "Scripts" / "python.exe"
+            if sys.platform == "win32"
+            else cur / ".venv" / "bin" / "python"
+        )
+        if venv_py.exists():
+            return str(venv_py)
+        if cur.parent == cur:
+            break
+        cur = cur.parent
+    return sys.executable
+
+
+def _render_pdf_via_pypdfium2(pdf_path: Path, out_dir: Path, dpi: int, python_exe: str) -> dict[str, Any]:
+    """Fallback 300 DPI PDF->PNG renderer using pypdfium2 inside workspace .venv or current Python."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    prefix = out_dir / f"{pdf_path.stem}_dpi{dpi}"
+    code = (
+        "import json, sys; from pathlib import Path; "
+        "import pypdfium2 as pdfium; "
+        "pdf = pdfium.PdfDocument(sys.argv[1]); "
+        "out_dir = Path(sys.argv[2]); stem = sys.argv[3]; dpi = int(sys.argv[4]); "
+        "scale = dpi / 72.0; paths = []; "
+        "for idx in range(len(pdf)): "
+        "  img = pdf[idx].render(scale=scale).to_pil(); "
+        "  p = out_dir / f'{stem}_dpi{dpi}-{idx+1}.png'; "
+        "  img.save(p); paths.append(str(p)); "
+        "print(json.dumps(paths))"
+    )
     proc = subprocess.run(
-        [pdftoppm, "-png", "-r", str(dpi), str(pdf_path), str(prefix)],
+        [python_exe, "-c", code, str(pdf_path), str(out_dir), pdf_path.stem, str(dpi)],
         capture_output=True,
         text=True,
         check=False,
     )
-    if proc.returncode != 0:
-        return {"available": True, "pngs": [], "error": proc.stderr.strip()}
-    pngs = sorted(str(p) for p in out_dir.glob(f"{pdf_path.stem}_dpi{dpi}*.png"))
-    return {"available": True, "dpi": dpi, "pngs": pngs}
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return {"available": False, "pngs": [], "message": "Neither pdftoppm nor pypdfium2 available"}
+    try:
+        pngs = sorted(json.loads(proc.stdout.strip()))
+        return {"available": True, "backend": "pypdfium2", "dpi": dpi, "pngs": pngs}
+    except json.JSONDecodeError:
+        return {"available": False, "pngs": [], "message": "pypdfium2 output parse failed"}
+
+
+def render_pdf_to_pngs(
+    pdf_path: Path,
+    out_dir: Path,
+    dpi: int = 300,
+    python_exe: str | None = None,
+) -> dict[str, Any]:
+    """Render a PDF into high-DPI PNG images using pdftoppm, or pypdfium2 fallback when available."""
+    pdftoppm = shutil.which("pdftoppm")
+    if pdftoppm:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        prefix = out_dir / f"{pdf_path.stem}_dpi{dpi}"
+        proc = subprocess.run(
+            [pdftoppm, "-png", "-r", str(dpi), str(pdf_path), str(prefix)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            return {"available": True, "backend": "pdftoppm", "pngs": [], "error": proc.stderr.strip()}
+        pngs = sorted(str(p) for p in out_dir.glob(f"{pdf_path.stem}_dpi{dpi}*.png"))
+        return {"available": True, "backend": "pdftoppm", "dpi": dpi, "pngs": pngs}
+
+    py = python_exe or _discover_workspace_python(pdf_path)
+    return _render_pdf_via_pypdfium2(pdf_path, out_dir, dpi, py)
 
 
 def run_figure_qa(
@@ -104,6 +158,7 @@ def run_figure_qa(
 
     target_dir = Path(out_dir).resolve() if out_dir else (src.parent / f"qa_pass{pass_index}")
     target_dir.mkdir(parents=True, exist_ok=True)
+    python_exe = _discover_workspace_python(src)
 
     suffix = src.suffix.lower()
     report: dict[str, Any] = {
@@ -115,6 +170,7 @@ def run_figure_qa(
         "min_passes_required": 2,
         "passes_minimum_iterations": pass_index >= 2,
         "out_dir": str(target_dir),
+        "python_executable": python_exe,
         "compile_ok": False,
         "tool_missing": [],
         "pdf_path": None,
@@ -130,20 +186,27 @@ def run_figure_qa(
 
     if suffix == ".tex":
         pdflatex = shutil.which("pdflatex")
-        if not pdflatex:
+        tectonic = shutil.which("tectonic")
+        if not pdflatex and not tectonic:
             report["tool_missing"].append("pdflatex")
             report["warnings"].append(
-                "pdflatex not installed in current environment; skipped TikZ compilation"
+                "Neither pdflatex nor tectonic installed in current environment; skipped TikZ compilation"
             )
         else:
-            proc = subprocess.run(
-                [
+            if pdflatex:
+                tex_cmd = [
                     pdflatex,
                     "-interaction=nonstopmode",
                     "-halt-on-error",
                     f"-output-directory={target_dir}",
                     str(src),
-                ],
+                ]
+                engine_name = "pdflatex"
+            else:
+                tex_cmd = [tectonic, "-o", str(target_dir), str(src)]
+                engine_name = "tectonic"
+            proc = subprocess.run(
+                tex_cmd,
                 cwd=str(src.parent),
                 capture_output=True,
                 text=True,
@@ -151,7 +214,7 @@ def run_figure_qa(
             )
             if proc.returncode != 0:
                 report["errors"].append(
-                    f"pdflatex failed (exit {proc.returncode}): {(proc.stdout or proc.stderr)[-600:]}"
+                    f"{engine_name} failed (exit {proc.returncode}): {(proc.stdout or proc.stderr)[-600:]}"
                 )
             else:
                 candidate = target_dir / f"{src.stem}.pdf"
@@ -174,7 +237,7 @@ def run_figure_qa(
                 "AUTORESEARCH_OUT_DIR": str(target_dir),
             }
         )
-        cmd = [sys.executable, str(src)] + (script_args or [])
+        cmd = [python_exe, str(src)] + (script_args or [])
         proc = subprocess.run(
             cmd,
             cwd=str(src.parent),
@@ -216,11 +279,11 @@ def run_figure_qa(
             report["errors"].append(
                 f"Standalone figure PDF must be exactly 1 page, got {info['pages']} pages"
             )
-        png_res = render_pdf_to_pngs(pdf_path, target_dir, dpi=dpi)
+        png_res = render_pdf_to_pngs(pdf_path, target_dir, dpi=dpi, python_exe=python_exe)
         report["png_render"] = png_res
         if not png_res.get("available"):
             report["tool_missing"].append("pdftoppm")
-            report["warnings"].append("pdftoppm not installed; skipped 300 DPI PNG rendering")
+            report["warnings"].append("Neither pdftoppm nor pypdfium2 installed; skipped 300 DPI PNG rendering")
     elif report["compile_ok"] and suffix == ".py":
         existing_pngs = sorted(str(p) for p in target_dir.glob("*.png"))
         report["png_render"] = {"available": True, "dpi": dpi, "pngs": existing_pngs}

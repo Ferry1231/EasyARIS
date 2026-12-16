@@ -17,11 +17,17 @@ Never fill out a multi-field configuration form. A single sentence at any level 
 python3 skills/autoresearch/scripts/ar_cli.py infer \
   --prompt "Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI"
 
-# Initialize workspace directly from one sentence (auto-customizes unlisted domains/venues)
+# Initialize workspace directly from one sentence (auto-customizes unlisted domains/venues, binds template & sets up <ws>/.venv)
 python3 skills/autoresearch/scripts/ar_cli.py init \
   --workspace ./my_research \
-  --prompt "Help me conduct research in artificial intelligence targeting NeurIPS"
+  --prompt "Help me research KV cache compression targeting ICML using ./icml2026.zip template" \
+  --auto-setup-venv
 ```
+
+### Zero-Friction LaTeX Templates & Tiered Auto-Environment Setup
+
+- **Prompt-specified conference templates (`ar_cli.py template`):** Mention a local `.zip`/folder/`.tex` path, a named class/venue (such as `IEEEtran`, `acmart`, `NeurIPS`, or `ICML`), or a template URL right inside your prompt. Local paths and locally installed TeX classes are wired into `manuscript/` automatically; missing venue styles scaffold an immediately compilable layout-matched starter (`single` or `two` column + venue page limit); remote template URLs always require one-time user confirmation (`--allow-network`).
+- **Workspace `.venv` auto-setup (`ar_cli.py setup-env`):** Missing Python packages (`numpy`, `scipy`, `matplotlib`, `pytest`, domain solvers such as `sympy`/`cvxpy`/`z3-solver`, plus `pypdfium2` as a no-sudo 300 DPI fallback when `pdftoppm` is absent) are installed **automatically inside isolated `<workspace>/.venv`** without modifying global Python. Any system package manager command (`sudo`, `apt`, `brew`, `winget`, TeX Live/Tectonic) is never executed silently — EasyARIS presents the exact plan once for user approval or degrades gracefully.
 
 ---
 

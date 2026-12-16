@@ -67,7 +67,7 @@ Find a promising, computationally feasible research topic in optimal transport,
 targeting ICML. Use review-on-demand mode.
 ```
 
-*(This is an invocation example showing how EasyARIS routes domain, venue style, and oversight mode — not a promise of producing an ICML-acceptable paper.)*
+*(This is an invocation example showing how EasyARIS routes domain, venue style, and oversight mode — not a promise of producing an ICML-acceptable paper. You can also mention a local/venue LaTeX template in your sentence; missing Python packages are auto-installed inside an isolated `<workspace>/.venv`, while system package installs or remote template downloads always ask once first.)*
 
 Or try the local routing and workspace initialization scripts directly without an external model:
 

@@ -14,6 +14,7 @@ import archive_sealer  # noqa: E402
 import build_release_bundle  # noqa: E402
 import catalog_manager  # noqa: E402
 import env_probe  # noqa: E402
+import env_setup  # noqa: E402
 import figure_qa  # noqa: E402
 import handoff_builder  # noqa: E402
 import init_project  # noqa: E402
@@ -21,13 +22,17 @@ import ledger_validator  # noqa: E402
 import mode_router  # noqa: E402
 import paper_auditor  # noqa: E402
 import state_manager  # noqa: E402
+import template_manager  # noqa: E402
 import track_manager  # noqa: E402
 
 COMMANDS = {
     "probe": ("Probe OS, hardware, TeX, solvers, and optional packages", env_probe.main),
-    "infer": ("Infer 4-level entry mode, oversight, progression, domain & venue from one sentence", mode_router.main),
+    "setup-env": ("Auto-setup workspace .venv Python packages & plan confirmation-gated system installs", env_setup.main),
+    "env-setup": ("Alias for setup-env", env_setup.main),
+    "infer": ("Infer 4-level entry mode, oversight, progression, domain, venue & template from one sentence", mode_router.main),
     "catalog": ("Browse 24 domains & 97 venues, or register custom domain/venue style modes", catalog_manager.main),
     "init": ("Initialize a standardized workspace (explicit flags or zero-friction --prompt)", init_project.main),
+    "template": ("Bind local/URL (consent-gated) or layout-matched conference LaTeX templates", template_manager.main),
     "track": ("Manage idea progression tracks (focused, multi-candidate, adaptive, portfolio)", track_manager.main),
     "state": ("Manage state machine transitions, budgets, gates, and resume", state_manager.main),
     "validate": ("Validate ledgers, schemas, citations, seals, and stale claim DAG", ledger_validator.main),

@@ -17,11 +17,17 @@ EasyARIS 将**用户入口粒度**（`entry_mode`）、**人类参与程度**（
 python3 skills/autoresearch/scripts/ar_cli.py infer \
   --prompt "帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究"
 
-# 一句话直接初始化工作区（遇未内置领域或期刊时自动生成定制指南）
+# 一句话直接初始化工作区（自动定制未内置领域、绑定模板并配置工作区虚拟环境）
 python3 skills/autoresearch/scripts/ar_cli.py init \
   --workspace ./my_research \
-  --prompt "帮我在人工智能领域，并完成一项面向 NeurIPS 的研究"
+  --prompt "帮我研究大模型推理的 KV Cache 压缩，面向 ICML，用 ./icml2026.zip 模板" \
+  --auto-setup-venv
 ```
+
+### 一句话指定会议模板与分层自动补齐环境
+
+- **会议 LaTeX 模板自动绑定（`ar_cli.py template`）：** 可在提示词中直接给出本地压缩包、目录、`.tex` 文件路径、会议模板名（如 `IEEEtran`、`acmart`、`NeurIPS`、`ICML`）或模板链接。本地模板与本机已装 TeX 类自动接入 `manuscript/`；本机缺失官方样式包时自动生成同单双栏与页数结构的起步模板；涉及联网拉取外部模板链接时，必须先向你确认一次（`--allow-network`）再下载。
+- **工作区隔离环境自动补齐（`ar_cli.py setup-env`）：** 检测到缺失的 Python 科学计算包（`numpy`、`scipy`、`matplotlib`、`pytest`、按学科所需的 `sympy`/`cvxpy`/`z3-solver`，以及缺失 `pdftoppm` 时用于 300 DPI 图像质检的 `pypdfium2`）默认**自动安装在工作区隔离的 `<workspace>/.venv`** 内，绝不污染系统全局 Python。凡涉及系统包管理器（`sudo`、`apt`、`brew`、`winget`、TeX Live 或 Tectonic）的安装命令绝不静默执行，均会先列出明确方案征求一次同意；若拒绝或离线则平滑降级。
 
 ---
 

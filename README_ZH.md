@@ -34,6 +34,17 @@
 - **四个研究起点，一句话全自动端到端科研：** 不管你手头只有一个宽泛学科、一个研究方向、一个具体课题，还是已经想好的方案，发一句话就能全自动推进——从查文献、推公式、写代码、跑实验到画出图表、写完完整 LaTeX 论文。
 - **产出经得起检验 + 高质量循环审修（Review–Revision Loop）：** 本地纯标准库脚本（`skills/autoresearch/scripts/ar_cli.py`）自动核查引用、证明与实验文件指纹，并内置**默认 5 轮（可自定义）的独立审稿与全项目修订循环**（每轮给出审稿报告，支持引入外部模型审稿，随时手动停止或继续）。
 
+<details>
+<summary><strong>欢迎进群交流</strong> · 点击查看 EasyARIS 微信群二维码</summary>
+
+用微信扫描下方任一二维码即可入群，欢迎提问、分享科研经验或反馈使用问题。点击二维码可放大查看。群码在 2026 年 12 月 23 日前有效。
+
+| 交流 1 群 | 交流 2 群 | 交流 3 群 |
+| :---: | :---: | :---: |
+| [![EasyARIS 微信交流 1 群二维码](assets/readme/wechat-group-1.png)](assets/readme/wechat-group-1.png) | [![EasyARIS 微信交流 2 群二维码](assets/readme/wechat-group-2.png)](assets/readme/wechat-group-2.png) | [![EasyARIS 微信交流 3 群二维码](assets/readme/wechat-group-3.png)](assets/readme/wechat-group-3.png) |
+
+</details>
+
 ---
 
 <!-- section:quickstart -->

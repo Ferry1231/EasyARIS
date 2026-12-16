@@ -34,6 +34,17 @@
 - **One sentence, four starting points, full end-to-end output:** Start with just a broad discipline, a rough direction, a concrete topic, or your own specific idea. One sentence drives literature search, derivation/coding, experiments, figures, and a complete LaTeX paper.
 - **Verifiable outputs + multi-round Review–Revision Loop:** Local zero-dependency Python checks (`skills/autoresearch/scripts/ar_cli.py`) guard citations, proofs, and SHA-256-locked experiment runs — paired with a domain-routed independent review & whole-project revision loop (**default 5 rounds**, customizable, with a report after every round and external-model review support).
 
+<details>
+<summary><strong>Join the EasyARIS community on WeChat</strong> · Show group QR codes</summary>
+
+Scan any of the three codes in WeChat to ask questions, share research workflows, or give feedback. Click a code to enlarge it. These invitations expire on December 23, 2026.
+
+| Group 1 | Group 2 | Group 3 |
+| :---: | :---: | :---: |
+| [![QR code for EasyARIS WeChat group 1](assets/readme/wechat-group-1.png)](assets/readme/wechat-group-1.png) | [![QR code for EasyARIS WeChat group 2](assets/readme/wechat-group-2.png)](assets/readme/wechat-group-2.png) | [![QR code for EasyARIS WeChat group 3](assets/readme/wechat-group-3.png)](assets/readme/wechat-group-3.png) |
+
+</details>
+
 ---
 
 <!-- section:quickstart -->

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Universal macOS/Linux installer for EasyARIS AutoResearch Skill (18 AI hosts)
+# Universal macOS/Linux installer for EasyARIS AutoResearch Skill (18 AI coding tools)
 # Usage (non-interactive):
-#   ./install.sh --host claude-code --scope global --install-plugin
-#   ./install.sh --host codex --scope global
-#   ./install.sh --host cursor --scope global
-#   ./install.sh --host all --dry-run
+#   ./install.sh --software claude-code --scope global --install-plugin
+#   ./install.sh --software codex --scope global
+#   ./install.sh --software cursor --scope global
+#   ./install.sh --software all --dry-run
 #   ./install.sh --export-zip ./autoresearch-skill.zip
 # Usage (interactive):
 #   ./install.sh
@@ -24,14 +24,14 @@ if [[ $# -gt 0 ]]; then
 fi
 
 if [[ ! -t 0 ]]; then
-  exec python3 "${INSTALLER_PY}" --host agents --scope global
+  exec python3 "${INSTALLER_PY}" --software agents --scope global
 fi
 
 echo "============================================================"
 echo "  EasyARIS AutoResearch Universal Installer (macOS / Linux)"
 echo "============================================================"
-echo "Select target host:"
-echo "   1) Cross-tool standard (~/.agents/skills/autoresearch)"
+echo "Select target software:"
+echo "   1) Cross-software standard (~/.agents/skills/autoresearch)"
 echo "   2) Claude Code (Skill + Blind-Review Subagent Plugin)"
 echo "   3) Antigravity (~/.gemini/config/skills/autoresearch)"
 echo "   4) Codex (App / CLI / IDE)"
@@ -51,33 +51,33 @@ echo "  17) TRAE (~/.trae/skills/autoresearch)"
 echo "  18) DeepSeek Harness (dsh)"
 echo "  19) WorkBuddy Desktop (~/.workbuddy/skills/autoresearch)"
 echo "  20) CodeBuddy Code CLI / WorkBuddy CLI (~/.codebuddy/skills/autoresearch)"
-echo "  21) All supported hosts"
+echo "  21) All supported software"
 echo "  22) Export clean .zip bundle (for GUI Upload Skill)"
 read -rp "Choice [1-22] (default 1): " choice
 choice="${choice:-1}"
 
 case "${choice}" in
-  1)  exec python3 "${INSTALLER_PY}" --host agents --scope global ;;
-  2)  exec python3 "${INSTALLER_PY}" --host claude-code --scope global --install-plugin ;;
-  3)  exec python3 "${INSTALLER_PY}" --host antigravity --scope global ;;
-  4)  exec python3 "${INSTALLER_PY}" --host codex --scope global ;;
-  5)  exec python3 "${INSTALLER_PY}" --host cursor --scope global ;;
-  6)  exec python3 "${INSTALLER_PY}" --host devin --scope global ;;
-  7)  exec python3 "${INSTALLER_PY}" --host factory-droid --scope global ;;
-  8)  exec python3 "${INSTALLER_PY}" --host gemini-cli --scope global ;;
-  9)  exec python3 "${INSTALLER_PY}" --host github-copilot --scope global ;;
-  10) exec python3 "${INSTALLER_PY}" --host grok-build --scope global ;;
-  11) exec python3 "${INSTALLER_PY}" --host kimi-code --scope global ;;
-  12) exec python3 "${INSTALLER_PY}" --host opencode --scope global ;;
-  13) exec python3 "${INSTALLER_PY}" --host pi --scope global ;;
-  14) exec python3 "${INSTALLER_PY}" --host qwen-code --scope global ;;
-  15) exec python3 "${INSTALLER_PY}" --host hermes --scope global ;;
-  16) exec python3 "${INSTALLER_PY}" --host muse --scope global ;;
-  17) exec python3 "${INSTALLER_PY}" --host trae --scope global ;;
-  18) exec python3 "${INSTALLER_PY}" --host dsh --scope global ;;
-  19) exec python3 "${INSTALLER_PY}" --host workbuddy --scope global ;;
-  20) exec python3 "${INSTALLER_PY}" --host codebuddy --scope global ;;
-  21) exec python3 "${INSTALLER_PY}" --host all --scope global --install-plugin ;;
+  1)  exec python3 "${INSTALLER_PY}" --software agents --scope global ;;
+  2)  exec python3 "${INSTALLER_PY}" --software claude-code --scope global --install-plugin ;;
+  3)  exec python3 "${INSTALLER_PY}" --software antigravity --scope global ;;
+  4)  exec python3 "${INSTALLER_PY}" --software codex --scope global ;;
+  5)  exec python3 "${INSTALLER_PY}" --software cursor --scope global ;;
+  6)  exec python3 "${INSTALLER_PY}" --software devin --scope global ;;
+  7)  exec python3 "${INSTALLER_PY}" --software factory-droid --scope global ;;
+  8)  exec python3 "${INSTALLER_PY}" --software gemini-cli --scope global ;;
+  9)  exec python3 "${INSTALLER_PY}" --software github-copilot --scope global ;;
+  10) exec python3 "${INSTALLER_PY}" --software grok-build --scope global ;;
+  11) exec python3 "${INSTALLER_PY}" --software kimi-code --scope global ;;
+  12) exec python3 "${INSTALLER_PY}" --software opencode --scope global ;;
+  13) exec python3 "${INSTALLER_PY}" --software pi --scope global ;;
+  14) exec python3 "${INSTALLER_PY}" --software qwen-code --scope global ;;
+  15) exec python3 "${INSTALLER_PY}" --software hermes --scope global ;;
+  16) exec python3 "${INSTALLER_PY}" --software muse --scope global ;;
+  17) exec python3 "${INSTALLER_PY}" --software trae --scope global ;;
+  18) exec python3 "${INSTALLER_PY}" --software dsh --scope global ;;
+  19) exec python3 "${INSTALLER_PY}" --software workbuddy --scope global ;;
+  20) exec python3 "${INSTALLER_PY}" --software codebuddy --scope global ;;
+  21) exec python3 "${INSTALLER_PY}" --software all --scope global --install-plugin ;;
   22)
     read -rp "Output zip path (default ./autoresearch-skill.zip): " zpath
     zpath="${zpath:-./autoresearch-skill.zip}"

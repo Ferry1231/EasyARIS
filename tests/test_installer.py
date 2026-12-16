@@ -184,6 +184,16 @@ class TestInstaller(unittest.TestCase):
         self.assertTrue(any("traecli plugin marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any("codebuddy plugin marketplace add" in n for n in res_alias["notes"]))
 
+    def test_cli_accepts_both_software_and_legacy_host_flags(self) -> None:
+        rc_sw = install_skill.main(
+            ["--software", "codebuddy", "--scope", "global", "--home", str(self.fake_home), "--dry-run"]
+        )
+        rc_legacy = install_skill.main(
+            ["--host", "claude-code", "--scope", "global", "--home", str(self.fake_home), "--dry-run"]
+        )
+        self.assertEqual(rc_sw, 0)
+        self.assertEqual(rc_legacy, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

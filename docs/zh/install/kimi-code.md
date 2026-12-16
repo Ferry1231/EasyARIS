@@ -6,12 +6,12 @@
 - **本仓库内置清单：** `.kimi-plugin/plugin.json`
 - **全局技能路径：** `~/.kimi/skills/autoresearch`
 - **项目内置路径：** `<repo>/.kimi/skills/autoresearch`
-- **是否需要官方市场审核：** 否（全部基于 `Ferry1231/EasyARIS` 自建市场或直装）
-- **运行前置条件：** 系统已安装 Python 3.10 及以上版本（零第三方 Python 依赖）
+- **是否需要官方市场审核：** 否（全部直接基于 `Ferry1231/EasyARIS` 自建市场或仓库安装）
+- **运行前置条件：** 系统已安装 Python 3.10 及以上版本（无需额外安装第三方 Python 库）
 
 ---
 
-## 方式 1：原生命令行与会话内插件直装（`kimi` CLI）（推荐）
+## 方式 1：命令行与会话内安装原生插件（`kimi` CLI）（推荐）
 
 ```bash
 # 终端命令行直接安装（非交互式 Kimi Code CLI）
@@ -29,15 +29,15 @@ Kimi Code CLI 可直接从 GitHub 仓库、本地目录或 ZIP 压缩包读取 `
 
 ## 方式 2：将安装提示词直接发送给 Kimi Code
 
-将下面这句话直接发给 Kimi Code，由智能体自动抓取指南并完成安装：
+将下面这句话直接发给 Kimi Code，由智能体自动读取指南并完成安装：
 
 ```text
-请获取并严格按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/kimi-code.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
+请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/kimi-code.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
 ```
 
 ## 方式 3：通过 `npx skills add` 安装
 
-使用跨宿主开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
+使用跨软件开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a kimi-cli
@@ -53,7 +53,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 若仅需安装到当前代码仓库，将 `--scope user` 替换为 `--scope repo` 即可。
 
-## 方式 5：压缩包导入（图形界面上传）
+## 方式 5：上传压缩包导入（图形界面）
 
 可导出 `./autoresearch-skill.zip`，直接运行 `kimi plugin install ./autoresearch-skill.zip` 或解压至 `~/.kimi/skills/`。
 
@@ -70,17 +70,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # 全局安装（~/.kimi/skills/autoresearch）
-./install.sh --host kimi-code --scope global
+./install.sh --software kimi-code --scope global
 
 # 项目内置安装（<repo>/.kimi/skills/autoresearch）
-./install.sh --host kimi-code --scope workspace --workspace /你的研究项目路径
+./install.sh --software kimi-code --scope workspace --workspace /你的研究项目路径
 ```
 
 Windows PowerShell 命令：
 
 ```powershell
-.\install.ps1 -HostName kimi-code -Scope global
-.\install.ps1 -HostName kimi-code -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software kimi-code -Scope global
+.\install.ps1 -Software kimi-code -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -94,7 +94,7 @@ Windows PowerShell 命令：
 帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究。
 ```
 
-3. 或尝试内置 24 个学科之外的领域，体验自动定制模板与引导手册：
+3. 或尝试内置 24 个学科之外的领域，体验自动定制领域模板与风格指南：
 
 ```text
 帮我在精准农业领域研究作物病害光谱监测，面向 Computers and Electronics in Agriculture。
@@ -104,7 +104,7 @@ Windows PowerShell 命令：
 
 ```bash
 # 卸载通过通用脚本安装的本地目录副本
-./install.sh --host kimi-code --scope global --uninstall
+./install.sh --software kimi-code --scope global --uninstall
 ```
 
 若通过原生命令行 GitHub 插件或扩展安装，可使用以下命令更新或卸载：
@@ -116,6 +116,6 @@ kimi plugin update autoresearch
 kimi plugin uninstall autoresearch
 ```
 
-## 宿主与命令行专属说明
+## 软件与命令行说明
 
-- `.kimi-plugin/plugin.json` 内置了 Kimi Code 工具映射说明，可在盲审阶段自动调度独立子代理完成对抗审查。
+- `.kimi-plugin/plugin.json` 内置了 Kimi Code 工具映射说明，可在盲审阶段自动调度独立子代理完成批判性审稿。

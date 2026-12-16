@@ -1,10 +1,10 @@
-# 示例：显式注册可复用的自定义领域与期刊会议模式
+# 示例：手动注册可复用的自定义领域与期刊会议模式
 
 [英文版](README.md) | **中文版**
 
-本示例演示如何显式注册一个可跨项目复用的自定义领域（`quantum-information-engineering`）及自定义期刊（`prx-quantum`），系统会自动生成对应的 `.md` 模式引导文档并将其接入一句话自动推断。
+本示例演示如何手动注册一个可跨项目复用的自定义领域（`quantum-information-engineering`）及自定义期刊（`prx-quantum`），系统会自动生成对应的 `.md` 风格指南文档并将其接入一句话自动推断。
 
-> 说明：若在日常使用时通过 `ar_cli.py init --prompt "..."` 直接提出未收录领域或期刊，系统也会自动在工作区 `<workspace>/.autoresearch/custom_registry/` 下完成即时定制。以下方式适用于希望在多个研究项目之间长期复用的自定义模式。
+> 说明：在日常使用时，只要通过 `ar_cli.py init --prompt "..."` 提出未收录的领域或期刊，系统也会自动在工作区 `<workspace>/.autoresearch/custom_registry/` 下完成即时定制。以下方式适用于希望在多个研究项目之间长期复用的自定义模式。
 
 ## 在独立自定义目录中运行（不改动主仓库）
 

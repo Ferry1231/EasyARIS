@@ -251,6 +251,28 @@ class TestManifestsAndBilingual(unittest.TestCase):
                     f"Broken relative link {target!r} in {md.relative_to(REPO_ROOT)}",
                 )
 
+    def test_docs_use_software_terminology_without_host_or_suju(self) -> None:
+        doc_files = [
+            REPO_ROOT / "README.md",
+            REPO_ROOT / "README_ZH.md",
+            REPO_ROOT / ".opencode/INSTALL.md",
+            REPO_ROOT / "skills/autoresearch/SKILL.md",
+            REPO_ROOT / "skills/autoresearch/assets/templates/disclosure_template.md",
+            *sorted((REPO_ROOT / "docs").rglob("*.md")),
+            *sorted((REPO_ROOT / "examples").rglob("*.md")),
+            *sorted((REPO_ROOT / "plugins").rglob("README.md")),
+            *sorted((REPO_ROOT / "skills/autoresearch/references").glob("*.md")),
+        ]
+        for f in doc_files:
+            txt = f.read_text(encoding="utf-8")
+            self.assertNotIn("宿主", txt, f"Found awkward term '宿主' in {f.relative_to(REPO_ROOT)}")
+            host_hits = re.findall(r"\bhosts?\b", txt, flags=re.IGNORECASE)
+            self.assertEqual(
+                host_hits,
+                [],
+                f"Found 'host' wording in {f.relative_to(REPO_ROOT)}: {host_hits[:5]}",
+            )
+
     def test_core_scripts_and_installer_are_stdlib_only(self) -> None:
         allowed_local = {p.stem for p in (REPO_ROOT / "skills/autoresearch/scripts").glob("*.py")}
         stdlib = set(sys.stdlib_module_names)

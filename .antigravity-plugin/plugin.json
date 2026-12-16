@@ -2,7 +2,7 @@
   "name": "autoresearch",
   "displayName": "EasyARIS AutoResearch",
   "version": "0.3.0",
-  "description": "Single-sentence scientific research workflow across 24 domains and 97 venues with deterministic verification gates, blind review, and automatic custom-domain onboarding.",
+  "description": "Single-sentence scientific research workflow across 24 domains and 97 venues with deterministic verification gates, blind review, and automatic custom-domain setup.",
   "suggestedPrompts": [
     "Help me conduct research in artificial intelligence targeting NeurIPS",
     "Help me study KV cache scheduling in LLM inference systems targeting OSDI",

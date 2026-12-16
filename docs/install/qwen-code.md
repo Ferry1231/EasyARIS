@@ -6,8 +6,8 @@
 - **Repository Manifests Used:** `qwen-extension.json` and `.claude-plugin/plugin.json`
 - **Global Skill Path:** `~/.qwen/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.qwen/skills/autoresearch`
-- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
-- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
+- **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (no third-party Python dependencies required)
 
 ---
 
@@ -29,12 +29,12 @@ Qwen Code CLI reads native root `qwen-extension.json` (`"skills": "skills"`) and
 Paste this single instruction directly into Qwen Code to let the agent install EasyARIS for you:
 
 ```text
-Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/qwen-code.md
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/qwen-code.md
 ```
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a qwen-code
@@ -52,7 +52,7 @@ Use `--scope repo` instead of `--scope user` to install into the current reposit
 
 ## Option 5: ZIP / Skill Archive GUI Import
 
-Export `./autoresearch-skill.zip` to unpack into `~/.qwen/skills/` on offline hosts.
+Export `./autoresearch-skill.zip` to unpack into `~/.qwen/skills/` on offline machines.
 
 ```bash
 ./install.sh --export-zip ./autoresearch-skill.zip
@@ -67,17 +67,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # Global install (~/.qwen/skills/autoresearch)
-./install.sh --host qwen-code --scope global
+./install.sh --software qwen-code --scope global
 
 # Project-local install (<repo>/.qwen/skills/autoresearch)
-./install.sh --host qwen-code --scope workspace --workspace /path/to/your-project
+./install.sh --software qwen-code --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\install.ps1 -HostName qwen-code -Scope global
-.\install.ps1 -HostName qwen-code -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software qwen-code -Scope global
+.\install.ps1 -Software qwen-code -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -91,7 +91,7 @@ Windows PowerShell:
 Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
-3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
+3. Or test automatic custom-domain setup for a field outside the 24 built-in domains:
 
 ```text
 Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
@@ -101,7 +101,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 
 ```bash
 # Uninstall directory copy via universal installer
-./install.sh --host qwen-code --scope global --uninstall
+./install.sh --software qwen-code --scope global --uninstall
 ```
 
 If installed via native CLI GitHub plugin/extension:
@@ -113,6 +113,6 @@ qwen extensions update autoresearch
 qwen extensions uninstall autoresearch
 ```
 
-## Host & CLI Notes
+## Software & CLI Notes
 
 - Personal and project skill directories (`~/.qwen/skills/autoresearch` and `<repo>/.qwen/skills/autoresearch`) work identically in Qwen Code CLI and IDE Companion.

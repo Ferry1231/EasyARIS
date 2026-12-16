@@ -5,13 +5,13 @@
     "url": "https://github.com/Ferry1231/EasyARIS"
   },
   "metadata": {
-    "description": "Self-hosted GitHub marketplace for EasyARIS AutoResearch Skill and deterministic scientific toolkit",
+    "description": "Custom GitHub marketplace for EasyARIS AutoResearch Skill and deterministic scientific toolkit",
     "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "autoresearch",
-      "description": "Subscription-first cross-host scientific research workflow across 24 academic domains and 97 venues with automatic custom-domain onboarding, proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
+      "description": "Subscription-based cross-software scientific research workflow across 24 academic domains and 97 venues with automatic custom-domain setup, proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
       "version": "0.3.0",
       "source": "./",
       "skills": "skills/",

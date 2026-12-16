@@ -1,8 +1,8 @@
-# Quickstart Prompts: Four-Level Entry Granularity & Out-of-Catalog Onboarding
+# Quickstart Prompts: Four-Level Entry Granularity & Unlisted Domain Setup
 
 **English** | [Chinese](quickstart_prompts_zh.md)
 
-You never need to fill out a configuration form. Start with one natural sentence at whichever level of clarity you currently have — the router infers the entry mode, oversight mode, progression strategy, domain style guide, and target venue playbook automatically, and auto-customizes unlisted domains or venues.
+You never need to fill out a configuration form. Start with one natural sentence at whichever level of clarity you currently have — the router infers the entry mode, oversight mode, progression strategy, domain style guide, and target venue guide automatically, and auto-customizes unlisted domains or venues.
 
 ---
 
@@ -26,7 +26,7 @@ You never need to fill out a configuration form. Start with one natural sentence
 Help me conduct research in artificial intelligence targeting NeurIPS.
 ```
 - **Auto-inferred:** `entry_mode=domain-driven` · `mode=review-on-demand` · `progression_mode=adaptive` · `domain=artificial-intelligence` · `venue=neurips`
-- **Agent behavior:** Uses the AI + NeurIPS style guides to scout high-value Directions and Topics, runs early baseline/feasibility probes, prunes weak directions, and converges onto the strongest surviving topic.
+- **Agent behavior:** Uses the AI + NeurIPS style guides to explore high-value Directions and Topics, runs early baseline and feasibility checks, prunes weak directions, and converges onto the strongest surviving topic.
 
 ### Level 2 — `direction-driven` (Specific Sub-Field / Direction)
 ```text
@@ -36,7 +36,7 @@ Help me conduct research in the LLM inference systems direction of computer syst
 Help me conduct research in the direction of multimodal large language models targeting CVPR.
 ```
 - **Auto-inferred:** `entry_mode=direction-driven` · `mode=review-on-demand` · `progression_mode=adaptive`
-- **Agent behavior:** Skips broad discipline brainstorming, maps 3–6 sharp open Topics within that Direction, evaluates early falsification/baseline evidence, and concentrates resources on the best Topic.
+- **Agent behavior:** Skips broad discipline brainstorming, maps 3–6 well-scoped open Topics within that Direction, evaluates early falsification and baseline evidence, and concentrates resources on the best Topic.
 
 ### Level 3 — `topic-driven` (Concrete Research Problem)
 ```text
@@ -46,7 +46,7 @@ Help me study KV cache scheduling in LLM inference systems targeting OSDI.
 Help me study visual hallucination in multimodal large language models targeting NeurIPS.
 ```
 - **Auto-inferred:** `entry_mode=topic-driven` · `mode=review-on-demand` · `progression_mode=multi-candidate`
-- **Agent behavior:** Formulates 2–4 competing Ideas (mechanisms/proofs/algorithms) targeting that exact Topic and prunes weaker ideas strictly on early objective evidence.
+- **Agent behavior:** Formulates 2–4 competing Ideas (mechanisms, proofs, or algorithms) targeting that exact Topic and prunes weaker ideas strictly on early objective evidence.
 
 ### Level 4 — `idea-driven` (Concrete Proposed Method or Proof)
 ```text
@@ -56,11 +56,11 @@ I propose using cross-modal consistency gating to suppress visual hallucination 
 I propose using sparse sum-of-squares certificates to improve extremal hypergraph Turan density bounds targeting JAMS.
 ```
 - **Auto-inferred:** `entry_mode=idea-driven` · `mode=review-on-demand` · `progression_mode=focused`
-- **Agent behavior:** Skips unrelated brainstorming — runs a targeted novelty + trivial-baseline check directly on your idea, then drills straight into `SPECIFY -> RED_TEAM -> EXECUTE -> VERIFY`.
+- **Agent behavior:** Skips unrelated brainstorming — runs a targeted novelty and simple-baseline check directly on your idea, then moves straight into `SPECIFY -> RED_TEAM -> EXECUTE -> VERIFY`.
 
 ---
 
-## 3. Out-of-Catalog Domain & Venue Automatic Customization
+## 3. Automatic Setup for Unlisted Domains & Venues
 
 If your field is outside the 24 built-in domains (or your journal/conference is outside the 97 built-in venues):
 

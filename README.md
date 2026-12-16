@@ -1,31 +1,31 @@
-# EasyARIS (`autoresearch-skill`) — Subscription-First Cross-Host AutoResearch Skill & Deterministic Local Toolkit
+# EasyARIS (`autoresearch-skill`) — Subscription-Based Cross-Software AutoResearch Skill & Local Verification Toolkit
 
 **English** | [Chinese (README_ZH.md)](README_ZH.md)
 
-> **Start an end-to-end, auditable scientific research workflow with a single sentence using the AI subscription you already pay for — zero runaway API bills, zero mandatory config forms, zero fabricated citations, and zero simulated "Strong Accept / Oral" gate bypasses.**
+> **Launch an end-to-end, auditable scientific research workflow with a single sentence using the AI subscription you already pay for — no extra API billing, no mandatory setup forms, no fabricated citations, and no bypassing verification checks with simulated review scores.**
 
-EasyARIS pairs a lean, progressive-disclosure **Open Agent Skill** (`skills/autoresearch/SKILL.md`) with a **Python 3.10+ standard-library-only deterministic verification, routing, and multi-track engine** (`skills/autoresearch/scripts/ar_cli.py`). Give it one sentence at any level of specificity (`Domain -> Direction -> Topic -> Idea`), and it automatically infers your entry mode, oversight mode, progression strategy, and active style guides across **24 first-level domains × 97 flagship conferences/journals** — and **automatically creates tailored custom domain/venue templates and style guides** whenever your request falls outside the built-in catalog.
-
----
-
-## Why Subscription-First + Deterministic Local Gates?
-
-- **One-Sentence Zero-Friction UX:** Never forces users to fill out verbose config forms. `ar_cli.py infer` and `ar_cli.py init --prompt "..."` resolve entry mode, oversight mode, progression strategy, domain, direction hint, and target venue automatically while letting you override any flag.
-- **Automatic Out-of-Catalog Domain & Venue Onboarding:** If your prompt targets a field outside the 24 built-in domains (e.g., *Precision Agriculture*, *Astrobiology*, *Computational Archaeology*) or a venue outside the 97 built-in conferences/journals (e.g., *Computers and Electronics in Agriculture*, *AAAI*, *CoRL*), EasyARIS automatically detects it and scaffolds a tailored custom JSON specification and `.md` style guide inside `<workspace>/.autoresearch/custom_registry/`.
-- **Agent-Driven Research, Domain-Calibrated Style:** The agent drives genuine scientific discovery, ideation, proofs, and execution; domain and venue guides calibrate each field's distinct research style, verification gates, baseline rigor, and manuscript conventions.
-- **18 Coding-Agent Hosts, Self-Hosted Only (Zero Official-Marketplace Gatekeeping):** Ships root-level self-hosted marketplace and native GitHub plugin manifests alongside universal CLI (`npx skills add`, `gh skill install`), agent prompt install, ZIP GUI export, and manual/project-local installation.
-- **Zero Required Python Dependencies:** All 14 local toolkit modules use **Python 3.10+ stdlib only** (`dependencies = []`). Optional tools (`pdflatex`, `pdftoppm`, `matplotlib`, `sympy`, `pytest`) are probed gracefully.
+EasyARIS combines an on-demand **Open Agent Skill** (`skills/autoresearch/SKILL.md`) with a **Python 3.10+ standard-library-only local verification, routing, and multi-branch toolkit** (`skills/autoresearch/scripts/ar_cli.py`). Start with one sentence at any level of specificity (`Domain -> Direction -> Topic -> Idea`), and it automatically infers your entry mode, oversight mode, research progression strategy, and active style guides across **24 first-level domains × 97 flagship conferences/journals** — and **automatically builds tailored custom domain and venue templates** whenever your field is not in the built-in catalog.
 
 ---
 
-## Installation Hub (18 Hosts · 7 Installation Channels)
+## Why Use Your Existing Subscription + Local Automated Verification?
 
-Instead of crowding this README with platform-specific commands, every host has its own dedicated installation guide covering all applicable self-hosted methods (Self-Hosted Marketplace, Native GitHub Plugin, Agent Prompt Install, `npx skills add`, `gh skill install`, ZIP GUI Upload, and Manual / Project-Local Install).
+- **One-Sentence Entry:** Never forces you to fill out lengthy configuration forms. `ar_cli.py infer` and `ar_cli.py init --prompt "..."` resolve entry mode, oversight mode, progression strategy, domain, research direction, and target venue automatically while allowing any flag override.
+- **Automatic Setup for Unlisted Domains & Venues:** If your prompt targets a field outside the 24 built-in disciplines (e.g., *Precision Agriculture*, *Astrobiology*, *Computational Archaeology*) or a venue outside the 97 built-in conferences/journals (e.g., *Computers and Electronics in Agriculture*, *AAAI*, *CoRL*), EasyARIS detects it automatically and creates a tailored JSON specification and `.md` style guide inside `<workspace>/.autoresearch/custom_registry/`.
+- **Agent-Driven Research, Discipline-Calibrated Style:** The agent drives genuine scientific inquiry, ideation, proofs, and execution; domain and venue guides calibrate each discipline's research conventions, verification rigor, baseline standards, and writing structure.
+- **18 AI Coding Tools Supported Directly from GitHub (No Official Store Review Required):** Ships repository-root custom GitHub marketplace catalogs and native plugin manifests alongside universal CLI tools (`npx skills add`, `gh skill install`), agent-prompt installation, ZIP GUI upload, and manual/project-local installation.
+- **No Required Third-Party Python Dependencies:** All 14 local toolkit modules use **Python 3.10+ standard library only** (`dependencies = []`). Optional tools (`pdflatex`, `pdftoppm`, `matplotlib`, `sympy`, `pytest`) are detected automatically when available.
 
-- **Full 7-Channel Guide & 18-Host Matrix:** [docs/install/README.md](docs/install/README.md)
-- **Honest Verification & Compatibility Matrix:** [docs/compatibility.md](docs/compatibility.md)
+---
 
-### Universal Quick Commands (Works Across Most Hosts)
+## Installation Hub (18 AI Software Tools · 7 Installation Methods)
+
+To keep this README concise, each supported software tool has its own dedicated installation guide covering all applicable direct-from-GitHub methods (Custom GitHub Marketplace, Native GitHub Plugin, Agent Install Prompt, `npx skills add`, `gh skill install`, ZIP GUI Upload, and Manual / Project-Local Installation).
+
+- **Full 7-Method Guide & 18-Software Index:** [docs/install/README.md](docs/install/README.md)
+- **Compatibility & Honest Testing Matrix:** [docs/compatibility.md](docs/compatibility.md)
+
+### Universal Quick Commands (Works Across Most Software)
 
 ```bash
 # 1. Universal Open Agent Skills CLI
@@ -35,21 +35,21 @@ npx skills add Ferry1231/EasyARIS --skill autoresearch
 gh skill install Ferry1231/EasyARIS autoresearch --scope user
 
 # 3. Repository universal installer (macOS / Linux / Windows)
-./install.sh --host claude-code --scope global --install-plugin
+./install.sh --software claude-code --scope global --install-plugin
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
 
-### Per-Host Dedicated Installation Guides (Desktop, IDE & CLI)
+### Per-Software Dedicated Installation Guides (Desktop, IDE & CLI)
 
-- **Self-Hosted Marketplace CLI / TUI Hosts:** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [Cursor / `cursor-agent`](docs/install/cursor.md) · [Factory Droid](docs/install/factory-droid.md) · [GitHub Copilot CLI](docs/install/github-copilot.md) · [Grok Build CLI](docs/install/grok-build.md) · [TRAE / `traecli`](docs/install/trae.md) · [WorkBuddy / `codebuddy`](docs/install/workbuddy.md)
-- **Direct GitHub Plugin / Extension CLI Hosts:** [Antigravity (`agy`)](docs/install/antigravity.md) · [Devin CLI (`devin`)](docs/install/devin.md) · [Gemini CLI (`gemini`)](docs/install/gemini-cli.md) · [Kimi Code (`kimi`)](docs/install/kimi-code.md) · [OpenCode (`opencode`)](docs/install/opencode.md) · [Pi (`pi`)](docs/install/pi.md) · [Qwen Code (`qwen`)](docs/install/qwen-code.md) · [Hermes Agent (`hermes`)](docs/install/hermes.md) · [Muse (`muse`)](docs/install/muse.md)
-- **CLI Skill-Directory & Bridge Hosts:** [DeepSeek Harness (`dsh`)](docs/install/dsh.md) (plus desktop ZIP upload in [WorkBuddy](docs/install/workbuddy.md))
+- **Custom GitHub Marketplace (CLI / Interactive):** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [Cursor / `cursor-agent`](docs/install/cursor.md) · [Factory Droid](docs/install/factory-droid.md) · [GitHub Copilot CLI](docs/install/github-copilot.md) · [Grok Build CLI](docs/install/grok-build.md) · [TRAE / `traecli`](docs/install/trae.md) · [WorkBuddy / `codebuddy`](docs/install/workbuddy.md)
+- **Direct GitHub Plugin / Extension CLI:** [Antigravity (`agy`)](docs/install/antigravity.md) · [Devin CLI (`devin`)](docs/install/devin.md) · [Gemini CLI (`gemini`)](docs/install/gemini-cli.md) · [Kimi Code (`kimi`)](docs/install/kimi-code.md) · [OpenCode (`opencode`)](docs/install/opencode.md) · [Pi (`pi`)](docs/install/pi.md) · [Qwen Code (`qwen`)](docs/install/qwen-code.md) · [Hermes Agent (`hermes`)](docs/install/hermes.md) · [Muse (`muse`)](docs/install/muse.md)
+- **CLI Skill Directory & Tool Bridge:** [DeepSeek Harness (`dsh`)](docs/install/dsh.md) (plus desktop ZIP upload in [WorkBuddy](docs/install/workbuddy.md))
 
 ---
 
 ## 60-Second Quickstart
 
-### 1. Invoke with One Sentence at Any Granularity
+### 1. Start with One Sentence at Any Granularity
 
 | Level | Example Single-Sentence Prompt | Auto-Inferred Setup |
 | :--- | :--- | :--- |
@@ -57,18 +57,18 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope user
 | **Direction** (`direction-driven`) | `Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI` | `direction-driven` · `review-on-demand` · `adaptive` · `computer-systems` / `osdi` |
 | **Topic** (`topic-driven`) | `Help me study KV cache scheduling in LLM inference systems targeting OSDI` | `topic-driven` · `review-on-demand` · `multi-candidate` · `computer-systems` / `osdi` |
 | **Idea** (`idea-driven`) | `I propose using cross-modal consistency gating to suppress visual hallucination targeting NeurIPS` | `idea-driven` · `review-on-demand` · `focused` · `artificial-intelligence` / `neurips` |
-| **Out-of-Catalog Auto-Custom** | `Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture` | `domain-driven` · `review-on-demand` · `adaptive` · auto-creates `precision-agriculture` + custom journal guide |
+| **Unlisted Domain Auto-Setup** | `Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture` | `domain-driven` · `review-on-demand` · `adaptive` · auto-creates `precision-agriculture` + custom journal guide |
 
 More prompt examples: [examples/quickstart_prompts.md](examples/quickstart_prompts.md)
 
-### 2. Try the Deterministic Local CLI Directly
+### 2. Try the Local Verification CLI Directly
 
 ```bash
 # Auto-infer modes, domain, direction hint, venue, or unlisted-domain flags
 python3 skills/autoresearch/scripts/ar_cli.py infer \
   --prompt "Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI"
 
-# Zero-friction workspace initialization (auto-scaffolds custom guides if domain/venue is unlisted)
+# One-sentence workspace initialization (auto-creates custom guides if domain/venue is unlisted)
 python3 skills/autoresearch/scripts/ar_cli.py init \
   --workspace ./my_research \
   --prompt "Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture"
@@ -82,21 +82,21 @@ python3 skills/autoresearch/scripts/ar_cli.py catalog add-venue --from-json exam
 
 ---
 
-## Three Orthogonal Usage Mode Axes
+## Three Independent Usage Mode Dimensions
 
 Full reference: [docs/modes-and-domains.md](docs/modes-and-domains.md)
 
-| Axis | Supported Options | Purpose |
+| Dimension | Supported Options | Purpose |
 | :--- | :--- | :--- |
-| **1. User Entry Mode (`entry_mode`)** | `domain-driven` · `direction-driven` · `topic-driven` · `idea-driven` | Matches the 4-level granularity spectrum (`Domain -> Direction -> Topic -> Idea`) and adapts `SCOUT`/`SELECT` breadth accordingly. |
-| **2. Human Oversight Mode (`mode`)** | `guided` · `review-on-demand` *(default)* · `autonomous` | Controls whether the agent pauses for approval, writes checkpoints while continuing, or runs unattended inside hard budgets. |
-| **3. Idea Progression Mode (`progression_mode`)** | `focused` · `multi-candidate` · `adaptive` · `portfolio` | Managed via `ar_cli.py track`: single deep dive, parallel pruning by early evidence, explore-then-focus convergence, or independent multi-project portfolios under `tracks/<id>/`. |
+| **1. Entry Mode (`entry_mode`)** | `domain-driven` · `direction-driven` · `topic-driven` · `idea-driven` | Matches the 4-level granularity spectrum (`Domain -> Direction -> Topic -> Idea`) and adapts initial exploration breadth accordingly. |
+| **2. Human Oversight Mode (`mode`)** | `guided` · `review-on-demand` *(default)* · `autonomous` | Controls whether the agent pauses for approval, writes concise checkpoints while continuing, or runs unattended within strict budgets. |
+| **3. Idea Progression Mode (`progression_mode`)** | `focused` · `multi-candidate` · `adaptive` · `portfolio` | Managed via `ar_cli.py track`: deep single-idea investigation, parallel candidate pruning by early evidence, explore-then-focus convergence, or independent multi-project portfolios under `tracks/<id>/`. |
 
 ---
 
 ## 24 First-Level Domains × 97 Flagship Conferences & Journals (+ Auto-Customization)
 
-Every built-in domain has a dedicated style and rigor guide (`skills/autoresearch/references/domains/<id>.md`), and every flagship venue has its own editorial, verification, and rejection-prevention playbook (`skills/autoresearch/references/venues/<domain>/<venue>.md`). Unlisted domains and venues are automatically detected and customized on initialization:
+Every built-in discipline includes a dedicated research style guide (`skills/autoresearch/references/domains/<id>.md`), and every flagship venue includes its own editorial, verification, and review guide (`skills/autoresearch/references/venues/<domain>/<venue>.md`). Unlisted domains and venues are automatically detected and configured during initialization:
 
 1. **Mathematics** (`annals-of-mathematics`, `jams`, `inventiones`, `advances-in-mathematics`)
 2. **Theoretical & Computational Physics** (`prl`, `jhep`, `prd`, `jcp-physics`)
@@ -127,7 +127,7 @@ Custom mode walkthrough: [examples/custom_mode_example/README.md](examples/custo
 
 ---
 
-## Eleven-State Workflow, Hard Gates, Figure Studio & Paper Pipeline
+## Eleven-Stage Workflow, Verification Gates, Figures & Modular Writing
 
 ```text
 INIT ─► SCOUT ─► SELECT ─► SPECIFY ─► RED_TEAM ─► EXECUTE ─► VERIFY ─► DECIDE
@@ -137,17 +137,17 @@ INIT ─► SCOUT ─► SELECT ─► SPECIFY ─► RED_TEAM ─► EXECUTE �
                                                                          └──► STOP (budget exhausted / blocker halt)
 ```
 
-- **Hard Verification Gates (`state_manager.py` + `ledger_validator.py`):** Blocks manuscript promotion on any open `blocker` issue, any `stale` claim after upstream assumption drift, any unproved theorem promotion (simulated `"Strong Accept / Oral"` scores are stripped and ignored), or any tampered SHA-256 run seal (`archive_sealer.py`).
-- **Publication-Grade Figure Studio** ([docs/figure-aesthetics-guide.md](docs/figure-aesthetics-guide.md)): Native LaTeX TikZ teasers + decoupled Matplotlib plots from sealed `plot_data/` + at least 2 passes of 300 DPI PNG QA (`ar_cli.py fig-render`).
-- **Section-by-Section -> Whole-Paper Pipeline** ([docs/section-by-section-writing.md](docs/section-by-section-writing.md)): Proofs first -> programmatic tables (`\caption` strictly ABOVE `\begin{tabular}`) -> section-by-section body -> Title & Abstract LAST -> micro-typography + `ar_cli.py paper-audit`.
-- **Scientific Integrity Policy** ([docs/research-integrity.md](docs/research-integrity.md)): Six non-negotiable anti-fabrication, immutability, honest negative-result, and explicit-authorization laws.
+- **Strict Verification Gates (`state_manager.py` + `ledger_validator.py`):** Blocks manuscript drafting if any critical review issue (`blocker`) remains open, any claim is marked `stale` after an upstream assumption change, any theorem lacks a reviewed proof (simulated `"Strong Accept / Oral"` scores are stripped and ignored), or any SHA-256 run archive fails integrity checks (`archive_sealer.py`).
+- **Publication-Grade Figures** ([docs/figure-aesthetics-guide.md](docs/figure-aesthetics-guide.md)): Native LaTeX TikZ schematic figures + decoupled Matplotlib plots from verified `plot_data/` + at least 2 rounds of 300 DPI PNG visual review (`ar_cli.py fig-render`).
+- **Section-by-Section -> Whole-Paper Writing** ([docs/section-by-section-writing.md](docs/section-by-section-writing.md)): Proofs first -> programmatic tables (`\caption` strictly ABOVE `\begin{tabular}`) -> section-by-section body -> Title & Abstract LAST -> micro-typography + `ar_cli.py paper-audit`.
+- **Scientific Integrity Policy** ([docs/research-integrity.md](docs/research-integrity.md)): Six core anti-fabrication, archive-immutability, honest negative-result, and explicit-authorization principles.
 
 ---
 
 ## Examples & Automated Verification
 
-- Clean user-facing prompt & custom-mode examples: [examples/README.md](examples/README.md)
-- Automated regression tests & replay fixtures (`tests/fixtures/`):
+- Practical prompt & custom-mode examples: [examples/README.md](examples/README.md)
+- Automated regression tests & test fixtures (`tests/fixtures/`):
   ```bash
   pytest -v
   python3 -m unittest discover -s tests -v

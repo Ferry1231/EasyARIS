@@ -6,8 +6,8 @@
 - **Repository Manifests Used:** `.antigravity-plugin/plugin.json`
 - **Global Skill Path:** `~/.gemini/config/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.agents/skills/autoresearch`
-- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
-- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
+- **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (no third-party Python dependencies required)
 
 ---
 
@@ -29,12 +29,12 @@ Antigravity CLI (`agy`) reads `.antigravity-plugin/plugin.json` at the repositor
 Paste this single instruction directly into Antigravity to let the agent install EasyARIS for you:
 
 ```text
-Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/antigravity.md
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/antigravity.md
 ```
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a antigravity
@@ -67,17 +67,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # Global install (~/.gemini/config/skills/autoresearch)
-./install.sh --host antigravity --scope global
+./install.sh --software antigravity --scope global
 
 # Project-local install (<repo>/.agents/skills/autoresearch)
-./install.sh --host antigravity --scope workspace --workspace /path/to/your-project
+./install.sh --software antigravity --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\install.ps1 -HostName antigravity -Scope global
-.\install.ps1 -HostName antigravity -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software antigravity -Scope global
+.\install.ps1 -Software antigravity -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -91,7 +91,7 @@ Windows PowerShell:
 Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
-3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
+3. Or test automatic custom-domain setup for a field outside the 24 built-in domains:
 
 ```text
 Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
@@ -101,7 +101,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 
 ```bash
 # Uninstall directory copy via universal installer
-./install.sh --host antigravity --scope global --uninstall
+./install.sh --software antigravity --scope global --uninstall
 ```
 
 If installed via native CLI GitHub plugin/extension:
@@ -113,7 +113,7 @@ agy plugin install https://github.com/Ferry1231/EasyARIS
 agy plugin uninstall autoresearch
 ```
 
-## Host & CLI Notes
+## Software & CLI Notes
 
 - For long-running autonomous explorations, pair `autoresearch` with `/goal` so Antigravity continues through checkpoints inside your `state.json` budget.
 - Use `agy plugin validate ./EasyARIS` if you customize the local clone before installing.

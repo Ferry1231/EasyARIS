@@ -1,12 +1,12 @@
 # Usage Modes, Four-Level Entry Hierarchy & 24-Domain Style Catalog
 
-`autoresearch-skill` organizes every research session along **three orthogonal operational axes** plus **24 first-level Domain style guides × 97 flagship Venue playbooks** — with **automatic out-of-catalog custom domain/venue onboarding** — while requiring **only a single natural-language sentence** from the user.
+`autoresearch-skill` organizes every research session along **three independent operational dimensions** plus **24 first-level Domain style guides × 97 flagship Venue guides** — with **automatic setup for unlisted custom domains and venues** — while requiring **only a single natural-language sentence** from the user.
 
-> **Core Design Principle:** The **agent itself drives scientific discovery, topic ideation, hypothesis formulation, and technical execution**. The 24 Domain guides and 97 Venue guides (and any auto-customized guides) exist specifically to calibrate **research style, progression discipline, baseline/verification rigor, and manuscript conventions**, because each academic domain and target venue has distinct norms.
+> **Core Design Principle:** The **agent itself drives scientific inquiry, topic ideation, hypothesis formulation, and technical execution**. The 24 Domain guides and 97 Venue guides (and any auto-customized guides) exist specifically to calibrate **research style, progression discipline, baseline/verification rigor, and manuscript conventions**, because each academic domain and target venue has distinct norms.
 
 ---
 
-## 1. Zero-Friction Single-Sentence Contract
+## 1. One-Sentence Entry
 
 **NEVER force the user to fill out a multi-field configuration form.** A single sentence at any level of clarity is sufficient:
 - *"Help me conduct research in artificial intelligence targeting NeurIPS."*
@@ -22,7 +22,7 @@ python3 <skill_dir>/scripts/ar_cli.py init --workspace ./research_workspace --pr
 
 ---
 
-## 2. Axis 1: Four-Level Entry Mode (`entry_mode`)
+## 2. Dimension 1: Four-Level Entry Mode (`entry_mode`)
 
 Research requests naturally sit along a **4-level granularity hierarchy (`Domain -> Direction -> Topic -> Idea`)**:
 
@@ -37,10 +37,10 @@ Research requests naturally sit along a **4-level granularity hierarchy (`Domain
 
 | Entry Mode | Granularity | How `SCOUT` & `SELECT` Adapt | Auto-Paired Progression |
 | :--- | :--- | :--- | :--- |
-| **`domain-driven`** | L1: Broad first-level domain | Scout promising **Directions** & **Topics** across the domain calibrated to the target venue; run trivial-baseline & resource-fit triage. | `adaptive` |
-| **`direction-driven`** | L2: Research sub-field / direction | Skip broad discipline scouting; explore 3–6 sharp open **Topics** & early **Ideas** inside that exact direction, checking closest prior art & strong baselines. | `adaptive` |
-| **`topic-driven`** | L3: Specific research problem | Focus directly on formulating & stress-testing 2–4 competing **Ideas** (mechanisms/proofs/algorithms) that solve the exact stated topic. | `multi-candidate` |
-| **`idea-driven`** | L4: Concrete proposed idea | Do **not** brainstorm unrelated topics. Run a targeted novelty check, closest prior-theorem comparison, and trivial-baseline check directly on the user's idea, then fast-track to `SPECIFY` -> `RED_TEAM`. | `focused` |
+| **`domain-driven`** | L1: Broad first-level domain | Explore promising **Directions** & **Topics** across the domain calibrated to the target venue; run simple-baseline & resource-fit checks. | `adaptive` |
+| **`direction-driven`** | L2: Research sub-field / direction | Skip broad discipline exploration; map 3–6 well-scoped open **Topics** & early **Ideas** inside that exact direction, checking closest prior art & strong baselines. | `adaptive` |
+| **`topic-driven`** | L3: Specific research problem | Focus directly on formulating & testing 2–4 competing **Ideas** (mechanisms/proofs/algorithms) that solve the exact stated topic. | `multi-candidate` |
+| **`idea-driven`** | L4: Concrete proposed idea | Do **not** brainstorm unrelated topics. Run a targeted novelty check, closest prior-theorem comparison, and simple-baseline check directly on the user's idea, then move straight to `SPECIFY` -> `RED_TEAM`. | `focused` |
 
 ---
 

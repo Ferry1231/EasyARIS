@@ -1,4 +1,4 @@
-# Figure Studio: Oral-Caliber Visual Design & 300 DPI QA Loop
+# Figure Studio: Publication-Grade Visual Design & 300 DPI QA Loop
 
 Figures are the fastest credibility signal in a technical paper. A cluttered diagram, overlapping label, clipped legend, or misleading axis destroys reader trust even when the theorems are correct. Follow this three-rule protocol for every figure in `manuscript/figures/`.
 
@@ -8,20 +8,20 @@ Figures are the fastest credibility signal in a technical paper. A cluttered dia
 
 Choose the right rendering engine for each figure type — never force one tool to do the other's job.
 
-### A. Conceptual, Teaser, Pipeline & Architecture Diagrams -> Native LaTeX TikZ
-- Author every conceptual teaser, proof roadmap, operator decomposition, or system pipeline as a standalone LaTeX TikZ file (`\documentclass[tikz,border=4pt]{standalone}`) matching the exact manuscript typography (`newtxtext`/`newtxmath` or exact paper font preamble).
+### A. Conceptual, Overview, Pipeline & Architecture Diagrams -> Native LaTeX TikZ
+- Author every conceptual diagram, proof roadmap, operator decomposition, or system pipeline as a standalone LaTeX TikZ file (`\documentclass[tikz,border=4pt]{standalone}`) matching the exact manuscript typography (`newtxtext`/`newtxmath` or exact paper font preamble).
 - Start from [assets/templates/tikz_teaser_starter.tex](../assets/templates/tikz_teaser_starter.tex).
 - **Show mathematical/structural primitives, not text walls:** draw compact geometric curves, matrix/Gram grids, sparklines, U-Net/layer blocks, or stacked bound decompositions, and cut explanatory prose inside boxes by > 60%.
 - **NEVER use Matplotlib `FancyBboxPatch` rounded-box text walls for method or architecture diagrams.**
 
 ### B. Quantitative & Empirical Plots -> Decoupled Publication Matplotlib
 - Use [assets/templates/matplotlib_pub_style.py](../assets/templates/matplotlib_pub_style.py) (`apply_pub_style()`, `PALETTE`, `SERIES_STYLES`, `load_plot_data()`, `save_pub_fig()`).
-- **Strict Decoupling:** Plotting scripts MUST read exclusively from sealed `runs/<run-id>/plot_data/*.json` or `.csv` files. Never embed solver execution inside plotting scripts and never hardcode numeric arrays in plot code.
+- **Strict Decoupling:** Plotting scripts MUST read exclusively from checksum-locked `runs/<run-id>/plot_data/*.json` or `.csv` files. Never embed solver execution inside plotting scripts and never hardcode numeric arrays in plot code.
 - Enforce vector-safe fonts (`pdf.fonttype = 42`, `ps.fonttype = 42`), colorblind-safe Okabe–Ito / editorial palette, and **distinct markers + linestyles** on every series so curves remain unambiguous in grayscale print.
 
 ---
 
-## Rule 2: Zero-Defect 10-Point Oral Visual Rubric
+## Rule 2: Ten-Point Publication Visual Checklist
 
 Every figure MUST pass all 10 criteria before inclusion in `manuscript/main.tex`:
 

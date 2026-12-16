@@ -6,8 +6,8 @@
 - **Repository Manifests Used:** `.kimi-plugin/plugin.json`
 - **Global Skill Path:** `~/.kimi/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.kimi/skills/autoresearch`
-- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
-- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
+- **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (no third-party Python dependencies required)
 
 ---
 
@@ -32,12 +32,12 @@ Kimi Code CLI reads `.kimi-plugin/plugin.json` directly from GitHub, a local fol
 Paste this single instruction directly into Kimi Code to let the agent install EasyARIS for you:
 
 ```text
-Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/kimi-code.md
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/kimi-code.md
 ```
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a kimi-cli
@@ -70,17 +70,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # Global install (~/.kimi/skills/autoresearch)
-./install.sh --host kimi-code --scope global
+./install.sh --software kimi-code --scope global
 
 # Project-local install (<repo>/.kimi/skills/autoresearch)
-./install.sh --host kimi-code --scope workspace --workspace /path/to/your-project
+./install.sh --software kimi-code --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\install.ps1 -HostName kimi-code -Scope global
-.\install.ps1 -HostName kimi-code -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software kimi-code -Scope global
+.\install.ps1 -Software kimi-code -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -94,7 +94,7 @@ Windows PowerShell:
 Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
-3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
+3. Or test automatic custom-domain setup for a field outside the 24 built-in domains:
 
 ```text
 Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
@@ -104,7 +104,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 
 ```bash
 # Uninstall directory copy via universal installer
-./install.sh --host kimi-code --scope global --uninstall
+./install.sh --software kimi-code --scope global --uninstall
 ```
 
 If installed via native CLI GitHub plugin/extension:
@@ -116,6 +116,6 @@ kimi plugin update autoresearch
 kimi plugin uninstall autoresearch
 ```
 
-## Host & CLI Notes
+## Software & CLI Notes
 
 - `.kimi-plugin/plugin.json` includes Kimi Code tool-mapping guidance so blind review dispatches isolated subagents whenever the Kimi Agent tool is available.

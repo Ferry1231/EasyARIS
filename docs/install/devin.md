@@ -6,8 +6,8 @@
 - **Repository Manifests Used:** `.devin-plugin/plugin.json`
 - **Global Skill Path:** `~/.config/devin/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.agents/skills/autoresearch`
-- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
-- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
+- **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (no third-party Python dependencies required)
 
 ---
 
@@ -29,12 +29,12 @@ Devin CLI reads `.devin-plugin/plugin.json` at the repository root and loads `sk
 Paste this single instruction directly into Devin CLI to let the agent install EasyARIS for you:
 
 ```text
-Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/devin.md
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/devin.md
 ```
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch
@@ -67,17 +67,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # Global install (~/.config/devin/skills/autoresearch)
-./install.sh --host devin --scope global
+./install.sh --software devin --scope global
 
 # Project-local install (<repo>/.agents/skills/autoresearch)
-./install.sh --host devin --scope workspace --workspace /path/to/your-project
+./install.sh --software devin --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\install.ps1 -HostName devin -Scope global
-.\install.ps1 -HostName devin -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software devin -Scope global
+.\install.ps1 -Software devin -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -91,7 +91,7 @@ Windows PowerShell:
 Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
-3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
+3. Or test automatic custom-domain setup for a field outside the 24 built-in domains:
 
 ```text
 Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
@@ -101,7 +101,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 
 ```bash
 # Uninstall directory copy via universal installer
-./install.sh --host devin --scope global --uninstall
+./install.sh --software devin --scope global --uninstall
 ```
 
 If installed via native CLI GitHub plugin/extension:
@@ -113,6 +113,6 @@ devin plugins update autoresearch
 devin plugins uninstall autoresearch
 ```
 
-## Host & CLI Notes
+## Software & CLI Notes
 
 - Passing `--local ./EasyARIS` links directly to your local checkout so any custom domains you add take effect on the next session.

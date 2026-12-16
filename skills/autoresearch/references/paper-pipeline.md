@@ -17,7 +17,7 @@ Draft and line-audit **every proof in the appendix BEFORE writing main-text theo
 2. Synchronize every assumption cited inside a proof with `ASM-*` in `claims/ledger.jsonl`.
 3. Confirm zero forward references to unproved lemmas and zero hidden transitions from finite numerical tests to universal statements.
 
-### Unit 2: Programmatic Tables & Oral-Grade Figures
+### Unit 2: Programmatic Tables & Publication-Grade Figures
 1. Generate every `.tex` table **programmatically** from sealed `runs/<run-id>/metrics.json` or `plot_data/*.csv` files (never transcribe numbers by hand).
 2. Enforce strict table formatting:
    - Place `\caption{...}` and `\label{...}` **STRICTLY ABOVE** `\begin{tabular}` (booktabs style: `\toprule`, `\midrule`, `\bottomrule`, no vertical rules).

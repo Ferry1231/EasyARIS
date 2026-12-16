@@ -6,14 +6,14 @@
 - **Repository Manifests Used:** `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`
 - **Global Skill Path:** `~/.factory/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.factory/skills/autoresearch`
-- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
-- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
+- **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (no third-party Python dependencies required)
 
 ---
 
-## Option 1: Self-Hosted Marketplace & CLI Commands (Recommended — No Official Approval Needed)
+## Option 1: Custom GitHub Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Install directly from `Ferry1231/EasyARIS` via the host CLI or interactive plugin panel:
+Install directly from `Ferry1231/EasyARIS` via the software CLI or interactive plugin panel:
 
 ```bash
 # Non-interactive Droid CLI commands
@@ -31,12 +31,12 @@ You can also manage installed plugins interactively inside a `droid` terminal se
 Paste this single instruction directly into Factory Droid to let the agent install EasyARIS for you:
 
 ```text
-Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/factory-droid.md
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/factory-droid.md
 ```
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a droid
@@ -69,17 +69,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # Global install (~/.factory/skills/autoresearch)
-./install.sh --host factory-droid --scope global
+./install.sh --software factory-droid --scope global
 
 # Project-local install (<repo>/.factory/skills/autoresearch)
-./install.sh --host factory-droid --scope workspace --workspace /path/to/your-project
+./install.sh --software factory-droid --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\install.ps1 -HostName factory-droid -Scope global
-.\install.ps1 -HostName factory-droid -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software factory-droid -Scope global
+.\install.ps1 -Software factory-droid -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -93,7 +93,7 @@ Windows PowerShell:
 Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
-3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
+3. Or test automatic custom-domain setup for a field outside the 24 built-in domains:
 
 ```text
 Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
@@ -103,10 +103,10 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 
 ```bash
 # Uninstall directory copy via universal installer
-./install.sh --host factory-droid --scope global --uninstall
+./install.sh --software factory-droid --scope global --uninstall
 ```
 
-If installed via self-hosted marketplace / CLI plugin manager:
+If installed via custom GitHub marketplace or CLI plugin manager:
 
 ```bash
 # Update
@@ -115,6 +115,6 @@ droid plugin update autoresearch@easyaris-marketplace
 droid plugin uninstall autoresearch@easyaris-marketplace
 ```
 
-## Host & CLI Notes
+## Software & CLI Notes
 
 - Factory Droid CLI natively reads `.claude-plugin/marketplace.json` from any GitHub URL or local directory, requiring zero official store approval.

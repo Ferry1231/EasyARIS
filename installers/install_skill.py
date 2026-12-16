@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Cross-platform universal installer for EasyARIS AutoResearch Skill across 18 AI hosts.
+"""Cross-platform universal installer for EasyARIS AutoResearch Skill across 18 AI coding tools.
 
 Python 3.10+ standard library only. Supports:
-  - Hosts: claude-code, antigravity, codex, cursor, devin, factory-droid, gemini-cli,
-           github-copilot, grok-build, kimi-code, opencode, pi, qwen-code, hermes,
-           muse, trae, dsh, workbuddy, agents, all
+  - Software: claude-code, antigravity, codex, cursor, devin, factory-droid, gemini-cli,
+              github-copilot, grok-build, kimi-code, opencode, pi, qwen-code, hermes,
+              muse, trae, dsh, workbuddy, codebuddy, agents, all
   - Scopes: global, workspace
   - Modes: copy (default; safest on Windows/sandboxes), symlink (optional on Unix)
   - Extras: --legacy-codex, --install-plugin (Claude Code), --target-dir (dsh/custom)
@@ -48,6 +48,7 @@ SUPPORTED_HOSTS = (
     "codebuddy",
     "agents",
 )
+SUPPORTED_SOFTWARE = SUPPORTED_HOSTS
 
 HOST_ALIASES: dict[str, str] = {
     "claude": "claude-code",
@@ -77,11 +78,11 @@ HOST_NATIVE_TIPS: dict[str, str] = {
         "(manage via `agy plugin list|enable|disable|uninstall`)."
     ),
     "codex": (
-        "Codex CLI also supports self-hosted marketplace install: "
+        "Codex CLI also supports custom GitHub marketplace install: "
         "`codex plugin marketplace add Ferry1231/EasyARIS`, then enable `autoresearch` in `/plugins`."
     ),
     "cursor": (
-        "Cursor CLI (`cursor-agent`) supports self-hosted marketplace registration via "
+        "Cursor CLI (`cursor-agent`) supports custom GitHub marketplace registration via "
         "`cursor-agent plugin marketplace add https://github.com/Ferry1231/EasyARIS` (then `/plugin` in CLI) "
         "and reads `~/.cursor/skills/autoresearch` and `<repo>/.cursor/skills/autoresearch` directly."
     ),
@@ -90,7 +91,7 @@ HOST_NATIVE_TIPS: dict[str, str] = {
         "`devin plugins install Ferry1231/EasyARIS` or `devin plugins install --local ./EasyARIS`."
     ),
     "factory-droid": (
-        "Factory Droid CLI supports self-hosted marketplace install: "
+        "Factory Droid CLI supports custom GitHub marketplace install: "
         "`droid plugin marketplace add https://github.com/Ferry1231/EasyARIS` then "
         "`droid plugin install autoresearch@easyaris-marketplace --scope user`."
     ),
@@ -100,12 +101,12 @@ HOST_NATIVE_TIPS: dict[str, str] = {
     ),
     "github-copilot": (
         "GitHub Copilot CLI supports direct plugin install (`copilot plugin install Ferry1231/EasyARIS`), "
-        "self-hosted marketplace (`copilot plugin marketplace add Ferry1231/EasyARIS` + "
+        "custom GitHub marketplace (`copilot plugin marketplace add Ferry1231/EasyARIS` + "
         "`copilot plugin install autoresearch@easyaris-marketplace`), and direct skills (`copilot skill add ./skills/autoresearch`)."
     ),
     "grok-build": (
         "Grok Build CLI supports direct plugin install (`grok plugin install Ferry1231/EasyARIS`) "
-        "or self-hosted marketplace (`grok plugin marketplace add Ferry1231/EasyARIS` + "
+        "or custom GitHub marketplace (`grok plugin marketplace add Ferry1231/EasyARIS` + "
         "`grok plugin install autoresearch@easyaris-marketplace`)."
     ),
     "kimi-code": (
@@ -119,7 +120,7 @@ HOST_NATIVE_TIPS: dict[str, str] = {
     ),
     "pi": (
         "Pi CLI supports direct GitHub package install (`pi install git:github.com/Ferry1231/EasyARIS`) "
-        "and ephemeral local testing (`pi -e /path/to/EasyARIS`)."
+        "and temporary local testing (`pi -e /path/to/EasyARIS`)."
     ),
     "qwen-code": (
         "Qwen Code CLI supports direct GitHub extension install (`qwen extensions install https://github.com/Ferry1231/EasyARIS`) "
@@ -134,16 +135,16 @@ HOST_NATIVE_TIPS: dict[str, str] = {
         "`muse plugins install ./EasyARIS && muse plugins approve autoresearch`."
     ),
     "trae": (
-        "TRAE CLI (`traecli` / TraeCode CLI 2.0) also supports self-hosted marketplace install: "
+        "TRAE CLI (`traecli` / TraeCode CLI 2.0) also supports custom GitHub marketplace install: "
         "`traecli plugin marketplace add Ferry1231/EasyARIS` then `traecli plugin install autoresearch@easyaris-marketplace`."
     ),
     "workbuddy": (
         "WorkBuddy Desktop supports GUI ZIP upload (`./install.sh --export-zip ./autoresearch-skill.zip`). "
-        "For WorkBuddy / CodeBuddy Code CLI (`codebuddy`), also run `--host codebuddy` or "
+        "For WorkBuddy / CodeBuddy Code CLI (`codebuddy`), also run `--software codebuddy` or "
         "`codebuddy plugin marketplace add Ferry1231/EasyARIS && codebuddy plugin install autoresearch@easyaris-marketplace`."
     ),
     "codebuddy": (
-        "CodeBuddy Code CLI (`codebuddy`, the companion CLI for WorkBuddy) supports self-hosted marketplace install: "
+        "CodeBuddy Code CLI (`codebuddy`, the companion CLI for WorkBuddy) supports custom GitHub marketplace install: "
         "`codebuddy plugin marketplace add Ferry1231/EasyARIS` then "
         "`codebuddy plugin install autoresearch@easyaris-marketplace`, or local testing via `codebuddy --plugin-dir ./EasyARIS`."
     ),
@@ -555,13 +556,15 @@ def run_installer(
 def main(argv: list[str] | None = None) -> int:
     valid_choices = sorted(set(SUPPORTED_HOSTS) | set(HOST_ALIASES.keys()) | {"all"})
     parser = argparse.ArgumentParser(
-        description="Install, uninstall, or package EasyARIS AutoResearch Skill across 18 AI coding hosts."
+        description="Install, uninstall, or package EasyARIS AutoResearch Skill across 18 AI coding tools."
     )
     parser.add_argument(
+        "--software",
         "--host",
+        dest="software",
         action="append",
         choices=valid_choices,
-        help="Target host(s). May be specified multiple times. Use 'all' for all hosts.",
+        help="Target software. May be specified multiple times. Use 'all' for all supported software.",
     )
     parser.add_argument("--scope", choices=("global", "workspace"), default="global")
     parser.add_argument("--workspace", type=Path, default=None, help="Workspace path when --scope workspace")
@@ -575,7 +578,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--legacy-codex",
         action="store_true",
-        help="Also install to legacy ~/.codex/skills/autoresearch when --host codex",
+        help="Also install to legacy ~/.codex/skills/autoresearch when --software codex",
     )
     parser.add_argument(
         "--install-plugin",
@@ -595,13 +598,13 @@ def main(argv: list[str] | None = None) -> int:
         help="Build a clean .zip bundle for WorkBuddy / GUI skill upload",
     )
     parser.add_argument("--dry-run", action="store_true", help="Print planned operations without writing files")
-    parser.add_argument("--uninstall", action="store_true", help="Remove installed skill from target host(s)")
+    parser.add_argument("--uninstall", action="store_true", help="Remove installed skill from target software")
 
     args = parser.parse_args(argv)
-    hosts = args.host or ([] if args.export_zip else ["agents"])
+    targets = args.software or ([] if args.export_zip else ["agents"])
 
     result = run_installer(
-        hosts=hosts,
+        hosts=targets,
         scope=args.scope,
         mode=args.mode,
         workspace=args.workspace,

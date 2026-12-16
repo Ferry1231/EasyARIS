@@ -59,25 +59,25 @@ What `handoff_builder.py` **STRIPS AUTOMATICALLY**:
 
 Every generated packet is hashed (`packet_sha256`), and the resulting `reviews/REV-*.json` MUST record that exact `packet_sha256` and `isolation_mode`.
 
-### Layer B: Host-Adapted Context Isolation
+### Layer B: Software-Adapted Context Isolation
 
-Select the strongest isolation mechanism supported by your active subscription host:
+Select the strongest isolation mechanism supported by your active AI coding software:
 
 1. **Native Isolated Subagent (`isolation_mode: "subagent"`) — Preferred:**
    - **Claude Code:** Invoke the bundled `critical-reviewer` or `independent-verifier` agent defined in `plugins/claude-code/agents/` passing ONLY the generated `handoffs/r<N>_*.md` path.
    - **Antigravity:** Invoke a clean read-only subagent or isolated review task pointing strictly to the handoff packet path.
-2. **Fresh Headless CLI Session (`isolation_mode: "headless_cli"`):**
+2. **Fresh Non-Interactive CLI Session (`isolation_mode: "headless_cli"`):**
    - **Antigravity CLI:** `agy -p "Act strictly as an adversarial Critical Reviewer. Read ONLY <ws>/handoffs/r01_critical_reviewer.md and referenced artifacts. Write <ws>/reviews/REV-001.json following review_report.json schema."`
    - **Codex CLI:** Launch a separate `codex exec` invocation reading only the handoff packet.
    - **Claude Code CLI:** `claude -p "Read ONLY <ws>/handoffs/r01_critical_reviewer.md ..."`
    - **DeepSeek Harness (`dsh`):** Spawn a clean worker turn scoped only to the handoff packet.
 3. **Counterexample-First Adversarial Reset (`isolation_mode: "adversarial_reset"`) — Fallback for Single-Thread UIs:**
-   When a host GUI (such as a single-tab IDE chat or WorkBuddy session) cannot spawn an isolated process:
+   When a software GUI (such as a single-tab IDE chat or WorkBuddy session) cannot spawn an isolated process:
    - Explicitly declare a context boundary: *"Switching to isolated Critical Reviewer mode. Ignoring all prior author rationale; reading ONLY `handoffs/r<N>_critical_reviewer.md`."*
    - Execute a **mandatory 5-probe counterexample protocol** BEFORE writing any praise:
      1. Attempt to construct a smallest concrete counterexample (`n=1, 2`, `r=2`, degenerate 2-atom distribution, boundary parameters).
      2. Check whether upper and lower bounds operate on the exact same model/regularity class.
-     3. Test whether a trivial static or analytical baseline (Jensen, constant cap, linear plug-in, unregularized baseline) already matches or beats the claimed improvement.
+     3. Test whether a simple static or analytical baseline (Jensen, constant cap, linear plug-in, unregularized baseline) already matches or beats the claimed improvement.
      4. Verify that every cited comparison in `literature/ledger.jsonl` is `verified_full_text` and uses identical definitions.
      5. Inspect whether any claimed theorem relies on numerical PGD/grid agreement instead of a complete proof.
 

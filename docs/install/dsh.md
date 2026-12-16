@@ -6,8 +6,8 @@
 - **Repository Manifests Used:** `skills/autoresearch/SKILL.md` plus optional Cordis CLI bridge `plugins/dsh/`
 - **Global Skill Path:** `~/.agents/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.agents/skills/autoresearch`
-- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
-- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
+- **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (no third-party Python dependencies required)
 
 ---
 
@@ -16,7 +16,7 @@
 ```bash
 git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
-./install.sh --host dsh --target-dir ~/.dsh/skills
+./install.sh --software dsh --target-dir ~/.dsh/skills
 
 # Optional: build the Cordis defineTool bridge for dsh CLI
 cd plugins/dsh && npm install && npm run build
@@ -29,12 +29,12 @@ Installs the skill directory for `dsh` CLI and optionally exposes `skills/autore
 Paste this single instruction directly into DeepSeek Harness (dsh) to let the agent install EasyARIS for you:
 
 ```text
-Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/dsh.md
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/dsh.md
 ```
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch
@@ -67,17 +67,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # Global install (~/.agents/skills/autoresearch)
-./install.sh --host dsh --scope global
+./install.sh --software dsh --scope global
 
 # Project-local install (<repo>/.agents/skills/autoresearch)
-./install.sh --host dsh --scope workspace --workspace /path/to/your-project
+./install.sh --software dsh --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\install.ps1 -HostName dsh -Scope global
-.\install.ps1 -HostName dsh -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software dsh -Scope global
+.\install.ps1 -Software dsh -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -91,7 +91,7 @@ Windows PowerShell:
 Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
-3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
+3. Or test automatic custom-domain setup for a field outside the 24 built-in domains:
 
 ```text
 Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
@@ -101,9 +101,9 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 
 ```bash
 # Uninstall directory copy via universal installer
-./install.sh --host dsh --scope global --uninstall
+./install.sh --software dsh --scope global --uninstall
 ```
 
-## Host & CLI Notes
+## Software & CLI Notes
 
-- Pass `--target-dir <path>` to `./install.sh --host dsh` whenever your `dsh` CLI configuration reads skills from a custom directory.
+- Pass `--target-dir <path>` to `./install.sh --software dsh` whenever your `dsh` CLI configuration reads skills from a custom directory.

@@ -36,7 +36,7 @@ If you prefer installing the skill files directly without a plugin entry:
 ```bash
 git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
-./install.sh --host opencode --scope global
+./install.sh --software opencode --scope global
 ```
 
 ## Verify Installation

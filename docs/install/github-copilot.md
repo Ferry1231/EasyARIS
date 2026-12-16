@@ -6,17 +6,17 @@
 - **Repository Manifests Used:** `.github/plugin/marketplace.json`, `.github/plugin/plugin.json`, and `.claude-plugin/marketplace.json`
 - **Global Skill Path:** `~/.copilot/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.github/skills/autoresearch`
-- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
-- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
+- **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (no third-party Python dependencies required)
 
 ---
 
-## Option 1: Self-Hosted Marketplace & CLI Commands (Recommended — No Official Approval Needed)
+## Option 1: Custom GitHub Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Install directly from `Ferry1231/EasyARIS` via the host CLI or interactive plugin panel:
+Install directly from `Ferry1231/EasyARIS` via the software CLI or interactive plugin panel:
 
 ```bash
-# Option A: Self-hosted marketplace via Copilot CLI (reads .github/plugin/marketplace.json)
+# Option A: Custom GitHub marketplace via Copilot CLI (reads .github/plugin/marketplace.json)
 copilot plugin marketplace add Ferry1231/EasyARIS
 copilot plugin install autoresearch@easyaris-marketplace
 
@@ -35,12 +35,12 @@ Use `copilot plugin list` to inspect installed plugins or `copilot skill list` t
 Paste this single instruction directly into GitHub Copilot CLI to let the agent install EasyARIS for you:
 
 ```text
-Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/github-copilot.md
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/github-copilot.md
 ```
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a github-copilot
@@ -73,17 +73,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # Global install (~/.copilot/skills/autoresearch)
-./install.sh --host github-copilot --scope global
+./install.sh --software github-copilot --scope global
 
 # Project-local install (<repo>/.github/skills/autoresearch)
-./install.sh --host github-copilot --scope workspace --workspace /path/to/your-project
+./install.sh --software github-copilot --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\install.ps1 -HostName github-copilot -Scope global
-.\install.ps1 -HostName github-copilot -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software github-copilot -Scope global
+.\install.ps1 -Software github-copilot -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -97,7 +97,7 @@ Windows PowerShell:
 Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
-3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
+3. Or test automatic custom-domain setup for a field outside the 24 built-in domains:
 
 ```text
 Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
@@ -107,10 +107,10 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 
 ```bash
 # Uninstall directory copy via universal installer
-./install.sh --host github-copilot --scope global --uninstall
+./install.sh --software github-copilot --scope global --uninstall
 ```
 
-If installed via self-hosted marketplace / CLI plugin manager:
+If installed via custom GitHub marketplace or CLI plugin manager:
 
 ```bash
 # Update
@@ -119,7 +119,7 @@ copilot plugin update autoresearch
 copilot plugin uninstall autoresearch
 ```
 
-## Host & CLI Notes
+## Software & CLI Notes
 
 - Repository-scoped skills under `<repo>/.github/skills/autoresearch` (or `<repo>/.agents/skills/autoresearch`) are shared automatically with everyone using GitHub Copilot on that repository.
 - EasyARIS provides `.github/plugin/marketplace.json` and `.github/plugin/plugin.json` as primary Copilot CLI manifests alongside `.claude-plugin/`.

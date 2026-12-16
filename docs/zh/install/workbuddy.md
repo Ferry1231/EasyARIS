@@ -6,8 +6,8 @@
 - **本仓库内置清单：** `.codebuddy-plugin/marketplace.json`、`.codebuddy-plugin/plugin.json`（供 CodeBuddy Code CLI 使用）与纯净上传压缩包（供 WorkBuddy 桌面端使用）
 - **全局技能路径：** `~/.workbuddy/skills/autoresearch（桌面端） / ~/.codebuddy/skills/autoresearch（命令行）`
 - **项目内置路径：** `<repo>/.workbuddy/skills/autoresearch / <repo>/.codebuddy/skills/autoresearch`
-- **是否需要官方市场审核：** 否（全部基于 `Ferry1231/EasyARIS` 自建市场或直装）
-- **运行前置条件：** 系统已安装 Python 3.10 及以上版本（零第三方 Python 依赖）
+- **是否需要官方市场审核：** 否（全部直接基于 `Ferry1231/EasyARIS` 自建市场或仓库安装）
+- **运行前置条件：** 系统已安装 Python 3.10 及以上版本（无需额外安装第三方 Python 库）
 
 ---
 
@@ -29,9 +29,9 @@ codebuddy plugin install autoresearch@easyaris-marketplace
 codebuddy --plugin-dir ./EasyARIS
 ```
 
-WorkBuddy 对应的命令行版本为 **CodeBuddy Code CLI（`codebuddy`）**，可直接从本仓库读取 `.codebuddy-plugin/marketplace.json` 与 `.codebuddy-plugin/plugin.json` 完成自建市场安装，无需官方审核。如需直接复制到命令行技能目录，可运行 `./install.sh --host codebuddy --scope global`。
+WorkBuddy 对应的命令行版本为 **CodeBuddy Code CLI（`codebuddy`）**，可直接从本仓库读取 `.codebuddy-plugin/marketplace.json` 与 `.codebuddy-plugin/plugin.json` 完成自建市场安装，无需官方审核。如需直接复制到命令行技能目录，可运行 `./install.sh --software codebuddy --scope global`。
 
-## 方式 2：压缩包导入（桌面端图形界面推荐）
+## 方式 2：上传压缩包导入（桌面端图形界面推荐）
 
 WorkBuddy 桌面端图形界面用户首选方式：导出 `./autoresearch-skill.zip` 后，打开 WorkBuddy -> 技能管理 -> 上传技能，选中该压缩包即可完成导入。
 
@@ -49,15 +49,15 @@ Windows PowerShell 命令：
 
 ## 方式 3：将安装提示词直接发送给 WorkBuddy / CodeBuddy Code CLI
 
-将下面这句话直接发给 WorkBuddy / CodeBuddy Code CLI，由智能体自动抓取指南并完成安装：
+将下面这句话直接发给 WorkBuddy / CodeBuddy Code CLI，由智能体自动读取指南并完成安装：
 
 ```text
-请获取并严格按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/workbuddy.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
+请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/workbuddy.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
 ```
 
 ## 方式 4：通过 `npx skills add` 安装
 
-使用跨宿主开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
+使用跨软件开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch
@@ -72,19 +72,19 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # 全局安装（~/.workbuddy/skills/autoresearch（桌面端） / ~/.codebuddy/skills/autoresearch（命令行））
-./install.sh --host workbuddy --scope global
-./install.sh --host codebuddy --scope global
+./install.sh --software workbuddy --scope global
+./install.sh --software codebuddy --scope global
 
 # 项目内置安装（<repo>/.workbuddy/skills/autoresearch / <repo>/.codebuddy/skills/autoresearch）
-./install.sh --host workbuddy --scope workspace --workspace /你的研究项目路径
-./install.sh --host codebuddy --scope workspace --workspace /你的研究项目路径
+./install.sh --software workbuddy --scope workspace --workspace /你的研究项目路径
+./install.sh --software codebuddy --scope workspace --workspace /你的研究项目路径
 ```
 
 Windows PowerShell 命令：
 
 ```powershell
-.\install.ps1 -HostName workbuddy -Scope global
-.\install.ps1 -HostName workbuddy -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software workbuddy -Scope global
+.\install.ps1 -Software workbuddy -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -98,7 +98,7 @@ Windows PowerShell 命令：
 帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究。
 ```
 
-3. 或尝试内置 24 个学科之外的领域，体验自动定制模板与引导手册：
+3. 或尝试内置 24 个学科之外的领域，体验自动定制领域模板与风格指南：
 
 ```text
 帮我在精准农业领域研究作物病害光谱监测，面向 Computers and Electronics in Agriculture。
@@ -108,7 +108,7 @@ Windows PowerShell 命令：
 
 ```bash
 # 卸载通过通用脚本安装的本地目录副本
-./install.sh --host workbuddy --scope global --uninstall
+./install.sh --software workbuddy --scope global --uninstall
 ```
 
 若通过自建插件市场或命令行插件管理器安装，可使用以下命令更新或卸载：
@@ -120,7 +120,7 @@ codebuddy plugin update autoresearch@easyaris-marketplace
 codebuddy plugin uninstall autoresearch@easyaris-marketplace
 ```
 
-## 宿主与命令行专属说明
+## 软件与命令行说明
 
 - 导出的压缩包会自动过滤 `__pycache__`、`.pyc` 与 `.DS_Store` 等冗余文件，同时完整打包 `SKILL.md`、全部 14 个标准库脚本以及 24 个领域与 97 个会议期刊引导手册。
-- 桌面端请使用 `--host workbuddy`（安装至 `~/.workbuddy/skills/autoresearch`），命令行版请使用 `--host codebuddy`（别名 `--host workbuddy-cli`，安装至 `~/.codebuddy/skills/autoresearch`）。
+- 桌面端请使用 `--software workbuddy`（安装至 `~/.workbuddy/skills/autoresearch`），命令行版请使用 `--software codebuddy`（别名 `--software workbuddy-cli`，安装至 `~/.codebuddy/skills/autoresearch`）。

@@ -1,6 +1,6 @@
 # Workflow State Machine & Checkpoint Protocol
 
-This playbook defines the 11-stage research loop, entry/exit criteria, backtracking paths, human oversight checkpoints, budget exhaustion wrap-up, and crash-safe CLI resumption.
+This guide defines the 11-stage research loop, entry/exit criteria, backtracking paths, human oversight checkpoints, budget exhaustion wrap-up, and crash-safe CLI resumption.
 
 ---
 

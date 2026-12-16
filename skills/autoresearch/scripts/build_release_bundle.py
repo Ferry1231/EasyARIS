@@ -234,7 +234,7 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
         f"- **Domain / Venue:** `{dom_label}` / `{venue_label}`",
         f"- **Modes:** entry=`{state.get('entry_mode', 'domain-driven')}` | oversight=`{state.get('mode')}` | progression=`{state.get('progression_mode', 'adaptive')}`",
         custom_line,
-        f"- **Host / Model:** `{host_model}`",
+        f"- **Software / Model:** `{host_model}`",
         f"- **Bundle Status:** `{bundle_status}`",
         "",
         "## Safeguards Enforced",

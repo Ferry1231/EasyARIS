@@ -6,8 +6,8 @@
 - **本仓库内置清单：** `package.json`、`.opencode/plugins/autoresearch.js` 与 `.opencode/INSTALL.md`
 - **全局技能路径：** `~/.config/opencode/skills/autoresearch`
 - **项目内置路径：** `<repo>/.opencode/skills/autoresearch`
-- **是否需要官方市场审核：** 否（全部基于 `Ferry1231/EasyARIS` 自建市场或直装）
-- **运行前置条件：** 系统已安装 Python 3.10 及以上版本（零第三方 Python 依赖）
+- **是否需要官方市场审核：** 否（全部直接基于 `Ferry1231/EasyARIS` 自建市场或仓库安装）
+- **运行前置条件：** 系统已安装 Python 3.10 及以上版本（无需额外安装第三方 Python 库）
 
 ---
 
@@ -25,15 +25,15 @@
 
 ## 方式 2：将安装提示词直接发送给 OpenCode
 
-将下面这句话直接发给 OpenCode，由智能体自动抓取指南并完成安装：
+将下面这句话直接发给 OpenCode，由智能体自动读取指南并完成安装：
 
 ```text
-请获取并严格按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/opencode.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
+请读取并按照 https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/zh/install/opencode.md 中的步骤，为我安装 EasyARIS autoresearch 科研技能。
 ```
 
 ## 方式 3：通过 `npx skills add` 安装
 
-使用跨宿主开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
+使用跨软件开放技能命令行安装（需本地已安装 Node.js 18 及以上版本）：
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a opencode
@@ -49,7 +49,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope repo
 
 若仅需安装到当前代码仓库，将 `--scope user` 替换为 `--scope repo` 即可。
 
-## 方式 5：压缩包导入（图形界面上传）
+## 方式 5：上传压缩包导入（图形界面）
 
 如偏好离线手动部署，可导出 `./autoresearch-skill.zip` 并解压至 `~/.config/opencode/skills/`。
 
@@ -66,17 +66,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # 全局安装（~/.config/opencode/skills/autoresearch）
-./install.sh --host opencode --scope global
+./install.sh --software opencode --scope global
 
 # 项目内置安装（<repo>/.opencode/skills/autoresearch）
-./install.sh --host opencode --scope workspace --workspace /你的研究项目路径
+./install.sh --software opencode --scope workspace --workspace /你的研究项目路径
 ```
 
 Windows PowerShell 命令：
 
 ```powershell
-.\install.ps1 -HostName opencode -Scope global
-.\install.ps1 -HostName opencode -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software opencode -Scope global
+.\install.ps1 -Software opencode -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -90,7 +90,7 @@ Windows PowerShell 命令：
 帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究。
 ```
 
-3. 或尝试内置 24 个学科之外的领域，体验自动定制模板与引导手册：
+3. 或尝试内置 24 个学科之外的领域，体验自动定制领域模板与风格指南：
 
 ```text
 帮我在精准农业领域研究作物病害光谱监测，面向 Computers and Electronics in Agriculture。
@@ -100,10 +100,10 @@ Windows PowerShell 命令：
 
 ```bash
 # 卸载通过通用脚本安装的本地目录副本
-./install.sh --host opencode --scope global --uninstall
+./install.sh --software opencode --scope global --uninstall
 ```
 
-## 宿主与命令行专属说明
+## 软件与命令行说明
 
 - 请注意区分 OpenCode V1 使用单数键名 `"plugin"`，而 OpenCode V2（2.0.4 及以上）使用复数键名 `"plugins"`。
 - 若在本地使用 V2 模式加载克隆仓库，请指向仓库根目录而非单个 `.js` 文件路径。

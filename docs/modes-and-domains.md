@@ -2,18 +2,18 @@
 
 **English** | [Chinese](zh/modes-and-domains.md)
 
-EasyARIS separates **how you start** (`entry_mode`), **how closely you supervise** (`mode`), **how many idea tracks run** (`progression_mode`), and **which discipline/venue style applies** (`domain_id` + `venue_id`) — while requiring **only one natural-language sentence** from the user.
+EasyARIS separates **how you start** (`entry_mode`), **how closely you supervise** (`mode`), **how many candidate ideas run in parallel** (`progression_mode`), and **which discipline/venue style applies** (`domain_id` + `venue_id`) — while requiring **only one natural-language sentence** from the user.
 
-> **Core Philosophy:** The **agent itself drives genuine scientific discovery, ideation, proof construction, and execution**. The 24 Domain style guides and 97 Venue style guides (plus any automatically customized guides) calibrate research style, verification gates, baseline standards, and manuscript rhythm.
+> **Core Philosophy:** The **agent itself drives genuine scientific inquiry, ideation, proof construction, and execution**. The 24 Domain style guides and 97 Venue style guides (plus any automatically customized guides) calibrate each discipline's research conventions, verification checks, baseline standards, and writing structure.
 
 ---
 
-## 1. Single-Sentence Zero-Friction Contract
+## 1. One-Sentence Quickstart
 
-Never fill out a multi-field configuration form. Any single sentence at any clarity level works immediately:
+Never fill out a multi-field configuration form. A single sentence at any level of clarity works immediately:
 
 ```bash
-# Inspect auto-inferred modes without writing files
+# Preview auto-inferred modes without writing files
 python3 skills/autoresearch/scripts/ar_cli.py infer \
   --prompt "Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI"
 
@@ -36,14 +36,14 @@ python3 skills/autoresearch/scripts/ar_cli.py init \
 | Computer Systems | LLM Inference Systems | KV Cache Management | Access-pattern-predictive dynamic KV cache scheduling |
 | Operations Research | Optimal Transport | Multi-Marginal Martingale OT | Data-driven certified bounds via chained sparse SOS hierarchies |
 
-### How Each Entry Mode Adapts the Pipeline
+### How Each Entry Mode Adapts the Workflow
 
-| Entry Mode | Granularity | `SCOUT` & `SELECT` Behavior | Default Progression |
+| Entry Mode | Granularity | Initial Exploration & Selection Behavior | Default Progression |
 | :--- | :--- | :--- | :--- |
-| **`domain-driven`** | L1: Broad first-level domain | Scouts promising **Directions** and **Topics** calibrated to the domain and venue; runs cheap baseline/resource triage before narrowing. | `adaptive` |
-| **`direction-driven`** | L2: Research sub-field / direction | Skips broad discipline scouting; maps 3–6 sharp open **Topics** and early **Ideas** inside that direction, auditing closest prior art. | `adaptive` |
-| **`topic-driven`** | L3: Specific research problem | Formulates and stress-tests 2–4 competing **Ideas** targeting that exact problem, pruning weaker approaches via early objective evidence. | `multi-candidate` |
-| **`idea-driven`** | L4: Concrete proposed idea | Skips unrelated brainstorming; runs targeted novelty + trivial-baseline checks directly on your idea and fast-tracks to `SPECIFY -> RED_TEAM`. | `focused` |
+| **`domain-driven`** | L1: Broad first-level domain | Explores promising **Directions** and **Topics** calibrated to the domain and venue; runs quick baseline and resource feasibility checks before narrowing. | `adaptive` |
+| **`direction-driven`** | L2: Research sub-field / direction | Skips broad discipline exploration; maps 3–6 well-scoped open **Topics** and early **Ideas** inside that direction, auditing closest prior work. | `adaptive` |
+| **`topic-driven`** | L3: Specific research problem | Formulates and tests 2–4 competing **Ideas** targeting that exact problem, pruning weaker approaches via early objective evidence. | `multi-candidate` |
+| **`idea-driven`** | L4: Concrete proposed idea | Skips unrelated brainstorming; runs targeted novelty and simple-baseline checks directly on your idea, then moves straight to `SPECIFY -> RED_TEAM`. | `focused` |
 
 ---
 
@@ -51,9 +51,9 @@ python3 skills/autoresearch/scripts/ar_cli.py init \
 
 | Oversight Mode | Human Interaction Pattern | Best For |
 | :--- | :--- | :--- |
-| **`guided`** | Writes `checkpoints/CP_*.md` and **pauses** for human sign-off after `SELECT`, before major pivots/pruning, and before `PACKAGE`. | High-stakes theory or papers where you actively steer direction. |
-| **`review-on-demand`** *(default)* | Runs autonomously while emitting crisp milestone checkpoints after `SELECT`, `SPECIFY`, `VERIFY`, and `PACKAGE`. | Everyday research: inspect or intervene whenever convenient. |
-| **`autonomous`** | Runs end-to-end inside hard budgets (`max_rounds`, `max_wall_seconds`, `max_execution_runs`); halts only on exhaustion or external blockers. | Overnight unattended exploration inside deterministic guardrails. |
+| **`guided`** | Writes `checkpoints/CP_*.md` and **pauses** for human approval after `SELECT`, before major pivots or pruning, and before `PACKAGE`. | High-stakes theory or papers where you actively steer every major decision. |
+| **`review-on-demand`** *(default)* | Runs autonomously while emitting concise milestone summaries after `SELECT`, `SPECIFY`, `VERIFY`, and `PACKAGE`. | Everyday research: inspect or intervene whenever convenient. |
+| **`autonomous`** | Runs end-to-end inside preset budgets (`max_rounds`, `max_wall_seconds`, `max_execution_runs`); stops only on budget exhaustion or external blockers. | Overnight unattended exploration inside strict automated verification checks. |
 
 ---
 
@@ -63,24 +63,24 @@ Managed deterministically via `ar_cli.py track` (`tracks/tracks.json`):
 
 | Strategy | Working Style | CLI Lifecycle |
 | :--- | :--- | :--- |
-| **`focused`** | Locks 1 idea track (`TRK-001`) and drills deep end-to-end. | `track add` (blocks > 1 active track) |
-| **`multi-candidate`** | Explores multiple candidate ideas concurrently and prunes weaker/refuted ones strictly by objective early evidence. | `track add` -> `track score` -> `track prune` |
-| **`adaptive`** | Explores multiple candidates with bounded budget, scores objectively, prunes weak candidates, then focuses 100% of remaining resources on the winner. | `track add` -> `track score` -> `track prune` -> `track focus` |
-| **`portfolio`** | Maintains multiple independent research projects simultaneously under `tracks/<track-id>/` with isolated ledgers, seals, and release bundles. | `track add` -> `track init-subproject` |
+| **`focused`** | Locks 1 research branch (`TRK-001`) and investigates it in depth end-to-end. | `track add` (allows 1 active branch) |
+| **`multi-candidate`** | Explores multiple candidate ideas concurrently and prunes weaker or refuted ones strictly on early objective evidence. | `track add` -> `track score` -> `track prune` |
+| **`adaptive`** | Explores multiple candidates within a bounded budget, evaluates objectively, prunes weak candidates, then focuses all remaining resources on the strongest branch. | `track add` -> `track score` -> `track prune` -> `track focus` |
+| **`portfolio`** | Maintains multiple independent research projects simultaneously under `tracks/<track-id>/` with isolated claim records, archived runs, and release bundles. | `track add` -> `track init-subproject` |
 
 ---
 
-## 5. Automatic Out-of-Catalog Domain & Venue Onboarding
+## 5. Automatic Setup for Unlisted Domains & Venues
 
 If your prompt specifies a field outside the 24 built-in domains (e.g., *Precision Agriculture*, *Astrobiology*, *Computational Archaeology*, *Food Science*, *Aerospace Propulsion*) or a conference/journal outside the 97 built-in venues (e.g., *Computers and Electronics in Agriculture*, *AAAI*, *CoRL*):
 
-1. **`ar_cli.py infer` detects it cleanly:** Sets `domain_in_catalog: false` and/or `venue_in_catalog: false`, extracts the requested domain/venue phrase, infers an appropriate starter methodological paradigm (analytical-formal, engineering-systems, humanities-social, or natural-empirical), and outputs structured `detected_unlisted_domain` / `detected_unlisted_venue` proposals instead of misrouting into `artificial-intelligence`.
-2. **`ar_cli.py init --prompt "..."` auto-scaffolds complete templates & guides:** Automatically creates tailored JSON specs and complete Markdown style guides inside `<workspace>/.autoresearch/custom_registry/` (without mutating the global skill installation), wires their paths into `research.yaml` and `state.json["mode_guides"]`, and logs a `custom_mode_auto_created` event.
-3. **Agent refinement during `INIT`:** Before leaving `INIT` for `SCOUT`, the agent reviews and enriches the auto-generated `.md` guide with domain-specific baselines, evaluation metrics, verification rigor, and real venue norms (without fabricating citations).
+1. **`ar_cli.py infer` detects it accurately:** Sets `domain_in_catalog: false` and/or `venue_in_catalog: false`, extracts the requested domain/venue name, selects an appropriate methodological paradigm (analytical-formal, engineering-systems, humanities-social, or natural-empirical), and outputs structured `detected_unlisted_domain` / `detected_unlisted_venue` proposals instead of falling back to `artificial-intelligence`.
+2. **`ar_cli.py init --prompt "..."` generates tailored templates & guides automatically:** Creates JSON specifications and Markdown style guides inside `<workspace>/.autoresearch/custom_registry/` (without modifying the global skill installation), links their paths into `research.yaml` and `state.json["mode_guides"]`, and logs a `custom_mode_auto_created` event.
+3. **Agent refinement during `INIT`:** Before moving from `INIT` to `SCOUT`, the agent reviews and enriches the generated `.md` guide with domain-specific baselines, evaluation metrics, verification checks, and real venue conventions (without fabricating citations).
 
 ### Manual Reusable Custom Registration
 
-To register a reusable custom domain or venue globally (or in a shared `--custom-dir`), use:
+To register a reusable custom domain or venue globally (or in a shared `--custom-dir`), run:
 
 ```bash
 python3 skills/autoresearch/scripts/ar_cli.py catalog add-domain --from-json examples/custom_mode_example/custom_domain_spec.json

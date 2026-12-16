@@ -1,6 +1,6 @@
 {
   "name": "autoresearch",
-  "description": "Subscription-first cross-host scientific research workflow across 24 domains and 97 target venues with proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
+  "description": "Subscription-based cross-software scientific research workflow across 24 domains and 97 target venues with proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
   "version": "0.3.0",
   "author": {
     "name": "EasyARIS Contributors",

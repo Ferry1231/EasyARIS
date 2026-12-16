@@ -6,8 +6,8 @@
 - **Repository Manifests Used:** `package.json` (`"pi": {"skills": ["./skills"]}`)
 - **Global Skill Path:** `~/.pi/agent/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.pi/skills/autoresearch`
-- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
-- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
+- **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (no third-party Python dependencies required)
 
 ---
 
@@ -17,7 +17,7 @@
 # Install persistently from GitHub via Pi CLI
 pi install git:github.com/Ferry1231/EasyARIS
 
-# Or run a single ephemeral CLI session from a local clone
+# Or run a single temporary CLI session from a local clone
 pi -e /path/to/EasyARIS
 ```
 
@@ -28,12 +28,12 @@ Pi CLI reads the `"pi"` block in root `package.json` and exposes `skills/autores
 Paste this single instruction directly into Pi to let the agent install EasyARIS for you:
 
 ```text
-Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/pi.md
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/pi.md
 ```
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a pi
@@ -66,17 +66,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # Global install (~/.pi/agent/skills/autoresearch)
-./install.sh --host pi --scope global
+./install.sh --software pi --scope global
 
 # Project-local install (<repo>/.pi/skills/autoresearch)
-./install.sh --host pi --scope workspace --workspace /path/to/your-project
+./install.sh --software pi --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\install.ps1 -HostName pi -Scope global
-.\install.ps1 -HostName pi -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software pi -Scope global
+.\install.ps1 -Software pi -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -90,7 +90,7 @@ Windows PowerShell:
 Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
-3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
+3. Or test automatic custom-domain setup for a field outside the 24 built-in domains:
 
 ```text
 Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
@@ -100,7 +100,7 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 
 ```bash
 # Uninstall directory copy via universal installer
-./install.sh --host pi --scope global --uninstall
+./install.sh --software pi --scope global --uninstall
 ```
 
 If installed via native CLI GitHub plugin/extension:
@@ -112,6 +112,6 @@ pi update
 pi remove git:github.com/Ferry1231/EasyARIS
 ```
 
-## Host & CLI Notes
+## Software & CLI Notes
 
 - Root `package.json` declares `"keywords": ["pi-package", ...]` and `"pi": {"skills": ["./skills"]}` for zero-configuration Pi CLI discovery.

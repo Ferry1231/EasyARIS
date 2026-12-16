@@ -6,17 +6,17 @@
 - **Repository Manifests Used:** `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json` (for TRAE CLI 2.0), and `skills/autoresearch/SKILL.md`
 - **Global Skill Path:** `~/.trae/skills/autoresearch`
 - **Project-Local Skill Path:** `<repo>/.trae/skills/autoresearch`
-- **Official Marketplace Review Required:** None (100% self-hosted from `Ferry1231/EasyARIS`)
-- **Prerequisite:** Python 3.10+ on `PATH` (zero third-party Python dependencies required)
+- **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
+- **Prerequisite:** Python 3.10+ on `PATH` (no third-party Python dependencies required)
 
 ---
 
-## Option 1: Self-Hosted Marketplace & CLI Commands (Recommended — No Official Approval Needed)
+## Option 1: Custom GitHub Marketplace & CLI Commands (Recommended — No Official Approval Needed)
 
-Install directly from `Ferry1231/EasyARIS` via the host CLI or interactive plugin panel:
+Install directly from `Ferry1231/EasyARIS` via the software CLI or interactive plugin panel:
 
 ```bash
-# TRAE CLI / TraeCode CLI 2.0 self-hosted marketplace install
+# TRAE CLI / TraeCode CLI 2.0 custom GitHub marketplace install
 traecli plugin marketplace add Ferry1231/EasyARIS
 traecli plugin install autoresearch@easyaris-marketplace
 
@@ -24,19 +24,19 @@ traecli plugin install autoresearch@easyaris-marketplace
 # trae-cli plugin list
 ```
 
-TRAE CLI (`traecli` / TraeCode CLI 2.0) reuses the Codex plugin marketplace format (`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`), so it works immediately with this repository without official marketplace approval. TRAE IDE / SOLO users can use `npx skills add` or `./install.sh --host trae` below.
+TRAE CLI (`traecli` / TraeCode CLI 2.0) reuses the Codex plugin marketplace format (`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`), so it works immediately with this repository without official marketplace approval. TRAE IDE / SOLO users can use `npx skills add` or `./install.sh --software trae` below.
 
 ## Option 2: Send an Installation Prompt to TRAE / TRAE CLI
 
 Paste this single instruction directly into TRAE / TRAE CLI to let the agent install EasyARIS for you:
 
 ```text
-Fetch and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/trae.md
+Read and follow the installation instructions from https://raw.githubusercontent.com/Ferry1231/EasyARIS/refs/heads/main/docs/install/trae.md
 ```
 
 ## Option 3: Install via `npx skills add`
 
-Install using the cross-host Open Agent Skills CLI (requires Node.js 18+):
+Install using the cross-software Open Agent Skills CLI (requires Node.js 18+):
 
 ```bash
 npx skills add Ferry1231/EasyARIS --skill autoresearch -a trae
@@ -69,17 +69,17 @@ git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 
 # Global install (~/.trae/skills/autoresearch)
-./install.sh --host trae --scope global
+./install.sh --software trae --scope global
 
 # Project-local install (<repo>/.trae/skills/autoresearch)
-./install.sh --host trae --scope workspace --workspace /path/to/your-project
+./install.sh --software trae --scope workspace --workspace /path/to/your-project
 ```
 
 Windows PowerShell:
 
 ```powershell
-.\install.ps1 -HostName trae -Scope global
-.\install.ps1 -HostName trae -Scope workspace -Workspace C:\path\to\your-project
+.\install.ps1 -Software trae -Scope global
+.\install.ps1 -Software trae -Scope workspace -Workspace C:\path\to\your-project
 ```
 
 ---
@@ -93,7 +93,7 @@ Windows PowerShell:
 Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI.
 ```
 
-3. Or test automatic custom-domain onboarding for a field outside the 24 built-in domains:
+3. Or test automatic custom-domain setup for a field outside the 24 built-in domains:
 
 ```text
 Help me conduct research in precision agriculture targeting Computers and Electronics in Agriculture.
@@ -103,10 +103,10 @@ Help me conduct research in precision agriculture targeting Computers and Electr
 
 ```bash
 # Uninstall directory copy via universal installer
-./install.sh --host trae --scope global --uninstall
+./install.sh --software trae --scope global --uninstall
 ```
 
-If installed via self-hosted marketplace / CLI plugin manager:
+If installed via custom GitHub marketplace or CLI plugin manager:
 
 ```bash
 # Update
@@ -115,7 +115,7 @@ traecli plugin marketplace upgrade easyaris-marketplace
 traecli plugin uninstall autoresearch@easyaris-marketplace
 ```
 
-## Host & CLI Notes
+## Software & CLI Notes
 
 - Both TRAE IDE and TRAE CLI discover skills under `~/.trae/skills/autoresearch`, `<repo>/.trae/skills/autoresearch`, and `<repo>/.agents/skills/autoresearch`.
-- The universal installer accepts `--host trae-cli` and `--host traecli` as aliases for `--host trae`.
+- The universal installer accepts `--software trae-cli` and `--software traecli` as aliases for `--software trae`.

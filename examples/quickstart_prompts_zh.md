@@ -1,8 +1,8 @@
-# 四级粒度与目录外领域快捷提示词示例
+# 四级粒度与未内置领域快捷提示词示例
 
 [英文版](quickstart_prompts.md) | **中文版**
 
-你完全不需要填写繁琐的配置表单。无论当前思路处于一级学科、研究方向、具体课题还是具体方案哪一层，只需输入一句自然语言，路由引擎即自动推断入口模式、监督模式、推进策略与风格手册；遇到目录外领域或期刊会议时还会自动定制专属模板与引导文档。
+你完全不需要填写繁琐的配置表单。无论当前思路处于一级学科、研究方向、具体课题还是具体方案哪一层，只需输入一句自然语言，路由引擎即自动推断入口模式、监督模式、推进策略与风格指南；遇到未内置的领域或期刊会议时还会自动生成专属模板与指南文档。
 
 ---
 
@@ -26,7 +26,7 @@
 帮我在人工智能领域，并完成一项面向 NeurIPS 的研究。
 ```
 - **自动推断：** `entry_mode=domain-driven` · `mode=review-on-demand` · `progression_mode=adaptive` · `domain=artificial-intelligence` · `venue=neurips`
-- **智能体行为：** 加载人工智能与 NeurIPS 风格手册，发散多个高价值方向与课题，先执行低成本基线与可行性筛查，剪除弱项并收敛至最优课题。
+- **智能体行为：** 加载人工智能与 NeurIPS 风格指南，探索多个高价值方向与课题，先执行轻量基线与可行性筛查，淘汰较弱方向并收敛至最优课题。
 
 ### 第二级 — `direction-driven`（明确研究方向或子领域）
 ```text
@@ -39,7 +39,7 @@
 帮我在运筹学的最优传输方向，完成一项面向 Mathematical Programming 的研究。
 ```
 - **自动推断：** `entry_mode=direction-driven` · `mode=review-on-demand` · `progression_mode=adaptive`
-- **智能体行为：** 跳过宽泛学科发散，直接在该方向内梳理 3 至 6 个锋利的开放课题，核查最接近已有工作并集中资源攻克最优课题。
+- **智能体行为：** 跳过宽泛学科发散，直接在该方向内梳理 3 至 6 个切入点明确的开放问题，核查最接近的已有文献并集中资源攻克最优课题。
 
 ### 第三级 — `topic-driven`（明确具体研究问题或课题）
 ```text
@@ -65,13 +65,13 @@
 基于访问模式预测的动态 KV Cache 缓存调度，面向 OSDI。
 ```
 - **自动推断：** `entry_mode=idea-driven` · `mode=review-on-demand` · `progression_mode=focused`
-- **智能体行为：** 不再无关发散，直接针对你的具体方案执行新颖性与平凡基线核查，随即推进至规范锁定、盲审红队与严格验证。
+- **智能体行为：** 不再做无关发散，直接针对你的具体方案执行新颖性与简单基线对比，随即进入方案细化、独立盲审预检与严格验证。
 
 ---
 
-## 三、目录外领域与期刊会议自动定制示例
+## 三、未内置领域与期刊会议自动定制示例
 
-当目标领域不在内置 24 个一级学科中，或目标期刊会议不在 97 个内置目录中时，直接一句话发起即可：
+当目标领域不在内置 24 个一级学科中，或目标期刊会议不在 97 个内置列表中时，直接一句话发起即可：
 
 ```text
 帮我在精准农业领域研究作物病害光谱监测，面向 Computers and Electronics in Agriculture。
@@ -83,8 +83,8 @@
 帮我在人工智能领域，完成一项面向 AAAI 的研究。
 ```
 
-- **`ar_cli.py infer` 预览：** 精准识别 `domain_in_catalog: false` 与/或 `venue_in_catalog: false`，不会误判到默认领域。
-- **`ar_cli.py init --workspace ./my_ws --prompt "..."` 初始化：** 自动在 `./my_ws/.autoresearch/custom_registry/` 下生成专属领域/期刊配置文件与 `.md` 引导手册，并自动挂载到 `state.json["mode_guides"]`。
+- **`ar_cli.py infer` 预览：** 准确识别 `domain_in_catalog: false` 与/或 `venue_in_catalog: false`，不会误判到默认学科。
+- **`ar_cli.py init --workspace ./my_ws --prompt "..."` 初始化：** 自动在 `./my_ws/.autoresearch/custom_registry/` 下生成专属领域/期刊配置文件与 `.md` 风格指南，并自动写入并关联到 `state.json["mode_guides"]`。
 
 ---
 

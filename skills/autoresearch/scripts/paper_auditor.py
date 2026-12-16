@@ -464,8 +464,11 @@ def audit_paper(
 
 
 def main(argv: list[str] | None = None) -> int:
+    from _common import resolve_workspace
+
     parser = argparse.ArgumentParser(description="Audit LaTeX manuscript sources, logs, citations, and PDF.")
-    parser.add_argument("--workspace", type=Path, default=None)
+    parser.add_argument("workspace_pos", nargs="?", default=None, help="Optional workspace path (auto-detected if omitted)")
+    parser.add_argument("-w", "--workspace", dest="workspace_opt", type=Path, default=None)
     parser.add_argument("--tex", type=Path, default=None)
     parser.add_argument("--bib", type=Path, default=None)
     parser.add_argument("--log", type=Path, default=None)
@@ -474,8 +477,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--page-limit", type=int, default=None)
     args = parser.parse_args(argv)
 
+    ws_arg = args.workspace_opt or args.workspace_pos
+    resolved_ws = None
+    if ws_arg is not None:
+        resolved_ws = Path(ws_arg).expanduser().resolve()
+    elif args.tex is None:
+        try:
+            resolved_ws = resolve_workspace(None, require_existing=True)
+        except FileNotFoundError:
+            resolved_ws = None
+
     report = audit_paper(
-        workspace=args.workspace,
+        workspace=resolved_ws,
         tex_path=args.tex,
         bib_path=args.bib,
         log_path=args.log,

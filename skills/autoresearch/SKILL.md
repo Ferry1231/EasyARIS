@@ -129,23 +129,25 @@ Starter templates (`custom_domain_spec.json` and `custom_venue_spec.json`) live 
 
 ---
 
-## 6. Essential Verification CLI Commands
+## 6. Concise CLI Commands (Short `easyaris` or `<skill_dir>/scripts/ar_cli.py`)
+
+Inside a workspace (`state.json` auto-detected), `-w <dir>` can be omitted:
 
 ```bash
-# Validate ledgers, schemas, citations, checksums, and propagate claim staleness
-python3 <skill_dir>/scripts/ar_cli.py validate --workspace ./research_workspace --propagate-stale
+# Inspect stage progress & deliverables, or record human approval / revision / backtrack
+easyaris report
+easyaris review "Tighten Theorem 2 assumptions before drafting" -a revise --claim CLM-002
 
-# Manage multi-candidate / adaptive / portfolio research branches
-python3 <skill_dir>/scripts/ar_cli.py track status --workspace ./research_workspace
-
-# Lock completed run, verify integrity, and build stripped blind-review packet
-python3 <skill_dir>/scripts/ar_cli.py seal create --run-dir ./research_workspace/runs/run_001
-python3 <skill_dir>/scripts/ar_cli.py handoff build --workspace ./research_workspace --role critical_reviewer --round 1
+# Validate ledgers/citations/seals, inspect tracks, seal runs, and build stripped review packets
+easyaris check
+easyaris tracks
+easyaris seal create --run-dir ./runs/run_001
+easyaris handoff build --workspace . --role critical_reviewer --round 1
 
 # Run 300 DPI Figure QA, LaTeX paper audit, and hashed release packaging
-python3 <skill_dir>/scripts/ar_cli.py fig-render --input ./research_workspace/manuscript/figures/fig1.tex
-python3 <skill_dir>/scripts/ar_cli.py paper-audit --workspace ./research_workspace
-python3 <skill_dir>/scripts/ar_cli.py release --workspace ./research_workspace
+easyaris fig-render --input ./manuscript/figures/fig1.tex
+easyaris audit
+easyaris release
 ```
 
 Let the agent drive genuine scientific discovery while calibrating rigor, baselines, and writing strictly to the active domain and venue guides.

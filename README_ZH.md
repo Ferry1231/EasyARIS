@@ -67,11 +67,11 @@ npx skills add Ferry1231/EasyARIS --skill autoresearch
 
 *（以上仅为调用示例，用于展示领域、期刊风格与监督模式的自动匹配，不代表承诺自动产出达到 ICML 录用标准的论文。你也可在句中直接指定本地或会议 LaTeX 模板；缺失的 Python 包会自动装入工作区隔离的 `<workspace>/.venv`，涉及系统包管理器或联网拉取模板时会先向你确认一次。）*
 
-你也可以不调用外部大模型，直接在本地体验路由推断与工作区初始化：
+你也可以不调用外部大模型，直接用简洁的本地命令行体验路由推断与进度审查（运行一次 `pip install -e .` 即可全局使用 `easyaris` 或 `ar`，详见[命令行指南](docs/zh/cli-guide.md)）：
 
 ```bash
-python3 skills/autoresearch/scripts/ar_cli.py infer \
-  --prompt "帮我在最优传输方向找一个可控课题，目标 ICML，采用 review-on-demand 模式。"
+./easyaris infer "帮我在最优传输方向找一个可控课题，目标 ICML。" --brief
+./easyaris report ./tests/fixtures/smoke_math_project
 ```
 
 **常用软件指南：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [Antigravity](docs/zh/install/antigravity.md) · [Cursor](docs/zh/install/cursor.md) · [Gemini CLI](docs/zh/install/gemini-cli.md) · [WorkBuddy / CodeBuddy](docs/zh/install/workbuddy.md) · [TRAE](docs/zh/install/trae.md) · [DeepSeek Harness](docs/zh/install/dsh.md) · [全部 18 款软件指南](docs/zh/install/README.md)
@@ -247,6 +247,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope user
 <a id="docs"></a>
 ## 文档索引
 
+- **[命令行使用与阶段审查指南](docs/zh/cli-guide.md)** — `easyaris` 简洁命令、进度审阅面板、模板与虚拟环境配置
 - **[中文安装中心](docs/zh/install/README.md)** — 18 款软件家族与 7 种自建安装方式汇总
 - **[软件兼容性说明](docs/zh/compatibility.md)** — 各软件安装形态、能力边界与验证状态
 - **[使用模式与学科目录](docs/zh/modes-and-domains.md)** — 三维研究配置与 24 × 97 学科会议指南

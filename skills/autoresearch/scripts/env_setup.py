@@ -368,10 +368,13 @@ def setup_workspace_environment(
 
 
 def main(argv: list[str] | None = None) -> int:
+    from _common import resolve_workspace
+
     parser = argparse.ArgumentParser(
         description="Auto-setup isolated workspace .venv Python packages and plan confirmation-gated system installs."
     )
-    parser.add_argument("--workspace", required=True, type=Path, help="Target research workspace directory")
+    parser.add_argument("workspace_pos", nargs="?", default=None, help="Optional workspace path (auto-detected if omitted)")
+    parser.add_argument("-w", "--workspace", dest="workspace_opt", default=None, help="Target research workspace directory")
     parser.add_argument("--domain", default=None, help="Optional domain ID override")
     parser.add_argument(
         "--extra-pkg",
@@ -393,8 +396,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    ws = resolve_workspace(args.workspace_opt or args.workspace_pos, require_existing=False)
     res = setup_workspace_environment(
-        workspace=args.workspace,
+        workspace=ws,
         domain_id=args.domain,
         extra_packages=args.extra_pkg,
         plan_only=args.plan_only,

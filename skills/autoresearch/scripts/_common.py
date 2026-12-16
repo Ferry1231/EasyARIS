@@ -130,6 +130,35 @@ def append_event(workspace: str | Path, event_type: str, payload: dict[str, Any]
     return record
 
 
+def resolve_workspace(
+    explicit: str | Path | None = None,
+    *,
+    require_existing: bool = True,
+) -> Path:
+    """Resolve target workspace from explicit arg, EASYARIS_WORKSPACE env var, or nearest parent state.json."""
+    if explicit is not None and str(explicit).strip():
+        return Path(explicit).expanduser().resolve()
+
+    env_ws = os.environ.get("EASYARIS_WORKSPACE", "").strip()
+    if env_ws:
+        return Path(env_ws).expanduser().resolve()
+
+    cur = Path.cwd().resolve()
+    for _ in range(8):
+        if (cur / "state.json").is_file():
+            return cur
+        if cur.parent == cur:
+            break
+        cur = cur.parent
+
+    if require_existing:
+        raise FileNotFoundError(
+            "No EasyARIS workspace (state.json) found in the current or parent directory. "
+            "Pass -w <workspace> or set EASYARIS_WORKSPACE."
+        )
+    return Path.cwd().resolve()
+
+
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 

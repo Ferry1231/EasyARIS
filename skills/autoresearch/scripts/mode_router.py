@@ -1262,9 +1262,10 @@ def infer_research_config(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Infer 4-level entry mode, oversight mode, progression strategy, domain, and venue from one sentence."
+        description="Infer 4-level entry mode, oversight mode, progression strategy, domain, venue, and template from one sentence."
     )
-    parser.add_argument("--prompt", required=True, help="Single-sentence user research request (CN or EN)")
+    parser.add_argument("prompt_pos", nargs="?", default=None, help="Single-sentence user research request (CN or EN)")
+    parser.add_argument("-p", "--prompt", dest="prompt_opt", default=None, help="Single-sentence user research request (CN or EN)")
     parser.add_argument("--entry-mode", default=None, choices=VALID_ENTRY_MODES)
     parser.add_argument("--mode", dest="oversight_mode", default=None, choices=VALID_MODES)
     parser.add_argument("--progression", dest="progression_mode", default=None, choices=VALID_PROGRESSION_MODES)
@@ -1276,10 +1277,15 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Automatically create custom domain/venue templates & style guides when unlisted fields are detected",
     )
+    parser.add_argument("--brief", action="store_true", help="Print only the concise one-line summary")
     args = parser.parse_args(argv)
 
+    prompt_text = args.prompt_opt or args.prompt_pos
+    if not prompt_text:
+        parser.error("Provide a prompt as a positional argument or via --prompt / -p")
+
     result = infer_research_config(
-        args.prompt,
+        prompt_text,
         entry_mode=args.entry_mode,
         oversight_mode=args.oversight_mode,
         progression_mode=args.progression_mode,
@@ -1288,7 +1294,10 @@ def main(argv: list[str] | None = None) -> int:
         custom_dir=args.custom_dir,
         auto_create_custom=args.auto_create_custom,
     )
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    if args.brief:
+        print(result["human_summary"])
+    else:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
 

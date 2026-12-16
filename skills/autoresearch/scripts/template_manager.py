@@ -664,14 +664,17 @@ def inspect_template(workspace: str | Path) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from _common import resolve_workspace
+
     parser = argparse.ArgumentParser(
         description="Bind, inspect, or scaffold conference/journal LaTeX templates in a workspace."
     )
     sub = parser.add_subparsers(dest="subcommand", required=True)
 
     p_apply = sub.add_parser("apply", help="Apply a local ZIP/dir/file, URL (with --allow-network), or named venue template")
-    p_apply.add_argument("--workspace", required=True, type=Path)
-    p_apply.add_argument("--source", default=None, help="Local path (.zip/.tex/.cls/dir), URL, or venue/class name")
+    p_apply.add_argument("source_pos", nargs="?", default=None, help="Optional positional template source (.zip/.tex/dir/URL/venue)")
+    p_apply.add_argument("-w", "--workspace", default=None, help="Target workspace path (auto-detected if omitted)")
+    p_apply.add_argument("--source", dest="source_opt", default=None, help="Local path (.zip/.tex/.cls/dir), URL, or venue/class name")
     p_apply.add_argument("--venue", default=None, help="Optional venue ID override")
     p_apply.add_argument("--title", default=None, help="Optional manuscript title")
     p_apply.add_argument("--page-limit", type=int, default=None)
@@ -684,13 +687,15 @@ def main(argv: list[str] | None = None) -> int:
     p_apply.add_argument("--overwrite", action="store_true", help="Overwrite existing starter main.tex")
 
     p_inspect = sub.add_parser("inspect", help="Inspect the active manuscript template manifest and files")
-    p_inspect.add_argument("--workspace", required=True, type=Path)
+    p_inspect.add_argument("workspace_pos", nargs="?", default=None, help="Optional workspace path (auto-detected if omitted)")
+    p_inspect.add_argument("-w", "--workspace", dest="workspace_opt", default=None)
 
     args = parser.parse_args(argv)
     if args.subcommand == "apply":
+        ws = resolve_workspace(args.workspace, require_existing=False)
         res = apply_template(
-            workspace=args.workspace,
-            source=args.source,
+            workspace=ws,
+            source=args.source_opt or args.source_pos,
             venue_id=args.venue,
             title=args.title,
             page_limit=args.page_limit,
@@ -701,7 +706,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0 if res.get("status") != "download_failed" else 1
 
-    res = inspect_template(args.workspace)
+    try:
+        ws = resolve_workspace(args.workspace_opt or args.workspace_pos, require_existing=True)
+    except FileNotFoundError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    res = inspect_template(ws)
     print(json.dumps(res, indent=2, ensure_ascii=False))
     return 0
 

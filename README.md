@@ -69,11 +69,11 @@ targeting ICML. Use review-on-demand mode.
 
 *(This is an invocation example showing how EasyARIS routes domain, venue style, and oversight mode — not a promise of producing an ICML-acceptable paper. You can also mention a local/venue LaTeX template in your sentence; missing Python packages are auto-installed inside an isolated `<workspace>/.venv`, while system package installs or remote template downloads always ask once first.)*
 
-Or try the local routing and workspace initialization scripts directly without an external model:
+Or try the concise local CLI directly without an external model (run `pip install -e .` once to use `easyaris` or `ar` globally; see [CLI Guide](docs/cli-guide.md)):
 
 ```bash
-python3 skills/autoresearch/scripts/ar_cli.py infer \
-  --prompt "Find a feasible topic in optimal transport targeting ICML. Use review-on-demand."
+./easyaris infer "Find a feasible topic in optimal transport targeting ICML." --brief
+./easyaris report ./tests/fixtures/smoke_math_project
 ```
 
 **Software guides:** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [Antigravity](docs/install/antigravity.md) · [Cursor](docs/install/cursor.md) · [Gemini CLI](docs/install/gemini-cli.md) · [WorkBuddy / CodeBuddy](docs/install/workbuddy.md) · [TRAE](docs/install/trae.md) · [DeepSeek Harness](docs/install/dsh.md) · [All 18 software guides](docs/install/README.md)
@@ -249,6 +249,7 @@ Full 7-method hub & compatibility breakdown: [docs/install/README.md](docs/insta
 <a id="docs"></a>
 ## Documentation
 
+- **CLI Usage & Progress Review Guide:** [docs/cli-guide.md](docs/cli-guide.md)
 - **Installation Hub (18 Software Tools · 7 Methods):** [docs/install/README.md](docs/install/README.md)
 - **Compatibility & Verification Matrix:** [docs/compatibility.md](docs/compatibility.md)
 - **Usage Modes & 24 × 97 Discipline Catalog:** [docs/modes-and-domains.md](docs/modes-and-domains.md)

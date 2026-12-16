@@ -527,8 +527,9 @@ def init_workspace(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Initialize an autoresearch workspace.")
-    parser.add_argument("--workspace", required=True, type=Path, help="Target workspace directory")
+    parser.add_argument("-w", "--workspace", default=None, type=Path, help="Target workspace directory (default: ./research_workspace)")
     parser.add_argument(
+        "-p",
         "--prompt",
         default=None,
         help="Optional single-sentence CN/EN request; auto-infers modes, domain, venue & template (auto-customizing unlisted fields)",
@@ -573,7 +574,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     summary = init_workspace(
-        workspace=args.workspace,
+        workspace=args.workspace or Path("./research_workspace"),
         project_id=args.project_id,
         title=args.title,
         research_request=args.research_request,

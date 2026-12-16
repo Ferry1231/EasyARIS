@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "autoresearch-kit"
 version = "0.3.0"
-description = "Subscription-first cross-host AutoResearch Skill and deterministic stdlib-only local verification toolkit."
+description = "Subscription-first cross-software AutoResearch Skill and deterministic stdlib-only local verification toolkit."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
@@ -38,6 +38,8 @@ plots = ["matplotlib>=3.7", "numpy>=1.24"]
 symbolic = ["sympy>=1.12"]
 
 [project.scripts]
+easyaris = "autoresearch_kit.ar_cli:main"
+ar = "autoresearch_kit.ar_cli:main"
 autoresearch-kit = "autoresearch_kit.ar_cli:main"
 
 [tool.setuptools]

@@ -624,10 +624,13 @@ def validate_workspace(
 
 
 def main(argv: list[str] | None = None) -> int:
+    from _common import resolve_workspace
+
     parser = argparse.ArgumentParser(
         description="Validate autoresearch workspace ledgers, schemas, seals, and stale claim DAG."
     )
-    parser.add_argument("--workspace", required=True, type=Path)
+    parser.add_argument("workspace_pos", nargs="?", default=None, help="Optional workspace path (auto-detected if omitted)")
+    parser.add_argument("-w", "--workspace", dest="workspace_opt", default=None, help="Target workspace path")
     parser.add_argument(
         "--propagate-stale",
         action="store_true",
@@ -640,7 +643,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    report = validate_workspace(args.workspace, propagate_stale=args.propagate_stale)
+    try:
+        ws = resolve_workspace(args.workspace_opt or args.workspace_pos, require_existing=True)
+    except FileNotFoundError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+
+    report = validate_workspace(ws, propagate_stale=args.propagate_stale)
     print(json.dumps(report, indent=2, ensure_ascii=False))
 
     failed = not report["ok"]

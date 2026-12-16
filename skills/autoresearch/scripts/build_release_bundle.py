@@ -361,12 +361,21 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
 
 
 def main(argv: list[str] | None = None) -> int:
+    from _common import resolve_workspace
+
     parser = argparse.ArgumentParser(description="Build hashed release bundle for an autoresearch workspace.")
-    parser.add_argument("--workspace", required=True, type=Path)
-    parser.add_argument("--host-model", default="unspecified")
+    parser.add_argument("workspace_pos", nargs="?", default=None, help="Optional workspace path (auto-detected if omitted)")
+    parser.add_argument("-w", "--workspace", dest="workspace_opt", default=None)
+    parser.add_argument("--model", "--host-model", dest="host_model", default="unspecified")
     args = parser.parse_args(argv)
 
-    manifest = build_release_bundle(args.workspace, host_model=args.host_model)
+    try:
+        ws = resolve_workspace(args.workspace_opt or args.workspace_pos, require_existing=True)
+    except FileNotFoundError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+
+    manifest = build_release_bundle(ws, host_model=args.host_model)
     print(json.dumps(manifest, indent=2, ensure_ascii=False))
     return 0
 

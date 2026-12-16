@@ -1,0 +1,133 @@
+# EasyARIS CLI Guide
+
+**English** | [Chinese](zh/cli-guide.md)
+
+The EasyARIS local CLI is a **Python 3.10+ standard-library-only** toolkit that handles one-sentence routing, workspace initialization, LaTeX template binding, isolated `.venv` setup, stage progress inspection, human review recording, verification gates, SHA-256 run sealing, and final release packaging.
+
+---
+
+## 1. Three Ways to Run the CLI (Pick the Shortest)
+
+| Method | Command Style | Best For |
+| :--- | :--- | :--- |
+| **1. Global short command (recommended)** | `easyaris ...` or `ar ...` | Run `pip install -e .` once inside the cloned repository (or `pipx install .` / `uv tool install .`) to put `easyaris` and `ar` on `PATH`. |
+| **2. Repo-root launcher (zero install)** | `./easyaris ...` (macOS/Linux) or `easyaris.cmd ...` (Windows) | Cloned repository with no `pip install` step needed. |
+| **3. Direct script path (installed skill)** | `python3 <skill_dir>/scripts/ar_cli.py ...` | Inside an AI coding software skill directory when only `skills/autoresearch/` is installed. |
+
+### Automatic Workspace Discovery (No Need to Repeat `-w`)
+
+Every workspace command resolves the target workspace automatically in this order:
+1. Explicit positional path or `-w <dir>` / `--workspace <dir>`
+2. Environment variable `EASYARIS_WORKSPACE`
+3. Current working directory `.` or the nearest parent directory containing `state.json`
+
+Once you `cd ./research_workspace`, commands shorten to `easyaris report`, `easyaris check`, `easyaris pause`, and `easyaris review "..."`.
+
+---
+
+## 2. Everyday Commands Cheatsheet
+
+| Goal | Concise Command | What It Does |
+| :--- | :--- | :--- |
+| **Preview routing** | `easyaris infer "Find a topic in optimal transport targeting ICML."` | Auto-infers entry mode, oversight mode, progression strategy, domain, venue, and template (add `--brief` for a 1-line summary). |
+| **Start in one line** | `easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"` | Initializes `./research_workspace` (or `-w <dir>`), customizes unlisted domains/venues, binds the template, and auto-sets up `<ws>/.venv`. |
+| **Inspect progress & outputs** | `easyaris report` | Prints a human-readable Markdown dashboard of stage progress, budgets, gates `G0`–`G7`, branches, literature, claims, proofs, runs, reviews, and blockers (add `--save` or `--json`). |
+| **Record human review** | `easyaris review "Tighten Theorem 2 assumptions" -a revise` | Persists structured feedback in `reviews/HUMAN_REV-*.json` and a checkpoint; supports `-a note`, `approve`, `revise`, `pause`, or `backtrack --to <STATE>`. |
+| **Check quick status** | `easyaris status` | Prints concise JSON resume summary (`current_state`, budget, blockers, `allowed_next_states`). |
+| **Pause / resume** | `easyaris pause "Reviewing proofs"` / `easyaris resume` | Suspends or resumes workflow execution cleanly on disk. |
+| **Validate & propagate stale** | `easyaris check` | Runs `validate --propagate-stale` across claims, literature, reviews, decisions, and SHA-256 run seals. |
+| **Auto-setup workspace `.venv`** | `easyaris env` | Creates `<ws>/.venv` and installs missing Tier-1 Python packages; use `easyaris env --plan` to inspect without changing disk. |
+| **Bind / inspect LaTeX template** | `easyaris template apply ./icml.zip` / `easyaris template inspect` | Applies a local `.zip`/folder/`.tex` or venue layout starter into `manuscript/`; remote URLs require `--allow-network`. |
+| **View candidate branches** | `easyaris tracks` | Lists active, promoted, and pruned research branches and objective scores. |
+| **Audit LaTeX manuscript** | `easyaris audit` | Checks table captions above tabulars, code-identifier leaks, citations, logs, dangling tail lines, and PDF page limits. |
+| **Build hashed release** | `easyaris release` | Generates `release/` (`manifest.json`, `claim_evidence.md`, `limitations.md`, `disclosure.md`, `reproduction.md`). |
+
+---
+
+## 3. Mid-Stage Progress Inspection & Human Review Workflow
+
+At any point during an automated run, inspect the workspace and steer it without relying on chat memory:
+
+```bash
+# 1. Inspect the 12-stage progress bar, deliverables, gates, and blockers
+easyaris report
+
+# Save a timestamped Markdown snapshot to checkpoints/REPORT_latest.md
+easyaris report --save
+
+# 2. Approve the current stage (also clears any pause flag)
+easyaris review "Candidate selection and baseline plan look solid." -a approve
+
+# 3. Request a revision (add --severity blocker to block WRITE_MODULAR until resolved)
+easyaris review "Add a non-trivial strong baseline on real traces." -a revise --severity blocker --claim CLM-002
+
+# 4. Pause immediately for deeper human inspection
+easyaris review "Hold execution while I verify Lemma 1." -a pause
+
+# 5. Backtrack explicitly to an earlier allowed stage (logs decision + review + checkpoint)
+easyaris review "Narrow Theorem 1 scope to Lipschitz kernels." -a backtrack --to SPECIFY
+```
+
+Every `easyaris review` call writes a schema-validated `reviews/HUMAN_REV-*.json` record (`reviewer_role: "human_researcher"`, `simulated_score_disallowed: true`), appends an event to `events.jsonl`, and updates `checkpoints/`, so future agent sessions and `easyaris report` always preserve your instructions.
+
+---
+
+## 4. Prompt-Specified LaTeX Templates & Tiered Environment Setup
+
+### Binding Conference / Journal LaTeX Templates
+
+You can specify a template directly inside `easyaris start "..."` or at any time with `easyaris template apply`:
+
+```bash
+# Local ZIP archive, folder, or .tex/.cls/.sty file (applied automatically, with Zip-Slip protection)
+easyaris template apply ./icml2026_template.zip
+
+# Named venue or LaTeX class (uses local kpsewhich class if installed, else layout-matched fallback)
+easyaris template apply IEEEtran
+
+# Remote template URL — NEVER downloaded silently; requires explicit one-time confirmation
+easyaris template apply https://example.org/neurips2026.zip --allow-network
+
+# Inspect bound template manifest and scanned files
+easyaris template inspect
+```
+
+### Two-Tier Workspace Environment Auto-Setup
+
+EasyARIS separates low-risk workspace packages from privileged system changes:
+
+- **Tier 1 — Automatic inside `<workspace>/.venv`:** `easyaris env` (and `easyaris start`) creates an isolated `<workspace>/.venv` (using `uv` if installed, else `python3 -m venv`) and installs domain-appropriate Python packages (`numpy`, `scipy`, `matplotlib`, `pytest`, plus `sympy`/`cvxpy`/`z3-solver`/`pandas` as needed, and `pypdfium2` + `pillow` when `pdftoppm` is absent). Global Python is never modified.
+- **Tier 2 — Ask Once (Never Silent):** System package managers (`sudo`, `apt`, `brew`, `winget`, TeX Live, `tectonic`, Poppler) are never run automatically. Inspect the OS-specific confirmation plan anytime:
+
+```bash
+easyaris env --plan
+```
+
+---
+
+## 5. Full Reference for Advanced Workflow Subcommands
+
+All legacy and low-level commands remain 100% supported (whether invoked via `easyaris`, `ar`, `autoresearch-kit`, `./easyaris`, or `python3 skills/autoresearch/scripts/ar_cli.py`):
+
+| Command | Purpose | Key Example |
+| :--- | :--- | :--- |
+| `init` | Explicit workspace initialization with full flags (`--domain`, `--venue`, `--entry-mode`, `--mode`, `--progression`, `--template`, `--auto-setup-venv`) | `easyaris init -w ./ws --domain mathematics --venue annals-of-mathematics` |
+| `probe` | Probe OS, CPU/RAM/GPU, TeX, solvers, and Python / `.venv` capabilities | `easyaris probe --workspace ./ws` |
+| `catalog` | List 24 domains & 97 venues, or register reusable custom styles | `easyaris catalog list-domains` / `easyaris catalog list-venues --domain computer-systems` |
+| `track` | Full candidate branch lifecycle (`add`, `score`, `prune`, `focus`, `init-subproject`, `status`) | `easyaris track add --workspace ./ws --title "Sparse SOS bound"` |
+| `state` | Low-level state machine transitions, gates, run logging, decisions, checkpoints | `easyaris state transition --workspace ./ws --to SCOUT` |
+| `validate` | Fine-grained ledger, citation, review, and seal validation (`--propagate-stale`, `--fail-on-stale`) | `easyaris validate ./ws --propagate-stale --fail-on-stale` |
+| `seal` | Create or verify immutable SHA-256 run archive seals | `easyaris seal create --run-dir ./ws/runs/run_001` / `easyaris seal verify --run-dir ./ws/runs/run_001` |
+| `handoff` | Build stripped blind-review packets (removes promotional phrasing & simulated scores) | `easyaris handoff build --workspace ./ws --role critical_reviewer --round 1` |
+| `fig-render` | Compile TikZ `.tex` (`pdflatex` / `tectonic`) or run Matplotlib `.py` (auto-uses `.venv`) and render 300 DPI QA PNGs (`pdftoppm` / `pypdfium2`) | `easyaris fig-render --input ./ws/manuscript/figures/fig1.tex --pass-index 1` |
+| `paper-audit` | Alias for `audit` with optional standalone `--tex` / `--bib` / `--log` / `--pdf` flags | `easyaris paper-audit ./ws` |
+
+---
+
+## 6. Related Guides
+
+- [Usage Modes & 24 × 97 Discipline Catalog](modes-and-domains.md)
+- [Installation Hub (18 Software Families · 7 Methods)](install/README.md)
+- [Research Integrity & AI Disclosure Policy](research-integrity.md)
+- [Publication-Grade Figure Guide](figure-aesthetics-guide.md)
+- [Modular Section-by-Section Writing Guide](section-by-section-writing.md)

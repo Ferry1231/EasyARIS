@@ -189,6 +189,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
             self.assertIn("命令行入口：", zh_path.read_text(encoding="utf-8"))
 
         for doc in (
+            "cli-guide.md",
             "compatibility.md",
             "modes-and-domains.md",
             "figure-aesthetics-guide.md",

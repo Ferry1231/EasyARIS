@@ -63,6 +63,12 @@ def _cmd_start(argv: list[str]) -> int:
     parser.add_argument("--entry-mode", default=None, choices=VALID_ENTRY_MODES)
     parser.add_argument("--mode", default=None, choices=VALID_MODES)
     parser.add_argument("--progression", default=None, choices=VALID_PROGRESSION_MODES)
+    parser.add_argument("--page-limit", type=int, default=None, help="Optional target manuscript page limit")
+    parser.add_argument("--max-rounds", type=int, default=12, help="Maximum research workflow rounds (default: 12)")
+    parser.add_argument("--max-runs", "--max-execution-runs", dest="max_runs", type=int, default=25, help="Maximum experiment execution runs (default: 25)")
+    parser.add_argument("--max-wall-seconds", type=int, default=None, help="Maximum wall-clock budget in seconds (default: 14400)")
+    parser.add_argument("--max-hours", type=float, default=None, help="Maximum wall-clock budget in hours (convenience alias for --max-wall-seconds)")
+    parser.add_argument("--review-rounds", type=int, default=5, help="Default Review–Revision Loop rounds (1-50, default: 5)")
     parser.add_argument("--template", dest="template_source", default=None, help="Optional local/.zip/named/URL LaTeX template")
     parser.add_argument("--allow-template-network", action="store_true", help="Approve downloading a remote template URL")
     parser.add_argument("--no-venv", action="store_true", help="Skip automatic <workspace>/.venv creation/install")
@@ -70,6 +76,17 @@ def _cmd_start(argv: list[str]) -> int:
     parser.add_argument("--force", action="store_true", help="Overwrite an existing workspace")
     parser.add_argument("--json", dest="as_json", action="store_true", help="Print full JSON summary")
     args = parser.parse_args(argv)
+
+    if args.max_hours is not None and args.max_wall_seconds is not None:
+        print("Error: pass either --max-hours or --max-wall-seconds, not both.", file=sys.stderr)
+        return 1
+    if args.max_hours is not None:
+        if args.max_hours <= 0:
+            print("Error: --max-hours must be > 0.", file=sys.stderr)
+            return 1
+        resolved_wall = int(round(args.max_hours * 3600))
+    else:
+        resolved_wall = args.max_wall_seconds if args.max_wall_seconds is not None else 14400
 
     summary = init_project.init_workspace(
         workspace=args.workspace,
@@ -79,6 +96,11 @@ def _cmd_start(argv: list[str]) -> int:
         entry_mode=args.entry_mode,
         mode=args.mode,
         progression_mode=args.progression,
+        page_limit=args.page_limit,
+        max_rounds=args.max_rounds,
+        max_wall_seconds=resolved_wall,
+        max_execution_runs=args.max_runs,
+        default_review_rounds=args.review_rounds,
         template_source=args.template_source,
         allow_template_network=args.allow_template_network,
         auto_setup_venv=not args.no_venv,
@@ -107,7 +129,7 @@ def _cmd_start(argv: list[str]) -> int:
         )
     if t2:
         print(f"Optional system installs (ask-once): {len(t2)} item(s) — run `easyaris env --plan` to inspect.")
-    print("Next: inspect progress anytime with `easyaris report`, run independent review via `easyaris peer-review`, or start a 5-round loop via `easyaris review-loop start`.")
+    print("Next: check or tune parameters with `easyaris config`, inspect progress with `easyaris report`, run review via `easyaris peer-review`, or start a loop via `easyaris review-loop start`.")
     return 0
 
 
@@ -189,6 +211,7 @@ def _cmd_tracks(argv: list[str]) -> int:
 EVERYDAY_COMMANDS = {
     "start": ("Initialize workspace, template & .venv from one sentence", _cmd_start),
     "infer": ("Preview inferred modes, domain, venue & template from one sentence", mode_router.main),
+    "config": ("View or update rounds, modes, budgets, domain/venue & page limit", state_manager.main_config),
     "report": ("Inspect stage progress, deliverables, gates & blockers (Markdown/JSON)", progress_reporter.main_report),
     "peer-review": ("Run domain/venue-routed independent paper/research review on full deliverables", review_revision_engine.main_peer_review),
     "revise": ("Project-wide revision: (a) internal review, (b) external prompt, (c) external review", review_revision_engine.main_revise),
@@ -206,6 +229,7 @@ EVERYDAY_COMMANDS = {
 }
 
 ADVANCED_COMMANDS = {
+    "set": ("Short alias for config (view or update workspace parameters)", state_manager.main_config),
     "loop": ("Short alias for review-loop (multi-round internal review & revision)", review_revision_engine.main_review_loop),
     "init": ("Initialize a workspace with full explicit flags", init_project.main),
     "probe": ("Probe OS, hardware, TeX, solvers, and Python packages", env_probe.main),
@@ -238,7 +262,8 @@ def _print_help() -> None:
     print("\nExamples:")
     print('  easyaris infer "Find a feasible topic in optimal transport targeting ICML."')
     print('  easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"')
-    print("  easyaris report")
+    print("  easyaris config --review-rounds 3 --max-rounds 15 --max-runs 30 --mode guided")
+    print("  easyaris report --save")
     print("  easyaris peer-review")
     print("  easyaris revise --mode internal   # or --mode external-prompt / --mode external --file rev.md")
     print("  easyaris review-loop start --rounds 5")

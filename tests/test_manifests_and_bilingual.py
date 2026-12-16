@@ -310,6 +310,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
         expected_sections = [
             "hero",
             "quickstart",
+            "commands",
             "examples",
             "workflow",
             "modes",
@@ -393,6 +394,15 @@ class TestManifestsAndBilingual(unittest.TestCase):
 
         for label, text in (("README.md", en_md), ("README_ZH.md", zh_md)):
             self.assertIn("EasyARIS: Easy Auto-Research In Sleep", text, f"Missing brand title in {label}")
+            for cmd_snippet in (
+                "easyaris report",
+                "easyaris review ",
+                "easyaris peer-review",
+                "easyaris revise --mode external",
+                "easyaris review-loop start",
+                "easyaris config --review-rounds",
+            ):
+                self.assertIn(cmd_snippet, text, f"Missing CLI example {cmd_snippet!r} in {label}")
             for token in (
                 str(domain_count),
                 str(venue_count),

@@ -23,6 +23,7 @@
 
 <p align="center">
   <a href="#quickstart">快速开始</a> ·
+  <a href="#commands">常用功能</a> ·
   <a href="#examples">看看实际效果</a> ·
   <a href="#workflow">工作原理</a> ·
   <a href="#docs">文档索引</a>
@@ -78,6 +79,80 @@ npx skills add Ferry1231/EasyARIS --skill autoresearch
 ```
 
 **常用软件指南：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [Antigravity](docs/zh/install/antigravity.md) · [Cursor / Grok Build](docs/zh/install/cursor.md) · [Gemini CLI](docs/zh/install/gemini-cli.md) · [Qoder / Qoder CN](docs/zh/install/qoder-cn.md) · [WorkBuddy / CodeBuddy](docs/zh/install/workbuddy.md) · [TRAE](docs/zh/install/trae.md) · [全部 20 款软件指南](docs/zh/install/README.md)
+
+---
+
+<!-- section:commands -->
+<a id="commands"></a>
+## 常用功能与命令示例
+
+下面的常用操作既可以在终端里直接敲命令，也可以直接用大白话告诉 AI 智能体（它会自动调用同一套本地命令）。在仓库目录执行一次 `pip install -e .` 后就能随处使用 `easyaris`（或简写 `ar`）；不安装也可直接在仓库里用 `./easyaris`。进入工作区目录后，`-w <目录>` 可以省略。
+
+### 1. 生成中间进度报告与中间人工审阅
+
+研究跑到一半时，随时查看阶段进度与现有产出，或者把你的审阅意见、批准、暂停与打回指令直接写进工作区：
+
+```bash
+# 生成当前阶段的进度与产出报告（进度条、门禁状态、已有文件、卡点）
+easyaris report
+easyaris report --save                          # 保存一份快照到 checkpoints/REPORT_latest.md
+
+# 中间人工审阅：提出修改意见、批准通过、暂停等待或打回前面阶段
+easyaris review "定稿前请补充一个更强的真实数据基线。" -a revise --severity blocker
+easyaris review "理论框架和基线方案没问题，继续推进。" -a approve
+easyaris review "先暂停一下，我手动核对引理 1 的证明。" -a pause
+easyaris review "把定理 1 的适用条件收窄到 Lipschitz 核函数。" -a backtrack --to SPECIFY
+```
+
+### 2. 论文级独立审稿、引入外部 Peer-Review 与全项目修订
+
+对完整科研产出（问题定义、文献、证明、代码、实验结果和论文）按当前学科与目标期刊标准做独立审稿，或直接引入其他大模型的审稿意见对整个项目做系统修订：
+
+```bash
+# 按当前学科与会议/期刊标准自动执行独立审稿（输出 reviews/PEER_REV-*.md）
+easyaris peer-review
+easyaris peer-review rubric                     # 查看当前命中的学科与期刊审稿标准
+
+# 对整个项目做系统修订（覆盖课题、文献、证明、实验与论文）——三种方式任选：
+easyaris revise --mode internal --apply-backtrack
+easyaris revise --mode external-prompt          # 导出脱敏提示词，复制到其他大模型做外部审稿
+easyaris revise --mode external --file ./external_review.md --model "External-Model" --apply-backtrack
+# 也可以直接把外部审稿意见贴在命令行里：
+easyaris revise --mode external --text "Blocker: 引理 2 缺少紧致性前提；Major: 补充多种子消融实验。"
+```
+
+### 3. 多轮自动审稿与修订循环（默认 5 轮）
+
+默认连续跑 5 轮内部审稿与全项目修订，每跑完一轮都会输出一份审稿报告并停下来，由你决定继续下一轮还是提前结束：
+
+```bash
+# 启动审修循环（默认读取工作区轮数 5，也可用 --rounds 临时指定）
+easyaris review-loop start --rounds 5
+easyaris review-loop status
+
+# 完成第 1 轮修改后，继续进入第 2 轮（自动生成第 2 轮审稿报告）
+easyaris review-loop continue --summary "补全定理 2 证明并封存新实验 run_003" --resolve-all
+
+# 任意一轮满意后手动停止（自动生成最终汇总报告）
+easyaris review-loop stop --reason "所有致命和主要问题均已解决"
+```
+
+### 4. 用内置命令行随时查看和设定参数（`easyaris config`）
+
+无论是审修循环轮数、总研究轮数、实验运行次数、时长预算，还是人工监督模式、推进策略、目标会议或页数上限，都可以直接用 `easyaris config` 一键查看和修改（在 `easyaris start` 启动时也同样支持传入这些参数）：
+
+```bash
+# 查看当前工作区的全部运行参数
+easyaris config
+
+# 设定审修默认轮数、总研究轮数、最大实验次数和时长上限
+easyaris config --review-rounds 3 --max-rounds 15 --max-runs 30 --max-hours 6
+
+# 动态切换人工监督模式、推进策略、目标会议或论文页数上限
+easyaris config --mode guided --progression adaptive --venue neurips --page-limit 9
+```
+
+更多完整命令与参数说明见 [命令行、独立审稿与多轮修订指南](docs/zh/cli-guide.md)。
 
 ---
 

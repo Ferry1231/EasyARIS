@@ -130,30 +130,27 @@ Starter templates (`custom_domain_spec.json` and `custom_venue_spec.json`) live 
 
 ---
 
-## 6. Concise CLI Commands (Short `easyaris` or `<skill_dir>/scripts/ar_cli.py`)
+## 6. Concise CLI (`easyaris` or `<skill_dir>/scripts/ar_cli.py`)
 
-Inside a workspace (`state.json` auto-detected), `-w <dir>` can be omitted:
+Inside a workspace (`state.json` auto-detected), `-w <dir>` is optional:
 
 ```bash
-# Inspect stage progress & deliverables, or record human approval / revision / backtrack
+# View/update parameters (rounds, budgets, modes, domain/venue), inspect progress, or record human review
+easyaris config --review-rounds 3 --max-rounds 15 --mode guided
 easyaris report
-easyaris review "Tighten Theorem 2 assumptions before drafting" -a revise --claim CLM-002
+easyaris review "Tighten Theorem 2 assumptions" -a revise --claim CLM-002
 
-# Domain/venue-routed independent paper review, 3-mode project revision & 5-round loop
+# Domain/venue independent review, 3-mode whole-project revision & 5-round loop
 easyaris peer-review
-easyaris revise --mode internal           # (a) internal review; or external-prompt (b) / external --file rev.md (c)
-easyaris review-loop start --rounds 5     # emits per-round Review Report; user can `continue` or `stop`
+easyaris revise --mode internal           # or external-prompt / external --file rev.md
+easyaris review-loop start --rounds 5     # per-round report; user can `continue` or `stop`
 
-# Validate ledgers/citations/seals, inspect tracks, seal runs, and build stripped review packets
-easyaris check
-easyaris tracks
+# Validate ledgers/seals, check tracks, seal runs, build blind packets, QA figures, audit & release
+easyaris check && easyaris tracks
 easyaris seal create --run-dir ./runs/run_001
 easyaris handoff build --workspace . --role critical_reviewer --round 1
-
-# Run 300 DPI Figure QA, LaTeX paper audit, and hashed release packaging
 easyaris fig-render --input ./manuscript/figures/fig1.tex
-easyaris audit
-easyaris release
+easyaris audit && easyaris release
 ```
 
-Let the agent drive genuine scientific discovery while calibrating rigor, baselines, and writing strictly to the active domain and venue guides.
+Drive genuine scientific inquiry while calibrating rigor, baselines, and writing strictly to the active domain and venue guides.

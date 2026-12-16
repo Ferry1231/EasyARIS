@@ -16,12 +16,12 @@ EasyARIS 本地命令行工具仅依赖 **Python 3.10 及以上版本标准库**
 
 ### 自动识别当前工作区（不必反复输入 `-w`）
 
-全部日常高频工作区命令（`report`、`peer-review`、`revise`、`review-loop`、`review`、`status`、`pause`、`resume`、`check`、`validate`、`env`、`template`、`tracks`、`audit`、`release`）均按以下顺序自动定位目标目录（底层控制器 `state`、`track`、`handoff` 需显式传 `--workspace <目录>`）：
+全部日常高频工作区命令（`config`、`report`、`peer-review`、`revise`、`review-loop`、`review`、`status`、`pause`、`resume`、`check`、`validate`、`env`、`template`、`tracks`、`audit`、`release`）均按以下顺序自动定位目标目录（底层控制器 `state`、`track`、`handoff` 需显式传 `--workspace <目录>`）：
 1. 显式传入的位置路径，或 `-w <目录>` / `--workspace <目录>`；
 2. 环境变量 `EASYARIS_WORKSPACE`；
 3. 当前目录 `.` 或向上最近包含 `state.json` 的父目录。
 
-进入研究目录（例如 `cd ./research_workspace`）后，直接输入 `easyaris report`、`easyaris peer-review`、`easyaris check`、`easyaris pause`、`easyaris review "..."` 即可。
+进入研究目录（例如 `cd ./research_workspace`）后，直接输入 `easyaris config`、`easyaris report`、`easyaris peer-review`、`easyaris check`、`easyaris pause`、`easyaris review "..."` 即可。
 
 ---
 
@@ -30,11 +30,12 @@ EasyARIS 本地命令行工具仅依赖 **Python 3.10 及以上版本标准库**
 | 目标 | 简洁命令 | 作用说明 |
 | :--- | :--- | :--- |
 | **预览一句话推断结果** | `easyaris infer "帮我在最优传输方向找可控课题，目标 ICML。"` | 自动推断研究起点、监督模式、推进策略、学科、会议与模板（追加 `--brief` 只输出单行摘要）。 |
-| **一句话启动并建环境** | `easyaris start "研究大模型 KV Cache 压缩，面向 ICML，用 ./icml.zip 模板"` | 初始化 `./research_workspace`（可用 `-w` 指定目录）、自动定制未内置领域、绑定模板并自动配置 `<ws>/.venv`。 |
+| **一句话启动并建环境** | `easyaris start "研究大模型 KV Cache 压缩，面向 ICML，用 ./icml.zip 模板"` | 初始化 `./research_workspace`（可用 `-w` 指定目录）、自动定制未内置领域、绑定模板并自动配置 `<ws>/.venv`，同时支持直接传入 `--review-rounds`、`--max-rounds`、`--max-runs`、`--max-hours`、`--page-limit`。 |
+| **查看 / 修改运行参数** | `easyaris config --review-rounds 3 --max-rounds 15 --mode guided` | 随时查看或修改审修轮数（`--review-rounds`）、总轮数（`--max-rounds`）、实验次数（`--max-runs`）、时长上限（`--max-hours` / `--max-wall-seconds`）、监督模式（`--mode`）、研究起点（`--entry-mode`）、推进策略（`--progression`）、学科/会议（`--domain` / `--venue`）与页数上限（`--page-limit`），自动同步 `state.json`、`tracks.json`、`loop_state.json` 与 `research.yaml`。 |
 | **审查当前进度与产出** | `easyaris report` | 输出人类可读的 Markdown 审阅面板：12 阶段进度条、预算余量、门控 `G0`–`G7`、分支评分、文献/结论/证明/实验/审稿/修订与多轮循环状态及阻塞项（支持 `--save` 与 `--json`）。 |
 | **论文/科研级独立审稿** | `easyaris peer-review` | 自动路由到当前学科与目标会议/期刊的审稿标准，审计完整项目产出、生成去偏盲审包并输出审稿报告（`reviews/PEER_REV-*.md`）。 |
 | **全项目修订（三种模式）** | `easyaris revise --mode internal` | 面向**整个研究项目**（问题设定、文献、证明、实验基线、代码运行、论文图表）修订：支持 `(a) internal`、`(b) external-prompt`、`(c) external --file <文件>`。 |
-| **自动多轮审修循环** | `easyaris review-loop start` | 默认 **5 轮**（可用 `config --default-rounds <N>` 修改默认轮数），轮内使用内部独立审稿，每轮结束后输出审稿报告，用户可手动停止或继续下一轮。 |
+| **自动多轮审修循环** | `easyaris review-loop start` | 默认 **5 轮**（可用 `easyaris config --review-rounds <N>` 或 `review-loop config --default-rounds <N>` 修改默认轮数），轮内使用内部独立审稿，每轮结束后输出审稿报告，用户可手动停止或继续下一轮。 |
 | **记录人工审查与打回** | `easyaris review "收紧定理 2 的前置假设" -a revise` | 将人工意见结构化写入 `reviews/HUMAN_REV-*.json` 并写检查点；支持 `-a note`、`approve`、`revise`、`pause` 或 `backtrack --to <状态>`。 |
 | **查看简洁状态摘要** | `easyaris status` | 输出 JSON 续跑摘要（当前状态、剩余预算、阻塞数量与合法下一状态）。 |
 | **随时暂停 / 恢复** | `easyaris pause "先核对推导"` / `easyaris resume` | 在磁盘状态上安全挂起或恢复推进。 |

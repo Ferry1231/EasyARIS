@@ -16,12 +16,12 @@ The EasyARIS local CLI is a **Python 3.10+ standard-library-only** toolkit that 
 
 ### Automatic Workspace Discovery (No Need to Repeat `-w`)
 
-All everyday workspace commands (`report`, `peer-review`, `revise`, `review-loop`, `review`, `status`, `pause`, `resume`, `check`, `validate`, `env`, `template`, `tracks`, `audit`, `release`) resolve the target workspace automatically in this order (advanced low-level controllers `state`, `track`, and `handoff` take explicit `--workspace <dir>`):
+All everyday workspace commands (`config`, `report`, `peer-review`, `revise`, `review-loop`, `review`, `status`, `pause`, `resume`, `check`, `validate`, `env`, `template`, `tracks`, `audit`, `release`) resolve the target workspace automatically in this order (advanced low-level controllers `state`, `track`, and `handoff` take explicit `--workspace <dir>`):
 1. Explicit positional path or `-w <dir>` / `--workspace <dir>`
 2. Environment variable `EASYARIS_WORKSPACE`
 3. Current working directory `.` or the nearest parent directory containing `state.json`
 
-Once you `cd ./research_workspace`, commands shorten to `easyaris report`, `easyaris peer-review`, `easyaris check`, `easyaris pause`, and `easyaris review "..."`.
+Once you `cd ./research_workspace`, commands shorten to `easyaris config`, `easyaris report`, `easyaris peer-review`, `easyaris check`, `easyaris pause`, and `easyaris review "..."`.
 
 ---
 
@@ -30,11 +30,12 @@ Once you `cd ./research_workspace`, commands shorten to `easyaris report`, `easy
 | Goal | Concise Command | What It Does |
 | :--- | :--- | :--- |
 | **Preview routing** | `easyaris infer "Find a topic in optimal transport targeting ICML."` | Auto-infers research starting point, oversight mode, progression strategy, domain, venue, and template (add `--brief` for a 1-line summary). |
-| **Start in one line** | `easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"` | Initializes `./research_workspace` (or `-w <dir>`), customizes unlisted domains/venues, binds the template, and auto-sets up `<ws>/.venv`. |
+| **Start in one line** | `easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"` | Initializes `./research_workspace` (or `-w <dir>`), customizes unlisted domains/venues, binds the template, and auto-sets up `<ws>/.venv`. Also accepts `--review-rounds`, `--max-rounds`, `--max-runs`, `--max-hours`, and `--page-limit`. |
+| **View / set parameters** | `easyaris config --review-rounds 3 --max-rounds 15 --mode guided` | Views or updates workspace parameters (`--review-rounds`, `--max-rounds`, `--max-runs`, `--max-hours` / `--max-wall-seconds`, `--mode`, `--entry-mode`, `--progression`, `--domain`, `--venue`, `--page-limit`) and syncs `state.json`, `tracks.json`, `loop_state.json`, and `research.yaml`. |
 | **Inspect progress & outputs** | `easyaris report` | Prints a human-readable Markdown dashboard of stage progress, budgets, gates `G0`–`G7`, branches, literature, claims, proofs, runs, reviews, revisions, active review loop, and blockers (add `--save` or `--json`). |
 | **Independent paper review** | `easyaris peer-review` | Auto-routes to your domain & target venue rubric, audits full project deliverables, builds a blind packet, and writes a scholarly Review Report (`reviews/PEER_REV-*.md`). |
 | **Project-wide revision (3 modes)** | `easyaris revise --mode internal` | Revises the **entire project** (scope, literature, proofs, baselines/experiments, code/runs, manuscript): `(a) internal`, `(b) external-prompt`, `(c) external --file <rev.md>`. |
-| **Multi-round review/revision loop** | `easyaris review-loop start` | Runs configurable internal review/revision rounds (**default 5**, customizable via `config --default-rounds <N>`), emitting a Review Report each round so you can `continue` or `stop`. |
+| **Multi-round review/revision loop** | `easyaris review-loop start` | Runs configurable internal review/revision rounds (**default 5**, customizable via `easyaris config --review-rounds <N>` or `review-loop config --default-rounds <N>`), emitting a Review Report each round so you can `continue` or `stop`. |
 | **Record human review** | `easyaris review "Tighten Theorem 2 assumptions" -a revise` | Persists structured human feedback in `reviews/HUMAN_REV-*.json` and a checkpoint; supports `-a note`, `approve`, `revise`, `pause`, or `backtrack --to <STATE>`. |
 | **Check quick status** | `easyaris status` | Prints concise JSON resume summary (`current_state`, budget, blockers, `allowed_next_states`). |
 | **Pause / resume** | `easyaris pause "Reviewing proofs"` / `easyaris resume` | Suspends or resumes workflow execution cleanly on disk. |

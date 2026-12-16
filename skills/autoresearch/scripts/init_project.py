@@ -115,6 +115,7 @@ def init_workspace(
     max_rounds: int = 12,
     max_wall_seconds: int = 14400,
     max_execution_runs: int = 25,
+    default_review_rounds: int = 5,
     custom_dir: Path | None = None,
     auto_customize: bool = True,
     skip_probe: bool = False,
@@ -126,6 +127,14 @@ def init_workspace(
         raise FileExistsError(
             f"Workspace already initialized at {ws} (pass --force to reinitialize)"
         )
+    if default_review_rounds < 1 or default_review_rounds > 50:
+        raise ValueError("default_review_rounds must be between 1 and 50")
+    if max_rounds < 1:
+        raise ValueError("max_rounds must be >= 1")
+    if max_wall_seconds < 60:
+        raise ValueError("max_wall_seconds must be >= 60")
+    if max_execution_runs < 1:
+        raise ValueError("max_execution_runs must be >= 1")
 
     inferred: dict[str, Any] | None = None
     effective_custom_dir: Path | None = custom_dir.expanduser().resolve() if custom_dir else None
@@ -381,6 +390,8 @@ def init_workspace(
         "custom_domain_auto_created": custom_domain_auto_created,
         "direction_hint": resolved_direction,
         "venue_id": resolved_venue,
+        "target_venue": resolved_target_venue,
+        "page_limit": resolved_page_limit,
         "venue_in_catalog": venue_in_catalog,
         "custom_venue_auto_created": custom_venue_auto_created,
         "custom_registry_dir": custom_registry_rel,
@@ -416,7 +427,7 @@ def init_workspace(
         "active_topic_id": None,
         "active_plan_id": None,
         "review_revision_config": {
-            "default_rounds": 5,
+            "default_rounds": int(default_review_rounds),
             "review_mode": "internal",
             "require_user_continue_each_round": True,
         },
@@ -569,6 +580,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-rounds", type=int, default=12)
     parser.add_argument("--max-wall-seconds", type=int, default=14400)
     parser.add_argument("--max-execution-runs", type=int, default=25)
+    parser.add_argument("--review-rounds", type=int, default=5, help="Default review/revision loop rounds (1-50, default: 5)")
     parser.add_argument("--custom-dir", type=Path, default=None)
     parser.add_argument(
         "--no-auto-customize",
@@ -598,6 +610,7 @@ def main(argv: list[str] | None = None) -> int:
         max_rounds=args.max_rounds,
         max_wall_seconds=args.max_wall_seconds,
         max_execution_runs=args.max_execution_runs,
+        default_review_rounds=args.review_rounds,
         custom_dir=args.custom_dir,
         auto_customize=not args.no_auto_customize,
         skip_probe=args.skip_probe,

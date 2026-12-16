@@ -139,6 +139,110 @@ class TestCliErgonomicsAndReview(unittest.TestCase):
             self.assertEqual(load_state(ws)["current_state"], "SPECIFY")
             self.assertTrue((ws / "decisions" / f"{bt_data['decision_id']}.json").is_file())
 
+    def test_config_command_updates_parameters_and_syncs_state_yaml_tracks_and_loop(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ws = Path(td) / "cfg_ws"
+            # 1. Start with explicit parameter flags
+            p_start = self._run_easyaris(
+                [
+                    "start",
+                    "Research KV cache compression targeting ICML",
+                    "-w",
+                    str(ws),
+                    "--review-rounds",
+                    "4",
+                    "--max-rounds",
+                    "10",
+                    "--max-runs",
+                    "20",
+                    "--max-hours",
+                    "3.5",
+                    "--page-limit",
+                    "8",
+                    "--no-venv",
+                    "--skip-probe",
+                ]
+            )
+            self.assertEqual(p_start.returncode, 0, p_start.stderr)
+
+            # Inspect via `easyaris config --json` from inside workspace
+            p_get = self._run_easyaris(["config", "--json"], cwd=ws)
+            self.assertEqual(p_get.returncode, 0, p_get.stderr)
+            cfg = json.loads(p_get.stdout)["config"]
+            self.assertEqual(cfg["review_rounds"], 4)
+            self.assertEqual(cfg["max_rounds"], 10)
+            self.assertEqual(cfg["max_execution_runs"], 20)
+            self.assertEqual(cfg["max_wall_seconds"], 12600)
+            self.assertEqual(cfg["page_limit"], 8)
+
+            # 2. Start a review loop (should pick up workspace default 4), then resize via `easyaris config --review-rounds 3`
+            p_loop = self._run_easyaris(["review-loop", "start", "--json"], cwd=ws)
+            self.assertEqual(p_loop.returncode, 0, p_loop.stderr)
+            loop_data = json.loads(p_loop.stdout)
+            self.assertEqual(loop_data["max_rounds"], 4)
+            self.assertEqual(loop_data["current_round"], 1)
+
+            # 3. Update rounds, budgets, oversight/entry/progression modes, venue, and page limit via `easyaris config`
+            p_upd = self._run_easyaris(
+                [
+                    "config",
+                    "--review-rounds",
+                    "3",
+                    "--max-rounds",
+                    "16",
+                    "--max-runs",
+                    "35",
+                    "--max-hours",
+                    "6",
+                    "--mode",
+                    "guided",
+                    "--entry-mode",
+                    "topic-driven",
+                    "--progression",
+                    "adaptive",
+                    "--venue",
+                    "neurips",
+                    "--page-limit",
+                    "9",
+                    "--json",
+                ],
+                cwd=ws,
+            )
+            self.assertEqual(p_upd.returncode, 0, p_upd.stderr)
+            upd = json.loads(p_upd.stdout)
+            self.assertTrue(upd["ok"])
+            new_cfg = upd["config"]
+            self.assertEqual(new_cfg["review_rounds"], 3)
+            self.assertEqual(new_cfg["max_rounds"], 16)
+            self.assertEqual(new_cfg["max_execution_runs"], 35)
+            self.assertEqual(new_cfg["max_wall_seconds"], 21600)
+            self.assertEqual(new_cfg["mode"], "guided")
+            self.assertEqual(new_cfg["entry_mode"], "topic-driven")
+            self.assertEqual(new_cfg["progression_mode"], "adaptive")
+            self.assertEqual(new_cfg["venue_id"], "neurips")
+            self.assertEqual(new_cfg["page_limit"], 9)
+            self.assertEqual(new_cfg["active_review_loop"]["max_rounds"], 3)
+            self.assertEqual(new_cfg["active_review_loop"]["rounds_remaining"], 2)
+
+            # Verify tracks.json, research.yaml, and events.jsonl all stayed in sync
+            tracks_data = json.loads((ws / "tracks" / "tracks.json").read_text(encoding="utf-8"))
+            self.assertEqual(tracks_data["progression_mode"], "adaptive")
+            yaml_text = (ws / "research.yaml").read_text(encoding="utf-8")
+            self.assertIn("max_rounds: 16", yaml_text)
+            self.assertIn("max_execution_runs: 35", yaml_text)
+            self.assertIn("mode: guided", yaml_text)
+            self.assertIn("venue_id: neurips", yaml_text)
+            events_text = (ws / "events.jsonl").read_text(encoding="utf-8")
+            self.assertIn("workspace_config_updated", events_text)
+
+            # 4. Reject invalid parameter values cleanly
+            self.assertNotEqual(self._run_easyaris(["config", "--review-rounds", "0"], cwd=ws).returncode, 0)
+            self.assertNotEqual(self._run_easyaris(["config", "--venue", "nonexistent-venue"], cwd=ws).returncode, 0)
+            self.assertNotEqual(
+                self._run_easyaris(["config", "--max-hours", "2", "--max-wall-seconds", "3600"], cwd=ws).returncode,
+                0,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

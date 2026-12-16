@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -14,12 +15,17 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from _common import (  # noqa: E402
+    VALID_ENTRY_MODES,
+    VALID_MODES,
+    VALID_PROGRESSION_MODES,
     append_event,
     atomic_write_json,
     atomic_write_text,
     load_json,
+    resolve_workspace,
     utc_now,
 )
+from catalog_manager import load_catalog  # noqa: E402
 from ledger_validator import VALID_DECISION_TYPES, validate_workspace  # noqa: E402
 
 STATES = (
@@ -580,6 +586,407 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     return 1
+
+
+def _resolve_workspace_custom_dir(ws: Path, state: dict[str, Any]) -> Path | None:
+    rel = state.get("custom_registry_dir")
+    if not rel:
+        return None
+    p = Path(rel)
+    if not p.is_absolute():
+        p = (ws / p).resolve()
+    return p if p.exists() else None
+
+
+def _format_guide_ref_for_ws(guide_path: str, is_custom: bool, custom_dir: Path | None, ws: Path) -> str:
+    if not is_custom or custom_dir is None:
+        return guide_path
+    abs_guide = (custom_dir / guide_path).resolve()
+    try:
+        return abs_guide.relative_to(ws).as_posix()
+    except ValueError:
+        return str(abs_guide)
+
+
+def _sync_research_yaml_scalars(ws: Path, updates: dict[str, Any]) -> None:
+    """Update matching top-level or nested budget scalar lines in research.yaml if present."""
+    yaml_path = ws / "research.yaml"
+    if not yaml_path.is_file() or not updates:
+        return
+    lines = yaml_path.read_text(encoding="utf-8").splitlines()
+    new_lines: list[str] = []
+    in_budgets = False
+    for line in lines:
+        stripped = line.strip()
+        if line and not line.startswith(" ") and stripped.endswith(":"):
+            in_budgets = stripped == "budgets:"
+            new_lines.append(line)
+            continue
+        if in_budgets and line.startswith("  ") and ":" in stripped:
+            key = stripped.split(":", 1)[0].strip()
+            budget_key = f"budgets.{key}"
+            if budget_key in updates:
+                new_lines.append(f"  {key}: {updates[budget_key]}")
+                continue
+        if not line.startswith(" ") and ":" in stripped:
+            key = stripped.split(":", 1)[0].strip()
+            if key in updates:
+                val = updates[key]
+                val_str = "null" if val is None else str(val)
+                new_lines.append(f"{key}: {val_str}")
+                continue
+        new_lines.append(line)
+    atomic_write_text(yaml_path, "\n".join(new_lines) + "\n")
+
+
+def get_workspace_config(workspace: str | Path) -> dict[str, Any]:
+    """Return the active workspace parameters (modes, domain/venue, budgets, and review loop rounds)."""
+    ws = Path(workspace).resolve()
+    state = load_state(ws)
+    budget = state.get("budget") or {}
+    rr_cfg = state.get("review_revision_config") or {}
+    max_wall = int(budget.get("max_wall_seconds", 14400))
+
+    page_limit = state.get("page_limit")
+    if page_limit is None and (ws / "research.yaml").is_file():
+        m = re.search(r"(?m)^page_limit:\s*(\d+)\s*$", (ws / "research.yaml").read_text(encoding="utf-8"))
+        if m:
+            page_limit = int(m.group(1))
+
+    active_loop = None
+    loop_file = ws / "revisions" / "loop_state.json"
+    if loop_file.is_file():
+        try:
+            loop = load_json(loop_file)
+            if loop.get("status") in ("running", "awaiting_user_decision"):
+                active_loop = {
+                    "loop_id": loop.get("loop_id"),
+                    "status": loop.get("status"),
+                    "current_round": loop.get("current_round"),
+                    "max_rounds": loop.get("max_rounds"),
+                    "rounds_remaining": loop.get("rounds_remaining"),
+                }
+        except Exception:
+            active_loop = None
+
+    return {
+        "workspace": str(ws),
+        "project_id": state.get("project_id"),
+        "current_state": state.get("current_state"),
+        "entry_mode": state.get("entry_mode"),
+        "mode": state.get("mode"),
+        "progression_mode": state.get("progression_mode"),
+        "domain_id": state.get("domain_id"),
+        "venue_id": state.get("venue_id"),
+        "target_venue": state.get("target_venue") or state.get("venue_id") or "generic-preprint",
+        "page_limit": page_limit,
+        "review_rounds": int(rr_cfg.get("default_rounds", 5)),
+        "max_rounds": int(budget.get("max_rounds", 12)),
+        "max_wall_seconds": max_wall,
+        "max_hours": round(max_wall / 3600.0, 2),
+        "max_execution_runs": int(budget.get("max_execution_runs", 25)),
+        "mode_guides": list(state.get("mode_guides") or []),
+        "active_review_loop": active_loop,
+    }
+
+
+def update_workspace_config(
+    workspace: str | Path,
+    *,
+    review_rounds: int | None = None,
+    max_rounds: int | None = None,
+    max_wall_seconds: int | None = None,
+    max_hours: float | None = None,
+    max_execution_runs: int | None = None,
+    entry_mode: str | None = None,
+    mode: str | None = None,
+    progression_mode: str | None = None,
+    domain_id: str | None = None,
+    venue_id: str | None = None,
+    page_limit: int | None = None,
+) -> dict[str, Any]:
+    """Atomically update workspace parameters and sync state.json, tracks.json, loop_state.json, and research.yaml."""
+    ws = Path(workspace).resolve()
+    state = load_state(ws)
+    changed: dict[str, dict[str, Any]] = {}
+    yaml_updates: dict[str, Any] = {}
+    notes: list[str] = []
+
+    if max_hours is not None and max_wall_seconds is not None:
+        raise ValueError("Pass either --max-hours or --max-wall-seconds, not both.")
+    if max_hours is not None:
+        if max_hours <= 0:
+            raise ValueError("max_hours must be > 0")
+        max_wall_seconds = int(round(max_hours * 3600))
+
+    if review_rounds is not None:
+        if review_rounds < 1 or review_rounds > 50:
+            raise ValueError("review_rounds must be between 1 and 50")
+        rr_cfg = state.setdefault(
+            "review_revision_config",
+            {"default_rounds": 5, "review_mode": "internal", "require_user_continue_each_round": True},
+        )
+        old_val = int(rr_cfg.get("default_rounds", 5))
+        rr_cfg["default_rounds"] = int(review_rounds)
+        changed["review_rounds"] = {"from": old_val, "to": int(review_rounds)}
+
+        # Also sync an active review/revision loop when the new cap is >= current round
+        loop_file = ws / "revisions" / "loop_state.json"
+        if loop_file.is_file():
+            loop = load_json(loop_file)
+            if loop.get("status") in ("running", "awaiting_user_decision"):
+                cur_r = int(loop.get("current_round", 0))
+                if int(review_rounds) >= cur_r:
+                    loop["max_rounds"] = int(review_rounds)
+                    loop["rounds_remaining"] = max(0, int(review_rounds) - cur_r)
+                    loop["updated_at"] = utc_now()
+                    atomic_write_json(loop_file, loop)
+                    notes.append(
+                        f"Active loop {loop.get('loop_id')} updated to max_rounds={review_rounds} "
+                        f"(rounds_remaining={loop['rounds_remaining']})."
+                    )
+                else:
+                    notes.append(
+                        f"Workspace default review_rounds set to {review_rounds}; active loop "
+                        f"{loop.get('loop_id')} is already on round {cur_r} and was left unchanged."
+                    )
+
+    budget = state.setdefault("budget", {})
+    if max_rounds is not None:
+        if max_rounds < 1:
+            raise ValueError("max_rounds must be >= 1")
+        old_val = int(budget.get("max_rounds", 12))
+        budget["max_rounds"] = int(max_rounds)
+        changed["max_rounds"] = {"from": old_val, "to": int(max_rounds)}
+        yaml_updates["budgets.max_rounds"] = int(max_rounds)
+
+    if max_wall_seconds is not None:
+        if max_wall_seconds < 60:
+            raise ValueError("max_wall_seconds must be >= 60")
+        old_val = int(budget.get("max_wall_seconds", 14400))
+        budget["max_wall_seconds"] = int(max_wall_seconds)
+        changed["max_wall_seconds"] = {"from": old_val, "to": int(max_wall_seconds)}
+        yaml_updates["budgets.max_wall_seconds"] = int(max_wall_seconds)
+
+    if max_execution_runs is not None:
+        if max_execution_runs < 1:
+            raise ValueError("max_execution_runs must be >= 1")
+        old_val = int(budget.get("max_execution_runs", 25))
+        budget["max_execution_runs"] = int(max_execution_runs)
+        changed["max_execution_runs"] = {"from": old_val, "to": int(max_execution_runs)}
+        yaml_updates["budgets.max_execution_runs"] = int(max_execution_runs)
+
+    if entry_mode is not None:
+        if entry_mode not in VALID_ENTRY_MODES:
+            raise ValueError(f"Unsupported entry_mode {entry_mode!r}; choose from {VALID_ENTRY_MODES}")
+        old_val = state.get("entry_mode")
+        state["entry_mode"] = entry_mode
+        changed["entry_mode"] = {"from": old_val, "to": entry_mode}
+        yaml_updates["entry_mode"] = entry_mode
+
+    if mode is not None:
+        if mode not in VALID_MODES:
+            raise ValueError(f"Unsupported mode {mode!r}; choose from {VALID_MODES}")
+        old_val = state.get("mode")
+        state["mode"] = mode
+        changed["mode"] = {"from": old_val, "to": mode}
+        yaml_updates["mode"] = mode
+
+    if progression_mode is not None:
+        if progression_mode not in VALID_PROGRESSION_MODES:
+            raise ValueError(
+                f"Unsupported progression_mode {progression_mode!r}; choose from {VALID_PROGRESSION_MODES}"
+            )
+        old_val = state.get("progression_mode")
+        state["progression_mode"] = progression_mode
+        changed["progression_mode"] = {"from": old_val, "to": progression_mode}
+        yaml_updates["progression_mode"] = progression_mode
+        tracks_file = ws / "tracks" / "tracks.json"
+        if tracks_file.is_file():
+            treg = load_json(tracks_file)
+            treg["progression_mode"] = progression_mode
+            treg["updated_at"] = utc_now()
+            atomic_write_json(tracks_file, treg)
+
+    if domain_id is not None or venue_id is not None:
+        custom_dir = _resolve_workspace_custom_dir(ws, state)
+        cat = load_catalog(custom_dir=custom_dir)
+
+        resolved_domain = domain_id if domain_id is not None else state.get("domain_id")
+        resolved_venue = venue_id if venue_id is not None else state.get("venue_id")
+
+        if venue_id is not None:
+            if venue_id not in cat["venues"]:
+                raise ValueError(f"Unknown venue {venue_id!r}. Run `easyaris catalog list-venues`.")
+            v_obj = cat["venues"][venue_id]
+            if domain_id is None and v_obj.get("domain_id") in cat["domains"]:
+                resolved_domain = v_obj["domain_id"]
+        else:
+            v_obj = cat["venues"].get(resolved_venue) if resolved_venue else None
+
+        if resolved_domain not in cat["domains"]:
+            raise ValueError(f"Unknown domain {resolved_domain!r}. Run `easyaris catalog list-domains`.")
+        d_obj = cat["domains"][resolved_domain]
+
+        if resolved_domain != state.get("domain_id"):
+            changed["domain_id"] = {"from": state.get("domain_id"), "to": resolved_domain}
+            state["domain_id"] = resolved_domain
+            yaml_updates["domain_id"] = resolved_domain
+
+        if venue_id is not None:
+            if resolved_venue != state.get("venue_id"):
+                changed["venue_id"] = {"from": state.get("venue_id"), "to": resolved_venue}
+            state["venue_id"] = resolved_venue
+            state["target_venue"] = resolved_venue
+            yaml_updates["venue_id"] = resolved_venue
+            yaml_updates["target_venue"] = resolved_venue
+            if page_limit is None and v_obj and v_obj.get("typical_page_limit"):
+                old_pl = state.get("page_limit")
+                state["page_limit"] = int(v_obj["typical_page_limit"])
+                changed["page_limit"] = {"from": old_pl, "to": state["page_limit"]}
+                yaml_updates["page_limit"] = state["page_limit"]
+
+        guides = [
+            "references/usage-modes.md",
+            _format_guide_ref_for_ws(
+                d_obj["guide_path"],
+                d_obj.get("source") == "custom" and custom_dir is not None,
+                custom_dir,
+                ws,
+            ),
+        ]
+        if v_obj:
+            v_ref = _format_guide_ref_for_ws(
+                v_obj["guide_path"],
+                v_obj.get("source") == "custom" and custom_dir is not None,
+                custom_dir,
+                ws,
+            )
+            if v_ref not in guides:
+                guides.append(v_ref)
+        state["mode_guides"] = guides
+
+    if page_limit is not None:
+        if page_limit < 1:
+            raise ValueError("page_limit must be >= 1")
+        old_val = state.get("page_limit")
+        state["page_limit"] = int(page_limit)
+        changed["page_limit"] = {"from": old_val, "to": int(page_limit)}
+        yaml_updates["page_limit"] = int(page_limit)
+
+    if changed:
+        save_state(ws, state)
+        _sync_research_yaml_scalars(ws, yaml_updates)
+        append_event(ws, "workspace_config_updated", {"changed": changed})
+
+    return {
+        "ok": True,
+        "workspace": str(ws),
+        "changed": changed,
+        "notes": notes,
+        "config": get_workspace_config(ws),
+    }
+
+
+def format_workspace_config(cfg: dict[str, Any], changed: dict[str, Any] | None = None, notes: list[str] | None = None) -> str:
+    lines = [
+        f"# EasyARIS Workspace Configuration — `{cfg.get('project_id')}`",
+        "",
+        f"- **Workspace:** `{cfg['workspace']}` (stage: `{cfg.get('current_state')}`)",
+        f"- **Research Starting Point (`entry_mode`):** `{cfg.get('entry_mode')}`",
+        f"- **Oversight Mode (`mode`):** `{cfg.get('mode')}`",
+        f"- **Progression Strategy (`progression_mode`):** `{cfg.get('progression_mode')}`",
+        f"- **Domain / Venue:** `{cfg.get('domain_id')}` / `{cfg.get('venue_id') or cfg.get('target_venue')}` (page limit: `{cfg.get('page_limit')}`)",
+        f"- **Review–Revision Default Rounds (`--review-rounds`):** `{cfg.get('review_rounds')}`",
+        f"- **Workflow Budget:** `max_rounds={cfg.get('max_rounds')}` | `max_execution_runs={cfg.get('max_execution_runs')}` | `max_wall_seconds={cfg.get('max_wall_seconds')}` ({cfg.get('max_hours')}h)",
+    ]
+    if cfg.get("active_review_loop"):
+        lp = cfg["active_review_loop"]
+        lines.append(
+            f"- **Active Review Loop:** `{lp['loop_id']}` — Round `{lp['current_round']}/{lp['max_rounds']}` "
+            f"(remaining: `{lp['rounds_remaining']}`, status: `{lp['status']}`)"
+        )
+    if changed:
+        lines.extend(["", "**Updated:**"])
+        for k, diff in changed.items():
+            lines.append(f"- `{k}`: `{diff['from']}` -> `{diff['to']}`")
+    if notes:
+        lines.extend(["", "**Notes:**"])
+        for n in notes:
+            lines.append(f"- {n}")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main_config(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="easyaris config",
+        description="View or update workspace parameters (review rounds, budget limits, modes, domain/venue, page limit).",
+    )
+    parser.add_argument("workspace_pos", nargs="?", default=None, help="Optional workspace directory (auto-detected if omitted)")
+    parser.add_argument("-w", "--workspace", dest="workspace_opt", default=None, help="Workspace directory")
+    parser.add_argument("--review-rounds", "--default-review-rounds", dest="review_rounds", type=int, default=None, help="Default Review–Revision Loop rounds (1-50, default: 5)")
+    parser.add_argument("--max-rounds", type=int, default=None, help="Maximum research workflow rounds (default: 12)")
+    parser.add_argument("--max-runs", "--max-execution-runs", dest="max_runs", type=int, default=None, help="Maximum experiment execution runs (default: 25)")
+    parser.add_argument("--max-wall-seconds", type=int, default=None, help="Maximum wall-clock budget in seconds (default: 14400)")
+    parser.add_argument("--max-hours", type=float, default=None, help="Maximum wall-clock budget in hours (convenience alias for --max-wall-seconds)")
+    parser.add_argument("--mode", default=None, choices=VALID_MODES, help="Human oversight mode")
+    parser.add_argument("--entry-mode", default=None, choices=VALID_ENTRY_MODES, help="Research starting point")
+    parser.add_argument("--progression", dest="progression_mode", default=None, choices=VALID_PROGRESSION_MODES, help="Idea progression strategy")
+    parser.add_argument("--domain", dest="domain_id", default=None, help="Domain ID (24 built-in or custom)")
+    parser.add_argument("--venue", dest="venue_id", default=None, help="Target conference/journal venue ID")
+    parser.add_argument("--page-limit", type=int, default=None, help="Target manuscript page limit")
+    parser.add_argument("--json", dest="as_json", action="store_true", help="Print structured JSON output")
+    args = parser.parse_args(argv)
+
+    try:
+        ws = resolve_workspace(args.workspace_opt or args.workspace_pos, require_existing=True)
+        has_updates = any(
+            v is not None
+            for v in (
+                args.review_rounds,
+                args.max_rounds,
+                args.max_runs,
+                args.max_wall_seconds,
+                args.max_hours,
+                args.mode,
+                args.entry_mode,
+                args.progression_mode,
+                args.domain_id,
+                args.venue_id,
+                args.page_limit,
+            )
+        )
+        if has_updates:
+            res = update_workspace_config(
+                ws,
+                review_rounds=args.review_rounds,
+                max_rounds=args.max_rounds,
+                max_wall_seconds=args.max_wall_seconds,
+                max_hours=args.max_hours,
+                max_execution_runs=args.max_runs,
+                entry_mode=args.entry_mode,
+                mode=args.mode,
+                progression_mode=args.progression_mode,
+                domain_id=args.domain_id,
+                venue_id=args.venue_id,
+                page_limit=args.page_limit,
+            )
+            if args.as_json:
+                print(json.dumps(res, indent=2, ensure_ascii=False))
+            else:
+                print(format_workspace_config(res["config"], changed=res["changed"], notes=res["notes"]))
+            return 0
+
+        cfg = get_workspace_config(ws)
+        if args.as_json:
+            print(json.dumps({"ok": True, "config": cfg}, indent=2, ensure_ascii=False))
+        else:
+            print(format_workspace_config(cfg))
+        return 0
+    except (FileNotFoundError, ValueError) as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}, indent=2, ensure_ascii=False), file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

@@ -23,6 +23,7 @@
 
 <p align="center">
   <a href="#quickstart">Get started</a> ·
+  <a href="#commands">Common commands</a> ·
   <a href="#examples">See it in action</a> ·
   <a href="#workflow">How it works</a> ·
   <a href="#docs">Docs</a>
@@ -80,6 +81,80 @@ You can also try the short local CLI directly without calling any external model
 ```
 
 **Software guides:** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [Antigravity](docs/install/antigravity.md) · [Cursor / Grok Build](docs/install/cursor.md) · [Gemini CLI](docs/install/gemini-cli.md) · [Qoder](docs/install/qoder.md) · [WorkBuddy / CodeBuddy](docs/install/workbuddy.md) · [TRAE](docs/install/trae.md) · [All 20 software guides](docs/install/README.md)
+
+---
+
+<!-- section:commands -->
+<a id="commands"></a>
+## Common workflows and commands
+
+You can either run these commands yourself in the terminal or simply ask your AI agent in plain language (it will call the same local CLI under the hood). After running `pip install -e .` once, use `easyaris` (or `ar`) anywhere — or use `./easyaris` directly inside the repo without installing. Inside a workspace folder, `-w <dir>` can be omitted.
+
+### 1. Mid-stage progress report and human review
+
+Check where the project stands at any moment, or record review notes, approvals, pauses, and backtracks directly onto disk:
+
+```bash
+# Generate a live Markdown progress report (stage, deliverables, gates, blockers)
+easyaris report
+easyaris report --save                          # save snapshot to checkpoints/REPORT_latest.md
+
+# Mid-stage human review: request revision, approve, pause, or backtrack
+easyaris review "Add a stronger real-trace baseline before drafting." -a revise --severity blocker
+easyaris review "Theory and baseline plan look solid." -a approve
+easyaris review "Hold execution while I verify Lemma 1." -a pause
+easyaris review "Narrow Theorem 1 assumptions." -a backtrack --to SPECIFY
+```
+
+### 2. Independent review, external peer-review, and whole-project revision
+
+Audit the complete project (scope, literature, proofs, code, sealed runs, and paper) using standards auto-routed to your discipline and target venue — or bring in a peer-review from any external model:
+
+```bash
+# Run domain/venue-routed independent review on full deliverables
+easyaris peer-review
+easyaris peer-review rubric                     # inspect which discipline/venue criteria are used
+
+# Revise the WHOLE project (not just paper text) — three ways:
+easyaris revise --mode internal --apply-backtrack
+easyaris revise --mode external-prompt          # export a bias-stripped prompt for another model
+easyaris revise --mode external --file ./external_review.md --model "External-Model" --apply-backtrack
+# Or pass external reviewer notes inline:
+easyaris revise --mode external --text "Blocker: Lemma 2 misses compactness; Major: add multi-seed ablation."
+```
+
+### 3. Multi-round Review–Revision Loop (default 5 rounds)
+
+Run repeated internal review + revision rounds with a Review Report after every round, pausing so you decide whether to continue or stop:
+
+```bash
+# Start a loop (uses workspace default rounds, initially 5; override with --rounds N)
+easyaris review-loop start --rounds 5
+easyaris review-loop status
+
+# After applying Round 1 fixes, continue to Round 2 (emits Round 2 Review Report)
+easyaris review-loop continue --summary "Closed Theorem 2 gap and added sealed run_003" --resolve-all
+
+# Or stop manually at any round (writes final loop summary report)
+easyaris review-loop stop --reason "All blockers and majors resolved"
+```
+
+### 4. View and configure parameters anytime (`easyaris config`)
+
+Adjust review rounds, workflow budgets, oversight/progression modes, domain/venue, or page limit directly from the built-in CLI (or pass the same flags to `easyaris start`):
+
+```bash
+# View all active workspace parameters
+easyaris config
+
+# Set review loop rounds and workflow budgets
+easyaris config --review-rounds 3 --max-rounds 15 --max-runs 30 --max-hours 6
+
+# Switch oversight mode, progression strategy, target venue, or page limit
+easyaris config --mode guided --progression adaptive --venue neurips --page-limit 9
+```
+
+Full command reference and flags: [EasyARIS CLI Guide](docs/cli-guide.md).
 
 ---
 

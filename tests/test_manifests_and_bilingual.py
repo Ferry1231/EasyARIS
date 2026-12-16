@@ -224,11 +224,15 @@ class TestManifestsAndBilingual(unittest.TestCase):
         ]
         for f in zh_files:
             md = f.read_text(encoding="utf-8")
-            # Strip fenced code blocks, inline code, URLs, and link targets
+            # Strip fenced code blocks, inline code, URLs, link targets, HTML comments,
+            # and structural HTML tags (keeping visible alt="..." text checked).
             prose = re.sub(r"```[\s\S]*?```", "", md)
             prose = re.sub(r"`[^`]+`", "", prose)
             prose = re.sub(r"\]\([^)]+\)", "]", prose)
             prose = re.sub(r"https?://\S+", "", prose)
+            prose = re.sub(r"<!--[\s\S]*?-->", "", prose)
+            alt_texts = re.findall(r'\balt="([^"]*)"', prose)
+            prose = re.sub(r"<[^>]+>", " ", prose) + " " + " ".join(alt_texts)
             # Check for any English prose word (common English function/instruction words outside proper names)
             tokens = [w.lower() for w in re.findall(r"\b[A-Za-z]{2,}\b", prose)]
             bad_words = [w for w in tokens if w in COMMON_ENGLISH_PROSE_WORDS]
@@ -251,11 +255,111 @@ class TestManifestsAndBilingual(unittest.TestCase):
                     f"Broken relative link {target!r} in {md.relative_to(REPO_ROOT)}",
                 )
 
+    def test_readme_bilingual_sync_anchors_assets_and_registry_numbers(self) -> None:
+        en_md = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        zh_md = (REPO_ROOT / "README_ZH.md").read_text(encoding="utf-8")
+
+        expected_sections = [
+            "hero",
+            "quickstart",
+            "examples",
+            "workflow",
+            "modes",
+            "domains",
+            "verification",
+            "install",
+            "docs",
+            "contributing",
+        ]
+        section_re = re.compile(r"<!--\s*section:([a-z0-9_-]+)\s*-->")
+        en_sections = section_re.findall(en_md)
+        zh_sections = section_re.findall(zh_md)
+        self.assertEqual(en_sections, expected_sections)
+        self.assertEqual(zh_sections, expected_sections)
+
+        anchor_re = re.compile(r'<a\s+id="([a-z0-9_-]+)"\s*></a>')
+        en_anchors = anchor_re.findall(en_md)
+        zh_anchors = anchor_re.findall(zh_md)
+        self.assertEqual(en_anchors, zh_anchors)
+        self.assertEqual(en_anchors, expected_sections[1:])
+
+        for label, text, anchors in (
+            ("README.md", en_md, set(en_anchors)),
+            ("README_ZH.md", zh_md, set(zh_anchors)),
+        ):
+            # Internal anchor links (HTML href="#..." and Markdown ](#...)) must resolve
+            for target in re.findall(r'href="#([a-z0-9_-]+)"', text):
+                self.assertIn(target, anchors, f"Broken HTML anchor #{target} in {label}")
+            for target in re.findall(r"\]\(#([a-z0-9_-]+)\)", text):
+                self.assertIn(target, anchors, f"Broken Markdown anchor #{target} in {label}")
+
+            # Relative HTML href links must exist on disk
+            for href in re.findall(r'href="([^"#]+)"', text):
+                if href.startswith(("http://", "https://", "mailto:")):
+                    continue
+                self.assertTrue(
+                    (REPO_ROOT / href).exists(),
+                    f"Broken HTML href {href!r} in {label}",
+                )
+
+            # All referenced local visual assets (src / srcset) must exist and be non-empty
+            img_paths = [
+                p
+                for p in re.findall(r'(?:src|srcset)="([^"]+)"', text)
+                if not p.startswith(("http://", "https://"))
+            ]
+            self.assertEqual(len(img_paths), 6, f"Expected 3 light/dark image pairs in {label}")
+            for rel_img in img_paths:
+                img_file = REPO_ROOT / rel_img
+                self.assertTrue(img_file.is_file(), f"Missing visual asset {rel_img} referenced in {label}")
+                self.assertGreater(img_file.stat().st_size, 0, f"Empty visual asset {rel_img}")
+
+        # Standalone brand assets and editable sources must be present
+        for asset_rel in (
+            "assets/readme/logo.svg",
+            "assets/readme/logo.png",
+            "assets/readme/social-preview.png",
+            "assets/readme/sources/render_assets.py",
+            "assets/readme/sources/README.md",
+        ):
+            p = REPO_ROOT / asset_rel
+            self.assertTrue(p.is_file(), f"Missing brand/source file: {asset_rel}")
+            self.assertGreater(p.stat().st_size, 0)
+
+        # Key factual metrics must match live registry / state machine / pyproject.toml
+        domains = json.loads((REPO_ROOT / "skills/autoresearch/registry/domains.json").read_text(encoding="utf-8"))
+        venues = json.loads((REPO_ROOT / "skills/autoresearch/registry/venues.json").read_text(encoding="utf-8"))
+        domain_count = len(domains["domains"]) if isinstance(domains, dict) and "domains" in domains else len(domains)
+        venue_count = len(venues["venues"]) if isinstance(venues, dict) and "venues" in venues else len(venues)
+
+        scripts_dir = str(REPO_ROOT / "skills/autoresearch/scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import state_manager  # type: ignore[import-not-found]
+
+        state_count = len(state_manager.STATES)
+        pyproject = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        ver_match = re.search(r'^version\s*=\s*"([^"]+)"', pyproject, flags=re.MULTILINE)
+        assert ver_match is not None
+        version_str = ver_match.group(1)
+
+        for label, text in (("README.md", en_md), ("README_ZH.md", zh_md)):
+            for token in (
+                str(domain_count),
+                str(venue_count),
+                str(len(ALL_18_HOST_SLUGS)),
+                str(state_count),
+                version_str,
+                "22.20",
+            ):
+                self.assertIn(token, text, f"Expected live metric {token!r} in {label}")
+
     def test_docs_use_software_terminology_without_host_or_suju(self) -> None:
         doc_files = [
             REPO_ROOT / "README.md",
             REPO_ROOT / "README_ZH.md",
             REPO_ROOT / ".opencode/INSTALL.md",
+            REPO_ROOT / "assets/readme/sources/README.md",
             REPO_ROOT / "skills/autoresearch/SKILL.md",
             REPO_ROOT / "skills/autoresearch/assets/templates/disclosure_template.md",
             *sorted((REPO_ROOT / "docs").rglob("*.md")),

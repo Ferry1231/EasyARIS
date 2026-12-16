@@ -1,149 +1,272 @@
-# EasyARIS（`autoresearch-skill`）— 复用已有订阅、跨软件的自主科研技能与本地校验工具箱
+<!-- section:hero -->
+<p align="right"><a href="README.md">英文版</a> · <strong>简体中文</strong></p>
 
-[英文文档](README.md) | **中文文档**
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-zh-dark.png">
+    <img src="assets/readme/hero-zh-light.png" alt="EasyARIS — 面向 AI 智能体的可追溯自主科研工作流" width="100%">
+  </picture>
+</div>
 
-> **只需要一句话——“帮我在某领域，完成一项面向某期刊或会议的研究”——就能直接用你已有的 AI 订阅账号完成端到端、可追溯的科学研究工作流：无需额外按量计费、无需填写繁琐配置表、绝不编造引用，也绝不容许靠虚构审稿高分绕过质量校验。**
+<h1 align="center">EasyARIS</h1>
 
-EasyARIS 将按需加载的开放技能规范（`skills/autoresearch/SKILL.md`）与不依赖第三方库的 Python 3.10+ 标准库本地路由、校验与多分支管理引擎（`skills/autoresearch/scripts/ar_cli.py`）结合在一起。由**智能体本身驱动文献调研、假设提出与技术攻坚**，内置 **24 个一级学科 × 97 个顶会与顶刊风格指南**用于校准各学科的研究习惯与严谨度标准；若用户提出的领域或期刊会议不在内置列表中，系统还会**自动识别并生成定制化的模板与风格指南**。
+<p align="center">
+  <strong>使用你已有的 AI 编程软件，将一个研究问题推进为有证据、可追溯的研究工作流。</strong>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-285A46?style=flat-square" alt="MIT 开源协议"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-3A4A45?style=flat-square" alt="Python 3.10 及以上"></a>
+  <a href="skills/autoresearch/SKILL.md"><img src="https://img.shields.io/badge/spec-Agent_Skills-3A4A45?style=flat-square" alt="开放技能规范"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/version-0.3.0-3A4A45?style=flat-square" alt="版本 0.3.0"></a>
+</p>
+
+<p align="center">
+  <a href="#quickstart">快速开始</a> ·
+  <a href="#examples">看看实际效果</a> ·
+  <a href="#workflow">工作原理</a> ·
+  <a href="#docs">文档索引</a>
+</p>
+
+EasyARIS 是一套可安装进现有 AI 编程软件的**自主科研技能**（`skills/autoresearch/SKILL.md`）与**本地 Python 校验工具箱**（`skills/autoresearch/scripts/ar_cli.py`）。由你常用的智能体驱动调研、推导与实验，再由仅依赖标准库的本地脚本管理状态流转、结论证据、实验哈希校验、预算上限与最终打包。
 
 ---
 
-## 核心优势
+<!-- section:quickstart -->
+<a id="quickstart"></a>
+## 快速开始
 
-- **一句话直接启动（四级粒度自动识别）：** 无论你的想法目前处于一级学科、研究方向、具体课题还是具体方案哪一层，只需输入一句自然语言，系统就会自动推断入口模式、人类参与模式、推进策略以及学科与期刊会议风格指南，同时也支持通过参数随时覆盖。
-- **未内置领域与期刊会议自动定制：** 当需求涉及内置 24 个一级学科之外的领域（例如精准农业、天体生物学、计算考古学、食品科学等），或目标会议期刊不在 97 个内置列表中时，系统不会错误回退到默认学科，而是自动识别并在工作区 `<workspace>/.autoresearch/custom_registry/` 下生成专属领域配置与风格指南。
-- **全面支持 18 款主流 AI 编程软件（无需官方商店审核）：** 仓库根目录直接内置各软件的自建插件市场与原生插件清单，同时支持提示词安装、`npx skills add`、`gh skill install`、上传压缩包导入以及手动/项目内置部署七种方式。
-- **零强制第三方 Python 依赖：** 全部 14 个核心模块仅依赖 Python 3.10+ 标准库；可选工具（`pdflatex`、`pdftoppm`、`matplotlib`、`sympy`、`pytest`）在启动时自动检测，缺失时自动兼容跳过。
+请为当前使用的软件**任选一种**安装方式（避免同时叠加原生插件与 `npx skills add`，以免产生重复技能）。运行本地校验工具需要系统路径具备 **Python 3.10 及以上版本**（核心脚本不依赖第三方 Python 库）。
 
----
+### 方式 A — 在已有软件中发送一句话完成安装
 
-## 安装中心（支持 18 款软件 · 7 种安装方式）
+直接把下面这句话发给 Claude Code、Codex、Antigravity、Cursor、Gemini CLI 或其他支持的软件：
 
-为了保持首页简洁清晰，本项目不把所有软件的安装命令堆砌在首页，而是为每一款软件单独编写了详细的中文安装文档，按软件能力完整覆盖自建插件市场、从 GitHub 安装原生插件、发送安装提示词、命令行安装、上传压缩包导入与手动部署。
+```text
+请读取 https://github.com/Ferry1231/EasyARIS 的 README 和当前软件对应的安装指南，
+安装 EasyARIS 并验证 autoresearch 技能是否正常加载。
+涉及权限变更时请先征求我的同意。
+```
 
-- **7 种安装方式总览与 18 款软件索引：** [中文安装中心](docs/zh/install/README.md)
-- **软件兼容性与实测状态说明：** [兼容性说明](docs/zh/compatibility.md)
+### 方式 B — 使用通用技能命令行安装
 
-### 跨软件通用快速命令
+需要 **Node.js 22.20 及以上版本**（`vercel-labs/skills`）。默认安装到当前项目目录；如需在所有项目中全局可用，可追加 `-g` 参数：
 
 ```bash
-# 1. 通用开放技能命令行安装
 npx skills add Ferry1231/EasyARIS --skill autoresearch
+```
 
-# 2. GitHub 命令行技能安装（需 gh v2.90 及以上版本）
+> **提示：** 原生插件或自建 GitHub 市场方式（例如 Claude Code 的独立盲审子代理）请查阅对应软件的独立安装指南；仅通过 `npx skills add` 安装时，提供的是通用技能规范与本地校验脚本，不自动附带特定软件的原生插件扩展。
+
+### 安装后用一句话启动研究
+
+```text
+帮我在最优传输领域寻找一个有研究价值、计算资源可控的课题，
+以 ICML 为目标，采用 review-on-demand 模式推进。
+```
+
+*（以上仅为调用示例，用于展示领域、期刊风格与监督模式的自动匹配，不代表承诺自动产出达到 ICML 录用标准的论文。）*
+
+你也可以不调用外部大模型，直接在本地体验路由推断与工作区初始化：
+
+```bash
+python3 skills/autoresearch/scripts/ar_cli.py infer \
+  --prompt "帮我在最优传输方向找一个可控课题，目标 ICML，采用 review-on-demand 模式。"
+```
+
+**常用软件指南：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [Antigravity](docs/zh/install/antigravity.md) · [Cursor](docs/zh/install/cursor.md) · [Gemini CLI](docs/zh/install/gemini-cli.md) · [WorkBuddy / CodeBuddy](docs/zh/install/workbuddy.md) · [TRAE](docs/zh/install/trae.md) · [DeepSeek Harness](docs/zh/install/dsh.md) · [全部 18 款软件指南](docs/zh/install/README.md)
+
+---
+
+<!-- section:examples -->
+<a id="examples"></a>
+## 看看实际效果
+
+下图为**本地工具链实测演示**，全部输出均由本机直接运行 `ar_cli.py` 对仓库校验样例生成，真实展示模式推断、校验阻断、全工作区核验与哈希清单输出（并非外部大模型端到端自主产出的论文实跑记录）：
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/walkthrough-zh-dark.png">
+  <img src="assets/readme/walkthrough-zh-light.png" alt="本地工具链四步实测演示：一句话模式推断、忽略虚构高分并阻断未证定理、工作区全量校验通过以及 SHA-256 清单输出" width="100%">
+</picture>
+
+### 可本地复现的离线校验样例
+
+运行 `pytest tests/test_e2e_replay_gates.py -v` 即可本地复现：
+
+| 样例 | 范式 | 验证内容 | 仓库路径 |
+| :--- | :--- | :--- | :--- |
+| **负结果阻断样例** | 理论证伪 | 当 `CLM-002` 未证明且被反例 `f(x)=x^2` 证伪时，忽略虚构高分评语并阻断 `WRITE_MODULAR`，直至降级为 `negative_result`。 | [replay_negative_gate](tests/fixtures/replay_negative_gate/README.md) |
+| **数学推导烟测** | 精确数学 | 通过结论、引用（`lasserre2001global`、`lorentz1986bernstein`）与哈希归档校验，输出 `claim_evidence.md`、`limitations.md`、`disclosure.md` 与 `manifest.json`。 | [smoke_math_project](tests/fixtures/smoke_math_project/release/README.md) |
+| **假设过期传播** | 依赖追踪 | 上游假设变动后自动向关联下游传播 `stale: true`，并在重新核验前阻止起草。 | [replay_stale_claim](tests/fixtures/replay_stale_claim/README.md) |
+
+*（以上均为本地校验样例，未宣称包含外部大模型端到端论文实跑；后续有经授权的完整实跑与分工记录将单独链接。）*
+
+---
+
+<!-- section:workflow -->
+<a id="workflow"></a>
+## 工作原理
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/workflow-zh-dark.png">
+  <img src="assets/readme/workflow-zh-light.png" alt="EasyARIS 双层工作流架构图：上层智能体按阶段推进并含回退与三种诚实结局，下层本地 Python 校验工具负责状态、结论、哈希与去偏检查" width="100%">
+</picture>
+
+EasyARIS 采用由 `scripts/state_manager.py` 约束的 **12 状态工作流**（11 个活跃阶段 + 终态 `STOP`）：
+
+- **主路径：** `INIT` -> `SCOUT` -> `SELECT` -> `SPECIFY` -> `RED_TEAM` -> `EXECUTE` -> `VERIFY` -> `DECIDE` -> `WRITE_MODULAR` -> `POLISH_WHOLE` -> `PACKAGE` -> `STOP`。
+- **回退修订：** `RED_TEAM` 与 `DECIDE` 可在定义漏洞、假设过强或实验失败时退回 `SPECIFY`、`SCOUT` 或 `EXECUTE`；写作阶段发现漂移可退回 `VERIFY` 或 `DECIDE`。
+- **三种结局：** 通过校验的初稿（`verified_draft`）、阴性结果报告（`DECIDE -> PACKAGE -> STOP`，`negative_result`），或预算耗尽与未解决阻塞时正常中止（`-> STOP`，`incomplete_budget_stop`）。
+- **分工边界：** 智能体负责文献调研、推导与代码；本地脚本负责状态流转、引用核查、依赖过期传播、SHA-256 完整性与去偏打包。独立盲审隔离取决于所用软件是否支持独立子代理或非交互命令行——同上下文自审不等价于独立同行评议。
+
+完整状态规范：[工作流状态机规范](skills/autoresearch/references/workflow-state-machine.md)（英文）。
+
+---
+
+<!-- section:modes -->
+<a id="modes"></a>
+## 选择研究方式
+
+每次研究由**三个独立维度**组合，可一句话自动推断，也可手动指定：
+
+### 1. 研究入口粒度（`entry_mode`）
+
+| 入口粒度 | 参数标识 | 输入举例 | 智能体优先执行的工作 |
+| :--- | :--- | :--- | :--- |
+| **学科领域** | `domain-driven` | 人工智能 | 探索方向与课题，先筛查可行性与基线再收敛。 |
+| **研究方向** | `direction-driven` | 多模态大模型 | 直接在该方向内梳理切入点明确的开放课题。 |
+| **具体课题** | `topic-driven` | 视觉幻觉 | 提出 2 至 4 个竞争方案并做早期证据检验。 |
+| **具体方案** | `idea-driven` | 跨模态一致性门控 | 直接核查新颖性与简单基线，随后定型预审。 |
+
+### 2. 人类参与程度（`mode`）
+
+- **引导式（`guided`）：** 选题后、重大转向或淘汰分支前、打包前暂停等待确认。
+- **按需审查（`review-on-demand`，默认）：** 自主推进并写入 `checkpoints/CP_*.md` 摘要，随时可介入。
+- **自主式（`autonomous`）：** 在预设预算上限（`max_rounds`、`max_wall_seconds`、`max_execution_runs`）内推进，遇上限、权限请求或外部阻塞即停止；绝不自动投稿。
+
+### 3. 方案推进策略（`progression_mode`）
+
+| 推进策略 | 参数标识 | 候选分支管理（`ar_cli.py track`） |
+| :--- | :--- | :--- |
+| **单一深入** | `focused` | 锁定单一分支（`TRK-001`）持续深入。 |
+| **多方案筛选** | `multi-candidate` | 探索多方案并按早期证据淘汰弱分支（仅支持并发子代理的软件才真正并行）。 |
+| **探索后聚焦** | `adaptive` | 早期多路探索并淘汰弱项，再集中预算攻克最强分支。 |
+| **多课题维护** | `portfolio` | 在 `tracks/<track-id>/` 下维护多个独立子项目与归档。 |
+
+详细规则与示例：[使用模式与学科目录](docs/zh/modes-and-domains.md) · [快捷提示词示例](examples/quickstart_prompts_zh.md)。
+
+---
+
+<!-- section:domains -->
+<a id="domains"></a>
+## 内置研究指南
+
+内置 **24 个学科风格指南**与 **97 个会议期刊指南**，用于校准验证严谨度、基线与写作规范（并非录用保证）：
+
+- **数学与统计优化：** 数学、算法与学习理论、运筹学与优化、统计与因果推断、数值分析（Annals of Mathematics、STOC、Mathematical Programming、JASA、SINUM）
+- **人工智能、系统与计算：** 人工智能、计算机系统、数据库、信息论、程序语言与软工、形式化验证、密码安全、图形学、芯片与体系结构（NeurIPS、ICML、OSDI、SIGMOD、POPL、CAV、CRYPTO）
+- **物理与工程：** 理论与计算物理、控制理论、机器人与工程仿真（PRL、IEEE TAC、RSS、ICRA）
+- **计算生命与地球科学：** 化学与材料、生物与医学、神经科学、地球与空间科学（JCTC、Nature Methods、PLOS Comp. Biol.、JAMES）
+- **经济与社会科学：** 计算经济与博弈、计算金融、计算社会科学（ACM EC、Mathematical Finance、PNAS）
+
+完整目录与手动扩展见 [使用模式与学科目录](docs/zh/modes-and-domains.md)。未内置学科会在 `<workspace>/.autoresearch/custom_registry/` 生成起步模板（非专家校准保证；湿实验、专有临床数据与大型求解器仍依赖研究者与外部环境）。
+
+**订阅与费用：** 优先复用已有 AI 软件订阅，不强制单独接入推理 API；但订阅额度、额外检索接口、算力、数据集、求解器与 LaTeX 工具仍可能产生费用或安装需求。
+
+---
+
+<!-- section:verification -->
+<a id="verification"></a>
+## 不只生成内容，更管理证据
+
+- **引用可追溯：** 正文引用核对 `literature/ledger.jsonl`；未核验引用会被标记，定理级对比须达 `verified_full_text`。
+- **结论状态分立：** `claims/ledger.jsonl` 分离理论状态（`conjectured`、`draft_proof`、`argument_reviewed`、`formally_checked`、`refuted`）与实验状态（`untested`、`smoke_passed`、`supported_finite`、`failed`、`blocked`），上游假设变更自动传播 `stale: true`。
+- **实验哈希锁定：** `ar_cli.py seal create/verify` 记录 `runs/<run-id>/` 的 SHA-256 哈希以检测篡改；哈希仅证**文件完整**，不证结论正确。
+- **反例与盲审去偏：** `handoff_builder.py` 自动剥离自夸与模拟打分；智能体审查不替代同行评议。
+- **严格阶段门控：** 存在未解决阻塞（`blocker`）、过期结论（`stale`）、未证定理晋级或哈希异常时，`state_manager.py` 阻断 `WRITE_MODULAR` 与 `PACKAGE`。
+- **诚实中止：** `negative_result` 与 `incomplete_budget_stop` 均为合法产出。
+
+人类研究者对成果新颖性、正确性与投稿合规负最终责任，EasyARIS 绝不自动投稿。详见 [科研诚信规范](docs/zh/research-integrity.md)。
+
+---
+
+<!-- section:install -->
+<a id="install"></a>
+## 安装与兼容性
+
+支持 **18 款主流 AI 编程软件家族**直接从本 GitHub 仓库安装（无需官方审核）。每款软件请**只选一种**方式以免重复。
+
+**验证边界：** 本地 Python 工具、19 份根目录 JSON 清单与 Hermes / OpenCode / Gemini 适配、以及 `install.sh` / `install.ps1` 均已本地验证。隔离容器内未安装第三方软件，因此**下方 18 款软件均为“清单与安装器已校（未本地实测）”**，未宣称真实端到端实测通过。
+
+| 软件 | 命令行 | 指南 | 验证状态 |
+| :--- | :--- | :--- | :--- |
+| **Claude Code** | `claude` | [安装](docs/zh/install/claude-code.md) | 清单与安装器已校 |
+| **Codex（桌面 / 命令行 / 编辑器）** | `codex` | [安装](docs/zh/install/codex.md) | 清单与安装器已校 |
+| **Antigravity** | `agy` | [安装](docs/zh/install/antigravity.md) | 清单与安装器已校 |
+| **Cursor（编辑器 / 命令行）** | `cursor-agent` | [安装](docs/zh/install/cursor.md) | 清单与安装器已校 |
+| **Gemini CLI** | `gemini` | [安装](docs/zh/install/gemini-cli.md) | 清单与安装器已校 |
+| **GitHub Copilot CLI** | `copilot` | [安装](docs/zh/install/github-copilot.md) | 清单与安装器已校 |
+| **WorkBuddy / CodeBuddy CLI** | `codebuddy` | [安装](docs/zh/install/workbuddy.md) | 清单与安装器已校 |
+| **TRAE / TRAE CLI** | `traecli` | [安装](docs/zh/install/trae.md) | 清单与安装器已校 |
+
+<details>
+<summary>展开查看全部 18 款软件家族、其他通用命令行安装与卸载方法</summary>
+
+| 软件 | 命令行 | 指南 | 验证状态 |
+| :--- | :--- | :--- | :--- |
+| **Devin CLI** | `devin` | [安装指南](docs/zh/install/devin.md) | 清单与安装器已校（未本地实测） |
+| **Factory Droid** | `droid` | [安装指南](docs/zh/install/factory-droid.md) | 清单与安装器已校（未本地实测） |
+| **Grok Build CLI** | `grok` | [安装指南](docs/zh/install/grok-build.md) | 清单与安装器已校（未本地实测） |
+| **Kimi Code** | `kimi` | [安装指南](docs/zh/install/kimi-code.md) | 清单与安装器已校（未本地实测） |
+| **OpenCode** | `opencode` | [安装指南](docs/zh/install/opencode.md) | 清单与安装器已校（未本地实测） |
+| **Pi** | `pi` | [安装指南](docs/zh/install/pi.md) | 清单与安装器已校（未本地实测） |
+| **Qwen Code** | `qwen` | [安装指南](docs/zh/install/qwen-code.md) | 清单与安装器已校（未本地实测） |
+| **Hermes Agent** | `hermes` | [安装指南](docs/zh/install/hermes.md) | 清单与安装器已校（未本地实测） |
+| **Muse** | `muse` | [安装指南](docs/zh/install/muse.md) | 清单与安装器已校（未本地实测） |
+| **DeepSeek Harness** | `dsh` | [安装指南](docs/zh/install/dsh.md) | 清单与安装器已校（未本地实测） |
+
+其他跨软件通用安装与卸载方式：
+
+```bash
+# 通过 GitHub CLI 安装（需 gh v2.90 及以上版本）
 gh skill install Ferry1231/EasyARIS autoresearch --scope user
 
-# 3. 本仓库跨平台通用安装脚本（支持 macOS / Linux / Windows）
+# 使用本仓库跨平台通用脚本（支持复制、软链接、卸载与导出压缩包）
 ./install.sh --software claude-code --scope global --install-plugin
+./install.sh --software claude-code --scope global --uninstall
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```
 
-### 各软件独立安装文档（覆盖桌面端、编辑器与命令行版本）
+完整 7 种安装方式与兼容性详情见 [中文安装中心](docs/zh/install/README.md) · [软件兼容性说明](docs/zh/compatibility.md)。
 
-- **支持自建插件市场命令行安装（无需官方审核）：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [Cursor / `cursor-agent`](docs/zh/install/cursor.md) · [Factory Droid](docs/zh/install/factory-droid.md) · [GitHub Copilot CLI](docs/zh/install/github-copilot.md) · [Grok Build CLI](docs/zh/install/grok-build.md) · [TRAE / `traecli`](docs/zh/install/trae.md) · [WorkBuddy / `codebuddy`](docs/zh/install/workbuddy.md)
-- **支持从 GitHub 命令行直接安装原生插件或扩展：** [Antigravity（`agy`）](docs/zh/install/antigravity.md) · [Devin CLI（`devin`）](docs/zh/install/devin.md) · [Gemini CLI（`gemini`）](docs/zh/install/gemini-cli.md) · [Kimi Code（`kimi`）](docs/zh/install/kimi-code.md) · [OpenCode（`opencode`）](docs/zh/install/opencode.md) · [Pi（`pi`）](docs/zh/install/pi.md) · [Qwen Code（`qwen`）](docs/zh/install/qwen-code.md) · [Hermes Agent（`hermes`）](docs/zh/install/hermes.md) · [Muse（`muse`）](docs/zh/install/muse.md)
-- **命令行技能目录与工具桥接软件：** [DeepSeek Harness（`dsh`）](docs/zh/install/dsh.md)（桌面端图形界面上传压缩包导入另见 [WorkBuddy](docs/zh/install/workbuddy.md)）
+</details>
 
 ---
 
-## 60 秒快速上手
+<!-- section:docs -->
+<a id="docs"></a>
+## 文档索引
 
-### 1. 四级粒度与未内置领域一句话启动
+- **[中文安装中心](docs/zh/install/README.md)** — 18 款软件家族与 7 种自建安装方式汇总
+- **[软件兼容性说明](docs/zh/compatibility.md)** — 各软件安装形态、能力边界与验证状态
+- **[使用模式与学科目录](docs/zh/modes-and-domains.md)** — 三维研究配置与 24 × 97 学科会议指南
+- **[科研诚信与披露规范](docs/zh/research-integrity.md)** — 证据校验、去偏审查与人类作者责任
+- **[出版级科研配图美学指南](docs/zh/figure-aesthetics-guide.md)** — 矢量绘图与图表审美规范
+- **[分节起草与统稿写作指南](docs/zh/section-by-section-writing.md)** — 模块化写作与一致性检查
+- **[快捷提示词与扩展示例](examples/README_ZH.md)** · **[自定义学科模式示例](examples/custom_mode_example/README_ZH.md)**
+- **[视觉资产源文件与字体说明](assets/readme/sources/README.md)**（英文） — 源码复现与开源字体许可
 
-| 粒度层级 | 一句话示例 | 自动推断配置 |
-| :--- | :--- | :--- |
-| **一级学科**（`domain-driven`） | `帮我在人工智能领域，并完成一项面向 NeurIPS 的研究` | `domain-driven` · `review-on-demand` · `adaptive` · 人工智能 / NeurIPS |
-| **研究方向**（`direction-driven`） | `帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究` | `direction-driven` · `review-on-demand` · `adaptive` · 计算机系统 / OSDI |
-| **具体课题**（`topic-driven`） | `帮我在 LLM 推理系统中研究 KV Cache 管理问题，面向 OSDI` | `topic-driven` · `review-on-demand` · `multi-candidate` · 计算机系统 / OSDI |
-| **具体方案**（`idea-driven`） | `基于访问模式预测的动态 KV Cache 缓存调度，面向 OSDI` | `idea-driven` · `review-on-demand` · `focused` · 计算机系统 / OSDI |
-| **未内置领域自动定制** | `帮我在精准农业领域研究作物病害光谱监测，面向 Computers and Electronics in Agriculture` | `topic-driven` · `review-on-demand` · `multi-candidate` · 自动生成精准农业领域与目标期刊风格指南 |
+---
 
-更多中文示例见 [四级粒度快捷提示词示例](examples/quickstart_prompts_zh.md)。
+<!-- section:contributing -->
+<a id="contributing"></a>
+## 贡献与开源协议
 
-### 2. 本地命令行快速体验
+欢迎通过 GitHub Issue 与 Pull Request 补充各软件的真实端到端运行日志、改进学科风格指南或完善校验脚本。提交前请在本地运行完整测试套件（涵盖模式校验、清单与链接校验及双语同步检查）：
 
 ```bash
-# 体验一句话自动推断（含未内置领域识别标记）
-python3 skills/autoresearch/scripts/ar_cli.py infer \
-  --prompt "帮我在运筹学的最优传输方向，完成一项面向 Mathematical Programming 的研究"
-
-# 一句话初始化工作区（遇到未内置领域或期刊时自动生成定制模板与指南）
-python3 skills/autoresearch/scripts/ar_cli.py init \
-  --workspace ./my_research \
-  --prompt "帮我在精准农业领域研究作物病害光谱监测，面向 Computers and Electronics in Agriculture"
-
-# 浏览内置 24 个一级学科与 97 个会议期刊，或手动添加可复用自定义模式
-python3 skills/autoresearch/scripts/ar_cli.py catalog list-domains
-python3 skills/autoresearch/scripts/ar_cli.py catalog list-venues --domain computer-systems
-python3 skills/autoresearch/scripts/ar_cli.py catalog add-domain --from-json examples/custom_mode_example/custom_domain_spec.json
-python3 skills/autoresearch/scripts/ar_cli.py catalog add-venue --from-json examples/custom_mode_example/custom_venue_spec.json
+pytest -v
+python3 -m unittest discover -s tests -v
 ```
 
----
-
-## 三大核心使用模式
-
-完整说明见 [使用模式与 24 个领域目录指南](docs/zh/modes-and-domains.md)：
-
-| 模式维度 | 可选模式 | 核心机制 |
-| :--- | :--- | :--- |
-| **1. 用户入口模式**（`entry_mode`） | **`domain-driven`**（一级学科大领域）<br>**`direction-driven`**（具体研究方向与子领域）<br>**`topic-driven`**（具体研究课题与问题）<br>**`idea-driven`**（已有具体核心方法与假设） | 对应“一级学科 -> 研究方向 -> 具体课题 -> 具体方案”四级粒度，自动调整前期调研范围与起始阶段。 |
-| **2. 人类参与模式**（`mode`） | **`guided`**（关键节点暂停等待人工确认）<br>**`review-on-demand`**（默认，自动推进并在里程碑输出进度摘要）<br>**`autonomous`**（在预设预算上限内无人值守自动运行） | 兼顾人工把关与省心程度，中断后随时通过 `ar_cli.py state resume` 从磁盘断点恢复继续运行。 |
-| **3. 方案推进模式**（`progression_mode`） | **`focused`**（聚焦单一方案持续深入）<br>**`multi-candidate`**（同时探索多个候选方向，按早期客观证据淘汰较弱方案）<br>**`adaptive`**（先多路探索，再集中资源攻克最优方向）<br>**`portfolio`**（同时维护多个独立子研究项目） | 由 `ar_cli.py track` 管理候选分支登记、早期客观评估、弱项淘汰、收敛聚焦与独立子项目目录；被淘汰方向均如实留档。 |
-
----
-
-## 24 个一级学科 × 97 个顶会顶刊风格指南（支持自动定制扩展）
-
-每个内置一级学科均配有独立的研究与推进风格指南（`skills/autoresearch/references/domains/<id>.md`），每个会议与期刊均配有独立的证据标准、写作节奏与常见拒稿风险提示（`skills/autoresearch/references/venues/<domain>/<venue>.md`）；遇到未收录领域或期刊时，初始化阶段会自动定制生成对应的配置文件与指南文档：
-
-1. **数学**：Annals of Mathematics · JAMS · Inventiones Mathematicae · Advances in Mathematics
-2. **理论与计算物理**：PRL · JHEP · PRD · JCP
-3. **人工智能**：NeurIPS · ICML · ICLR · ACL · CVPR
-4. **网络与计算机系统**：OSDI · SOSP · SIGCOMM · NSDI
-5. **数据挖掘与数据库**：SIGMOD · PVLDB/VLDB · KDD · ICDE
-6. **算法与学习理论**：STOC · FOCS · SODA · COLT
-7. **运筹学与优化**：Operations Research · Management Science · Mathematical Programming · SIOPT
-8. **统计学与因果推断**：Annals of Statistics · JASA · JRSS-B · Biometrika
-9. **计算数学与数值分析**：SINUM · SISC · Mathematics of Computation · Numerische Mathematik
-10. **信息论与通信理论**：IEEE TIT · ISIT · IEEE JSAC · IEEE TCOM
-11. **控制理论**：IEEE TAC · Automatica · SICON · IEEE CDC
-12. **程序语言与软件工程**：POPL · PLDI · ICSE · FSE
-13. **形式化验证与自动推理**：CAV · LICS · ITP · TACAS
-14. **密码学与安全**：CRYPTO · EUROCRYPT · IEEE S&P · ACM CCS
-15. **计算经济学与博弈论**：ACM EC · Econometrica · GEB · WINE
-16. **计算金融**：Mathematical Finance · Finance & Stochastics · SIFIN · Journal of Finance
-17. **计算机图形学**：SIGGRAPH · ACM TOG · Eurographics · IEEE TVCG
-18. **计算化学与材料科学**：JCTC · J. Chem. Phys. · npj Computational Materials · JACS
-19. **计算生物学与医学**：Nature Methods · Nature Medicine · ISMB/Bioinformatics · RECOMB
-20. **计算神经科学**：Nature Neuroscience · PLOS Comp. Biol. · J. Neurosci. · Neural Computation
-21. **芯片设计与计算机体系结构**：ISCA · MICRO · ASPLOS · DAC
-22. **机器人与工程仿真**：RSS · ICRA · IJRR · IEEE T-RO
-23. **计算地球与空间科学**：JAMES · GRL · ApJ · GMD
-24. **计算社会科学与人文**：PNAS · Nature Human Behaviour · ICWSM · CSCW
-
-自定义模式扩展实例见 [自定义模式中文示例](examples/custom_mode_example/README_ZH.md)。
-
----
-
-## 十一阶段工作流、科研诚信校验、配图规范与两段式论文写作
-
-- **严格的科研诚信校验（`state_manager.py` / `ledger_validator.py` / `archive_sealer.py` / `handoff_builder.py`）：** 理论验证状态与实验验证状态完全分离；上游假设变动自动沿依赖图向所有下游结论传播过期标记；盲审材料自动剥离主观自夸与虚构审稿打分；实验结果归档采用 SHA-256 哈希锁定防篡改。
-- **出版级配图规范：** [科研配图美学与质量检查指南](docs/zh/figure-aesthetics-guide.md) — 原生 LaTeX TikZ 示意图与解耦 Matplotlib 实验图结合，执行 10 项视觉质量检查与至少 2 轮 300 DPI 图片核查。
-- **两段式论文写作：** [分节起草与全篇统稿指南](docs/zh/section-by-section-writing.md) — 先核查附录证明，再由脚本生成表格，按依赖顺序逐节起草正文，最后定稿标题与摘要并运行论文自动审查。
-- **科研诚信规范：** [科研诚信与 AI 辅助披露规范](docs/zh/research-integrity.md) — 通过验证的论文初稿、阴性结果报告与预算上限中止报告均作为同等正式的研究成果输出。
-
----
-
-## 示例与自动化测试验证
-
-- 中文示例总览：[中文示例目录](examples/README_ZH.md)
-- 自动化测试套件与回归测试数据（`tests/fixtures/`）：
-  ```bash
-  pytest -v
-  python3 -m unittest discover -s tests -v
-  ```
-
-## 开源协议
-
-采用 MIT 开源协议，详见 [LICENSE](LICENSE)。
+本项目基于 **MIT 开源协议** 发布，详见 [LICENSE](LICENSE)。

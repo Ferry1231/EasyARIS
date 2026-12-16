@@ -80,22 +80,22 @@ def _hero_html(lang: str, theme_name: str, width: int = 1600, height: int = 560)
     t = THEMES[theme_name]
     is_zh = lang == "zh"
     subtitle = (
-        "面向 AI 智能体的可追溯自主科研工作流。"
+        "一句话启动全自动科研：代码、实验、论文与多轮审修。"
         if is_zh
-        else "An auditable research workflow for AI agents."
+        else "One sentence to verified code, experiments &amp; papers."
     )
     kicker = (
-        "开放技能规范  ·  本地证据校验  ·  MIT 开源"
+        "EASY AUTO-RESEARCH IN SLEEP  ·  仅需 AI 软件会员  ·  MIT"
         if is_zh
-        else "OPEN AGENT SKILL  ·  LOCAL VERIFICATION  ·  MIT"
+        else "EASY AUTO-RESEARCH IN SLEEP  ·  SUBSCRIPTION-READY  ·  MIT"
     )
-    legend_ok = "已验证主线" if is_zh else "Verified path"
-    legend_rej = "反例淘汰 / 修订回路" if is_zh else "Pruned / revision loop"
+    legend_ok = "可检验研究主线" if is_zh else "Verified research path"
+    legend_rej = "反例淘汰 / 审稿修订循环" if is_zh else "Pruned / review-revision loop"
     fig_label = "图 01" if is_zh else "FIG. 01"
-    fig_caption = "概念示意：探索包含证伪、修订与诚实止损" if is_zh else "Conceptual schematic: inquiry includes falsification & revision"
+    fig_caption = "概念示意：从一句话到代码、实验与多轮审修成稿" if is_zh else "Schematic: from one prompt to verified code, experiments & review loops"
     sub_font = "'Noto Serif CJK SC', 'IBM Plex Serif', serif" if is_zh else "'IBM Plex Serif', 'EB Garamond', Georgia, serif"
     body_font = "'Noto Sans CJK SC', 'Inter', sans-serif" if is_zh else "'Inter', 'IBM Plex Sans', sans-serif"
-    sub_size = "31px" if is_zh else "29px"
+    sub_size = "27px" if is_zh else "28px"
 
     return f"""<!doctype html>
 <html>
@@ -399,10 +399,10 @@ def _social_preview_html() -> str:
   <div class="canvas">
     <div class="frame"></div>
     <div class="left">
-      <div class="kicker">OPEN AGENT SKILL  ·  LOCAL VERIFICATION</div>
+      <div class="kicker">EASY AUTO-RESEARCH IN SLEEP  ·  SUBSCRIPTION-READY</div>
       <div class="title">EasyARIS</div>
       <div class="rule"></div>
-      <div class="sub">An auditable research workflow for the AI coding software you already use.</div>
+      <div class="sub">End-to-end automated research using the AI coding subscription you already have.</div>
       <div class="meta">github.com/Ferry1231/EasyARIS  ·  MIT License</div>
     </div>
     <div class="right">

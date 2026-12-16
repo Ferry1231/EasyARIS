@@ -392,6 +392,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
         version_str = ver_match.group(1)
 
         for label, text in (("README.md", en_md), ("README_ZH.md", zh_md)):
+            self.assertIn("EasyARIS: Easy Auto-Research In Sleep", text, f"Missing brand title in {label}")
             for token in (
                 str(domain_count),
                 str(venue_count),
@@ -401,6 +402,9 @@ class TestManifestsAndBilingual(unittest.TestCase):
                 "22.20",
             ):
                 self.assertIn(token, text, f"Expected live metric {token!r} in {label}")
+
+        self.assertIn("api.star-history.com/svg?repos=Ferry1231/EasyARIS", en_md)
+        self.assertNotIn("api.star-history.com", zh_md)
 
     def test_docs_use_software_terminology_without_host_or_suju(self) -> None:
         doc_files = [

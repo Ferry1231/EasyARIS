@@ -16,9 +16,9 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-285A46?style=flat-square" alt="MIT 开源协议"></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-3A4A45?style=flat-square" alt="Python 3.10 及以上"></a>
-  <a href="skills/autoresearch/SKILL.md"><img src="https://img.shields.io/badge/spec-Agent_Skills-3A4A45?style=flat-square" alt="开放技能规范"></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/version-0.3.0-3A4A45?style=flat-square" alt="版本 0.3.0"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-2B6CB0?style=flat-square" alt="Python 3.10 及以上"></a>
+  <a href="skills/autoresearch/SKILL.md"><img src="https://img.shields.io/badge/spec-Agent_Skills-6B46C1?style=flat-square" alt="开放技能规范"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/version-0.3.0-B85D3B?style=flat-square" alt="版本 0.3.0"></a>
 </p>
 
 <p align="center">

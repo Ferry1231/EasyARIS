@@ -121,11 +121,11 @@ Starter templates (`custom_domain_spec.json` and `custom_venue_spec.json`) live 
 
 ## 5. Six Core Scientific Integrity Principles
 
-1. **No Fabrication:** Never invent citations, arXiv IDs, theorem numbers, solver runs, timings, or proofs. Cite only verified entries in `literature/ledger.jsonl` (`verified_full_text` required for theorem-level comparisons). Record unavailable usage/cost telemetry as `"unknown"`.
-2. **No Simulated-Score Gate Bypass:** Never treat LLM self-scores or promotional ratings (`"Strong Accept"`, `"Oral"`, `"Spotlight"`) as verification evidence or use them to waive gates `G0`–`G7` or branch pruning.
+1. **Challenge every claim from turn one.** Never invent citations, arXiv IDs, theorem numbers, proofs, runs or timings. Cite verified `literature/ledger.jsonl` entries only (`verified_full_text` for theorem or quantitative comparisons). Record unavailable usage/cost as `"unknown"`.
+2. **Try to falsify first.** Precommit failure criteria. Probe edge cases and test the strongest recent baselines under matched compute and tuning budgets. Simulated scores never count as evidence or override `G0`–`G7` or pruning.
 3. **Immutable Checksum-Locked Runs:** Lock every completed run via `ar_cli.py seal create` (SHA-256 + mtime snapshot). Never edit locked `runs/<run-id>/` directories; verify integrity with `ar_cli.py seal verify`.
-4. **Blind-Review Isolation:** Generate stripped packets via `ar_cli.py handoff build --role critical_reviewer` before every `RED_TEAM` or `VERIFY` review. Execute the critic in an isolated subagent or fresh non-interactive CLI session whenever supported; otherwise run a Counterexample-First Adversarial Reset.
-5. **Honest Negative Results & Stale Propagation:** Never hide failed experiments, counterexamples, or pruned branches. When an assumption narrows or fails, update `claims/ledger.jsonl`, run `ar_cli.py validate --propagate-stale`, and either re-prove or package an honest `negative_result` bundle.
+4. **Blind-Review Isolation:** Before every `RED_TEAM` or `VERIFY` review, run `ar_cli.py handoff build --role critical_reviewer`. Use an isolated subagent or fresh non-interactive CLI session when available, otherwise a Counterexample-First Adversarial Reset. Require documented attacks before `pass`.
+5. **Report failures honestly.** Preserve failed experiments, counterexamples and pruned branches. When assumptions change, update `claims/ledger.jsonl` and run `ar_cli.py validate --propagate-stale`. Backtrack or downgrade unsupported claims. Distinguish a verified `negative_result` from inconclusive evidence.
 6. **Explicit Human Authorization for External Actions:** Never auto-submit manuscripts to conferences/journals/arXiv, never leak private data or credentials, and never claim third-party software compatibility verified without running a live local test.
 
 ---

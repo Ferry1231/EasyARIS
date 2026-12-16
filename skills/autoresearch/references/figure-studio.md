@@ -1,6 +1,12 @@
 # Figure Studio: Publication-Grade Visual Design & 300 DPI QA Loop
 
-Figures are the fastest credibility signal in a technical paper. A cluttered diagram, overlapping label, clipped legend, or misleading axis destroys reader trust even when the theorems are correct. Follow this three-rule protocol for every figure in `manuscript/figures/`.
+Before drawing anything in `manuscript/figures/`, write the scientific question and the comparison or deduction the reader should be able to make. Keep a panel only if removing it would hide evidence or a necessary relationship. Reject decorative diagrams, redundant table plots and crowded panels that obscure the answer. Use a sentence for a single value that needs no visual comparison.
+
+### Scientific content and captions
+
+- **Quantitative figures.** State the answer in the caption with the metric, units, comparator, measured difference or bound, regime and material exception. Give sample size, independent unit and the meaning of bars or bands, including interval level and method. Distinguish seed variation from uncertainty in the estimated effect. If the result is inconclusive, say so.
+- **Scales and selection.** Label axes and transformations. Start magnitude bars at zero, use common scales for directly comparable panels and disclose any axis breaks. Show the full planned range, failed cases and relevant baselines. Do not crop a reversal or hide a negative result behind an average.
+- **Conceptual figures.** State the precise dependency or invariant the diagram explains in the caption. Label schematics explicitly and tie any displayed quantity to a proof or sealed measurement. Never invent a numerical takeaway for a schematic.
 
 ---
 
@@ -33,7 +39,7 @@ Every figure MUST pass all 10 criteria before inclusion in `manuscript/main.tex`
 6. **Mathematically Accurate Visual Scope:** Ensure braces, vertical gap arrows, shaded intervals, and stacked repair slivers span the exact mathematical terms they represent and are proportional to actual magnitudes (or explicitly annotated `"not to scale"` only in purely schematic conceptual panels).
 7. **Harmonized Print Typography:** Target effective rendered font sizes of **7.5–8.5 pt** at final column width (~3.25 in) or full text width (~6.75 in). Use deep charcoal `#1E293B` for text and math instead of garish neon blue or pure harsh black.
 8. **Aligned Multi-Panel Baselines:** Across multi-panel rows (`(a)`, `(b)`, `(c)`), panel headers, outer box top/bottom edges, and horizontal axis baselines MUST align strictly flush.
-9. **Honest Visual Annotations:** Explicitly distinguish empirical PGD/grid lower bounds from analytical certificates, report non-zero solver residuals honestly (never label `1.2e-5` as `"Exact 0.0"`), and display error bars/CIs or exact seed counts on stochastic curves.
+9. **Honest Visual Annotations:** Distinguish empirical PGD/grid lower bounds from analytical certificates and preserve non-zero residuals (never label `1.2e-5` as `"Exact 0.0"`). Show uncertainty bands or error bars **and** seed counts for stochastic comparisons. A single run supports only a labeled illustration. For exact deterministic values, identify the domain and any numerical tolerance.
 10. **Grayscale-Safe Contrast:** Every curve, marker, bar hatch, and shaded region must remain distinguishable when printed in black-and-white (`linestyle` + `marker` + luminance separation).
 
 ---
@@ -54,5 +60,5 @@ For each pass:
 1. Inspect the generated `qa_report.json` (compile exit code, PDF page count == 1, physical width/height in inches, PNG resolution).
 2. Visually inspect the rendered **300 DPI PNG** (using multimodal image viewing if available, or systematic geometric/bounding-box audit if headless) against all 10 items of Rule 2.
 3. Record concrete visual fixes (e.g., *"shifted legend 6pt down, widened panel gap from 0.35cm to 0.45cm, thinned log minor ticks"*), edit the `.tex` or `.py` source, and run Pass 2 (`--pass-index 2`).
-4. Approve the figure ONLY when Pass >= 2 yields zero defects across all 10 rubric checks.
+4. At final print width and without zooming, read every label and identify the result of each panel in grayscale. Recompute each caption number from the cited source and check that bars, bands and axes agree. Approve ONLY when Pass >= 2 clears the scientific question, caption and all 10 visual checks. Simplify, split or omit a figure that still fails.
 5. Keep final vector PDFs (`*.pdf`) in `manuscript/figures/` and clean temporary inspection artifacts before final packaging.

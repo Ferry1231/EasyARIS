@@ -10,6 +10,7 @@
 1. Create `manuscript/macros.tex` locking every mathematical symbol, operator, set, and norm. Verify **zero symbol overloading** (e.g., do not reuse $r$ for both degree and radius, or $d$ for both dimension and metric).
 2. Run `ar_cli.py validate --workspace <ws>` and freeze the set of claims permitted in the manuscript from `claims/ledger.jsonl`.
 3. Map every permitted claim to its exact `allowed_in_manuscript_as` label (`theorem`, `proposition`, `conjecture`, `empirical_observation`, `negative_result`).
+4. Start `manuscript/claim_evidence.md` with one row per atomic result. Record claim ID and version, permitted scope, and proof location or sealed run IDs with metric keys. Add manuscript locations as you draft. Reject any sentence that broadens a quantifier, drops an assumption or implies causation from association.
 
 ### Unit 1: Appendix Proofs First
 Draft and line-audit **every proof in the appendix BEFORE writing main-text theorem statements**:
@@ -37,16 +38,24 @@ Write and polish **exactly one section per pass** in strict dependency order so 
 3. **Pass 3.3 — Experiments & Analysis:**
    - Synchronize every quoted number verbatim with sealed Unit 2 tables and figures.
    - Report negative results, non-zero residuals, compute budgets, and failure denominators transparently.
+   - For each comparison name the strongest matched baseline, metric, units, absolute difference, tested regime and uncertainty. Distinguish percentage points from relative change. Attribute gains to a mechanism only when its controlled ablation supports that attribution.
 4. **Pass 3.4 — Related Work:**
    - Write 2–3 crisp thematic paragraphs citing **ONLY verified entries in `literature/ledger.jsonl`** (`verified_full_text` required for any theorem-level or quantitative comparison).
    - Contrast closest prior theorems/methods explicitly along exact definitions and assumptions.
 5. **Pass 3.5 — Conclusion, Limitations & Open Problems:**
-   - Summarize only verified findings; state concrete limitations, boundary regimes where the method fails or degrades, and sharpest open questions.
+   - Include a dedicated **Limitations & Failure Modes** section. For each main result give the binding assumption or resource limit, a boundary case, what breaks and how that restricts the conclusion. Cite counterexamples or measured failures with denominators. Label untested regimes explicitly and give the test needed to resolve them. Never invent a failure to fill the section.
+   - Summarize only verified findings. Turn the most consequential unresolved limitation into a precise open question. Generic calls for "more data" or "future work" are insufficient.
 6. **Pass 3.6 — Introduction:**
-   - Motivate the problem cleanly, state exact contributions mapped 1-to-1 to verified claims in Units 3.2–3.3, and link directly to the TikZ teaser figure.
+   - Explain the specific gap left by the strongest recent result. Map each contribution one-to-one to a verified claim in Units 3.2–3.3. Refer to a TikZ teaser only if it explains a necessary distinction.
 7. **Pass 3.7 — Title & Abstract (Written LAST):**
    - Craft a concise, balanced **2-line title** with zero buzzword inflation.
    - Write a crisp **170–195 word abstract** grounded 100% in verified claims, naming exact regimes, verified bounds/metrics, and key limitation/scope qualifiers.
+
+### Prose checks for every pass
+
+- Delete "delve", "tapestry" and "leveraging". Replace "novel", "comprehensive" and other self-assessments with the exact difference from prior work or the coverage achieved. Remove generic openings and unsupported superlatives.
+- Ban "significant improvement" without numbers. Reserve statistical significance for a specified test with effect size, uncertainty and any required multiplicity correction. State practical relevance separately against the precommitted margin.
+- Give each paragraph one job. Cut repeated motivation, section previews that repeat headings, prose that recites entire tables and conclusions that repeat the abstract. Keep qualifications beside the claims they constrain.
 
 ---
 
@@ -85,4 +94,5 @@ Eliminate all of the following structural defects:
    python3 <skill_dir>/scripts/ar_cli.py paper-audit --workspace ./research_workspace
    ```
 3. Render full manuscript pages at 150–300 DPI (`pdftoppm -png`) and visually inspect every page when `pdftoppm` is installed.
-4. Generate and cross-check `manuscript/claim_evidence.md` mapping every theorem, figure, and table back to `claims/ledger.jsonl` and `runs/*/seal_manifest.json`.
+4. Cross-check every theorem, figure and table in `manuscript/claim_evidence.md` against `claims/ledger.jsonl` and the relevant proof or `runs/*/seal_manifest.json`. Read the title, abstract and introduction sentence by sentence against that map. Have the verifier retain the locators in the review record before release regenerates the table.
+5. Any overclaim fails `G6`. Remove or downgrade it everywhere, or return through `DECIDE` for the missing evidence. Repeat the audit after edits, including page-limit cuts.

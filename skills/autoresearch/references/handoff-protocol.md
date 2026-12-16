@@ -34,7 +34,7 @@ verification_checks:
 
 ## 2. Single-Model Blind-Review Isolation Protocol
 
-When the same AI subscription model authors a proof or experiment and then reviews it in the same chat thread, sycophancy and sunk-cost persuasion systematically hide flaws. Eliminate confirmation bias in two layers:
+When the same model writes and reviews a result, author confidence, prior verdicts and sunk effort can anchor the review. Use both layers below. A stripped packet alone cannot guarantee independence.
 
 ### Layer A: Deterministic Packet Stripping (`handoff_builder.py`)
 Always construct critic and verifier inputs via:
@@ -46,18 +46,26 @@ python3 <skill_dir>/scripts/ar_cli.py handoff build \
   --round 1
 ```
 
-What `handoff_builder.py` **INCLUDES**:
+Repeat with `--role independent_verifier` for verification. Treat the generated Markdown and companion JSON as one packet. Check both files against the source before dispatch. The JSON contains the fuller record, including:
 - Exact claim statements, assumptions, dependency DAG, and current `theory_status` / `experimental_status` from `claims/ledger.jsonl`.
 - Problem specification, baselines, and falsification criteria from `plans/PLAN-*.json`.
-- Raw verified numbers, metrics, and SHA-256 hashes from sealed `runs/*/seal_manifest.json` and `metrics.json`.
-- Exact file paths and SHA-256 digests of proof drafts and literature entries (`literature/ledger.jsonl`).
+- Reported numbers, metrics and bundle hashes from sealed `runs/*/seal_manifest.json` and `metrics.json`. Verify them independently.
+- Literature entries from `literature/ledger.jsonl` and paths and SHA-256 digests for proof drafts and seal manifests. Use `--artifact` for additional files the reviewer must inspect.
 
-What `handoff_builder.py` **STRIPS AUTOMATICALLY**:
+The builder filters known fields and phrases. **Manually check** the packet and referenced excerpts for remaining cues:
 - Author self-praise and confidence hype (`"novel breakthrough"`, `"groundbreaking"`, `"elegant proof"`, `"clearly beats SOTA"`, `"obviously holds"`).
 - Venue-tier speculation and simulated review scores (`"Strong Accept"`, `"Oral"`, `"Spotlight"`, `"Score: 9/10"`, `"Guaranteed NeurIPS/ICML accept"`).
 - Persuasive conversation history, agent chain-of-thought, and meta-commentary arguing why a flaw should be overlooked.
 
-Every generated packet is hashed (`packet_sha256`), and the resulting `reviews/REV-*.json` MUST record that exact `packet_sha256` and `isolation_mode`.
+Before dispatch:
+
+1. Remove self-congratulation, leading questions, desired conclusions, prior votes and appeals to effort. Replace "Confirm our robust gain" with "What is the paired difference at each matched budget, and how sensitive is it to seed choice?"
+2. Compare the packet against the source. Preserve assumptions, precommitted failure criteria, negative seeds, null results, exclusions and counterexamples with the same prominence as favorable evidence. Check that filtering did not remove facts embedded in promotional sentences. If required material is missing or biased, rebuild from neutral inputs or request an unbiased supplement. Never edit sealed evidence or silently patch a hashed packet.
+3. Record the exact Markdown `packet_sha256` and actual `isolation_mode` in `reviews/REV-*.json` or the verifier report. Match the JSON digest field to the Markdown and verify referenced artifact hashes. Withhold `pass` on a mismatch or missing decisive artifact.
+
+### Independent first reading
+
+Withhold earlier verdicts, author responses and automated findings during the first reading. For peer packets or external prompts that include pre-audit notes, defer those sections until the second reading. Treat visible ledger statuses and promotion labels as assertions to check. Write down a failure prediction for each central claim, test it against the raw evidence and record a provisional verdict. Only then compare with prior judgments. Log unavoidable prior exposure and seek a fresh review for affected claims. Never describe a same-thread reset as independent replication.
 
 ### Layer B: Software-Adapted Context Isolation
 
@@ -74,10 +82,10 @@ Select the strongest isolation mechanism supported by your active AI coding soft
 3. **Counterexample-First Adversarial Reset (`isolation_mode: "adversarial_reset"`) — Fallback for Single-Thread UIs:**
    When a software GUI (such as a single-tab IDE chat or WorkBuddy session) cannot spawn an isolated process:
    - Explicitly declare a context boundary: *"Switching to isolated Critical Reviewer mode. Ignoring all prior author rationale; reading ONLY `handoffs/r<N>_critical_reviewer.md`."*
-   - Execute a **mandatory 5-probe counterexample protocol** BEFORE writing any praise:
+   - Execute a **mandatory 5-probe counterexample protocol** before issuing a verdict. Record what was tested and why any inapplicable probe does not bear on the claim.
      1. Attempt to construct a smallest concrete counterexample (`n=1, 2`, `r=2`, degenerate 2-atom distribution, boundary parameters).
      2. Check whether upper and lower bounds operate on the exact same model/regularity class.
-     3. Test whether a simple static or analytical baseline (Jensen, constant cap, linear plug-in, unregularized baseline) already matches or beats the claimed improvement.
+     3. Try a static or analytical baseline (Jensen, constant cap, linear plug-in) and the strongest recent alternative. Check leakage, seed selection and tuning parity.
      4. Verify that every cited comparison in `literature/ledger.jsonl` is `verified_full_text` and uses identical definitions.
      5. Inspect whether any claimed theorem relies on numerical PGD/grid agreement instead of a complete proof.
 
@@ -86,6 +94,7 @@ Select the strongest isolation mechanism supported by your active AI coding soft
 ## 3. Resolution & Closure Rules
 
 - A `blocker` issue in `reviews/REV-*.json` can NEVER be closed by arguing that "reviewers will likely accept it anyway" or by adding a simulated acceptance score.
-- Valid closures for a `blocker`:
-  1. `status: "resolved"` — accompanied by a concrete diff to `proofs/`, `plans/`, or a newly sealed run `runs/<new-run-id>/`, confirmed by re-verification.
+- Apply the following closure rules to both `blocker` and `major` findings:
+  1. `status: "resolved"` — cite the old failure and changed evidence in `resolution_note` (a verified comparison, a diff to `proofs/` or `plans/`, or a newly sealed run `runs/<new-run-id>/`). Require an independent retest of the original objection and its observed outcome.
   2. `status: "wontfix_downgraded"` — accompanied by explicitly downgrading the affected claim in `claims/ledger.jsonl` (e.g., from `allowed_in_manuscript_as: "theorem"` to `"conjecture"`, `"negative_result"`, or `"excluded"`) and recording a `decisions/DEC-*.json` entry.
+- Check the downgraded scope against [quality-gates.md](quality-gates.md), propagate staleness and remove unsupported dependent claims. A downgrade does not validate the original result.

@@ -57,7 +57,7 @@ Every state transition is validated and persisted atomically by `scripts/state_m
      - `topic-driven`: Formulate 2–4 competing concrete technical ideas targeting the stated topic.
      - `idea-driven`: Audit the user's concrete idea directly (closest prior work + trivial/static baseline check) without brainstorming unrelated directions.
   3. Register candidate tracks via `ar_cli.py track add` when `progression_mode` is `multi-candidate`, `adaptive`, or `portfolio`.
-  4. Score each candidate on objective early criteria (`verifiability`, `baseline_beat`, `novelty`, `resource_fit`) and flag open uncertainties.
+  4. Score each candidate on objective early criteria (`verifiability`, `baseline_beat`, `novelty`, `resource_fit`) and flag open uncertainties. Compare even a user-supplied idea with the strongest recent alternative under [quality-gates.md](quality-gates.md).
 - **Exit:** Candidates/tracks logged and `literature/ledger.jsonl` passes `ar_cli.py validate`.
 
 ### State 3: `SELECT`
@@ -91,7 +91,7 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 - **Exit / Backtrack:**
   - If blockers expose a fatal flaw in topic viability -> backtrack to `SCOUT` (or `DECIDE` to pivot).
   - If blockers expose ambiguous definitions/assumptions -> backtrack to `SPECIFY`, increment assumption versions, and run `ar_cli.py validate --propagate-stale`.
-  - If no open blockers remain -> mark `G2_specification = pass` and advance to `EXECUTE`.
+  - Advance to `EXECUTE` with `G2_specification = pass` only after concrete attempts to break the plan, explicit rejection criteria and zero open blockers or majors. Return an unfair comparison or unfalsifiable test to `SPECIFY`.
 
 ### State 6: `EXECUTE`
 - **Entry:** Specification cleared red-team audit.
@@ -121,13 +121,15 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 - **Role:** `Supervisor`.
 - **Actions:**
   1. Inspect gates `G0`–`G6`, open blocker counts, stale claims, and remaining budgets.
+     - **If in doubt, backtrack.** For each proposed headline, cite the strongest objection and the evidence that answers it. Missing evidence, an open blocker or major, or a stale dependency rules out `proceed`. Record the failed criterion, affected claim IDs and next decisive test. Neither a deadline nor a polished draft lowers the bar.
+     - Return to `SCOUT` if prior work subsumes the contribution, to `SPECIFY` for a changed population, assumption, comparator or success criterion, and to `EXECUTE` for a proof gap, leakage, missing ablation or unstable gain under an otherwise valid plan. Revisit `RED_TEAM` after respecification. Repeat `VERIFY` on the new evidence before reconsidering the decision.
   2. Record a `decisions/DEC-<id>.json` with one of six canonical decision types:
-     - `proceed` -> advance to `WRITE_MODULAR` (only if hard gates pass!)
+     - `proceed` -> advance to `WRITE_MODULAR` only after applicable `G0`–`G5` checks and a preliminary claim-to-evidence check. Keep final `G6` pending until the manuscript audit.
      - `revise` -> return to `EXECUTE` to close proof gaps or run missing ablations
      - `narrow_scope` -> return to `SPECIFY`, narrow assumptions, propagate staleness
      - `pivot_topic` -> return to `SCOUT` (pauses for approval in `guided` mode)
-     - `stop_negative_result` -> advance directly to `PACKAGE` (or `WRITE_MODULAR` for a rigorous negative-result note) preserving all failed hypotheses and counterexamples
-     - `stop_budget` -> advance to `PACKAGE` with `incomplete_budget_stop` bundle classification and then `STOP`
+     - `stop_negative_result` -> prefer `PACKAGE` with `--outcome negative_result` over a weak positive paper when a checked counterexample or valid sealed test meets the precommitted failure criterion. Preserve the failed hypothesis, scope and denominator. Use `WRITE_MODULAR` for a negative-result note only when its own claims pass verification.
+     - `stop_budget` -> advance to `PACKAGE` with `--outcome incomplete_budget_stop` and then `STOP`. An unfinished proof, unavailable comparator or inconclusive interval alone cannot establish refutation.
 - **Exit:** Transition executed via `ar_cli.py state transition`.
 
 ### State 9: `WRITE_MODULAR`
@@ -142,8 +144,8 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 - **Actions:**
   1. Follow [paper-pipeline.md](paper-pipeline.md) Unit 4 (micro-typography, page-budget fit without margin/font hacks, float hygiene).
   2. Run `ar_cli.py paper-audit --workspace <ws>`.
-  3. Generate `manuscript/claim_evidence.md` mapping every theorem, figure, and table entry to verified ledger IDs and sealed runs.
-  4. If audit discovers a factual/theoretical discrepancy, backtrack to `WRITE_MODULAR` or `DECIDE`.
+  3. Cross-check `manuscript/claim_evidence.md` for every abstract and introduction result, theorem, figure and table entry against current ledger IDs and verified proofs or sealed runs.
+  4. Return purely editorial errors to `WRITE_MODULAR`. Route scientific discrepancies from either writing state through `DECIDE` to the affected upstream step. Never repair missing evidence with softer adjectives.
 - **Exit:** Zero audit blockers; `G6_claim_evidence = pass`.
 
 ### State 11: `PACKAGE` / `STOP`
@@ -151,7 +153,8 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 - **Actions:**
   1. In `guided` mode, pause before final packaging for human sign-off.
   2. Run `ar_cli.py release --workspace <ws>` to assemble `release/` (`README.md`, `limitations.md`, `disclosure.md`, `reproduction.md`, `claim_evidence.md`, `manifest.json`).
-  3. Mark `G7_deliverables = pass`, write final checkpoint `checkpoints/CP_final.md`, and transition to `STOP`.
+  3. Check the assembled files, evidence links, manifest hashes and actual bundle classification against the decision. Mark `G7_deliverables = pass` only for an accurate, complete record of that outcome. A negative or incomplete bundle must disclose unresolved issues and cannot certify stale claims. On a mismatch, fail the gate and withhold delivery.
+  4. Write final checkpoint `checkpoints/CP_final.md` with the gate outcome and transition to `STOP`.
 
 ---
 
@@ -188,6 +191,6 @@ Because subscription CLIs and IDE sessions can time out or close mid-run, never 
 
 When `rounds_used >= max_rounds`, `wall_seconds_used >= max_wall_seconds`, or `execution_runs_used >= max_execution_runs`:
 1. Do **not** fabricate remaining experiments or rush unverified theorems into a manuscript.
-2. Transition to `DECIDE` with `decision_type: "stop_budget"`.
-3. Run `ar_cli.py release --workspace <ws>` — the packager automatically classifies the bundle as `incomplete_budget_stop`, preserves every verified intermediate artifact and sealed run, and writes explicit next steps into `release/limitations.md`.
+2. Record `decision_type: "stop_budget"`. Follow the allowed transitions through `DECIDE` where available and enter `PACKAGE` with `--outcome incomplete_budget_stop` when permitted. Never bypass validation, tampered seals or unverified theorem promotions. If no legal packaging route remains, checkpoint the blocker and transition to `STOP`.
+3. In `PACKAGE`, run `ar_cli.py release --workspace <ws>`. Verify the `incomplete_budget_stop` classification and check `release/limitations.md` against the unresolved work. Record the next decisive test in the final checkpoint.
 4. Transition to `STOP`.

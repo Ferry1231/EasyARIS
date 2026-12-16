@@ -22,6 +22,7 @@
 </p>
 
 <p align="center">
+  <a href="https://ferry1231.github.io/EasyARIS/?lang=zh"><strong>项目主页</strong></a> ·
   <a href="#quickstart">快速开始</a> ·
   <a href="#commands">常用功能</a> ·
   <a href="#examples">看看实际效果</a> ·

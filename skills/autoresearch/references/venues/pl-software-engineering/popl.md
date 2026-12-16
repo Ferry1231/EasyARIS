@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM POPL (Principles of Programming Languages) (`POPL`)
+# Venue Style Guide: ACM POPL (Principles of Programming Languages) (`POPL`)
 
-> **Venue ID:** `popl` | **Discipline:** [Programming Languages & Software Engineering (程序语言与软件工程)](../../disciplines/pl-software-engineering.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `popl` | **Domain:** [Programming Languages & Software Engineering (程序语言与软件工程)](../../domains/pl-software-engineering.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 25 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `pl-software-engineering` (Programming Languages & Software Engineering) |
+| **Parent Domain** | `pl-software-engineering` (Programming Languages & Software Engineering) |
 | **Core Editorial Focus** | Foundational PL principles: type systems, program logics, semantics, verification foundations, probabilistic/quantum PL, and mechanized metatheory. |
 
 ---

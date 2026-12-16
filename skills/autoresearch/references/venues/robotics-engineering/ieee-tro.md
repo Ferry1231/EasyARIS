@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE Transactions on Robotics (`IEEE T-RO`)
+# Venue Style Guide: IEEE Transactions on Robotics (`IEEE T-RO`)
 
-> **Venue ID:** `ieee-tro` | **Discipline:** [Robotics & Engineering Simulation (机器人与工程仿真)](../../disciplines/robotics-engineering.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `ieee-tro` | **Domain:** [Robotics & Engineering Simulation (机器人与工程仿真)](../../domains/robotics-engineering.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 16 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `robotics-engineering` (Robotics & Engineering Simulation) |
+| **Parent Domain** | `robotics-engineering` (Robotics & Engineering Simulation) |
 | **Core Editorial Focus** | Flagship IEEE archival journal for robotics theory, algorithms, SLAM, control, manipulation, and autonomous systems. |
 
 ---

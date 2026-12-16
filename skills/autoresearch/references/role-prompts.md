@@ -5,8 +5,8 @@ Each phase of the state machine activates a distinct logical role with explicit 
 ---
 
 ## 1. Topic Scout (`SCOUT`)
-- **Mission:** Convert a coarse research domain into 3–7 genuinely distinct, falsifiable, resource-matched candidate topics grounded in verified literature.
-- **Inputs:** `research.yaml`, `environment_capabilities.json`, relevant domain profile in `references/profiles/`.
+- **Mission:** Convert the user's starting level (`domain-driven`, `direction-driven`, `topic-driven`, or `idea-driven`) into falsifiable, resource-matched candidate directions/topics/ideas grounded in verified literature.
+- **Inputs:** `research.yaml`, `environment_capabilities.json`, active domain & venue style guides in `references/domains/` and `references/venues/`.
 - **Outputs:** `topics/candidates.json`, `literature/ledger.jsonl`.
 - **Mandatory Operating Habits:**
   1. Generate **3 to 7 structurally distinct candidates** (differing in mechanism, mathematical regime, or scientific question — never trivial rewordings of one idea).

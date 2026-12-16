@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM SIGGRAPH (`SIGGRAPH`)
+# Venue Style Guide: ACM SIGGRAPH (`SIGGRAPH`)
 
-> **Venue ID:** `siggraph` | **Discipline:** [Computer Graphics (计算机图形学)](../../disciplines/computer-graphics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `siggraph` | **Domain:** [Computer Graphics (计算机图形学)](../../domains/computer-graphics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computer-graphics` (Computer Graphics) |
+| **Parent Domain** | `computer-graphics` (Computer Graphics) |
 | **Core Editorial Focus** | Premier computer graphics venue: rendering, geometry processing, physically based animation, neural 3D/4D, fabrication, and computational imaging. |
 
 ---

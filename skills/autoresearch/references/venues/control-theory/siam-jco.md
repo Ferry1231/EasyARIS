@@ -1,6 +1,6 @@
-# Venue Mode Guide: SIAM Journal on Control and Optimization (`SICON`)
+# Venue Style Guide: SIAM Journal on Control and Optimization (`SICON`)
 
-> **Venue ID:** `siam-jco` | **Discipline:** [Control Theory (控制理论)](../../disciplines/control-theory.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `siam-jco` | **Domain:** [Control Theory (控制理论)](../../domains/control-theory.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `control-theory` (Control Theory) |
+| **Parent Domain** | `control-theory` (Control Theory) |
 | **Core Editorial Focus** | Mathematical control theory, optimal control, Hamilton-Jacobi-Bellman PDEs, mean-field games, stochastic control, and infinite-dimensional systems. |
 
 ---

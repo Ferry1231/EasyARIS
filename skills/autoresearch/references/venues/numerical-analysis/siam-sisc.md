@@ -1,6 +1,6 @@
-# Venue Mode Guide: SIAM Journal on Scientific Computing (`SISC`)
+# Venue Style Guide: SIAM Journal on Scientific Computing (`SISC`)
 
-> **Venue ID:** `siam-sisc` | **Discipline:** [Computational Mathematics & Numerical Analysis (计算数学与数值分析)](../../disciplines/numerical-analysis.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `siam-sisc` | **Domain:** [Computational Mathematics & Numerical Analysis (计算数学与数值分析)](../../domains/numerical-analysis.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `numerical-analysis` (Computational Mathematics & Numerical Analysis) |
+| **Parent Domain** | `numerical-analysis` (Computational Mathematics & Numerical Analysis) |
 | **Core Editorial Focus** | Scalable numerical algorithms, preconditioners, randomized NLA, tensor/fast-multipole methods, and high-performance scientific solvers. |
 
 ---

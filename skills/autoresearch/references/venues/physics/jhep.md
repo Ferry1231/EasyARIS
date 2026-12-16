@@ -1,6 +1,6 @@
-# Venue Mode Guide: Journal of High Energy Physics (`JHEP`)
+# Venue Style Guide: Journal of High Energy Physics (`JHEP`)
 
-> **Venue ID:** `jhep` | **Discipline:** [Theoretical & Computational Physics (理论与计算物理)](../../disciplines/physics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `jhep` | **Domain:** [Theoretical & Computational Physics (理论与计算物理)](../../domains/physics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `physics` (Theoretical & Computational Physics) |
+| **Parent Domain** | `physics` (Theoretical & Computational Physics) |
 | **Core Editorial Focus** | High-energy theory, QFT, scattering amplitudes, EFT, AdS/CFT, bootstrap, lattice gauge theory, and mathematical physics. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: SIAM Journal on Numerical Analysis (`SINUM`)
+# Venue Style Guide: SIAM Journal on Numerical Analysis (`SINUM`)
 
-> **Venue ID:** `siam-jnum` | **Discipline:** [Computational Mathematics & Numerical Analysis (计算数学与数值分析)](../../disciplines/numerical-analysis.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `siam-jnum` | **Domain:** [Computational Mathematics & Numerical Analysis (计算数学与数值分析)](../../domains/numerical-analysis.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `numerical-analysis` (Computational Mathematics & Numerical Analysis) |
+| **Parent Domain** | `numerical-analysis` (Computational Mathematics & Numerical Analysis) |
 | **Core Editorial Focus** | Foundational mathematical analysis of numerical algorithms, PDE discretizations, error estimation, and stability theory. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: RSS (Robotics: Science and Systems) (`RSS`)
+# Venue Style Guide: RSS (Robotics: Science and Systems) (`RSS`)
 
-> **Venue ID:** `rss` | **Discipline:** [Robotics & Engineering Simulation (机器人与工程仿真)](../../disciplines/robotics-engineering.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `rss` | **Domain:** [Robotics & Engineering Simulation (机器人与工程仿真)](../../domains/robotics-engineering.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 8 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `robotics-engineering` (Robotics & Engineering Simulation) |
+| **Parent Domain** | `robotics-engineering` (Robotics & Engineering Simulation) |
 | **Core Editorial Focus** | Top-tier foundational robotics conference spanning planning, control, perception, manipulation, locomotion, and robot learning. |
 
 ---

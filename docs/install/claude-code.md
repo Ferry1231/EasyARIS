@@ -33,12 +33,9 @@ cp -R skills/autoresearch ~/.claude/skills/autoresearch
 ## 2. Invoking the Skill
 
 ### Claude Code CLI
-Launch `claude` inside your working directory and start with:
+Launch `claude` inside your working directory and start with one sentence:
 ```text
-Use the autoresearch skill.
-Domain: Extremal graph density bounds via exact rational flag certificates
-Profile: math-combinatorics
-Mode: review-on-demand
+Use the autoresearch skill: 帮我在数学的组合数学方向研究极值超图理论，面向 Advances in Mathematics。
 ```
 
 ### Claude Code IDE Extension (VS Code / JetBrains) & Desktop App

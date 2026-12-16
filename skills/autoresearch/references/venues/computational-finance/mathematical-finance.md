@@ -1,6 +1,6 @@
-# Venue Mode Guide: Mathematical Finance (`Math. Finance`)
+# Venue Style Guide: Mathematical Finance (`Math. Finance`)
 
-> **Venue ID:** `mathematical-finance` | **Discipline:** [Computational Finance (计算金融)](../../disciplines/computational-finance.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `mathematical-finance` | **Domain:** [Computational Finance (计算金融)](../../domains/computational-finance.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 30 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-finance` (Computational Finance) |
+| **Parent Domain** | `computational-finance` (Computational Finance) |
 | **Core Editorial Focus** | Foundational quantitative finance: stochastic volatility, rough volatility, optimal execution, systemic risk, martingale optimal transport, and portfolio theory. |
 
 ---

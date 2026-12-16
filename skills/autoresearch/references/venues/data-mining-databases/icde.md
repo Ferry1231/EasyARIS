@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE ICDE (International Conference on Data Engineering) (`ICDE`)
+# Venue Style Guide: IEEE ICDE (International Conference on Data Engineering) (`ICDE`)
 
-> **Venue ID:** `icde` | **Discipline:** [Data Mining & Databases (数据挖掘与数据库)](../../disciplines/data-mining-databases.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `icde` | **Domain:** [Data Mining & Databases (数据挖掘与数据库)](../../domains/data-mining-databases.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `data-mining-databases` (Data Mining & Databases) |
+| **Parent Domain** | `data-mining-databases` (Data Mining & Databases) |
 | **Core Editorial Focus** | Data engineering, spatial/temporal/graph/vector query processing, streaming systems, and data quality. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM SIGCOMM (`SIGCOMM`)
+# Venue Style Guide: ACM SIGCOMM (`SIGCOMM`)
 
-> **Venue ID:** `sigcomm` | **Discipline:** [Computer Systems & Networking (网络与计算机系统)](../../disciplines/computer-systems.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `sigcomm` | **Domain:** [Computer Systems & Networking (网络与计算机系统)](../../domains/computer-systems.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computer-systems` (Computer Systems & Networking) |
+| **Parent Domain** | `computer-systems` (Computer Systems & Networking) |
 | **Core Editorial Focus** | Computer networking, congestion control, datacenter fabrics, programmable switches, routing, Internet measurements, and networked ML. |
 
 ---

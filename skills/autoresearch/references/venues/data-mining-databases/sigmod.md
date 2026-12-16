@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM SIGMOD (`SIGMOD`)
+# Venue Style Guide: ACM SIGMOD (`SIGMOD`)
 
-> **Venue ID:** `sigmod` | **Discipline:** [Data Mining & Databases (数据挖掘与数据库)](../../disciplines/data-mining-databases.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `sigmod` | **Domain:** [Data Mining & Databases (数据挖掘与数据库)](../../domains/data-mining-databases.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `data-mining-databases` (Data Mining & Databases) |
+| **Parent Domain** | `data-mining-databases` (Data Mining & Databases) |
 | **Core Editorial Focus** | Database systems, query processing, storage engines, indexing, transactions, learned databases, and data management theory. |
 
 ---

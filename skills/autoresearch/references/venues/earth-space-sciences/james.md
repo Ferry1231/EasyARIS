@@ -1,6 +1,6 @@
-# Venue Mode Guide: Journal of Advances in Modeling Earth Systems (`JAMES`)
+# Venue Style Guide: Journal of Advances in Modeling Earth Systems (`JAMES`)
 
-> **Venue ID:** `james` | **Discipline:** [Computational Earth & Space Sciences (计算地球与空间科学)](../../disciplines/earth-space-sciences.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `james` | **Domain:** [Computational Earth & Space Sciences (计算地球与空间科学)](../../domains/earth-space-sciences.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 25 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `earth-space-sciences` (Computational Earth & Space Sciences) |
+| **Parent Domain** | `earth-space-sciences` (Computational Earth & Space Sciences) |
 | **Core Editorial Focus** | Premier AGU journal for Earth system modeling, climate/weather physics, parameterizations, data assimilation, and hybrid physics-ML climate models. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE ICRA (International Conference on Robotics and Automation) (`ICRA`)
+# Venue Style Guide: IEEE ICRA (International Conference on Robotics and Automation) (`ICRA`)
 
-> **Venue ID:** `icra` | **Discipline:** [Robotics & Engineering Simulation (机器人与工程仿真)](../../disciplines/robotics-engineering.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `icra` | **Domain:** [Robotics & Engineering Simulation (机器人与工程仿真)](../../domains/robotics-engineering.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 6 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `robotics-engineering` (Robotics & Engineering Simulation) |
+| **Parent Domain** | `robotics-engineering` (Robotics & Engineering Simulation) |
 | **Core Editorial Focus** | Broadest flagship robotics conference covering manipulation, navigation, SLAM, field/aerial/legged robotics, planning, and control. |
 
 ---

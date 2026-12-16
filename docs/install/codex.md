@@ -44,13 +44,10 @@ cp -R skills/autoresearch ~/.agents/skills/autoresearch
 
 ### Codex CLI
 1. Verify skill discovery with `/skills`.
-2. Start a research workflow explicitly using `$autoresearch`:
+2. Start a research workflow explicitly using `$autoresearch` with a single sentence:
    ```text
    $autoresearch
-   Domain: Sharp polynomial approximation bounds vs SOS certificates on [-1, 1]
-   Profile: ml-theory-ot
-   Mode: review-on-demand
-   Max rounds: 10
+   帮我在运筹学的最优传输方向，完成一项面向 Mathematical Programming 的研究。
    ```
 
 ### Codex Desktop App & IDE Extension

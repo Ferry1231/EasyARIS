@@ -35,12 +35,9 @@ cp -R skills/autoresearch ~/.gemini/config/skills/autoresearch
 ## 2. Invoking the Skill (App, IDE & `agy` CLI)
 
 ### Interactive Mode (App / IDE)
-Invoke the skill directly with `/autoresearch` (or describe your research goal so progressive disclosure activates `autoresearch`):
+Invoke the skill directly with `/autoresearch` and a single sentence:
 ```text
-/autoresearch
-Domain: Minimax lower bounds vs SOS relaxations in bounded optimal transport
-Profile: ml-theory-ot
-Mode: review-on-demand
+/autoresearch 帮我在人工智能的多模态大模型方向，完成一项面向 NeurIPS 的研究。
 ```
 
 ### Long-Running Overnight Mode (`/goal`)

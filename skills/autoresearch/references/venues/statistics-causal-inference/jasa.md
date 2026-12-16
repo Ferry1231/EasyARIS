@@ -1,6 +1,6 @@
-# Venue Mode Guide: Journal of the American Statistical Association (Theory & Methods) (`JASA`)
+# Venue Style Guide: Journal of the American Statistical Association (Theory & Methods) (`JASA`)
 
-> **Venue ID:** `jasa` | **Discipline:** [Statistics & Causal Inference (统计学与因果推断)](../../disciplines/statistics-causal-inference.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `jasa` | **Domain:** [Statistics & Causal Inference (统计学与因果推断)](../../domains/statistics-causal-inference.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 30 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `statistics-causal-inference` (Statistics & Causal Inference) |
+| **Parent Domain** | `statistics-causal-inference` (Statistics & Causal Inference) |
 | **Core Editorial Focus** | Methodological and theoretical statistics, causal inference, Bayesian/frequentist methodology, and high-impact real-data applications. |
 
 ---

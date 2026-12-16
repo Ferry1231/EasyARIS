@@ -1,6 +1,6 @@
-# Venue Mode Guide: Journal of the American Mathematical Society (`JAMS`)
+# Venue Style Guide: Journal of the American Mathematical Society (`JAMS`)
 
-> **Venue ID:** `jams` | **Discipline:** [Mathematics (数学)](../../disciplines/mathematics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `jams` | **Domain:** [Mathematics (数学)](../../domains/mathematics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `mathematics` (Mathematics) |
+| **Parent Domain** | `mathematics` (Mathematics) |
 | **Core Editorial Focus** | Top-tier breakthroughs across pure and applied mathematics demonstrating conceptual originality and lasting technical impact. |
 
 ---

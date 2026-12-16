@@ -1,6 +1,6 @@
-# Venue Mode Guide: Journal of the American Chemical Society (`JACS`)
+# Venue Style Guide: Journal of the American Chemical Society (`JACS`)
 
-> **Venue ID:** `jacs` | **Discipline:** [Computational Chemistry & Materials Science (计算化学与材料科学)](../../disciplines/chemistry-materials.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `jacs` | **Domain:** [Computational Chemistry & Materials Science (计算化学与材料科学)](../../domains/chemistry-materials.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `chemistry-materials` (Computational Chemistry & Materials Science) |
+| **Parent Domain** | `chemistry-materials` (Computational Chemistry & Materials Science) |
 | **Core Editorial Focus** | High-significance chemical principles, mechanistic theory, catalysis/reactivity modeling, and broadly impactful computational-chemical insights. |
 
 ---

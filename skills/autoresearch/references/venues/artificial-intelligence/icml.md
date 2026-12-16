@@ -1,6 +1,6 @@
-# Venue Mode Guide: ICML (International Conference on Machine Learning) (`ICML`)
+# Venue Style Guide: ICML (International Conference on Machine Learning) (`ICML`)
 
-> **Venue ID:** `icml` | **Discipline:** [Artificial Intelligence (人工智能)](../../disciplines/artificial-intelligence.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `icml` | **Domain:** [Artificial Intelligence (人工智能)](../../domains/artificial-intelligence.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 8 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `artificial-intelligence` (Artificial Intelligence) |
+| **Parent Domain** | `artificial-intelligence` (Artificial Intelligence) |
 | **Core Editorial Focus** | Principled machine learning algorithms, statistical/optimization theory, scalable training/inference, and rigorous empirical studies. |
 
 ---

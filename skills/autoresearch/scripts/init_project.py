@@ -3,9 +3,9 @@
 
 Supports both:
   1. Zero-friction single-sentence initialization via `--prompt "..."` (auto-infers
-     entry_mode, oversight mode, progression_mode, discipline, venue, and mode guides).
-  2. Explicit structured flags (`--entry-mode`, `--mode`, `--progression`, `--discipline`,
-     `--venue`, or legacy `--profile`).
+     4-level entry_mode, oversight mode, progression_mode, domain, direction_hint,
+     venue, and style guides).
+  2. Explicit structured flags (`--entry-mode`, `--mode`, `--progression`, `--domain`, `--venue`).
 """
 
 from __future__ import annotations
@@ -25,7 +25,6 @@ if str(SCRIPT_DIR) not in sys.path:
 from _common import (  # noqa: E402
     VALID_ENTRY_MODES,
     VALID_MODES,
-    VALID_PROFILES,
     VALID_PROGRESSION_MODES,
     append_event,
     atomic_write_json,
@@ -73,16 +72,9 @@ __pycache__/
 manuscript/figures/qa_pass*/
 """
 
-LEGACY_PROFILE_TO_DISCIPLINE = {
-    "math-combinatorics": "mathematics",
-    "ml-theory-ot": "algorithms-learning-theory",
-    "theo-hep-physics": "physics",
-    "cs-ai-systems": "artificial-intelligence",
-}
 
-
-def _auto_project_id(prompt: str, discipline_id: str, venue_id: str | None) -> str:
-    base = f"{discipline_id}-{venue_id}" if venue_id else discipline_id
+def _auto_project_id(prompt: str, domain_id: str, venue_id: str | None) -> str:
+    base = f"{domain_id}-{venue_id}" if venue_id else domain_id
     clean = re.sub(r"[^a-z0-9-]+", "-", base.lower()).strip("-")[:36]
     suffix = hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:6]
     return f"{clean}-{suffix}"
@@ -92,10 +84,9 @@ def init_workspace(
     workspace: str | Path,
     project_id: str | None = None,
     title: str | None = None,
-    coarse_domain: str = "",
+    research_request: str = "",
     prompt: str | None = None,
-    profile: str | None = None,
-    discipline: str | None = None,
+    domain: str | None = None,
     venue: str | None = None,
     entry_mode: str | None = None,
     mode: str | None = None,
@@ -109,7 +100,7 @@ def init_workspace(
     skip_probe: bool = False,
     force: bool = False,
 ) -> dict[str, Any]:
-    """Scaffold a clean autoresearch workspace with 3-axis modes, discipline/venue guides, and state."""
+    """Scaffold a clean autoresearch workspace with 3-axis modes, 24-domain/venue style guides, and state."""
     inferred: dict[str, Any] | None = None
     cat = load_catalog(custom_dir=custom_dir)
 
@@ -119,44 +110,50 @@ def init_workspace(
             entry_mode=entry_mode,
             oversight_mode=mode,
             progression_mode=progression_mode,
-            discipline_id=discipline,
+            domain_id=domain,
             venue_id=venue,
             custom_dir=custom_dir,
         )
         resolved_entry = inferred["entry_mode"]
         resolved_mode = inferred["oversight_mode"]
         resolved_progression = inferred["progression_mode"]
-        resolved_discipline = inferred["discipline_id"]
+        resolved_domain = inferred["domain_id"]
+        resolved_direction = inferred["direction_hint"]
         resolved_venue = inferred["venue_id"]
-        resolved_profile = profile or inferred["legacy_profile"]
         resolved_page_limit = page_limit if page_limit is not None else inferred["page_limit"]
         resolved_target_venue = target_venue or resolved_venue or "generic-preprint"
         resolved_guides = list(inferred["mode_guides"])
-        resolved_domain = coarse_domain or prompt
+        resolved_request = research_request or prompt
     else:
         resolved_entry = entry_mode or "domain-driven"
         resolved_mode = mode or "review-on-demand"
-        resolved_progression = progression_mode or ("focused" if resolved_entry == "idea-driven" else "focused")
+        resolved_direction = None
+        if progression_mode:
+            resolved_progression = progression_mode
+        elif resolved_entry == "idea-driven":
+            resolved_progression = "focused"
+        elif resolved_entry == "topic-driven":
+            resolved_progression = "multi-candidate"
+        else:
+            resolved_progression = "adaptive"
+
         if venue and venue in cat["venues"]:
             v_obj = cat["venues"][venue]
             resolved_venue = venue
-            resolved_discipline = discipline or v_obj["discipline_id"]
+            resolved_domain = domain or v_obj["domain_id"]
         else:
             resolved_venue = venue
-            resolved_discipline = discipline or LEGACY_PROFILE_TO_DISCIPLINE.get(
-                profile or "ml-theory-ot", "algorithms-learning-theory"
-            )
+            resolved_domain = domain or "artificial-intelligence"
 
-        if resolved_discipline not in cat["disciplines"]:
+        if resolved_domain not in cat["domains"]:
             raise ValueError(
-                f"Unknown discipline {resolved_discipline!r}. Run `ar_cli.py catalog list-disciplines`."
+                f"Unknown domain {resolved_domain!r}. Run `ar_cli.py catalog list-domains`."
             )
-        disc_obj = cat["disciplines"][resolved_discipline]
+        dom_obj = cat["domains"][resolved_domain]
         if resolved_venue and resolved_venue not in cat["venues"]:
             raise ValueError(
                 f"Unknown venue {resolved_venue!r}. Run `ar_cli.py catalog list-venues`."
             )
-        resolved_profile = profile or disc_obj.get("legacy_profile", "ml-theory-ot")
         v_obj = cat["venues"][resolved_venue] if resolved_venue else None
         resolved_page_limit = (
             page_limit
@@ -164,13 +161,11 @@ def init_workspace(
             else (v_obj.get("typical_page_limit") if v_obj and v_obj.get("typical_page_limit") else 9)
         )
         resolved_target_venue = target_venue or resolved_venue or "generic-preprint"
-        resolved_guides = ["references/usage-modes.md", disc_obj["guide_path"]]
+        resolved_guides = ["references/usage-modes.md", dom_obj["guide_path"]]
         if v_obj:
             resolved_guides.append(v_obj["guide_path"])
-        resolved_domain = coarse_domain
+        resolved_request = research_request
 
-    if resolved_profile not in VALID_PROFILES:
-        raise ValueError(f"Unsupported profile {resolved_profile!r}; choose from {VALID_PROFILES}")
     if resolved_mode not in VALID_MODES:
         raise ValueError(f"Unsupported mode {resolved_mode!r}; choose from {VALID_MODES}")
     if resolved_entry not in VALID_ENTRY_MODES:
@@ -181,10 +176,10 @@ def init_workspace(
         )
 
     resolved_project_id = project_id or _auto_project_id(
-        resolved_domain or "research", resolved_discipline, resolved_venue
+        resolved_request or "research", resolved_domain, resolved_venue
     )
     resolved_title = title or (
-        f"{cat['disciplines'][resolved_discipline]['name_en']} Research Study"
+        f"{cat['domains'][resolved_domain]['name_en']} Research Study"
         + (f" ({cat['venues'][resolved_venue]['short_name']})" if resolved_venue else "")
     )
 
@@ -203,13 +198,13 @@ def init_workspace(
         "schema_version": "1.0",
         "project_id": resolved_project_id,
         "title": resolved_title,
-        "coarse_domain": resolved_domain,
+        "research_request": resolved_request,
         "entry_mode": resolved_entry,
         "mode": resolved_mode,
         "progression_mode": resolved_progression,
-        "discipline_id": resolved_discipline,
+        "domain_id": resolved_domain,
+        "direction_hint": resolved_direction,
         "venue_id": resolved_venue,
-        "domain_profile": resolved_profile,
         "target_venue": resolved_target_venue,
         "page_limit": resolved_page_limit,
         "mode_guides": resolved_guides,
@@ -262,9 +257,9 @@ def init_workspace(
         "entry_mode": resolved_entry,
         "mode": resolved_mode,
         "progression_mode": resolved_progression,
-        "discipline_id": resolved_discipline,
+        "domain_id": resolved_domain,
+        "direction_hint": resolved_direction,
         "venue_id": resolved_venue,
-        "domain_profile": resolved_profile,
         "mode_guides": resolved_guides,
         "round": 0,
         "started_at": now,
@@ -318,9 +313,9 @@ def init_workspace(
             "entry_mode": resolved_entry,
             "mode": resolved_mode,
             "progression_mode": resolved_progression,
-            "discipline_id": resolved_discipline,
+            "domain_id": resolved_domain,
+            "direction_hint": resolved_direction,
             "venue_id": resolved_venue,
-            "domain_profile": resolved_profile,
             "probed": probe_report is not None,
         },
     )
@@ -331,9 +326,9 @@ def init_workspace(
         "entry_mode": resolved_entry,
         "mode": resolved_mode,
         "progression_mode": resolved_progression,
-        "discipline_id": resolved_discipline,
+        "domain_id": resolved_domain,
+        "direction_hint": resolved_direction,
         "venue_id": resolved_venue,
-        "domain_profile": resolved_profile,
         "page_limit": resolved_page_limit,
         "mode_guides": resolved_guides,
         "current_state": "INIT",
@@ -348,17 +343,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--prompt",
         default=None,
-        help="Optional single-sentence CN/EN request; auto-infers modes, discipline, and venue",
+        help="Optional single-sentence CN/EN request; auto-infers 4-level entry mode, modes, domain, and venue",
     )
     parser.add_argument("--project-id", default=None, help="Short slug identifier (auto-derived if omitted)")
     parser.add_argument("--title", default=None, help="Working project title")
-    parser.add_argument("--domain", default="", help="Coarse research domain description")
+    parser.add_argument("--request", dest="research_request", default="", help="Free-text research description")
     parser.add_argument("--entry-mode", default=None, choices=VALID_ENTRY_MODES)
     parser.add_argument("--mode", default=None, choices=VALID_MODES)
     parser.add_argument("--progression", dest="progression_mode", default=None, choices=VALID_PROGRESSION_MODES)
-    parser.add_argument("--discipline", default=None, help="Discipline ID (24 built-in or custom)")
+    parser.add_argument("--domain", "--discipline", dest="domain", default=None, help="Domain ID (24 built-in or custom)")
     parser.add_argument("--venue", default=None, help="Target conference/journal venue ID")
-    parser.add_argument("--profile", default=None, choices=VALID_PROFILES, help="Legacy integrity profile")
     parser.add_argument("--target-venue", default=None)
     parser.add_argument("--page-limit", type=int, default=None)
     parser.add_argument("--max-rounds", type=int, default=12)
@@ -373,10 +367,9 @@ def main(argv: list[str] | None = None) -> int:
         workspace=args.workspace,
         project_id=args.project_id,
         title=args.title,
-        coarse_domain=args.domain,
+        research_request=args.research_request,
         prompt=args.prompt,
-        profile=args.profile,
-        discipline=args.discipline,
+        domain=args.domain,
         venue=args.venue,
         entry_mode=args.entry_mode,
         mode=args.mode,

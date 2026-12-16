@@ -1,6 +1,6 @@
-# Venue Mode Guide: Geoscientific Model Development (`GMD`)
+# Venue Style Guide: Geoscientific Model Development (`GMD`)
 
-> **Venue ID:** `gmd` | **Discipline:** [Computational Earth & Space Sciences (计算地球与空间科学)](../../disciplines/earth-space-sciences.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `gmd` | **Domain:** [Computational Earth & Space Sciences (计算地球与空间科学)](../../domains/earth-space-sciences.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 25 main-body pages |
 | **Review Model** | `open-interactive-review` |
-| **Parent Discipline** | `earth-space-sciences` (Computational Earth & Space Sciences) |
+| **Parent Domain** | `earth-space-sciences` (Computational Earth & Space Sciences) |
 | **Core Editorial Focus** | Numerical models of Earth systems, model descriptions, verification benchmarks, coupling frameworks, and open reproducible geoscientific software. |
 
 ---

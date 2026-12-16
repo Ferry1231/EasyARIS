@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM/IEEE LICS (Symposium on Logic in Computer Science) (`LICS`)
+# Venue Style Guide: ACM/IEEE LICS (Symposium on Logic in Computer Science) (`LICS`)
 
-> **Venue ID:** `lics` | **Discipline:** [Formal Methods & Automated Reasoning (形式化验证与自动推理)](../../disciplines/formal-methods.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `lics` | **Domain:** [Formal Methods & Automated Reasoning (形式化验证与自动推理)](../../domains/formal-methods.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `formal-methods` (Formal Methods & Automated Reasoning) |
+| **Parent Domain** | `formal-methods` (Formal Methods & Automated Reasoning) |
 | **Core Editorial Focus** | Theoretical foundations of logic in computer science: automata, decidability/complexity, type theory, category theory, verification logics, and semantics. |
 
 ---

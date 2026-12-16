@@ -1,18 +1,18 @@
 schema_version: "1.0"
 project_id: "sample-research-project"
 title: "Untitled Research Project"
-coarse_domain: "Describe the broad research area, specific topic, or concrete idea"
+research_request: "One-sentence Domain / Direction / Topic / Idea research goal"
 entry_mode: "domain-driven"
 mode: "review-on-demand"
 progression_mode: "adaptive"
-discipline_id: "artificial-intelligence"
+domain_id: "artificial-intelligence"
+direction_hint: null
 venue_id: "neurips"
-domain_profile: "cs-ai-systems"
 target_venue: "neurips"
 page_limit: 9
 mode_guides:
   - "references/usage-modes.md"
-  - "references/disciplines/artificial-intelligence.md"
+  - "references/domains/artificial-intelligence.md"
   - "references/venues/artificial-intelligence/neurips.md"
 created_at: "2026-01-01T00:00:00Z"
 budgets:

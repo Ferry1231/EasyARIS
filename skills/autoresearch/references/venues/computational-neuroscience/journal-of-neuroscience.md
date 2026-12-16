@@ -1,6 +1,6 @@
-# Venue Mode Guide: The Journal of Neuroscience (`J. Neurosci.`)
+# Venue Style Guide: The Journal of Neuroscience (`J. Neurosci.`)
 
-> **Venue ID:** `journal-of-neuroscience` | **Discipline:** [Computational Neuroscience (计算神经科学)](../../disciplines/computational-neuroscience.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `journal-of-neuroscience` | **Domain:** [Computational Neuroscience (计算神经科学)](../../domains/computational-neuroscience.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 15 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-neuroscience` (Computational Neuroscience) |
+| **Parent Domain** | `computational-neuroscience` (Computational Neuroscience) |
 | **Core Editorial Focus** | Broad systems, behavioral, cellular, and computational neuroscience with strong statistical and physiological grounding. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE Transactions on Information Theory (`IEEE TIT`)
+# Venue Style Guide: IEEE Transactions on Information Theory (`IEEE TIT`)
 
-> **Venue ID:** `ieee-tit` | **Discipline:** [Information Theory & Communications (信息论与通信理论)](../../disciplines/information-theory-communications.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `ieee-tit` | **Domain:** [Information Theory & Communications (信息论与通信理论)](../../domains/information-theory-communications.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `information-theory-communications` (Information Theory & Communications) |
+| **Parent Domain** | `information-theory-communications` (Information Theory & Communications) |
 | **Core Editorial Focus** | Foundational Shannon theory, finite-blocklength analysis, coding theory, quantum IT, statistical/information-theoretic limits, and compression. |
 
 ---

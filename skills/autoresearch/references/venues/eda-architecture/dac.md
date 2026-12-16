@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM/IEEE DAC (Design Automation Conference) (`DAC`)
+# Venue Style Guide: ACM/IEEE DAC (Design Automation Conference) (`DAC`)
 
-> **Venue ID:** `dac` | **Discipline:** [EDA & Computer Architecture (芯片设计与计算机体系结构)](../../disciplines/eda-architecture.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `dac` | **Domain:** [EDA & Computer Architecture (芯片设计与计算机体系结构)](../../domains/eda-architecture.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 6 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `eda-architecture` (EDA & Computer Architecture) |
+| **Parent Domain** | `eda-architecture` (EDA & Computer Architecture) |
 | **Core Editorial Focus** | Premier EDA and chip design conference: physical design (placement/routing/timing), logic synthesis, HLS, hardware verification, and AI-for-EDA / EDA-for-AI. |
 
 ---

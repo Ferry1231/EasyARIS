@@ -1,6 +1,6 @@
-# Venue Mode Guide: npj Computational Materials (`npj Comput. Mater.`)
+# Venue Style Guide: npj Computational Materials (`npj Comput. Mater.`)
 
-> **Venue ID:** `npj-computational-materials` | **Discipline:** [Computational Chemistry & Materials Science (计算化学与材料科学)](../../disciplines/chemistry-materials.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `npj-computational-materials` | **Domain:** [Computational Chemistry & Materials Science (计算化学与材料科学)](../../domains/chemistry-materials.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `chemistry-materials` (Computational Chemistry & Materials Science) |
+| **Parent Domain** | `chemistry-materials` (Computational Chemistry & Materials Science) |
 | **Core Editorial Focus** | Computational materials design, crystal/alloy modeling, ML interatomic potentials, phase stability, and high-throughput materials discovery. |
 
 ---

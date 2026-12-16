@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM CSCW (Computer-Supported Cooperative Work and Social Computing) (`CSCW`)
+# Venue Style Guide: ACM CSCW (Computer-Supported Cooperative Work and Social Computing) (`CSCW`)
 
-> **Venue ID:** `cscw` | **Discipline:** [Computational Social Science & Humanities (计算社会科学与人文)](../../disciplines/computational-social-science.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `cscw` | **Domain:** [Computational Social Science & Humanities (计算社会科学与人文)](../../domains/computational-social-science.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 24 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computational-social-science` (Computational Social Science & Humanities) |
+| **Parent Domain** | `computational-social-science` (Computational Social Science & Humanities) |
 | **Core Editorial Focus** | Sociotechnical systems, collaborative computing, human-AI interaction, online communities, governance, and mixed-methods social computing. |
 
 ---

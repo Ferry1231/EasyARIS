@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM FSE (Foundations of Software Engineering) (`FSE`)
+# Venue Style Guide: ACM FSE (Foundations of Software Engineering) (`FSE`)
 
-> **Venue ID:** `fse` | **Discipline:** [Programming Languages & Software Engineering (程序语言与软件工程)](../../disciplines/pl-software-engineering.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `fse` | **Domain:** [Programming Languages & Software Engineering (程序语言与软件工程)](../../domains/pl-software-engineering.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 20 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `pl-software-engineering` (Programming Languages & Software Engineering) |
+| **Parent Domain** | `pl-software-engineering` (Programming Languages & Software Engineering) |
 | **Core Editorial Focus** | Foundations and practical innovations in software analysis, verification, testing, empirical studies, developer productivity, and intelligent SE. |
 
 ---

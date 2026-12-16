@@ -1,6 +1,6 @@
-# Venue Mode Guide: USENIX OSDI (Operating Systems Design and Implementation) (`OSDI`)
+# Venue Style Guide: USENIX OSDI (Operating Systems Design and Implementation) (`OSDI`)
 
-> **Venue ID:** `osdi` | **Discipline:** [Computer Systems & Networking (网络与计算机系统)](../../disciplines/computer-systems.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `osdi` | **Domain:** [Computer Systems & Networking (网络与计算机系统)](../../domains/computer-systems.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computer-systems` (Computer Systems & Networking) |
+| **Parent Domain** | `computer-systems` (Computer Systems & Networking) |
 | **Core Editorial Focus** | End-to-end operating systems, distributed systems, ML systems, storage, cloud infrastructure, and fault tolerance. |
 
 ---

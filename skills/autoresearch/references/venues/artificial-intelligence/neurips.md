@@ -1,6 +1,6 @@
-# Venue Mode Guide: NeurIPS (Conference on Neural Information Processing Systems) (`NeurIPS`)
+# Venue Style Guide: NeurIPS (Conference on Neural Information Processing Systems) (`NeurIPS`)
 
-> **Venue ID:** `neurips` | **Discipline:** [Artificial Intelligence (人工智能)](../../disciplines/artificial-intelligence.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `neurips` | **Domain:** [Artificial Intelligence (人工智能)](../../domains/artificial-intelligence.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 9 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `artificial-intelligence` (Artificial Intelligence) |
+| **Parent Domain** | `artificial-intelligence` (Artificial Intelligence) |
 | **Core Editorial Focus** | Foundational and empirical advances across machine learning, deep learning, foundation models, optimization, RL, and ML theory. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: Operations Research (INFORMS) (`OR`)
+# Venue Style Guide: Operations Research (INFORMS) (`OR`)
 
-> **Venue ID:** `operations-research` | **Discipline:** [Operations Research & Optimization (运筹学与优化)](../../disciplines/operations-research.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `operations-research` | **Domain:** [Operations Research & Optimization (运筹学与优化)](../../domains/operations-research.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 32 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `operations-research` (Operations Research & Optimization) |
+| **Parent Domain** | `operations-research` (Operations Research & Optimization) |
 | **Core Editorial Focus** | Flagship INFORMS journal spanning optimization, stochastic models, revenue management, market design, supply chains, and decision analytics. |
 
 ---

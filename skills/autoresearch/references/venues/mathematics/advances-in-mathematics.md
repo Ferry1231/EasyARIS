@@ -1,6 +1,6 @@
-# Venue Mode Guide: Advances in Mathematics (`Adv. Math.`)
+# Venue Style Guide: Advances in Mathematics (`Adv. Math.`)
 
-> **Venue ID:** `advances-in-mathematics` | **Discipline:** [Mathematics (数学)](../../disciplines/mathematics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `advances-in-mathematics` | **Domain:** [Mathematics (数学)](../../domains/mathematics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `mathematics` (Mathematics) |
+| **Parent Domain** | `mathematics` (Mathematics) |
 | **Core Editorial Focus** | Substantial, self-contained theoretical advances across pure mathematics, combinatorics, algebraic structures, and mathematical physics. |
 
 ---

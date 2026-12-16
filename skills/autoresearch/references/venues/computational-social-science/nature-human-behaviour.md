@@ -1,6 +1,6 @@
-# Venue Mode Guide: Nature Human Behaviour (`Nat. Hum. Behav.`)
+# Venue Style Guide: Nature Human Behaviour (`Nat. Hum. Behav.`)
 
-> **Venue ID:** `nature-human-behaviour` | **Discipline:** [Computational Social Science & Humanities (计算社会科学与人文)](../../disciplines/computational-social-science.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `nature-human-behaviour` | **Domain:** [Computational Social Science & Humanities (计算社会科学与人文)](../../domains/computational-social-science.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 10 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-social-science` (Computational Social Science & Humanities) |
+| **Parent Domain** | `computational-social-science` (Computational Social Science & Humanities) |
 | **Core Editorial Focus** | Rigorous behavioral, social, cognitive, and computational social science with gold-standard statistical and open-science methodology. |
 
 ---

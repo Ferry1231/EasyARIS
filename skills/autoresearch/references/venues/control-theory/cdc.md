@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE CDC (Conference on Decision and Control) (`CDC`)
+# Venue Style Guide: IEEE CDC (Conference on Decision and Control) (`CDC`)
 
-> **Venue ID:** `cdc` | **Discipline:** [Control Theory (控制理论)](../../disciplines/control-theory.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `cdc` | **Domain:** [Control Theory (控制理论)](../../domains/control-theory.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 6 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `control-theory` (Control Theory) |
+| **Parent Domain** | `control-theory` (Control Theory) |
 | **Core Editorial Focus** | Flagship annual conference of the IEEE Control Systems Society covering theory, learning for control, multi-agent systems, and optimization. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: Inventiones Mathematicae (`Inventiones`)
+# Venue Style Guide: Inventiones Mathematicae (`Inventiones`)
 
-> **Venue ID:** `inventiones` | **Discipline:** [Mathematics (数学)](../../disciplines/mathematics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `inventiones` | **Domain:** [Mathematics (数学)](../../domains/mathematics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `mathematics` (Mathematics) |
+| **Parent Domain** | `mathematics` (Mathematics) |
 | **Core Editorial Focus** | Deep, inventive contributions bridging geometry, algebra, number theory, analysis, dynamics, and combinatorics. |
 
 ---

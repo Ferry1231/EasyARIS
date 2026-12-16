@@ -1,6 +1,6 @@
-# Venue Mode Guide: PLOS Computational Biology (`PLOS Comp. Biol.`)
+# Venue Style Guide: PLOS Computational Biology (`PLOS Comp. Biol.`)
 
-> **Venue ID:** `plos-comp-bio` | **Discipline:** [Computational Neuroscience (计算神经科学)](../../disciplines/computational-neuroscience.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `plos-comp-bio` | **Domain:** [Computational Neuroscience (计算神经科学)](../../domains/computational-neuroscience.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-neuroscience` (Computational Neuroscience) |
+| **Parent Domain** | `computational-neuroscience` (Computational Neuroscience) |
 | **Core Editorial Focus** | Open-access flagship journal for mechanistic neural modeling, computational biology, plasticity, decision-making, and latent neural dynamics. |
 
 ---

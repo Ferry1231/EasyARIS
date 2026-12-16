@@ -3,7 +3,8 @@
   "plan_id": "PLAN-001",
   "topic_id": "TOP-001",
   "title": "Concise Technical Title of Selected Research Plan",
-  "domain_profile": "ml-theory-ot",
+  "domain_id": "algorithms-learning-theory",
+  "venue_id": "colt",
   "problem_statement": "Formal specification of the problem, exact ambient space, quantifiers, and target metrics.",
   "novelty_differentiation": [
     {

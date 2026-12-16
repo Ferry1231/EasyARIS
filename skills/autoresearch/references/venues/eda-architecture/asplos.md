@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM ASPLOS (`ASPLOS`)
+# Venue Style Guide: ACM ASPLOS (`ASPLOS`)
 
-> **Venue ID:** `asplos` | **Discipline:** [EDA & Computer Architecture (芯片设计与计算机体系结构)](../../disciplines/eda-architecture.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `asplos` | **Domain:** [EDA & Computer Architecture (芯片设计与计算机体系结构)](../../domains/eda-architecture.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `eda-architecture` (EDA & Computer Architecture) |
+| **Parent Domain** | `eda-architecture` (EDA & Computer Architecture) |
 | **Core Editorial Focus** | Cross-layer co-design spanning architecture, programming languages, compilers, and operating systems. |
 
 ---

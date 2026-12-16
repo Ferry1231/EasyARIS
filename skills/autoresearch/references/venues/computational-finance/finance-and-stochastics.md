@@ -1,6 +1,6 @@
-# Venue Mode Guide: Finance and Stochastics (`Fin. Stoch.`)
+# Venue Style Guide: Finance and Stochastics (`Fin. Stoch.`)
 
-> **Venue ID:** `finance-and-stochastics` | **Discipline:** [Computational Finance (计算金融)](../../disciplines/computational-finance.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `finance-and-stochastics` | **Domain:** [Computational Finance (计算金融)](../../domains/computational-finance.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-finance` (Computational Finance) |
+| **Parent Domain** | `computational-finance` (Computational Finance) |
 | **Core Editorial Focus** | High-rigor stochastic analysis applied to finance: BSDEs, martingale OT, transaction costs, stochastic control, and limit theorems. |
 
 ---

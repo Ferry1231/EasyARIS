@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE Transactions on Visualization and Computer Graphics (`IEEE TVCG`)
+# Venue Style Guide: IEEE Transactions on Visualization and Computer Graphics (`IEEE TVCG`)
 
-> **Venue ID:** `ieee-tvcg` | **Discipline:** [Computer Graphics (计算机图形学)](../../disciplines/computer-graphics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `ieee-tvcg` | **Domain:** [Computer Graphics (计算机图形学)](../../domains/computer-graphics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 14 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computer-graphics` (Computer Graphics) |
+| **Parent Domain** | `computer-graphics` (Computer Graphics) |
 | **Core Editorial Focus** | Scientific/information visualization, visual analytics, virtual/augmented reality, rendering, and geometric computing. |
 
 ---

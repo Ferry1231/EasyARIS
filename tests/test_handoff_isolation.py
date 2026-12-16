@@ -27,8 +27,8 @@ class TestHandoffIsolation(unittest.TestCase):
             workspace=self.ws,
             project_id="handoff-iso-test",
             title="Handoff Isolation Test",
-            coarse_domain="Test",
-            profile="ml-theory-ot",
+            research_request="Test",
+            domain="algorithms-learning-theory",
             skip_probe=True,
         )
         (self.ws / "proofs" / "clm_001.md").write_text(

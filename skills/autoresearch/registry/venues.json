@@ -5,7 +5,6 @@
     {
       "schema_version": "1.0",
       "id": "annals-of-mathematics",
-      "discipline_id": "mathematics",
       "name": "Annals of Mathematics",
       "short_name": "Annals",
       "venue_type": "journal",
@@ -28,12 +27,12 @@
       ],
       "artifact_policy": "If computer-assisted, ship zero-dependency exact rational/formal verification scripts with deterministic SHA-256 certificate manifests.",
       "guide_path": "references/venues/mathematics/annals-of-mathematics.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "mathematics"
     },
     {
       "schema_version": "1.0",
       "id": "jams",
-      "discipline_id": "mathematics",
       "name": "Journal of the American Mathematical Society",
       "short_name": "JAMS",
       "venue_type": "journal",
@@ -54,12 +53,12 @@
       ],
       "artifact_policy": "Exact symbolic/rational replay scripts when computational lemmas are invoked.",
       "guide_path": "references/venues/mathematics/jams.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "mathematics"
     },
     {
       "schema_version": "1.0",
       "id": "inventiones",
-      "discipline_id": "mathematics",
       "name": "Inventiones Mathematicae",
       "short_name": "Inventiones",
       "venue_type": "journal",
@@ -81,12 +80,12 @@
       ],
       "artifact_policy": "Optional exact verification code; must be cleanly separated from main deductive chain.",
       "guide_path": "references/venues/mathematics/inventiones.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "mathematics"
     },
     {
       "schema_version": "1.0",
       "id": "advances-in-mathematics",
-      "discipline_id": "mathematics",
       "name": "Advances in Mathematics",
       "short_name": "Adv. Math.",
       "venue_type": "journal",
@@ -108,12 +107,12 @@
       ],
       "artifact_policy": "Exact rational/symbolic verification scripts encouraged for combinatorial/extremal certificates.",
       "guide_path": "references/venues/mathematics/advances-in-mathematics.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "mathematics"
     },
     {
       "schema_version": "1.0",
       "id": "prl",
-      "discipline_id": "physics",
       "name": "Physical Review Letters",
       "short_name": "PRL",
       "venue_type": "journal",
@@ -135,12 +134,12 @@
       ],
       "artifact_policy": "Supplemental Material with full derivations plus sealed simulation/symbolic verification scripts.",
       "guide_path": "references/venues/physics/prl.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "physics"
     },
     {
       "schema_version": "1.0",
       "id": "jhep",
-      "discipline_id": "physics",
       "name": "Journal of High Energy Physics",
       "short_name": "JHEP",
       "venue_type": "journal",
@@ -161,12 +160,12 @@
       ],
       "artifact_policy": "Symbolic verification notebooks/scripts (SymPy or stdlib rational kinematics) strongly encouraged.",
       "guide_path": "references/venues/physics/jhep.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "physics"
     },
     {
       "schema_version": "1.0",
       "id": "prd",
-      "discipline_id": "physics",
       "name": "Physical Review D",
       "short_name": "PRD",
       "venue_type": "journal",
@@ -188,12 +187,12 @@
       ],
       "artifact_policy": "Reproducible code + sealed parameter tables and convergence logs.",
       "guide_path": "references/venues/physics/prd.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "physics"
     },
     {
       "schema_version": "1.0",
       "id": "jcp-physics",
-      "discipline_id": "physics",
       "name": "Journal of Computational Physics",
       "short_name": "JCP",
       "venue_type": "journal",
@@ -215,12 +214,12 @@
       ],
       "artifact_policy": "Deterministic float64 solver scripts with sealed benchmark plot_data and exact grid parameters.",
       "guide_path": "references/venues/physics/jcp-physics.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "physics"
     },
     {
       "schema_version": "1.0",
       "id": "neurips",
-      "discipline_id": "artificial-intelligence",
       "name": "NeurIPS (Conference on Neural Information Processing Systems)",
       "short_name": "NeurIPS",
       "venue_type": "conference",
@@ -241,12 +240,12 @@
       ],
       "artifact_policy": "Reproducible code + exact seeds/hyperparameters + mandatory NeurIPS reproducibility & broader-impact awareness.",
       "guide_path": "references/venues/artificial-intelligence/neurips.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "artificial-intelligence"
     },
     {
       "schema_version": "1.0",
       "id": "icml",
-      "discipline_id": "artificial-intelligence",
       "name": "ICML (International Conference on Machine Learning)",
       "short_name": "ICML",
       "venue_type": "conference",
@@ -266,12 +265,12 @@
       ],
       "artifact_policy": "Deterministic scripts, exact float64/seed logs, and clean Impact Statement on page 9.",
       "guide_path": "references/venues/artificial-intelligence/icml.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "artificial-intelligence"
     },
     {
       "schema_version": "1.0",
       "id": "iclr",
-      "discipline_id": "artificial-intelligence",
       "name": "ICLR (International Conference on Learning Representations)",
       "short_name": "ICLR",
       "venue_type": "conference",
@@ -291,12 +290,12 @@
       ],
       "artifact_policy": "Public-ready reproducibility statement, exact prompts/seeds, and sealed evaluation outputs.",
       "guide_path": "references/venues/artificial-intelligence/iclr.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "artificial-intelligence"
     },
     {
       "schema_version": "1.0",
       "id": "acl",
-      "discipline_id": "artificial-intelligence",
       "name": "ACL (Annual Meeting of the Association for Computational Linguistics)",
       "short_name": "ACL",
       "venue_type": "conference",
@@ -319,12 +318,12 @@
       ],
       "artifact_policy": "Prompt templates, split hashes, exact evaluation scripts, and clear data-licensing disclosure.",
       "guide_path": "references/venues/artificial-intelligence/acl.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "artificial-intelligence"
     },
     {
       "schema_version": "1.0",
       "id": "cvpr",
-      "discipline_id": "artificial-intelligence",
       "name": "CVPR (IEEE/CVF Conference on Computer Vision and Pattern Recognition)",
       "short_name": "CVPR",
       "venue_type": "conference",
@@ -346,12 +345,12 @@
       ],
       "artifact_policy": "Exact backbone/resolution configs, evaluation scripts, and deterministic metric logs.",
       "guide_path": "references/venues/artificial-intelligence/cvpr.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "artificial-intelligence"
     },
     {
       "schema_version": "1.0",
       "id": "osdi",
-      "discipline_id": "computer-systems",
       "name": "USENIX OSDI (Operating Systems Design and Implementation)",
       "short_name": "OSDI",
       "venue_type": "conference",
@@ -372,12 +371,12 @@
       ],
       "artifact_policy": "USENIX Artifact Evaluation mindset: automated benchmark scripts, exact workload configs, and deterministic measurement logs.",
       "guide_path": "references/venues/computer-systems/osdi.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computer-systems"
     },
     {
       "schema_version": "1.0",
       "id": "sosp",
-      "discipline_id": "computer-systems",
       "name": "ACM SOSP (Symposium on Operating Systems Principles)",
       "short_name": "SOSP",
       "venue_type": "conference",
@@ -398,12 +397,12 @@
       ],
       "artifact_policy": "Artifact Evaluation ready (Available/Functional/Reproduced standards).",
       "guide_path": "references/venues/computer-systems/sosp.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computer-systems"
     },
     {
       "schema_version": "1.0",
       "id": "sigcomm",
-      "discipline_id": "computer-systems",
       "name": "ACM SIGCOMM",
       "short_name": "SIGCOMM",
       "venue_type": "conference",
@@ -424,12 +423,12 @@
       ],
       "artifact_policy": "Packet traces, simulator configs (ns-3/custom), and reproducible plotting pipelines.",
       "guide_path": "references/venues/computer-systems/sigcomm.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computer-systems"
     },
     {
       "schema_version": "1.0",
       "id": "nsdi",
-      "discipline_id": "computer-systems",
       "name": "USENIX NSDI (Networked Systems Design and Implementation)",
       "short_name": "NSDI",
       "venue_type": "conference",
@@ -450,12 +449,12 @@
       ],
       "artifact_policy": "Reproducible prototype scripts and trace-replay harnesses.",
       "guide_path": "references/venues/computer-systems/nsdi.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computer-systems"
     },
     {
       "schema_version": "1.0",
       "id": "sigmod",
-      "discipline_id": "data-mining-databases",
       "name": "ACM SIGMOD",
       "short_name": "SIGMOD",
       "venue_type": "conference",
@@ -476,12 +475,12 @@
       ],
       "artifact_policy": "SIGMOD Availability & Reproducibility ready (exact data generators, seeds, and scripts).",
       "guide_path": "references/venues/data-mining-databases/sigmod.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "data-mining-databases"
     },
     {
       "schema_version": "1.0",
       "id": "vldb",
-      "discipline_id": "data-mining-databases",
       "name": "PVLDB / VLDB",
       "short_name": "VLDB",
       "venue_type": "conference",
@@ -502,12 +501,12 @@
       ],
       "artifact_policy": "PVLDB Reproducibility standards with deterministic workload scripts.",
       "guide_path": "references/venues/data-mining-databases/vldb.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "data-mining-databases"
     },
     {
       "schema_version": "1.0",
       "id": "kdd",
-      "discipline_id": "data-mining-databases",
       "name": "ACM SIGKDD",
       "short_name": "KDD",
       "venue_type": "conference",
@@ -529,12 +528,12 @@
       ],
       "artifact_policy": "Complete split-generation code, seeds, and reproducible evaluation harness.",
       "guide_path": "references/venues/data-mining-databases/kdd.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "data-mining-databases"
     },
     {
       "schema_version": "1.0",
       "id": "icde",
-      "discipline_id": "data-mining-databases",
       "name": "IEEE ICDE (International Conference on Data Engineering)",
       "short_name": "ICDE",
       "venue_type": "conference",
@@ -555,12 +554,12 @@
       ],
       "artifact_policy": "Clean prototype code and synthetic/public dataset scripts.",
       "guide_path": "references/venues/data-mining-databases/icde.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "data-mining-databases"
     },
     {
       "schema_version": "1.0",
       "id": "stoc",
-      "discipline_id": "algorithms-learning-theory",
       "name": "ACM STOC (Symposium on Theory of Computing)",
       "short_name": "STOC",
       "venue_type": "conference",
@@ -581,12 +580,12 @@
       ],
       "artifact_policy": "Purely deductive; optional exact rational scripts if verifying small-case gadgets.",
       "guide_path": "references/venues/algorithms-learning-theory/stoc.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "algorithms-learning-theory"
     },
     {
       "schema_version": "1.0",
       "id": "focs",
-      "discipline_id": "algorithms-learning-theory",
       "name": "IEEE FOCS (Symposium on Foundations of Computer Science)",
       "short_name": "FOCS",
       "venue_type": "conference",
@@ -607,12 +606,12 @@
       ],
       "artifact_policy": "Complete deductive proofs; optional symbolic check scripts for gadget identities.",
       "guide_path": "references/venues/algorithms-learning-theory/focs.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "algorithms-learning-theory"
     },
     {
       "schema_version": "1.0",
       "id": "soda",
-      "discipline_id": "algorithms-learning-theory",
       "name": "ACM-SIAM SODA (Symposium on Discrete Algorithms)",
       "short_name": "SODA",
       "venue_type": "conference",
@@ -633,12 +632,12 @@
       ],
       "artifact_policy": "Proof-first; optional small-instance sanity scripts.",
       "guide_path": "references/venues/algorithms-learning-theory/soda.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "algorithms-learning-theory"
     },
     {
       "schema_version": "1.0",
       "id": "colt",
-      "discipline_id": "algorithms-learning-theory",
       "name": "COLT (Conference on Learning Theory)",
       "short_name": "COLT",
       "venue_type": "conference",
@@ -659,12 +658,12 @@
       ],
       "artifact_policy": "Complete proofs required; small synthetic checks optional and clearly labeled empirical.",
       "guide_path": "references/venues/algorithms-learning-theory/colt.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "algorithms-learning-theory"
     },
     {
       "schema_version": "1.0",
       "id": "operations-research",
-      "discipline_id": "operations-research",
       "name": "Operations Research (INFORMS)",
       "short_name": "OR",
       "venue_type": "journal",
@@ -685,12 +684,12 @@
       ],
       "artifact_policy": "INFORMS Data & Code Disclosure ready: deterministic scripts and sealed instance generators.",
       "guide_path": "references/venues/operations-research/operations-research.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "operations-research"
     },
     {
       "schema_version": "1.0",
       "id": "management-science",
-      "discipline_id": "operations-research",
       "name": "Management Science",
       "short_name": "MS",
       "venue_type": "journal",
@@ -711,12 +710,12 @@
       ],
       "artifact_policy": "INFORMS reproducibility package with sealed synthetic/public validation data.",
       "guide_path": "references/venues/operations-research/management-science.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "operations-research"
     },
     {
       "schema_version": "1.0",
       "id": "mathematical-programming",
-      "discipline_id": "operations-research",
       "name": "Mathematical Programming",
       "short_name": "Math. Prog.",
       "venue_type": "journal",
@@ -738,12 +737,12 @@
       ],
       "artifact_policy": "Deterministic float64 / exact rational verification code and benchmark tables.",
       "guide_path": "references/venues/operations-research/mathematical-programming.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "operations-research"
     },
     {
       "schema_version": "1.0",
       "id": "siam-jopt",
-      "discipline_id": "operations-research",
       "name": "SIAM Journal on Optimization",
       "short_name": "SIOPT",
       "venue_type": "journal",
@@ -765,12 +764,12 @@
       ],
       "artifact_policy": "Reproducible scripts generating sealed convergence curves.",
       "guide_path": "references/venues/operations-research/siam-jopt.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "operations-research"
     },
     {
       "schema_version": "1.0",
       "id": "annals-of-statistics",
-      "discipline_id": "statistics-causal-inference",
       "name": "The Annals of Statistics",
       "short_name": "AoS",
       "venue_type": "journal",
@@ -792,12 +791,12 @@
       ],
       "artifact_policy": "Simulation scripts + Supplementary Material with complete line-by-line proofs.",
       "guide_path": "references/venues/statistics-causal-inference/annals-of-statistics.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "statistics-causal-inference"
     },
     {
       "schema_version": "1.0",
       "id": "jasa",
-      "discipline_id": "statistics-causal-inference",
       "name": "Journal of the American Statistical Association (Theory & Methods)",
       "short_name": "JASA",
       "venue_type": "journal",
@@ -818,12 +817,12 @@
       ],
       "artifact_policy": "JASA Reproducibility Checklist: deterministic simulation seeds, R/Python code, and data provenance.",
       "guide_path": "references/venues/statistics-causal-inference/jasa.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "statistics-causal-inference"
     },
     {
       "schema_version": "1.0",
       "id": "jrssb",
-      "discipline_id": "statistics-causal-inference",
       "name": "Journal of the Royal Statistical Society: Series B",
       "short_name": "JRSS-B",
       "venue_type": "journal",
@@ -845,12 +844,12 @@
       ],
       "artifact_policy": "Reproducible code & sealed Monte Carlo summary tables.",
       "guide_path": "references/venues/statistics-causal-inference/jrssb.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "statistics-causal-inference"
     },
     {
       "schema_version": "1.0",
       "id": "biometrika",
-      "discipline_id": "statistics-causal-inference",
       "name": "Biometrika",
       "short_name": "Biometrika",
       "venue_type": "journal",
@@ -870,12 +869,12 @@
       ],
       "artifact_policy": "Clean reproducible scripts and concise simulation summary tables.",
       "guide_path": "references/venues/statistics-causal-inference/biometrika.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "statistics-causal-inference"
     },
     {
       "schema_version": "1.0",
       "id": "siam-jnum",
-      "discipline_id": "numerical-analysis",
       "name": "SIAM Journal on Numerical Analysis",
       "short_name": "SINUM",
       "venue_type": "journal",
@@ -897,12 +896,12 @@
       ],
       "artifact_policy": "Deterministic float64 convergence scripts and sealed refinement tables.",
       "guide_path": "references/venues/numerical-analysis/siam-jnum.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "numerical-analysis"
     },
     {
       "schema_version": "1.0",
       "id": "siam-sisc",
-      "discipline_id": "numerical-analysis",
       "name": "SIAM Journal on Scientific Computing",
       "short_name": "SISC",
       "venue_type": "journal",
@@ -924,12 +923,12 @@
       ],
       "artifact_policy": "Reproducible benchmark suite with fixed seeds, single-threaded BLAS logs, and exact stopping tolerances.",
       "guide_path": "references/venues/numerical-analysis/siam-sisc.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "numerical-analysis"
     },
     {
       "schema_version": "1.0",
       "id": "math-comp",
-      "discipline_id": "numerical-analysis",
       "name": "Mathematics of Computation",
       "short_name": "Math. Comp.",
       "venue_type": "journal",
@@ -950,12 +949,12 @@
       ],
       "artifact_policy": "Exact rational/integer verification code when computational certificates are included.",
       "guide_path": "references/venues/numerical-analysis/math-comp.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "numerical-analysis"
     },
     {
       "schema_version": "1.0",
       "id": "numerische-mathematik",
-      "discipline_id": "numerical-analysis",
       "name": "Numerische Mathematik",
       "short_name": "Numer. Math.",
       "venue_type": "journal",
@@ -976,12 +975,12 @@
       ],
       "artifact_policy": "Reproducible float64 numerical verification scripts.",
       "guide_path": "references/venues/numerical-analysis/numerische-mathematik.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "numerical-analysis"
     },
     {
       "schema_version": "1.0",
       "id": "ieee-tit",
-      "discipline_id": "information-theory-communications",
       "name": "IEEE Transactions on Information Theory",
       "short_name": "IEEE TIT",
       "venue_type": "journal",
@@ -1003,12 +1002,12 @@
       ],
       "artifact_policy": "Exact numeric bound evaluators or symbolic verification scripts for inner/outer bound plots.",
       "guide_path": "references/venues/information-theory-communications/ieee-tit.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "information-theory-communications"
     },
     {
       "schema_version": "1.0",
       "id": "isit",
-      "discipline_id": "information-theory-communications",
       "name": "IEEE ISIT (International Symposium on Information Theory)",
       "short_name": "ISIT",
       "venue_type": "conference",
@@ -1029,12 +1028,12 @@
       ],
       "artifact_policy": "Companion complete proofs in proofs/ + sealed numerical bound scripts.",
       "guide_path": "references/venues/information-theory-communications/isit.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "information-theory-communications"
     },
     {
       "schema_version": "1.0",
       "id": "ieee-jsac",
-      "discipline_id": "information-theory-communications",
       "name": "IEEE Journal on Selected Areas in Communications",
       "short_name": "IEEE JSAC",
       "venue_type": "journal",
@@ -1055,12 +1054,12 @@
       ],
       "artifact_policy": "Deterministic channel simulation scripts and sealed SNR sweep plot_data.",
       "guide_path": "references/venues/information-theory-communications/ieee-jsac.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "information-theory-communications"
     },
     {
       "schema_version": "1.0",
       "id": "ieee-tcom",
-      "discipline_id": "information-theory-communications",
       "name": "IEEE Transactions on Communications",
       "short_name": "IEEE TCOM",
       "venue_type": "journal",
@@ -1082,12 +1081,12 @@
       ],
       "artifact_policy": "Reproducible simulation scripts with fixed seeds and frame-error denominators.",
       "guide_path": "references/venues/information-theory-communications/ieee-tcom.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "information-theory-communications"
     },
     {
       "schema_version": "1.0",
       "id": "ieee-tac",
-      "discipline_id": "control-theory",
       "name": "IEEE Transactions on Automatic Control",
       "short_name": "IEEE TAC",
       "venue_type": "journal",
@@ -1109,12 +1108,12 @@
       ],
       "artifact_policy": "Deterministic ODE/LMI verification scripts and exact parameter specs.",
       "guide_path": "references/venues/control-theory/ieee-tac.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "control-theory"
     },
     {
       "schema_version": "1.0",
       "id": "automatica",
-      "discipline_id": "control-theory",
       "name": "Automatica",
       "short_name": "Automatica",
       "venue_type": "journal",
@@ -1135,12 +1134,12 @@
       ],
       "artifact_policy": "Reproducible simulation code and closed-loop constraint-satisfaction logs.",
       "guide_path": "references/venues/control-theory/automatica.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "control-theory"
     },
     {
       "schema_version": "1.0",
       "id": "siam-jco",
-      "discipline_id": "control-theory",
       "name": "SIAM Journal on Control and Optimization",
       "short_name": "SICON",
       "venue_type": "journal",
@@ -1162,12 +1161,12 @@
       ],
       "artifact_policy": "Complete deductive proofs; optional numerical sanity examples.",
       "guide_path": "references/venues/control-theory/siam-jco.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "control-theory"
     },
     {
       "schema_version": "1.0",
       "id": "cdc",
-      "discipline_id": "control-theory",
       "name": "IEEE CDC (Conference on Decision and Control)",
       "short_name": "CDC",
       "venue_type": "conference",
@@ -1188,12 +1187,12 @@
       ],
       "artifact_policy": "Full proofs archived in proofs/ + reproducible simulation script.",
       "guide_path": "references/venues/control-theory/cdc.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "control-theory"
     },
     {
       "schema_version": "1.0",
       "id": "popl",
-      "discipline_id": "pl-software-engineering",
       "name": "ACM POPL (Principles of Programming Languages)",
       "short_name": "POPL",
       "venue_type": "conference",
@@ -1215,12 +1214,12 @@
       ],
       "artifact_policy": "ACM Artifact Evaluation (Functional/Reusable); mechanized proofs strongly prized.",
       "guide_path": "references/venues/pl-software-engineering/popl.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "pl-software-engineering"
     },
     {
       "schema_version": "1.0",
       "id": "pldi",
-      "discipline_id": "pl-software-engineering",
       "name": "ACM PLDI (Programming Language Design and Implementation)",
       "short_name": "PLDI",
       "venue_type": "conference",
@@ -1242,12 +1241,12 @@
       ],
       "artifact_policy": "ACM Artifact Evaluation strongly expected (reproducible scripts & benchmark harnesses).",
       "guide_path": "references/venues/pl-software-engineering/pldi.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "pl-software-engineering"
     },
     {
       "schema_version": "1.0",
       "id": "icse",
-      "discipline_id": "pl-software-engineering",
       "name": "IEEE/ACM ICSE (International Conference on Software Engineering)",
       "short_name": "ICSE",
       "venue_type": "conference",
@@ -1268,12 +1267,12 @@
       ],
       "artifact_policy": "Open-science replication package with exact dataset commits, prompts, and scripts.",
       "guide_path": "references/venues/pl-software-engineering/icse.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "pl-software-engineering"
     },
     {
       "schema_version": "1.0",
       "id": "fse",
-      "discipline_id": "pl-software-engineering",
       "name": "ACM FSE (Foundations of Software Engineering)",
       "short_name": "FSE",
       "venue_type": "conference",
@@ -1295,12 +1294,12 @@
       ],
       "artifact_policy": "ACM Artifact badges (Available/Functional/Reproduced) encouraged.",
       "guide_path": "references/venues/pl-software-engineering/fse.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "pl-software-engineering"
     },
     {
       "schema_version": "1.0",
       "id": "cav",
-      "discipline_id": "formal-methods",
       "name": "CAV (International Conference on Computer Aided Verification)",
       "short_name": "CAV",
       "venue_type": "conference",
@@ -1321,12 +1320,12 @@
       ],
       "artifact_policy": "CAV Artifact Evaluation standard (mandatory for tool papers; strongly expected for algorithmic papers).",
       "guide_path": "references/venues/formal-methods/cav.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "formal-methods"
     },
     {
       "schema_version": "1.0",
       "id": "lics",
-      "discipline_id": "formal-methods",
       "name": "ACM/IEEE LICS (Symposium on Logic in Computer Science)",
       "short_name": "LICS",
       "venue_type": "conference",
@@ -1347,12 +1346,12 @@
       ],
       "artifact_policy": "Purely deductive; optional mechanized proofs.",
       "guide_path": "references/venues/formal-methods/lics.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "formal-methods"
     },
     {
       "schema_version": "1.0",
       "id": "itp",
-      "discipline_id": "formal-methods",
       "name": "ITP (Interactive Theorem Proving)",
       "short_name": "ITP",
       "venue_type": "conference",
@@ -1373,12 +1372,12 @@
       ],
       "artifact_policy": "Complete reproducible proof-assistant artifact with pinned toolchain versions.",
       "guide_path": "references/venues/formal-methods/itp.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "formal-methods"
     },
     {
       "schema_version": "1.0",
       "id": "tacas",
-      "discipline_id": "formal-methods",
       "name": "TACAS (Tools and Algorithms for the Construction and Analysis of Systems)",
       "short_name": "TACAS",
       "venue_type": "conference",
@@ -1399,12 +1398,12 @@
       ],
       "artifact_policy": "TACAS Artifact Evaluation (VM/container/deterministic scripts) is a central pillar.",
       "guide_path": "references/venues/formal-methods/tacas.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "formal-methods"
     },
     {
       "schema_version": "1.0",
       "id": "crypto",
-      "discipline_id": "cryptography-security",
       "name": "IACR CRYPTO (Annual International Cryptology Conference)",
       "short_name": "CRYPTO",
       "venue_type": "conference",
@@ -1425,12 +1424,12 @@
       ],
       "artifact_policy": "Complete proofs required; concrete prototype benchmarks optional unless claiming practical speedups.",
       "guide_path": "references/venues/cryptography-security/crypto.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "cryptography-security"
     },
     {
       "schema_version": "1.0",
       "id": "eurocrypt",
-      "discipline_id": "cryptography-security",
       "name": "IACR EUROCRYPT",
       "short_name": "EUROCRYPT",
       "venue_type": "conference",
@@ -1451,12 +1450,12 @@
       ],
       "artifact_policy": "Parameter estimation scripts & reference benchmarks where concrete efficiency is claimed.",
       "guide_path": "references/venues/cryptography-security/eurocrypt.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "cryptography-security"
     },
     {
       "schema_version": "1.0",
       "id": "ieee-sp",
-      "discipline_id": "cryptography-security",
       "name": "IEEE Symposium on Security and Privacy (S&P / Oakland)",
       "short_name": "IEEE S&P",
       "venue_type": "conference",
@@ -1479,12 +1478,12 @@
       ],
       "artifact_policy": "Artifact Evaluation encouraged; mandatory ethical/safety guardrails.",
       "guide_path": "references/venues/cryptography-security/ieee-sp.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "cryptography-security"
     },
     {
       "schema_version": "1.0",
       "id": "ccs",
-      "discipline_id": "cryptography-security",
       "name": "ACM CCS (Computer and Communications Security)",
       "short_name": "ACM CCS",
       "venue_type": "conference",
@@ -1505,12 +1504,12 @@
       ],
       "artifact_policy": "ACM CCS Open Science & Artifact Evaluation ready.",
       "guide_path": "references/venues/cryptography-security/ccs.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "cryptography-security"
     },
     {
       "schema_version": "1.0",
       "id": "acm-ec",
-      "discipline_id": "computational-economics",
       "name": "ACM EC (Conference on Economics and Computation)",
       "short_name": "ACM EC",
       "venue_type": "conference",
@@ -1532,12 +1531,12 @@
       ],
       "artifact_policy": "Complete proofs required; simulation scripts for empirical/computational tracks.",
       "guide_path": "references/venues/computational-economics/acm-ec.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-economics"
     },
     {
       "schema_version": "1.0",
       "id": "econometrica",
-      "discipline_id": "computational-economics",
       "name": "Econometrica",
       "short_name": "Econometrica",
       "venue_type": "journal",
@@ -1557,12 +1556,12 @@
       ],
       "artifact_policy": "Econometrica replication package for empirical/econometric studies; full proofs for theory.",
       "guide_path": "references/venues/computational-economics/econometrica.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-economics"
     },
     {
       "schema_version": "1.0",
       "id": "games-econ-behavior",
-      "discipline_id": "computational-economics",
       "name": "Games and Economic Behavior",
       "short_name": "GEB",
       "venue_type": "journal",
@@ -1583,12 +1582,12 @@
       ],
       "artifact_policy": "Deductive proofs primary; optional numerical dynamics scripts.",
       "guide_path": "references/venues/computational-economics/games-econ-behavior.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-economics"
     },
     {
       "schema_version": "1.0",
       "id": "wine",
-      "discipline_id": "computational-economics",
       "name": "WINE (Conference on Web and Internet Economics)",
       "short_name": "WINE",
       "venue_type": "conference",
@@ -1609,12 +1608,12 @@
       ],
       "artifact_policy": "Complete proofs; optional simulation code.",
       "guide_path": "references/venues/computational-economics/wine.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-economics"
     },
     {
       "schema_version": "1.0",
       "id": "mathematical-finance",
-      "discipline_id": "computational-finance",
       "name": "Mathematical Finance",
       "short_name": "Math. Finance",
       "venue_type": "journal",
@@ -1635,12 +1634,12 @@
       ],
       "artifact_policy": "Deterministic float64 pricing/Monte Carlo scripts with fixed seeds.",
       "guide_path": "references/venues/computational-finance/mathematical-finance.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-finance"
     },
     {
       "schema_version": "1.0",
       "id": "finance-and-stochastics",
-      "discipline_id": "computational-finance",
       "name": "Finance and Stochastics",
       "short_name": "Fin. Stoch.",
       "venue_type": "journal",
@@ -1661,12 +1660,12 @@
       ],
       "artifact_policy": "Complete deductive proofs primary.",
       "guide_path": "references/venues/computational-finance/finance-and-stochastics.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-finance"
     },
     {
       "schema_version": "1.0",
       "id": "siam-jfm",
-      "discipline_id": "computational-finance",
       "name": "SIAM Journal on Financial Mathematics",
       "short_name": "SIFIN",
       "venue_type": "journal",
@@ -1688,12 +1687,12 @@
       ],
       "artifact_policy": "Reproducible float64 scripts + sealed error/runtime tables.",
       "guide_path": "references/venues/computational-finance/siam-jfm.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-finance"
     },
     {
       "schema_version": "1.0",
       "id": "journal-of-finance",
-      "discipline_id": "computational-finance",
       "name": "The Journal of Finance",
       "short_name": "JF",
       "venue_type": "journal",
@@ -1714,12 +1713,12 @@
       ],
       "artifact_policy": "JF Code & Data Replication Policy compliant (zero fabricated market data).",
       "guide_path": "references/venues/computational-finance/journal-of-finance.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-finance"
     },
     {
       "schema_version": "1.0",
       "id": "siggraph",
-      "discipline_id": "computer-graphics",
       "name": "ACM SIGGRAPH",
       "short_name": "SIGGRAPH",
       "venue_type": "conference",
@@ -1741,12 +1740,12 @@
       ],
       "artifact_policy": "Replicability Stamp encouraged: deterministic scene scripts, seeds, and metric evaluators.",
       "guide_path": "references/venues/computer-graphics/siggraph.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computer-graphics"
     },
     {
       "schema_version": "1.0",
       "id": "tog",
-      "discipline_id": "computer-graphics",
       "name": "ACM Transactions on Graphics",
       "short_name": "ACM TOG",
       "venue_type": "journal",
@@ -1768,12 +1767,12 @@
       ],
       "artifact_policy": "Graphics Replicability Stamp ready.",
       "guide_path": "references/venues/computer-graphics/tog.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computer-graphics"
     },
     {
       "schema_version": "1.0",
       "id": "eurographics",
-      "discipline_id": "computer-graphics",
       "name": "Eurographics (Computer Graphics Forum)",
       "short_name": "Eurographics",
       "venue_type": "conference",
@@ -1795,12 +1794,12 @@
       ],
       "artifact_policy": "Reproducible scripts and benchmark mesh/scene specifications.",
       "guide_path": "references/venues/computer-graphics/eurographics.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computer-graphics"
     },
     {
       "schema_version": "1.0",
       "id": "ieee-tvcg",
-      "discipline_id": "computer-graphics",
       "name": "IEEE Transactions on Visualization and Computer Graphics",
       "short_name": "IEEE TVCG",
       "venue_type": "journal",
@@ -1821,12 +1820,12 @@
       ],
       "artifact_policy": "Open-source implementation and reproducible dataset/scene pipeline.",
       "guide_path": "references/venues/computer-graphics/ieee-tvcg.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computer-graphics"
     },
     {
       "schema_version": "1.0",
       "id": "jctc",
-      "discipline_id": "chemistry-materials",
       "name": "Journal of Chemical Theory and Computation",
       "short_name": "JCTC",
       "venue_type": "journal",
@@ -1847,12 +1846,12 @@
       ],
       "artifact_policy": "Exact geometry/force-field parameter files, split indices, and reproducible evaluation scripts.",
       "guide_path": "references/venues/chemistry-materials/jctc.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "chemistry-materials"
     },
     {
       "schema_version": "1.0",
       "id": "jcp-chem",
-      "discipline_id": "chemistry-materials",
       "name": "The Journal of Chemical Physics",
       "short_name": "J. Chem. Phys.",
       "venue_type": "journal",
@@ -1873,12 +1872,12 @@
       ],
       "artifact_policy": "Deterministic simulation scripts, seeds, and sealed convergence logs.",
       "guide_path": "references/venues/chemistry-materials/jcp-chem.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "chemistry-materials"
     },
     {
       "schema_version": "1.0",
       "id": "npj-computational-materials",
-      "discipline_id": "chemistry-materials",
       "name": "npj Computational Materials",
       "short_name": "npj Comput. Mater.",
       "venue_type": "journal",
@@ -1899,12 +1898,12 @@
       ],
       "artifact_policy": "Mandatory Data Availability & Code Availability statements with reproducible scripts.",
       "guide_path": "references/venues/chemistry-materials/npj-computational-materials.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "chemistry-materials"
     },
     {
       "schema_version": "1.0",
       "id": "jacs",
-      "discipline_id": "chemistry-materials",
       "name": "Journal of the American Chemical Society",
       "short_name": "JACS",
       "venue_type": "journal",
@@ -1925,12 +1924,12 @@
       ],
       "artifact_policy": "Complete Supporting Information with verified numerical tables and scripts.",
       "guide_path": "references/venues/chemistry-materials/jacs.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "chemistry-materials"
     },
     {
       "schema_version": "1.0",
       "id": "nature-methods",
-      "discipline_id": "computational-biology-medicine",
       "name": "Nature Methods",
       "short_name": "Nat. Methods",
       "venue_type": "journal",
@@ -1951,12 +1950,12 @@
       ],
       "artifact_policy": "Nature Methods Reporting Summary + clean open-source package & reproducible notebooks.",
       "guide_path": "references/venues/computational-biology-medicine/nature-methods.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-biology-medicine"
     },
     {
       "schema_version": "1.0",
       "id": "nature-medicine",
-      "discipline_id": "computational-biology-medicine",
       "name": "Nature Medicine",
       "short_name": "Nat. Med.",
       "venue_type": "journal",
@@ -1977,12 +1976,12 @@
       ],
       "artifact_policy": "TRIPOD-AI style transparent reporting + zero PHI/private data leakage.",
       "guide_path": "references/venues/computational-biology-medicine/nature-medicine.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-biology-medicine"
     },
     {
       "schema_version": "1.0",
       "id": "ismb-bioinformatics",
-      "discipline_id": "computational-biology-medicine",
       "name": "ISMB / Bioinformatics",
       "short_name": "ISMB",
       "venue_type": "conference",
@@ -2004,12 +2003,12 @@
       ],
       "artifact_policy": "Mandatory reproducible software/script availability statement.",
       "guide_path": "references/venues/computational-biology-medicine/ismb-bioinformatics.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-biology-medicine"
     },
     {
       "schema_version": "1.0",
       "id": "recomb",
-      "discipline_id": "computational-biology-medicine",
       "name": "RECOMB (Research in Computational Molecular Biology)",
       "short_name": "RECOMB",
       "venue_type": "conference",
@@ -2029,12 +2028,12 @@
       ],
       "artifact_policy": "Complete proofs + deterministic benchmark code.",
       "guide_path": "references/venues/computational-biology-medicine/recomb.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-biology-medicine"
     },
     {
       "schema_version": "1.0",
       "id": "nature-neuroscience",
-      "discipline_id": "computational-neuroscience",
       "name": "Nature Neuroscience",
       "short_name": "Nat. Neurosci.",
       "venue_type": "journal",
@@ -2055,12 +2054,12 @@
       ],
       "artifact_policy": "Complete reproducible modeling code and public dataset provenance.",
       "guide_path": "references/venues/computational-neuroscience/nature-neuroscience.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-neuroscience"
     },
     {
       "schema_version": "1.0",
       "id": "plos-comp-bio",
-      "discipline_id": "computational-neuroscience",
       "name": "PLOS Computational Biology",
       "short_name": "PLOS Comp. Biol.",
       "venue_type": "journal",
@@ -2081,12 +2080,12 @@
       ],
       "artifact_policy": "Strict PLOS Data & Code Availability (deterministic scripts, exact ODE parameters).",
       "guide_path": "references/venues/computational-neuroscience/plos-comp-bio.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-neuroscience"
     },
     {
       "schema_version": "1.0",
       "id": "journal-of-neuroscience",
-      "discipline_id": "computational-neuroscience",
       "name": "The Journal of Neuroscience",
       "short_name": "J. Neurosci.",
       "venue_type": "journal",
@@ -2107,12 +2106,12 @@
       ],
       "artifact_policy": "Reproducible code, statistical logs, and exact model equations.",
       "guide_path": "references/venues/computational-neuroscience/journal-of-neuroscience.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-neuroscience"
     },
     {
       "schema_version": "1.0",
       "id": "neural-computation",
-      "discipline_id": "computational-neuroscience",
       "name": "Neural Computation",
       "short_name": "Neural Comput.",
       "venue_type": "journal",
@@ -2133,12 +2132,12 @@
       ],
       "artifact_policy": "Deterministic float64 simulation scripts matching analytical curves.",
       "guide_path": "references/venues/computational-neuroscience/neural-computation.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-neuroscience"
     },
     {
       "schema_version": "1.0",
       "id": "isca",
-      "discipline_id": "eda-architecture",
       "name": "ISCA (International Symposium on Computer Architecture)",
       "short_name": "ISCA",
       "venue_type": "conference",
@@ -2159,12 +2158,12 @@
       ],
       "artifact_policy": "ISCA Artifact Evaluation (Available/Functional/Reproduced) encouraged.",
       "guide_path": "references/venues/eda-architecture/isca.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "eda-architecture"
     },
     {
       "schema_version": "1.0",
       "id": "micro",
-      "discipline_id": "eda-architecture",
       "name": "IEEE/ACM MICRO (International Symposium on Microarchitecture)",
       "short_name": "MICRO",
       "venue_type": "conference",
@@ -2185,12 +2184,12 @@
       ],
       "artifact_policy": "MICRO Artifact Evaluation ready with exact simulator configs & traces.",
       "guide_path": "references/venues/eda-architecture/micro.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "eda-architecture"
     },
     {
       "schema_version": "1.0",
       "id": "asplos",
-      "discipline_id": "eda-architecture",
       "name": "ACM ASPLOS",
       "short_name": "ASPLOS",
       "venue_type": "conference",
@@ -2211,12 +2210,12 @@
       ],
       "artifact_policy": "ASPLOS Artifact Evaluation strongly valued.",
       "guide_path": "references/venues/eda-architecture/asplos.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "eda-architecture"
     },
     {
       "schema_version": "1.0",
       "id": "dac",
-      "discipline_id": "eda-architecture",
       "name": "ACM/IEEE DAC (Design Automation Conference)",
       "short_name": "DAC",
       "venue_type": "conference",
@@ -2237,12 +2236,12 @@
       ],
       "artifact_policy": "Reproducible scripts, exact benchmark specs, and QoR metric tables.",
       "guide_path": "references/venues/eda-architecture/dac.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "eda-architecture"
     },
     {
       "schema_version": "1.0",
       "id": "rss",
-      "discipline_id": "robotics-engineering",
       "name": "RSS (Robotics: Science and Systems)",
       "short_name": "RSS",
       "venue_type": "conference",
@@ -2263,12 +2262,12 @@
       ],
       "artifact_policy": "Reproducible simulation harness, physics config table, and failure breakdown.",
       "guide_path": "references/venues/robotics-engineering/rss.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "robotics-engineering"
     },
     {
       "schema_version": "1.0",
       "id": "icra",
-      "discipline_id": "robotics-engineering",
       "name": "IEEE ICRA (International Conference on Robotics and Automation)",
       "short_name": "ICRA",
       "venue_type": "conference",
@@ -2289,12 +2288,12 @@
       ],
       "artifact_policy": "Deterministic simulation scripts and exact metric denominators.",
       "guide_path": "references/venues/robotics-engineering/icra.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "robotics-engineering"
     },
     {
       "schema_version": "1.0",
       "id": "ijrr",
-      "discipline_id": "robotics-engineering",
       "name": "The International Journal of Robotics Research",
       "short_name": "IJRR",
       "venue_type": "journal",
@@ -2315,12 +2314,12 @@
       ],
       "artifact_policy": "Complete open-source benchmark suite & sealed experiment logs.",
       "guide_path": "references/venues/robotics-engineering/ijrr.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "robotics-engineering"
     },
     {
       "schema_version": "1.0",
       "id": "ieee-tro",
-      "discipline_id": "robotics-engineering",
       "name": "IEEE Transactions on Robotics",
       "short_name": "IEEE T-RO",
       "venue_type": "journal",
@@ -2343,12 +2342,12 @@
       ],
       "artifact_policy": "Reproducible simulation & evaluation code with fixed seeds.",
       "guide_path": "references/venues/robotics-engineering/ieee-tro.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "robotics-engineering"
     },
     {
       "schema_version": "1.0",
       "id": "james",
-      "discipline_id": "earth-space-sciences",
       "name": "Journal of Advances in Modeling Earth Systems",
       "short_name": "JAMES",
       "venue_type": "journal",
@@ -2369,12 +2368,12 @@
       ],
       "artifact_policy": "AGU Open Research / FAIR compliance (code, configs, exact diagnostic scripts).",
       "guide_path": "references/venues/earth-space-sciences/james.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "earth-space-sciences"
     },
     {
       "schema_version": "1.0",
       "id": "grl",
-      "discipline_id": "earth-space-sciences",
       "name": "Geophysical Research Letters",
       "short_name": "GRL",
       "venue_type": "journal",
@@ -2395,12 +2394,12 @@
       ],
       "artifact_policy": "AGU Open Research data/code citation required.",
       "guide_path": "references/venues/earth-space-sciences/grl.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "earth-space-sciences"
     },
     {
       "schema_version": "1.0",
       "id": "apj",
-      "discipline_id": "earth-space-sciences",
       "name": "The Astrophysical Journal",
       "short_name": "ApJ",
       "venue_type": "journal",
@@ -2421,12 +2420,12 @@
       ],
       "artifact_policy": "AAS Software citation & reproducible analysis scripts.",
       "guide_path": "references/venues/earth-space-sciences/apj.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "earth-space-sciences"
     },
     {
       "schema_version": "1.0",
       "id": "gmd",
-      "discipline_id": "earth-space-sciences",
       "name": "Geoscientific Model Development",
       "short_name": "GMD",
       "venue_type": "journal",
@@ -2447,12 +2446,12 @@
       ],
       "artifact_policy": "Mandatory GMD Code & Data Availability policy (exact scripts, configs, hashes).",
       "guide_path": "references/venues/earth-space-sciences/gmd.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "earth-space-sciences"
     },
     {
       "schema_version": "1.0",
       "id": "pnas",
-      "discipline_id": "computational-social-science",
       "name": "PNAS (Proceedings of the National Academy of Sciences)",
       "short_name": "PNAS",
       "venue_type": "journal",
@@ -2473,12 +2472,12 @@
       ],
       "artifact_policy": "PNAS Data & Code Availability compliance with anonymized/public replication scripts.",
       "guide_path": "references/venues/computational-social-science/pnas.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-social-science"
     },
     {
       "schema_version": "1.0",
       "id": "nature-human-behaviour",
-      "discipline_id": "computational-social-science",
       "name": "Nature Human Behaviour",
       "short_name": "Nat. Hum. Behav.",
       "venue_type": "journal",
@@ -2500,12 +2499,12 @@
       ],
       "artifact_policy": "Nature Portfolio Reporting Summary + full open analysis scripts.",
       "guide_path": "references/venues/computational-social-science/nature-human-behaviour.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-social-science"
     },
     {
       "schema_version": "1.0",
       "id": "icwsm",
-      "discipline_id": "computational-social-science",
       "name": "AAAI ICWSM (International Conference on Web and Social Media)",
       "short_name": "ICWSM",
       "venue_type": "conference",
@@ -2526,12 +2525,12 @@
       ],
       "artifact_policy": "Reproducible scripts, validation annotations/metrics, and privacy-preserving data statements.",
       "guide_path": "references/venues/computational-social-science/icwsm.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-social-science"
     },
     {
       "schema_version": "1.0",
       "id": "cscw",
-      "discipline_id": "computational-social-science",
       "name": "ACM CSCW (Computer-Supported Cooperative Work and Social Computing)",
       "short_name": "CSCW",
       "venue_type": "conference",
@@ -2553,7 +2552,8 @@
       ],
       "artifact_policy": "Transparent codebooks, anonymized evaluation scripts, and clear ethical-review disclosure.",
       "guide_path": "references/venues/computational-social-science/cscw.md",
-      "source": "builtin"
+      "source": "builtin",
+      "domain_id": "computational-social-science"
     }
   ]
 }

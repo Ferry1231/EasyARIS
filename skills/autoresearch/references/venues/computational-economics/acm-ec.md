@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM EC (Conference on Economics and Computation) (`ACM EC`)
+# Venue Style Guide: ACM EC (Conference on Economics and Computation) (`ACM EC`)
 
-> **Venue ID:** `acm-ec` | **Discipline:** [Computational Economics & Game Theory (计算经济学与博弈论)](../../disciplines/computational-economics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `acm-ec` | **Domain:** [Computational Economics & Game Theory (计算经济学与博弈论)](../../domains/computational-economics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 18 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computational-economics` (Computational Economics & Game Theory) |
+| **Parent Domain** | `computational-economics` (Computational Economics & Game Theory) |
 | **Core Editorial Focus** | Flagship intersection of CS and economics: mechanism design, market/platform design, auctions, fair division, learning in games, and empirical market analysis. |
 
 ---

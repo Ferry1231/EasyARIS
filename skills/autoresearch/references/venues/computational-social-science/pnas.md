@@ -1,6 +1,6 @@
-# Venue Mode Guide: PNAS (Proceedings of the National Academy of Sciences) (`PNAS`)
+# Venue Style Guide: PNAS (Proceedings of the National Academy of Sciences) (`PNAS`)
 
-> **Venue ID:** `pnas` | **Discipline:** [Computational Social Science & Humanities (计算社会科学与人文)](../../disciplines/computational-social-science.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `pnas` | **Domain:** [Computational Social Science & Humanities (计算社会科学与人文)](../../domains/computational-social-science.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 6 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-social-science` (Computational Social Science & Humanities) |
+| **Parent Domain** | `computational-social-science` (Computational Social Science & Humanities) |
 | **Core Editorial Focus** | High-impact interdisciplinary social, behavioral, network, and computational sciences of broad scientific interest. |
 
 ---

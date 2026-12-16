@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM Transactions on Graphics (`ACM TOG`)
+# Venue Style Guide: ACM Transactions on Graphics (`ACM TOG`)
 
-> **Venue ID:** `tog` | **Discipline:** [Computer Graphics (计算机图形学)](../../disciplines/computer-graphics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `tog` | **Domain:** [Computer Graphics (计算机图形学)](../../domains/computer-graphics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 16 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computer-graphics` (Computer Graphics) |
+| **Parent Domain** | `computer-graphics` (Computer Graphics) |
 | **Core Editorial Focus** | Archival flagship graphics journal publishing thorough, enduring mathematical, algorithmic, and systems advances in computer graphics. |
 
 ---

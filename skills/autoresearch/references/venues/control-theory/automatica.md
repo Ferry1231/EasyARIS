@@ -1,6 +1,6 @@
-# Venue Mode Guide: Automatica (`Automatica`)
+# Venue Style Guide: Automatica (`Automatica`)
 
-> **Venue ID:** `automatica` | **Discipline:** [Control Theory (控制理论)](../../disciplines/control-theory.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `automatica` | **Domain:** [Control Theory (控制理论)](../../domains/control-theory.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 14 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `control-theory` (Control Theory) |
+| **Parent Domain** | `control-theory` (Control Theory) |
 | **Core Editorial Focus** | Archival IFAC journal spanning control theory, system identification, MPC, fault detection, multi-agent control, and control engineering methodology. |
 
 ---

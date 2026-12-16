@@ -1,6 +1,6 @@
-# Venue Mode Guide: The Annals of Statistics (`AoS`)
+# Venue Style Guide: The Annals of Statistics (`AoS`)
 
-> **Venue ID:** `annals-of-statistics` | **Discipline:** [Statistics & Causal Inference (统计学与因果推断)](../../disciplines/statistics-causal-inference.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `annals-of-statistics` | **Domain:** [Statistics & Causal Inference (统计学与因果推断)](../../domains/statistics-causal-inference.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 30 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `statistics-causal-inference` (Statistics & Causal Inference) |
+| **Parent Domain** | `statistics-causal-inference` (Statistics & Causal Inference) |
 | **Core Editorial Focus** | Deep mathematical statistics, minimax optimality, high-dimensional inference, nonparametric & semiparametric efficiency, and theoretical causal inference. |
 
 ---

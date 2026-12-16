@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE/ACM MICRO (International Symposium on Microarchitecture) (`MICRO`)
+# Venue Style Guide: IEEE/ACM MICRO (International Symposium on Microarchitecture) (`MICRO`)
 
-> **Venue ID:** `micro` | **Discipline:** [EDA & Computer Architecture (芯片设计与计算机体系结构)](../../disciplines/eda-architecture.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `micro` | **Domain:** [EDA & Computer Architecture (芯片设计与计算机体系结构)](../../domains/eda-architecture.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `eda-architecture` (EDA & Computer Architecture) |
+| **Parent Domain** | `eda-architecture` (EDA & Computer Architecture) |
 | **Core Editorial Focus** | Microarchitecture, compiler-architecture co-design, caches/branch prediction, specialized accelerators, and hardware-level optimization. |
 
 ---

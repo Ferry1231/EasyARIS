@@ -318,8 +318,8 @@ def write_checkpoint(
     lines = [
         f"# Checkpoint: Round {rnd} ({state['current_state']})",
         "",
-        f"- **Project:** `{state['project_id']}` | **Discipline:** `{state.get('discipline_id', state['domain_profile'])}` | **Venue:** `{state.get('venue_id') or 'generic-preprint'}`",
-        f"- **Modes:** entry=`{state.get('entry_mode', 'domain-driven')}` | oversight=`{state['mode']}` | progression=`{state.get('progression_mode', 'focused')}` | paused=`{state['paused']}`",
+        f"- **Project:** `{state['project_id']}` | **Domain:** `{state.get('domain_id') or state.get('domain_profile', 'unspecified')}` | **Venue:** `{state.get('venue_id') or 'generic-preprint'}`",
+        f"- **Modes:** entry=`{state.get('entry_mode', 'domain-driven')}` | oversight=`{state['mode']}` | progression=`{state.get('progression_mode', 'adaptive')}` | paused=`{state['paused']}`",
         f"- **Budget:** rounds `{budget['rounds_used']}/{budget['max_rounds']}`, "
         f"runs `{budget['execution_runs_used']}/{budget['max_execution_runs']}`, "
         f"wall `{budget['wall_seconds_used']:.1f}s/{budget['max_wall_seconds']}s`, "
@@ -401,8 +401,9 @@ def get_resume_summary(workspace: str | Path) -> dict[str, Any]:
         "round": state["round"],
         "entry_mode": state.get("entry_mode", "domain-driven"),
         "mode": state["mode"],
-        "progression_mode": state.get("progression_mode", "focused"),
-        "discipline_id": state.get("discipline_id"),
+        "progression_mode": state.get("progression_mode", "adaptive"),
+        "domain_id": state.get("domain_id") or state.get("domain_profile"),
+        "direction_hint": state.get("direction_hint"),
         "venue_id": state.get("venue_id"),
         "mode_guides": state.get("mode_guides", []),
         "paused": state.get("paused", False),

@@ -1,6 +1,6 @@
-# Venue Mode Guide: Mathematical Programming (`Math. Prog.`)
+# Venue Style Guide: Mathematical Programming (`Math. Prog.`)
 
-> **Venue ID:** `mathematical-programming` | **Discipline:** [Operations Research & Optimization (运筹学与优化)](../../disciplines/operations-research.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `mathematical-programming` | **Domain:** [Operations Research & Optimization (运筹学与优化)](../../domains/operations-research.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `operations-research` (Operations Research & Optimization) |
+| **Parent Domain** | `operations-research` (Operations Research & Optimization) |
 | **Core Editorial Focus** | Foundational theory and computational algorithms for continuous, discrete, conic, polynomial/SOS, and stochastic optimization. |
 
 ---

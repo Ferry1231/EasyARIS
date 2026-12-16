@@ -1,6 +1,6 @@
-# Venue Mode Guide: ISMB / Bioinformatics (`ISMB`)
+# Venue Style Guide: ISMB / Bioinformatics (`ISMB`)
 
-> **Venue ID:** `ismb-bioinformatics` | **Discipline:** [Computational Biology & Medicine (计算生物学与医学)](../../disciplines/computational-biology-medicine.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `ismb-bioinformatics` | **Domain:** [Computational Biology & Medicine (计算生物学与医学)](../../domains/computational-biology-medicine.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 9 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computational-biology-medicine` (Computational Biology & Medicine) |
+| **Parent Domain** | `computational-biology-medicine` (Computational Biology & Medicine) |
 | **Core Editorial Focus** | Flagship computational biology conference/journal: sequence analysis, structural biology, systems biology, phylogenetics, single-cell, and regulatory genomics. |
 
 ---

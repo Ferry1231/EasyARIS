@@ -25,7 +25,7 @@ class TestPaperAuditor(unittest.TestCase):
             workspace=self.ws,
             project_id="paper-audit-test",
             title="Paper Audit Test",
-            coarse_domain="Test",
+            research_request="Test",
             skip_probe=True,
         )
 

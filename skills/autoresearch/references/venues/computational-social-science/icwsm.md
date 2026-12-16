@@ -1,6 +1,6 @@
-# Venue Mode Guide: AAAI ICWSM (International Conference on Web and Social Media) (`ICWSM`)
+# Venue Style Guide: AAAI ICWSM (International Conference on Web and Social Media) (`ICWSM`)
 
-> **Venue ID:** `icwsm` | **Discipline:** [Computational Social Science & Humanities (计算社会科学与人文)](../../disciplines/computational-social-science.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `icwsm` | **Domain:** [Computational Social Science & Humanities (计算社会科学与人文)](../../domains/computational-social-science.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 11 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computational-social-science` (Computational Social Science & Humanities) |
+| **Parent Domain** | `computational-social-science` (Computational Social Science & Humanities) |
 | **Core Editorial Focus** | Premier computational social science conference on online platforms, social networks, collective behavior, information diffusion, and sociotechnical AI. |
 
 ---

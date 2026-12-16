@@ -1,6 +1,6 @@
-# Venue Mode Guide: ISCA (International Symposium on Computer Architecture) (`ISCA`)
+# Venue Style Guide: ISCA (International Symposium on Computer Architecture) (`ISCA`)
 
-> **Venue ID:** `isca` | **Discipline:** [EDA & Computer Architecture (芯片设计与计算机体系结构)](../../disciplines/eda-architecture.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `isca` | **Domain:** [EDA & Computer Architecture (芯片设计与计算机体系结构)](../../domains/eda-architecture.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `eda-architecture` (EDA & Computer Architecture) |
+| **Parent Domain** | `eda-architecture` (EDA & Computer Architecture) |
 | **Core Editorial Focus** | Premier computer architecture conference: processors, memory systems, ML/AI accelerators, interconnects, quantum/emerging architectures, and hardware security. |
 
 ---

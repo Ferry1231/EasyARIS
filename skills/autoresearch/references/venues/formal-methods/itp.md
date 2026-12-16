@@ -1,6 +1,6 @@
-# Venue Mode Guide: ITP (Interactive Theorem Proving) (`ITP`)
+# Venue Style Guide: ITP (Interactive Theorem Proving) (`ITP`)
 
-> **Venue ID:** `itp` | **Discipline:** [Formal Methods & Automated Reasoning (形式化验证与自动推理)](../../disciplines/formal-methods.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `itp` | **Domain:** [Formal Methods & Automated Reasoning (形式化验证与自动推理)](../../domains/formal-methods.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 18 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `formal-methods` (Formal Methods & Automated Reasoning) |
+| **Parent Domain** | `formal-methods` (Formal Methods & Automated Reasoning) |
 | **Core Editorial Focus** | Mechanized mathematics, proof assistants (Lean, Coq, Isabelle/HOL, Agda, HOL4), tactics, automation, and formal library engineering. |
 
 ---

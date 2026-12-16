@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM PLDI (Programming Language Design and Implementation) (`PLDI`)
+# Venue Style Guide: ACM PLDI (Programming Language Design and Implementation) (`PLDI`)
 
-> **Venue ID:** `pldi` | **Discipline:** [Programming Languages & Software Engineering (程序语言与软件工程)](../../disciplines/pl-software-engineering.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `pldi` | **Domain:** [Programming Languages & Software Engineering (程序语言与软件工程)](../../domains/pl-software-engineering.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 20 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `pl-software-engineering` (Programming Languages & Software Engineering) |
+| **Parent Domain** | `pl-software-engineering` (Programming Languages & Software Engineering) |
 | **Core Editorial Focus** | Language design, compilers, program synthesis, program analysis, DSLs, runtime systems, and performance optimization. |
 
 ---

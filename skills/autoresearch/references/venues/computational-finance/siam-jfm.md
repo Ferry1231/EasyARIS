@@ -1,6 +1,6 @@
-# Venue Mode Guide: SIAM Journal on Financial Mathematics (`SIFIN`)
+# Venue Style Guide: SIAM Journal on Financial Mathematics (`SIFIN`)
 
-> **Venue ID:** `siam-jfm` | **Discipline:** [Computational Finance (计算金融)](../../disciplines/computational-finance.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `siam-jfm` | **Domain:** [Computational Finance (计算金融)](../../domains/computational-finance.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-finance` (Computational Finance) |
+| **Parent Domain** | `computational-finance` (Computational Finance) |
 | **Core Editorial Focus** | Applied mathematical and computational finance: numerical PDE/Monte Carlo/deep-BSDE pricing, market microstructure, systemic risk, and risk management. |
 
 ---

@@ -215,12 +215,14 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
     atomic_write_text(release_dir / "limitations.md", "\n".join(lim_lines))
 
     # 3. disclosure.md
+    dom_label = state.get("domain_id") or state.get("domain_profile") or "unspecified"
+    venue_label = state.get("venue_id") or cfg.get("target_venue", "generic-preprint")
     disclosure_lines = [
         "# AI Assistance & Scientific Integrity Disclosure",
         "",
         f"- **Project:** `{state.get('project_id')}` — {cfg.get('title', state.get('title', ''))}",
-        f"- **Discipline / Venue:** `{state.get('discipline_id') or state.get('domain_profile')}` / `{state.get('venue_id') or cfg.get('target_venue', 'generic-preprint')}`",
-        f"- **Modes:** entry=`{state.get('entry_mode', 'domain-driven')}` | oversight=`{state.get('mode')}` | progression=`{state.get('progression_mode', 'focused')}`",
+        f"- **Domain / Venue:** `{dom_label}` / `{venue_label}`",
+        f"- **Modes:** entry=`{state.get('entry_mode', 'domain-driven')}` | oversight=`{state.get('mode')}` | progression=`{state.get('progression_mode', 'adaptive')}`",
         f"- **Host / Model:** `{host_model}`",
         f"- **Bundle Status:** `{bundle_status}`",
         "",
@@ -292,7 +294,7 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
         "",
         f"- **Bundle Status:** `{bundle_status}`",
         f"- **Generated At:** `{utc_now()}`",
-        f"- **Domain Profile:** `{state.get('domain_profile')}` | **Mode:** `{state.get('mode')}`",
+        f"- **Domain / Venue:** `{dom_label}` / `{venue_label}` | **Mode:** `{state.get('mode')}`",
         "",
         "## Included Files",
         "- `claim_evidence.md` — 1-to-1 claim-to-evidence ledger audit table",

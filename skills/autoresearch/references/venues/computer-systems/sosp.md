@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM SOSP (Symposium on Operating Systems Principles) (`SOSP`)
+# Venue Style Guide: ACM SOSP (Symposium on Operating Systems Principles) (`SOSP`)
 
-> **Venue ID:** `sosp` | **Discipline:** [Computer Systems & Networking (网络与计算机系统)](../../disciplines/computer-systems.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `sosp` | **Domain:** [Computer Systems & Networking (网络与计算机系统)](../../domains/computer-systems.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computer-systems` (Computer Systems & Networking) |
+| **Parent Domain** | `computer-systems` (Computer Systems & Networking) |
 | **Core Editorial Focus** | Foundational principles in operating systems, distributed consensus, storage, hardware-software co-design, and large-scale systems. |
 
 ---

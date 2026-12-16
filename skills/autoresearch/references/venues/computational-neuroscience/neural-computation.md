@@ -1,6 +1,6 @@
-# Venue Mode Guide: Neural Computation (`Neural Comput.`)
+# Venue Style Guide: Neural Computation (`Neural Comput.`)
 
-> **Venue ID:** `neural-computation` | **Discipline:** [Computational Neuroscience (计算神经科学)](../../disciplines/computational-neuroscience.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `neural-computation` | **Domain:** [Computational Neuroscience (计算神经科学)](../../domains/computational-neuroscience.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 30 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-neuroscience` (Computational Neuroscience) |
+| **Parent Domain** | `computational-neuroscience` (Computational Neuroscience) |
 | **Core Editorial Focus** | Mathematical foundations of neural networks, mean-field dynamics, synaptic plasticity, information coding, and theoretical neuroscience. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE Transactions on Automatic Control (`IEEE TAC`)
+# Venue Style Guide: IEEE Transactions on Automatic Control (`IEEE TAC`)
 
-> **Venue ID:** `ieee-tac` | **Discipline:** [Control Theory (控制理论)](../../disciplines/control-theory.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `ieee-tac` | **Domain:** [Control Theory (控制理论)](../../domains/control-theory.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 16 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `control-theory` (Control Theory) |
+| **Parent Domain** | `control-theory` (Control Theory) |
 | **Core Editorial Focus** | Premier archival journal for foundational systems and control theory, stability, robust/adaptive/networked/learning-based control. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: Econometrica (`Econometrica`)
+# Venue Style Guide: Econometrica (`Econometrica`)
 
-> **Venue ID:** `econometrica` | **Discipline:** [Computational Economics & Game Theory (计算经济学与博弈论)](../../disciplines/computational-economics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `econometrica` | **Domain:** [Computational Economics & Game Theory (计算经济学与博弈论)](../../domains/computational-economics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 40 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-economics` (Computational Economics & Game Theory) |
+| **Parent Domain** | `computational-economics` (Computational Economics & Game Theory) |
 | **Core Editorial Focus** | Top-tier foundational economic theory, mechanism & information design, game theory, and econometrics. |
 
 ---

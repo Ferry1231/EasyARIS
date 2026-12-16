@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE Journal on Selected Areas in Communications (`IEEE JSAC`)
+# Venue Style Guide: IEEE Journal on Selected Areas in Communications (`IEEE JSAC`)
 
-> **Venue ID:** `ieee-jsac` | **Discipline:** [Information Theory & Communications (信息论与通信理论)](../../disciplines/information-theory-communications.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `ieee-jsac` | **Domain:** [Information Theory & Communications (信息论与通信理论)](../../domains/information-theory-communications.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 14 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `information-theory-communications` (Information Theory & Communications) |
+| **Parent Domain** | `information-theory-communications` (Information Theory & Communications) |
 | **Core Editorial Focus** | High-impact wireless, semantic/ML communications, MIMO/RIS, integrated sensing & communications, and networked communication theory. |
 
 ---

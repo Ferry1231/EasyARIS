@@ -1,6 +1,6 @@
-# Venue Mode Guide: TACAS (Tools and Algorithms for the Construction and Analysis of Systems) (`TACAS`)
+# Venue Style Guide: TACAS (Tools and Algorithms for the Construction and Analysis of Systems) (`TACAS`)
 
-> **Venue ID:** `tacas` | **Discipline:** [Formal Methods & Automated Reasoning (形式化验证与自动推理)](../../disciplines/formal-methods.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `tacas` | **Domain:** [Formal Methods & Automated Reasoning (形式化验证与自动推理)](../../domains/formal-methods.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 18 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `formal-methods` (Formal Methods & Automated Reasoning) |
+| **Parent Domain** | `formal-methods` (Formal Methods & Automated Reasoning) |
 | **Core Editorial Focus** | Verification tools, model checking, static analysis, synthesis, reactive systems, and competition-grade automated reasoning. |
 
 ---

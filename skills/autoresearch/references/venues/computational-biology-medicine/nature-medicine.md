@@ -1,6 +1,6 @@
-# Venue Mode Guide: Nature Medicine (`Nat. Med.`)
+# Venue Style Guide: Nature Medicine (`Nat. Med.`)
 
-> **Venue ID:** `nature-medicine` | **Discipline:** [Computational Biology & Medicine (计算生物学与医学)](../../disciplines/computational-biology-medicine.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `nature-medicine` | **Domain:** [Computational Biology & Medicine (计算生物学与医学)](../../domains/computational-biology-medicine.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 10 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-biology-medicine` (Computational Biology & Medicine) |
+| **Parent Domain** | `computational-biology-medicine` (Computational Biology & Medicine) |
 | **Core Editorial Focus** | Translational medicine, clinical AI, precision health, digital biomarkers, and multi-cohort clinical modeling. |
 
 ---

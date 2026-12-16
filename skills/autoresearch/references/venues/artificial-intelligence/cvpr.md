@@ -1,6 +1,6 @@
-# Venue Mode Guide: CVPR (IEEE/CVF Conference on Computer Vision and Pattern Recognition) (`CVPR`)
+# Venue Style Guide: CVPR (IEEE/CVF Conference on Computer Vision and Pattern Recognition) (`CVPR`)
 
-> **Venue ID:** `cvpr` | **Discipline:** [Artificial Intelligence (人工智能)](../../disciplines/artificial-intelligence.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `cvpr` | **Domain:** [Artificial Intelligence (人工智能)](../../domains/artificial-intelligence.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 8 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `artificial-intelligence` (Artificial Intelligence) |
+| **Parent Domain** | `artificial-intelligence` (Artificial Intelligence) |
 | **Core Editorial Focus** | Computer vision, 3D reconstruction, multimodal perception, generative visual models, and embodied visual understanding. |
 
 ---

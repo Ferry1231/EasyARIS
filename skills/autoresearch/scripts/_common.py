@@ -20,13 +20,6 @@ SKILL_DIR = SCRIPTS_DIR.parent
 TEMPLATES_DIR = SKILL_DIR / "assets" / "templates"
 REGISTRY_DIR = SKILL_DIR / "registry"
 
-VALID_PROFILES = (
-    "math-combinatorics",
-    "ml-theory-ot",
-    "theo-hep-physics",
-    "cs-ai-systems",
-)
-
 VALID_MODES = (
     "guided",
     "review-on-demand",
@@ -34,9 +27,10 @@ VALID_MODES = (
 )
 
 VALID_ENTRY_MODES = (
-    "idea-driven",
-    "topic-driven",
     "domain-driven",
+    "direction-driven",
+    "topic-driven",
+    "idea-driven",
 )
 
 VALID_PROGRESSION_MODES = (

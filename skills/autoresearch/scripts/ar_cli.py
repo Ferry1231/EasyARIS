@@ -25,8 +25,8 @@ import track_manager  # noqa: E402
 
 COMMANDS = {
     "probe": ("Probe OS, hardware, TeX, solvers, and optional packages", env_probe.main),
-    "infer": ("Infer entry/oversight/progression modes, discipline, and venue from one sentence", mode_router.main),
-    "catalog": ("Browse 24 disciplines & 97 venues, or register custom discipline/venue modes", catalog_manager.main),
+    "infer": ("Infer 4-level entry mode, oversight, progression, domain & venue from one sentence", mode_router.main),
+    "catalog": ("Browse 24 domains & 97 venues, or register custom domain/venue style modes", catalog_manager.main),
     "init": ("Initialize a standardized workspace (explicit flags or zero-friction --prompt)", init_project.main),
     "track": ("Manage idea progression tracks (focused, multi-candidate, adaptive, portfolio)", track_manager.main),
     "state": ("Manage state machine transitions, budgets, gates, and resume", state_manager.main),

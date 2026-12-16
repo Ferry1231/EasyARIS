@@ -37,12 +37,9 @@ cp -R skills/autoresearch ~/.trae/skills/autoresearch
 
 ### TRAE IDE (Builder / Solo / Chat)
 1. Open your project folder in TRAE IDE (confirm `.trae/skills/autoresearch/SKILL.md` or `~/.trae/skills/autoresearch/SKILL.md` exists).
-2. In the TRAE agent pane, prompt:
+2. In the TRAE agent pane, prompt with one sentence:
    ```text
-   Activate the autoresearch skill.
-   Domain: <your coarse research domain>
-   Profile: cs-ai-systems
-   Mode: review-on-demand
+   Activate the autoresearch skill: 帮我在计算机系统的 LLM 推理系统方向研究 KV Cache 管理，面向 OSDI。
    ```
 
 ### TRAE CLI

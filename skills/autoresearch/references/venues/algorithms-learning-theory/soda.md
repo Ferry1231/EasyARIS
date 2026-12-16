@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM-SIAM SODA (Symposium on Discrete Algorithms) (`SODA`)
+# Venue Style Guide: ACM-SIAM SODA (Symposium on Discrete Algorithms) (`SODA`)
 
-> **Venue ID:** `soda` | **Discipline:** [Algorithms & Learning Theory (算法与学习理论)](../../disciplines/algorithms-learning-theory.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `soda` | **Domain:** [Algorithms & Learning Theory (算法与学习理论)](../../domains/algorithms-learning-theory.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 10 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `algorithms-learning-theory` (Algorithms & Learning Theory) |
+| **Parent Domain** | `algorithms-learning-theory` (Algorithms & Learning Theory) |
 | **Core Editorial Focus** | Discrete algorithms, data structures, graph/combinatorial optimization, online/streaming/dynamic algorithms, and fine-grained complexity. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: Eurographics (Computer Graphics Forum) (`Eurographics`)
+# Venue Style Guide: Eurographics (Computer Graphics Forum) (`Eurographics`)
 
-> **Venue ID:** `eurographics` | **Discipline:** [Computer Graphics (计算机图形学)](../../disciplines/computer-graphics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `eurographics` | **Domain:** [Computer Graphics (计算机图形学)](../../domains/computer-graphics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computer-graphics` (Computer Graphics) |
+| **Parent Domain** | `computer-graphics` (Computer Graphics) |
 | **Core Editorial Focus** | Rendering, geometry processing, shape analysis, simulation, visualization, and interactive graphics. |
 
 ---

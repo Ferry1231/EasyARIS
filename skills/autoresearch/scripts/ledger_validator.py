@@ -556,9 +556,11 @@ def validate_workspace(
     if research_yaml.exists():
         try:
             cfg = load_yaml_file(research_yaml)
-            for req in ("project_id", "domain_profile", "mode"):
+            for req in ("project_id", "mode"):
                 if req not in cfg:
                     config_errors.append(f"research.yaml: missing required key {req!r}")
+            if "domain_id" not in cfg and "domain_profile" not in cfg:
+                config_errors.append("research.yaml: missing required key 'domain_id'")
         except Exception as exc:
             config_errors.append(f"research.yaml: parse error ({exc})")
 

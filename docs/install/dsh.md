@@ -44,12 +44,9 @@ Register `@autoresearch-skill/dsh-cordis-bridge` in your `dsh` Cordis configurat
 
 ## 2. Invoking the Skill (`dsh` CLI & UI)
 
-Start a `dsh` session pointing to your workspace and prompt:
+Start a `dsh` session pointing to your workspace and prompt with one sentence:
 ```text
-Use the autoresearch skill to start a research workspace in ./research_workspace.
-Domain: Symbolic one-loop EFT matching and symmetry limit verification
-Profile: theo-hep-physics
-Mode: review-on-demand
+Use the autoresearch skill: 帮我在理论物理的量子信息方向研究量子纠缠度量，面向 PRL。
 ```
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: Journal of the Royal Statistical Society: Series B (`JRSS-B`)
+# Venue Style Guide: Journal of the Royal Statistical Society: Series B (`JRSS-B`)
 
-> **Venue ID:** `jrssb` | **Discipline:** [Statistics & Causal Inference (统计学与因果推断)](../../disciplines/statistics-causal-inference.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `jrssb` | **Domain:** [Statistics & Causal Inference (统计学与因果推断)](../../domains/statistics-causal-inference.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 25 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `statistics-causal-inference` (Statistics & Causal Inference) |
+| **Parent Domain** | `statistics-causal-inference` (Statistics & Causal Inference) |
 | **Core Editorial Focus** | Original statistical methodology, foundational inference principles, causal/graphical models, and elegant theoretical-methodological synthesis. |
 
 ---

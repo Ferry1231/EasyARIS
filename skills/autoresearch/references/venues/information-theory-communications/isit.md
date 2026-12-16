@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE ISIT (International Symposium on Information Theory) (`ISIT`)
+# Venue Style Guide: IEEE ISIT (International Symposium on Information Theory) (`ISIT`)
 
-> **Venue ID:** `isit` | **Discipline:** [Information Theory & Communications (信息论与通信理论)](../../disciplines/information-theory-communications.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `isit` | **Domain:** [Information Theory & Communications (信息论与通信理论)](../../domains/information-theory-communications.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 5 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `information-theory-communications` (Information Theory & Communications) |
+| **Parent Domain** | `information-theory-communications` (Information Theory & Communications) |
 | **Core Editorial Focus** | Flagship annual conference across all areas of information theory, coding, privacy/security IT, and statistical inference limits. |
 
 ---

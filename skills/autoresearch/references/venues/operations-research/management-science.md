@@ -1,6 +1,6 @@
-# Venue Mode Guide: Management Science (`MS`)
+# Venue Style Guide: Management Science (`MS`)
 
-> **Venue ID:** `management-science` | **Discipline:** [Operations Research & Optimization (运筹学与优化)](../../disciplines/operations-research.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `management-science` | **Domain:** [Operations Research & Optimization (运筹学与优化)](../../domains/operations-research.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 32 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `operations-research` (Operations Research & Optimization) |
+| **Parent Domain** | `operations-research` (Operations Research & Optimization) |
 | **Core Editorial Focus** | Quantitative management, data-driven decision making, platforms, pricing, analytics, operations, and stochastic optimization. |
 
 ---

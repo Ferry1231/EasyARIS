@@ -4,16 +4,16 @@
 
 > **Start an end-to-end, auditable scientific research workflow with a single sentence using the AI subscription you already pay for — NO massive API bills, NO rigid config forms, NO fabricated citations, and NO simulated "Strong Accept / Oral" gate bypasses.**
 
-`autoresearch-skill` pairs a lean, progressive-disclosure **Open Agent Skill** (`skills/autoresearch/SKILL.md`) with a **Python 3.10+ standard-library-only deterministic verification, routing, and multi-track engine** (`skills/autoresearch/scripts/ar_cli.py`). Give it one sentence — *"帮我在人工智能领域，并完成一项面向 NeurIPS 的研究"* — and it automatically infers your entry mode, oversight mode, idea progression strategy, discipline guide (from **24 first-level academic disciplines**), and conference/journal playbook (from **97 flagship venues** + **user-defined custom modes**).
+`autoresearch-skill` pairs a lean, progressive-disclosure **Open Agent Skill** (`skills/autoresearch/SKILL.md`) with a **Python 3.10+ standard-library-only deterministic verification, routing, and multi-track engine** (`skills/autoresearch/scripts/ar_cli.py`). Give it one sentence at any level of specificity (`Domain -> Direction -> Topic -> Idea`), and it automatically infers your entry mode, oversight mode, progression strategy, and loads the exact style guides from **24 first-level domains × 97 flagship conferences/journals** (plus **user-defined custom modes**).
 
 ---
 
 ## Why Subscription-First + Deterministic Local Gates?
 
-- **One-Sentence Zero-Friction UX:** Never forces users to fill out verbose configuration sheets; `ar_cli.py infer` and `ar_cli.py init --prompt "..."` automatically resolve all modes, discipline, and target venue while allowing any flag to be overridden explicitly.
+- **One-Sentence Zero-Friction UX:** Never forces users to fill out verbose config sheets. `ar_cli.py infer` and `ar_cli.py init --prompt "..."` resolve all modes, domain, direction hint, and venue automatically while allowing any flag to be overridden.
+- **Agent-Driven Research, Domain-Calibrated Style:** The agent itself drives scientific discovery, ideation, and execution; the 24 Domain guides and 97 Venue guides exist to calibrate each field's distinct research style, progression discipline, verification gates, and writing conventions.
 - **Zero Mandatory API Orchestrator:** Runs directly inside ChatGPT/Codex, Claude Code, Google Antigravity, TRAE, DeepSeek Harness (`dsh`), or WorkBuddy (App, IDE, or CLI) on your existing subscription.
 - **Zero Required Python Dependencies:** All 13 local toolkit modules use **Python 3.10+ stdlib only** (`dependencies = []`). Optional tools (`pdflatex`, `pdftoppm`, `matplotlib`, `sympy`, `pytest`) are probed gracefully.
-- **Single Source of Truth:** All skill docs, registries, templates, and scripts live once in `skills/autoresearch/`. Host directories under `plugins/` are thin wrappers only.
 
 ---
 
@@ -43,56 +43,52 @@ Dedicated App + IDE + CLI tutorials:
 - [Codex](docs/install/codex.md) · [Claude Code](docs/install/claude-code.md) · [Antigravity](docs/install/antigravity.md) · [TRAE](docs/install/trae.md) · [DeepSeek Harness (`dsh`)](docs/install/dsh.md) · [WorkBuddy](docs/install/workbuddy.md)
 - Honest compatibility & test matrix: [docs/compatibility.md](docs/compatibility.md)
 
-### 2. Invoke with a Single Sentence (Auto-Inferred Modes)
+### 2. Invoke with One Sentence at Any Granularity
 
-```text
-帮我在人工智能领域，并完成一项面向 NeurIPS 的研究。
-```
-Or:
-```text
-I have an idea: accelerate Sinkhorn optimal transport via low-rank projection, targeting ICML.
-```
+| Level | Example Single-Sentence Prompt | Auto-Inferred Setup |
+| :--- | :--- | :--- |
+| **Domain** (`domain-driven`) | `帮我在人工智能领域，并完成一项面向 NeurIPS 的研究` | `domain-driven` · `review-on-demand` · `adaptive` · `artificial-intelligence` / `neurips` |
+| **Direction** (`direction-driven`) | `帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究` | `direction-driven` · `review-on-demand` · `adaptive` · `computer-systems` / `osdi` |
+| **Topic** (`topic-driven`) | `帮我在 LLM 推理系统中研究 KV Cache 管理问题，面向 OSDI` | `topic-driven` · `review-on-demand` · `multi-candidate` · `computer-systems` / `osdi` |
+| **Idea** (`idea-driven`) | `基于访问模式预测的动态 KV Cache 缓存调度，面向 OSDI` | `idea-driven` · `review-on-demand` · `focused` · `computer-systems` / `osdi` |
 
-The router infers `entry_mode`, `oversight_mode`, `progression_mode`, `discipline_id`, and `venue_id`, loads **only** the active discipline + venue mode guides, and begins immediately.
+More prompt examples: [examples/quickstart_prompts.md](examples/quickstart_prompts.md)
 
 ### 3. Try the Deterministic Local CLI Directly
 
 ```bash
-# Auto-infer all modes, discipline, and venue from a single sentence
+# Auto-infer all modes, domain, direction hint, and venue from one sentence
 python3 skills/autoresearch/scripts/ar_cli.py infer \
-  --prompt "帮我在形式化验证领域研究 SMT 求解器并行启发式，面向 CAV，同时探索多个方向优胜劣汰"
+  --prompt "帮我在运筹学的最优传输方向，完成一项面向 Mathematical Programming 的研究"
 
 # Zero-friction workspace init from one sentence
 python3 skills/autoresearch/scripts/ar_cli.py init \
   --workspace ./my_research --prompt "帮我在人工智能领域，并完成一项面向 NeurIPS 的研究"
 
-# Browse all 24 disciplines & 97 venues, or add your own custom discipline/venue mode
-python3 skills/autoresearch/scripts/ar_cli.py catalog list-disciplines
-python3 skills/autoresearch/scripts/ar_cli.py catalog list-venues --discipline artificial-intelligence
-python3 skills/autoresearch/scripts/ar_cli.py catalog add-venue --from-json skills/autoresearch/assets/templates/custom_venue_spec.json
-
-# Optional pip CLI installation (still zero runtime dependencies)
-pip install -e .
-autoresearch-kit --help
+# Browse all 24 domains & 97 venues, or add your own custom domain/venue mode
+python3 skills/autoresearch/scripts/ar_cli.py catalog list-domains
+python3 skills/autoresearch/scripts/ar_cli.py catalog list-venues --domain computer-systems
+python3 skills/autoresearch/scripts/ar_cli.py catalog add-domain --from-json examples/custom_mode_example/custom_domain_spec.json
+python3 skills/autoresearch/scripts/ar_cli.py catalog add-venue --from-json examples/custom_mode_example/custom_venue_spec.json
 ```
 
 ---
 
 ## Three Orthogonal Usage Mode Axes
 
-Full guide: [docs/modes-and-disciplines.md](docs/modes-and-disciplines.md)
+Full guide: [docs/modes-and-domains.md](docs/modes-and-domains.md)
 
 | Axis | Supported Options | Purpose |
 | :--- | :--- | :--- |
-| **1. User Entry Mode (`entry_mode`)** | `idea-driven` · `topic-driven` · `domain-driven` | Adapts `SCOUT`/`SELECT` from auditing your concrete idea directly to exploring a focused topic or scouting an entire fuzzy domain. |
-| **2. Human Oversight Mode (`mode`)** | `guided` · `review-on-demand` *(default)* · `autonomous` | Controls whether the agent pauses for approval, emits checkpoints while continuing, or runs unattended inside hard budgets. |
+| **1. User Entry Mode (`entry_mode`)** | `domain-driven` · `direction-driven` · `topic-driven` · `idea-driven` | Matches the 4-level granularity spectrum (`Domain -> Direction -> Topic -> Idea`) and adapts `SCOUT`/`SELECT` breadth accordingly. |
+| **2. Human Oversight Mode (`mode`)** | `guided` · `review-on-demand` *(default)* · `autonomous` | Controls whether the agent pauses for approval, writes checkpoints while continuing, or runs unattended inside hard budgets. |
 | **3. Idea Progression Mode (`progression_mode`)** | `focused` · `multi-candidate` · `adaptive` · `portfolio` | Managed via `ar_cli.py track`: single deep dive, parallel pruning by early evidence, explore-then-focus convergence, or independent multi-project portfolios under `tracks/<id>/`. |
 
 ---
 
-## 24 First-Level Disciplines × 97 Flagship Conferences & Journals (+ Custom Extensibility)
+## 24 First-Level Domains × 97 Flagship Conferences & Journals (+ Custom Extensibility)
 
-Every discipline has its own dedicated research-and-verification guide (`skills/autoresearch/references/disciplines/<id>.md`), and every flagship venue has its own tailored editorial/writing/rejection-risk playbook (`skills/autoresearch/references/venues/<discipline>/<venue>.md`):
+Every domain has a dedicated style & rigor guide (`skills/autoresearch/references/domains/<id>.md`), and every flagship venue has its own tailored editorial/writing/rejection-risk playbook (`skills/autoresearch/references/venues/<domain>/<venue>.md`):
 
 1. **Mathematics** (`annals-of-mathematics`, `jams`, `inventiones`, `advances-in-mathematics`)
 2. **Theoretical & Computational Physics** (`prl`, `jhep`, `prd`, `jcp-physics`)
@@ -119,7 +115,7 @@ Every discipline has its own dedicated research-and-verification guide (`skills/
 23. **Computational Earth & Space Sciences** (`james`, `grl`, `apj`, `gmd`)
 24. **Computational Social Science & Humanities** (`pnas`, `nature-human-behaviour`, `icwsm`, `cscw`)
 
-**Add Your Own Discipline or Conference/Journal Mode:** Use `ar_cli.py catalog add-discipline` / `add-venue` (with CLI flags or JSON templates) to register custom fields/venues and **automatically generate first-class mode guidance `.md` files** integrated into auto-inference.
+**Add Your Own Domain or Venue Mode:** See [examples/custom_mode_example/](examples/custom_mode_example/README.md) — `ar_cli.py catalog add-domain` / `add-venue` registers custom fields/venues and **automatically generates complete `.md` style guides** wired into single-sentence auto-inference.
 
 ---
 
@@ -140,17 +136,14 @@ INIT ─► SCOUT ─► SELECT ─► SPECIFY ─► RED_TEAM ─► EXECUTE �
 
 ---
 
-## Examples & Verification Suite
+## Examples & Tests
 
-- [`examples/replay_negative_gate/`](examples/replay_negative_gate/): Hard-gate blocking against `"Strong Accept / Oral"` unproved theorem until honest downgrade to `negative_result`.
-- [`examples/replay_stale_claim/`](examples/replay_stale_claim/): Automatic transitive DAG `stale` propagation when `ASM-001` bumps v1 -> v2.
-- [`examples/smoke_math_project/`](examples/smoke_math_project/): Complete verified end-to-end run proving and certifying in `python3 -S` exact rational arithmetic the sharp parity-resolved Bernstein saturation gap ($-1/(r-1)$ even, $-1/r$ odd) vs. exact $0$ SOS gap at $r = 2$.
-
-Run the full test suite (`pytest` OR stdlib `unittest`):
-```bash
-pytest -v
-python3 -m unittest discover -s tests -v
-```
+- Clean user-facing prompt & custom-mode examples: [examples/](examples/README.md)
+- Automated regression tests & replay fixtures (`tests/fixtures/`):
+  ```bash
+  pytest -v
+  python3 -m unittest discover -s tests -v
+  ```
 
 ## License
 

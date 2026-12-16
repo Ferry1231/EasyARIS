@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE FOCS (Symposium on Foundations of Computer Science) (`FOCS`)
+# Venue Style Guide: IEEE FOCS (Symposium on Foundations of Computer Science) (`FOCS`)
 
-> **Venue ID:** `focs` | **Discipline:** [Algorithms & Learning Theory (算法与学习理论)](../../disciplines/algorithms-learning-theory.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `focs` | **Domain:** [Algorithms & Learning Theory (算法与学习理论)](../../domains/algorithms-learning-theory.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 10 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `algorithms-learning-theory` (Algorithms & Learning Theory) |
+| **Parent Domain** | `algorithms-learning-theory` (Algorithms & Learning Theory) |
 | **Core Editorial Focus** | Foundational breakthroughs in algorithms, computational complexity, high-dimensional statistics/SOS, quantum computing, and discrete optimization. |
 
 ---

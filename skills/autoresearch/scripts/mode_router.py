@@ -2,14 +2,14 @@
 """Zero-friction single-sentence intent & mode router for autoresearch-skill.
 
 Infers:
-  1. Entry Mode (`idea-driven` | `topic-driven` | `domain-driven`)
+  1. Entry Mode (`domain-driven` | `direction-driven` | `topic-driven` | `idea-driven`)
+     matching the 4-level granularity hierarchy: Domain -> Direction -> Topic -> Idea
   2. Oversight Mode (`guided` | `review-on-demand` | `autonomous`)
-  3. Idea Progression Mode (`focused` | `multi-candidate` | `adaptive` | `portfolio`)
-  4. Target Discipline (from 24 built-in + any user-defined custom disciplines)
-  5. Target Venue (from 97 built-in + any user-defined custom conferences/journals)
-  6. Exact progressive-disclosure Markdown guide paths to read on demand.
+  3. Idea Progression Strategy (`focused` | `multi-candidate` | `adaptive` | `portfolio`)
+  4. Target Domain (from 24 built-in first-level domains + custom domains)
+  5. Target Venue (from 97 built-in + custom conferences/journals)
+  6. Exact progressive-disclosure style guide paths to load on demand.
 
-Never forces the user to fill out a multi-field configuration form.
 Python 3.10+ standard library only.
 """
 
@@ -29,38 +29,57 @@ if str(SCRIPT_DIR) not in sys.path:
 from _common import VALID_ENTRY_MODES, VALID_MODES, VALID_PROGRESSION_MODES  # noqa: E402
 from catalog_manager import load_catalog  # noqa: E402
 
-# Short ASCII aliases that require strict word boundaries and careful disambiguation
 SHORT_ASCII_RE = re.compile(r"^[a-z0-9/&-]+$")
 
+# Level 4: Concrete Idea / Method / Proof proposal
 IDEA_SIGNALS = (
     r"\bidea-driven\b",
     r"\bmy idea\b",
     r"\bi have an? idea\b",
     r"\bconcrete idea\b",
     r"\bpropose\s+(?:a|an|to|using)\b",
+    r"\bmethod based on\b",
+    r"\busing\s+.{2,30}\s+to\s+(?:improve|accelerate|suppress|bound|schedule|verify)\b",
     r"\bconjecture\s*:",
     r"\bhypothesis\s*:",
     r"我有一个\s*idea",
     r"我有(?:一个|个)?想法",
     r"已有\s*idea",
     r"已有想法",
-    r"假设是",
     r"核心思路是",
     r"我的思路是",
-    r"用.{1,20}(?:改进|加速|替代|证明|解决)",
+    r"基于.{2,24}的.{1,20}(?:方法|框架|算法|机制|调度|选择|认证界|上界|下界|策略|模型)",
+    r"利用.{2,24}(?:改进|加速|构造|证明|抑制|优化|提升)",
+    r"构造.{2,24}(?:上下界|上界|下界|算法|证明|证书)",
+    r"用.{1,20}(?:改进|加速|替代|证明|抑制|解决)",
     r"基于.{1,20}提出",
 )
 
+# Level 3: Focused Topic / Specific Problem inside a Direction
 TOPIC_SIGNALS = (
     r"\btopic-driven\b",
     r"\bspecific topic\b",
-    r"研究.{2,24}(?:问题|方法|算法|机制|性质|收敛|压缩|调度|定价|验证|攻击|防御|求解)",
-    r"针对.{2,24}(?:展开|做|完成|进行)",
-    r"关于.{2,24}(?:的研究|方向)",
-    r"\bon\s+[a-z0-9-]+\s+[a-z0-9-]+\b",
-    r"\babout\s+[a-z0-9-]+\s+[a-z0-9-]+\b",
+    r"\btopic\s*:",
+    r"研究.{2,24}(?:问题|理论|管理|度量|幻觉|持续学习|压缩|调度|定价|验证|攻击|防御|求解|启发式|机制|性质|收敛)",
+    r"针对.{2,24}(?:问题|课题|挑战)",
+    r"关于.{2,24}(?:的问题|课题)",
+    r"(?:视觉幻觉|持续学习|极值超图|量子纠缠度量|kv\s*cache|多边际鞅最优传输|并行启发式)",
+    r"\b(?:visual hallucination|continual learning|extremal hypergraph|entanglement measure|kv cache|martingale optimal transport|rough volatility pricing|speculative decoding)\b",
+    r"\bon\s+the\s+problem\s+of\b",
+    r"\binvestigate\s+[a-z0-9-]+\s+[a-z0-9-]+\b",
 )
 
+# Level 2: Sub-field / Research Direction inside a Domain
+DIRECTION_EXPLICIT_SIGNALS = (
+    r"\bdirection-driven\b",
+    r"\bdirection\s*:",
+    r"\bsub-?field\b",
+    r"方向",
+    r"子领域",
+    r"子方向",
+)
+
+# Level 1: Broad First-Level Domain
 DOMAIN_SIGNALS = (
     r"\bdomain-driven\b",
     r"\bin the field of\b",
@@ -129,13 +148,10 @@ PROGRESSION_FOCUSED_SIGNALS = (
 
 
 def _match_alias(prompt: str, prompt_lower: str, alias: str) -> int:
-    """Return match weight (> 0) if alias appears cleanly in prompt, else 0."""
     a = alias.strip().lower()
     if not a:
         return 0
-    # Avoid ultra-ambiguous 2-letter English prepositions/tokens unless uppercase/explicit
     if a in ("or", "ec", "eg", "sp", "ml", "ai", "db", "dm", "pl", "se", "md", "rl", "cv", "jf"):
-        # Require uppercase acronym match OR standalone word in technical context
         pattern_upper = re.compile(rf"(?<![A-Za-z0-9]){re.escape(alias.upper())}(?![A-Za-z0-9])")
         if pattern_upper.search(prompt):
             return 25 if len(a) >= 2 else 15
@@ -151,7 +167,6 @@ def _match_alias(prompt: str, prompt_lower: str, alias: str) -> int:
             return 20 + len(a) * 3
         return 0
 
-    # Non-ASCII (e.g., Chinese) or multi-word English phrases
     if a in prompt_lower:
         has_non_ascii = any(ord(ch) > 127 for ch in a)
         per_char = 7 if has_non_ascii else 4
@@ -187,26 +202,53 @@ def _best_venue_match(
     return best, best_score, best_alias
 
 
-def _best_discipline_match(
+def _best_domain_and_direction_match(
     prompt: str,
     prompt_lower: str,
-    disciplines: dict[str, dict[str, Any]],
-) -> tuple[dict[str, Any] | None, int]:
+    domains: dict[str, dict[str, Any]],
+    venue_domain_id: str | None = None,
+) -> tuple[dict[str, Any] | None, int, str | None]:
+    """Match the best Domain and detect if a specific Sub-Direction inside any domain was named."""
     best: dict[str, Any] | None = None
     best_score = 0
-    for d in disciplines.values():
-        candidates = [d["id"], d["name_en"], d["name_zh"]] + list(d.get("aliases", []))
-        d_score = 0
-        for alias in candidates:
+    best_direction: str | None = None
+
+    for d in domains.values():
+        domain_candidates = [d["id"], d["name_en"], d["name_zh"]] + list(d.get("aliases", []))
+        direction_candidates = list(d.get("example_directions", []))
+        dom_hit = 0
+        dir_hit = 0
+        matched_dir: str | None = None
+
+        for alias in domain_candidates:
             s = _match_alias(prompt, prompt_lower, alias)
-            if s > d_score:
-                d_score = s
-        if d_score > 0 and d.get("source") == "custom":
+            if s > dom_hit:
+                dom_hit = s
+
+        for d_dir in direction_candidates:
+            s = _match_alias(prompt, prompt_lower, d_dir)
+            if s > dir_hit:
+                dir_hit = s
+                matched_dir = d_dir
+
+        if dom_hit == 0 and dir_hit == 0:
+            continue
+
+        # Reward prompts that specify BOTH the domain and a matching sub-direction cleanly
+        d_score = max(dom_hit, dir_hit)
+        if dom_hit > 0 and dir_hit > 0:
+            d_score += 20
+        if venue_domain_id and d["id"] == venue_domain_id:
+            d_score += 15
+        if d.get("source") == "custom":
             d_score += 5
+
         if d_score > best_score:
             best_score = d_score
             best = d
-    return best, best_score
+            best_direction = matched_dir
+
+    return best, best_score, best_direction
 
 
 def infer_research_config(
@@ -215,19 +257,19 @@ def infer_research_config(
     entry_mode: str | None = None,
     oversight_mode: str | None = None,
     progression_mode: str | None = None,
-    discipline_id: str | None = None,
+    domain_id: str | None = None,
     venue_id: str | None = None,
     custom_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Infer all modes, discipline, venue, page limit, and guide paths from one sentence."""
+    """Infer 4-level entry mode, oversight mode, progression strategy, domain, and venue from one sentence."""
     cat = load_catalog(custom_dir=custom_dir)
-    disciplines = cat["disciplines"]
+    domains = cat["domains"]
     venues = cat["venues"]
     text = prompt.strip()
     text_lower = text.lower()
     reasons: list[str] = []
 
-    # 1. Resolve Venue & Discipline
+    # 1. Resolve Venue & Domain (+ optional matched Direction)
     matched_venue: dict[str, Any] | None = None
     matched_venue_alias: str | None = None
     if venue_id:
@@ -240,45 +282,49 @@ def infer_research_config(
         if matched_venue:
             reasons.append(f"Matched target venue '{matched_venue['short_name']}' (score={v_score})")
 
-    matched_disc: dict[str, Any] | None = None
-    if discipline_id:
-        if discipline_id not in disciplines:
-            raise ValueError(f"Unknown discipline {discipline_id!r}. Run `ar_cli.py catalog list-disciplines`.")
-        matched_disc = disciplines[discipline_id]
-        reasons.append(f"Discipline explicitly specified: {matched_disc['id']}")
-    else:
-        # Mask out the matched venue string so words inside a venue name (e.g., 'Quantum' in 'PRX Quantum')
-        # do not hijack discipline detection away from explicit domain keywords or the venue's own discipline.
-        disc_text = text
-        if matched_venue_alias:
-            disc_text = re.sub(re.escape(matched_venue_alias), " ", disc_text, flags=re.IGNORECASE)
-        cand_disc, d_score = _best_discipline_match(disc_text, disc_text.lower(), disciplines)
-        if matched_venue and (cand_disc is None or d_score < 32):
-            matched_disc = disciplines[matched_venue["discipline_id"]]
-            reasons.append(
-                f"Anchored discipline '{matched_disc['id']}' from target venue '{matched_venue['short_name']}'"
-            )
-        elif cand_disc is not None:
-            matched_disc = cand_disc
-            reasons.append(f"Matched discipline '{matched_disc['id']}' (score={d_score})")
-        elif matched_venue is not None:
-            matched_disc = disciplines[matched_venue["discipline_id"]]
-        else:
-            # Sensible default fallback when prompt is completely abstract
-            matched_disc = disciplines["artificial-intelligence"]
-            reasons.append("No explicit discipline keyword detected; defaulted to 'artificial-intelligence'")
+    disc_text = text
+    if matched_venue_alias:
+        disc_text = re.sub(re.escape(matched_venue_alias), " ", disc_text, flags=re.IGNORECASE)
 
-    # If user picked a discipline explicitly (or matched one) without a venue, offer default venue hint
-    if matched_venue is None and matched_disc.get("default_venue") in venues:
-        # Leave venue as recommended default so user isn't forced to choose
-        recommended_venue = venues[matched_disc["default_venue"]]
+    venue_parent_dom = matched_venue["domain_id"] if matched_venue else None
+    matched_dom: dict[str, Any] | None = None
+    matched_direction: str | None = None
+    if domain_id:
+        if domain_id not in domains:
+            raise ValueError(f"Unknown domain {domain_id!r}. Run `ar_cli.py catalog list-domains`.")
+        matched_dom = domains[domain_id]
+        _, _, matched_direction = _best_domain_and_direction_match(
+            disc_text, disc_text.lower(), {domain_id: matched_dom}, venue_domain_id=venue_parent_dom
+        )
+        reasons.append(f"Domain explicitly specified: {matched_dom['id']}")
+    else:
+        cand_dom, d_score, cand_dir = _best_domain_and_direction_match(
+            disc_text, disc_text.lower(), domains, venue_domain_id=venue_parent_dom
+        )
+        if matched_venue and (cand_dom is None or d_score < 32):
+            matched_dom = domains[matched_venue["domain_id"]]
+            reasons.append(
+                f"Anchored domain '{matched_dom['id']}' from target venue '{matched_venue['short_name']}'"
+            )
+        elif cand_dom is not None:
+            matched_dom = cand_dom
+            matched_direction = cand_dir
+            reasons.append(f"Matched domain '{matched_dom['id']}' (score={d_score})")
+        elif matched_venue is not None:
+            matched_dom = domains[matched_venue["domain_id"]]
+        else:
+            matched_dom = domains["artificial-intelligence"]
+            reasons.append("No explicit domain keyword detected; defaulted to 'artificial-intelligence'")
+
+    if matched_venue is None and matched_dom.get("default_venue") in venues:
+        recommended_venue = venues[matched_dom["default_venue"]]
         reasons.append(
-            f"No explicit venue named; defaulting to discipline flagship '{recommended_venue['short_name']}' "
-            f"(other options: {', '.join(matched_disc.get('venue_ids', []))})"
+            f"No explicit venue named; defaulting to domain flagship '{recommended_venue['short_name']}' "
+            f"(other options: {', '.join(matched_dom.get('venue_ids', []))})"
         )
         matched_venue = recommended_venue
 
-    # 2. Resolve Entry Mode (idea-driven | topic-driven | domain-driven)
+    # 2. Resolve 4-Level Entry Mode (idea-driven > topic-driven > direction-driven > domain-driven)
     if entry_mode:
         if entry_mode not in VALID_ENTRY_MODES:
             raise ValueError(f"Invalid entry_mode {entry_mode!r}; choose from {VALID_ENTRY_MODES}")
@@ -286,22 +332,25 @@ def infer_research_config(
         reasons.append(f"Entry mode explicitly set to '{resolved_entry}'")
     elif _any_match(IDEA_SIGNALS, text):
         resolved_entry = "idea-driven"
-        reasons.append("Detected concrete user idea/hypothesis -> 'idea-driven'")
+        reasons.append("Detected concrete proposed method/hypothesis -> 'idea-driven' (L4)")
     elif _any_match(TOPIC_SIGNALS, text):
         resolved_entry = "topic-driven"
-        reasons.append("Detected concrete research topic/sub-problem -> 'topic-driven'")
+        reasons.append("Detected specific research problem/topic -> 'topic-driven' (L3)")
+    elif _any_match(DIRECTION_EXPLICIT_SIGNALS, text) or matched_direction is not None:
+        resolved_entry = "direction-driven"
+        dir_detail = f" (direction: '{matched_direction}')" if matched_direction else ""
+        reasons.append(f"Detected research sub-direction{dir_detail} -> 'direction-driven' (L2)")
     elif _any_match(DOMAIN_SIGNALS, text):
         resolved_entry = "domain-driven"
-        reasons.append("Detected broad/fuzzy research domain -> 'domain-driven'")
+        reasons.append("Detected broad first-level domain -> 'domain-driven' (L1)")
     else:
-        # Heuristic: long descriptive technical prompt (> 12 words or > 38 CJK chars) -> topic-driven; else domain-driven
         word_count = len(text.split())
         if word_count >= 12 or len(text) >= 42:
             resolved_entry = "topic-driven"
-            reasons.append("Detailed multi-clause prompt without explicit idea -> 'topic-driven'")
+            reasons.append("Detailed multi-clause prompt -> 'topic-driven' (L3)")
         else:
             resolved_entry = "domain-driven"
-            reasons.append("Coarse single-sentence domain prompt -> 'domain-driven'")
+            reasons.append("Coarse single-sentence domain prompt -> 'domain-driven' (L1)")
 
     # 3. Resolve Human Oversight Mode (guided | review-on-demand | autonomous)
     if oversight_mode:
@@ -314,7 +363,7 @@ def infer_research_config(
         reasons.append("Detected autonomous/unattended intent -> 'autonomous'")
     elif _any_match(OVERSIGHT_GUIDED_SIGNALS, text):
         resolved_oversight = "guided"
-        reasons.append("Detected step-by-step human approval intent -> 'guided'")
+        reasons.append("Detected step-by-step approval intent -> 'guided'")
     else:
         resolved_oversight = "review-on-demand"
         reasons.append("Default oversight mode -> 'review-on-demand'")
@@ -343,26 +392,30 @@ def infer_research_config(
         if resolved_entry == "idea-driven":
             resolved_progression = "focused"
             reasons.append("Auto-paired 'idea-driven' with 'focused' progression")
+        elif resolved_entry == "topic-driven":
+            resolved_progression = "multi-candidate"
+            reasons.append("Auto-paired 'topic-driven' with 'multi-candidate' progression")
         else:
             resolved_progression = "adaptive"
             reasons.append(f"Auto-paired '{resolved_entry}' with 'adaptive' progression")
 
     page_limit = matched_venue.get("typical_page_limit") if matched_venue else 9
     if page_limit is None:
-        page_limit = 20  # Archival journal generous working budget
+        page_limit = 20
 
     mode_guides = [
         "references/usage-modes.md",
-        matched_disc["guide_path"],
+        matched_dom["guide_path"],
     ]
     if matched_venue:
         mode_guides.append(matched_venue["guide_path"])
 
     venue_label = f"{matched_venue['short_name']} ({matched_venue['id']})" if matched_venue else "generic-preprint"
+    dir_suffix = f" | direction={matched_direction}" if matched_direction else ""
     human_summary = (
         f"Inferred Mode: entry={resolved_entry} | oversight={resolved_oversight} | "
         f"progression={resolved_progression} | "
-        f"discipline={matched_disc['name_en']} ({matched_disc['name_zh']}, `{matched_disc['id']}`) | "
+        f"domain={matched_dom['name_en']} ({matched_dom['name_zh']}, `{matched_dom['id']}`){dir_suffix} | "
         f"venue={venue_label}"
     )
 
@@ -372,16 +425,16 @@ def infer_research_config(
         "entry_mode": resolved_entry,
         "oversight_mode": resolved_oversight,
         "progression_mode": resolved_progression,
-        "discipline_id": matched_disc["id"],
-        "discipline_name_en": matched_disc["name_en"],
-        "discipline_name_zh": matched_disc["name_zh"],
-        "legacy_profile": matched_disc.get("legacy_profile", "cs-ai-systems"),
+        "domain_id": matched_dom["id"],
+        "domain_name_en": matched_dom["name_en"],
+        "domain_name_zh": matched_dom["name_zh"],
+        "direction_hint": matched_direction,
         "venue_id": matched_venue["id"] if matched_venue else None,
         "venue_short_name": matched_venue["short_name"] if matched_venue else None,
         "venue_name": matched_venue["name"] if matched_venue else None,
         "venue_type": matched_venue["venue_type"] if matched_venue else "preprint",
         "page_limit": page_limit,
-        "available_venues_in_discipline": matched_disc.get("venue_ids", []),
+        "available_venues_in_domain": matched_dom.get("venue_ids", []),
         "mode_guides": mode_guides,
         "inference_reasons": reasons,
         "human_summary": human_summary,
@@ -390,13 +443,13 @@ def infer_research_config(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Infer entry mode, oversight mode, progression strategy, discipline, and venue from a single sentence."
+        description="Infer 4-level entry mode, oversight mode, progression strategy, domain, and venue from one sentence."
     )
     parser.add_argument("--prompt", required=True, help="Single-sentence user research request (CN or EN)")
     parser.add_argument("--entry-mode", default=None, choices=VALID_ENTRY_MODES)
     parser.add_argument("--mode", dest="oversight_mode", default=None, choices=VALID_MODES)
     parser.add_argument("--progression", dest="progression_mode", default=None, choices=VALID_PROGRESSION_MODES)
-    parser.add_argument("--discipline", default=None)
+    parser.add_argument("--domain", "--discipline", dest="domain", default=None)
     parser.add_argument("--venue", default=None)
     parser.add_argument("--custom-dir", type=Path, default=None)
     args = parser.parse_args(argv)
@@ -406,7 +459,7 @@ def main(argv: list[str] | None = None) -> int:
         entry_mode=args.entry_mode,
         oversight_mode=args.oversight_mode,
         progression_mode=args.progression_mode,
-        discipline_id=args.discipline,
+        domain_id=args.domain,
         venue_id=args.venue,
         custom_dir=args.custom_dir,
     )

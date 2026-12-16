@@ -203,10 +203,12 @@ def build_handoff_packet(
 
     artifact_hashes = _collect_artifact_hashes(ws, artifact_paths)
 
+    dom_label = state.get("domain_id") or state.get("domain_profile")
     packet_body: dict[str, Any] = {
         "schema_version": "1.0",
         "project_id": state.get("project_id"),
-        "domain_profile": state.get("domain_profile"),
+        "domain_id": dom_label,
+        "venue_id": state.get("venue_id"),
         "current_state": state.get("current_state"),
         "round": rnd,
         "target_role": role,
@@ -230,7 +232,7 @@ def build_handoff_packet(
     md_lines = [
         f"# Handoff Packet: `{role}` (Round {rnd})",
         "",
-        f"- **Project:** `{state.get('project_id')}` | **Profile:** `{state.get('domain_profile')}` | **State:** `{state.get('current_state')}`",
+        f"- **Project:** `{state.get('project_id')}` | **Domain:** `{dom_label}` | **Venue:** `{state.get('venue_id') or 'generic-preprint'}` | **State:** `{state.get('current_state')}`",
         f"- **Blind Review Isolation:** `{is_blind}`",
         "",
         "## Mandate",

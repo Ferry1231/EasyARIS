@@ -51,10 +51,11 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 - **Role:** `Topic Scout` (see [role-prompts.md](role-prompts.md)).
 - **Actions (Adapted by `entry_mode` & `progression_mode`):**
   1. Survey literature and log every inspected paper into `literature/ledger.jsonl` with explicit `verification_status`.
-  2. Scope candidate generation by `entry_mode`:
-     - `idea-driven`: Audit the user's concrete idea directly (closest prior theorem + trivial/static baseline check) without brainstorming unrelated directions.
-     - `topic-driven`: Generate 3–5 distinct angles within the specified topic.
-     - `domain-driven`: Generate 3–7 structurally distinct candidate topics in `topics/candidates.json`.
+  2. Scope candidate generation by `entry_mode` (`Domain -> Direction -> Topic -> Idea`):
+     - `domain-driven`: Scout promising sub-directions and 3–7 structurally distinct candidate topics across the domain.
+     - `direction-driven`: Skip broad domain scouting; map 3–6 sharp open topics and early ideas inside the specified direction.
+     - `topic-driven`: Formulate 2–4 competing concrete technical ideas targeting the stated topic.
+     - `idea-driven`: Audit the user's concrete idea directly (closest prior work + trivial/static baseline check) without brainstorming unrelated directions.
   3. Register candidate tracks via `ar_cli.py track add` when `progression_mode` is `multi-candidate`, `adaptive`, or `portfolio`.
   4. Score each candidate on objective early criteria (`verifiability`, `baseline_beat`, `novelty`, `resource_fit`) and flag open uncertainties.
 - **Exit:** Candidates/tracks logged and `literature/ledger.jsonl` passes `ar_cli.py validate`.

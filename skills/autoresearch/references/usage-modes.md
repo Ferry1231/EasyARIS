@@ -1,37 +1,46 @@
-# Usage Modes, Idea Progression Strategies & 24-Discipline Catalog Guide
+# Usage Modes, Four-Level Entry Hierarchy & 24-Domain Style Catalog
 
-`autoresearch-skill` organizes every research run along **three orthogonal operational axes** plus a **24-discipline × 97-venue catalog** (extensible with user-defined custom disciplines and venues) — while requiring **only a single natural-language sentence** from the user.
+`autoresearch-skill` organizes every research session along **three orthogonal operational axes** plus **24 first-level Domain style guides × 97 flagship Venue playbooks** (extensible with user-defined custom domains and venues) — while requiring **only a single natural-language sentence** from the user.
+
+> **Core Design Principle:** The **agent itself drives scientific discovery, topic ideation, hypothesis formulation, and technical execution**. The 24 Domain guides and 97 Venue guides exist specifically to calibrate **research style, progression discipline, baseline/verification rigor, and manuscript conventions**, because each academic domain and target venue has distinct norms.
 
 ---
 
-## 1. Zero-Friction Single-Sentence Interaction Contract
+## 1. Zero-Friction Single-Sentence Contract
 
-**NEVER force the user to fill out a multi-field configuration form.**
-The simplest valid user request is a single sentence such as:
+**NEVER force the user to fill out a multi-field configuration form.** A single sentence at any level of clarity is sufficient:
 - *"帮我在人工智能领域，并完成一项面向 NeurIPS 的研究。"*
-- *"我有一个 idea：用稀疏投影加速最优传输，帮我按 ICML 标准验证并成稿。"*
-- *"Help me explore computational biology and complete a study targeting Nature Methods."*
+- *"帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究。"*
+- *"帮我研究极值超图理论，面向 Advances in Mathematics。"*
+- *"基于链式稀疏 SOS 的多边际鞅最优传输数据驱动可认证界，面向 Mathematical Programming。"*
 
-Immediately run deterministic inference via:
+Run deterministic inference or direct initialization:
 ```bash
 python3 <skill_dir>/scripts/ar_cli.py infer --prompt "<user sentence>"
-```
-Or initialize directly in one command:
-```bash
 python3 <skill_dir>/scripts/ar_cli.py init --workspace ./research_workspace --prompt "<user sentence>"
 ```
 
-Report the inferred configuration concisely in 2–3 lines (entry mode, oversight mode, progression strategy, discipline, target venue, and exact mode guides loaded) and proceed immediately unless `guided` mode requests approval.
-
 ---
 
-## 2. Axis 1: User Entry Mode (`entry_mode`)
+## 2. Axis 1: Four-Level Entry Mode (`entry_mode`)
 
-| Entry Mode | Trigger Pattern | How `SCOUT` & `SELECT` Adapt | Default Pairing |
+Research requests naturally sit along a **4-level granularity hierarchy (`Domain -> Direction -> Topic -> Idea`)**:
+
+| Domain（一级学科） | Direction（研究方向） | Topic（具体课题） | Idea（具体方案/假设） |
 | :--- | :--- | :--- | :--- |
-| **`idea-driven`** | User supplies a concrete idea, method, conjecture, or hypothesis (*"我有一个 idea..."*, *"my hypothesis is..."*). | Do **not** brainstorm unrelated topics. Run a focused novelty check, closest prior-theorem comparison, and trivial/static baseline check directly on the user's idea, then advance immediately to `SPECIFY` -> `RED_TEAM`. | `focused` |
-| **`topic-driven`** | User supplies a specific sub-problem or technical topic (*"研究 SMT 求解器并行启发式"*, *"speculative decoding KV compression"*). | Scout 3–5 genuinely distinct angles/formulations within that specific topic, run trivial-baseline & resource-fit checks, and rank candidates objectively. | `adaptive` |
-| **`domain-driven`** | User supplies a broad or fuzzy discipline (*"帮我在人工智能领域..."*, *"computational finance"*). | Run full landscape scouting across 3–7 distinct high-value sub-problems within the discipline calibrated to the target venue's acceptance bar. | `adaptive` |
+| 人工智能 | 多模态大模型 | 视觉幻觉 | 基于跨模态一致性的幻觉抑制方法 |
+| 人工智能 | Agent | 持续学习 | 基于历史交互反馈的自适应经验选择 |
+| 数学 | 组合数学 | 极值超图理论 | 利用稀疏 SOS 证书改进特定超图的 Turán 密度上界 |
+| 理论物理 | 量子信息 | 量子纠缠度量 | 构造特定量子态纠缠度的可计算上下界 |
+| 计算机系统 | LLM 推理系统 | KV Cache 管理 | 基于访问模式预测的动态缓存调度 |
+| 运筹学 | 最优传输 | 多边际鞅最优传输 | 基于链式稀疏 SOS 的数据驱动可认证界 |
+
+| Entry Mode | Granularity | How `SCOUT` & `SELECT` Adapt | Auto-Paired Progression |
+| :--- | :--- | :--- | :--- |
+| **`domain-driven`** | L1: Broad first-level domain | Scout promising **Directions** & **Topics** across the domain calibrated to the target venue; run trivial-baseline & resource-fit triage. | `adaptive` |
+| **`direction-driven`** | L2: Research sub-field / direction | Skip broad discipline scouting; explore 3–6 sharp open **Topics** & early **Ideas** inside that exact direction, checking closest prior art & strong baselines. | `adaptive` |
+| **`topic-driven`** | L3: Specific research problem | Focus directly on formulating & stress-testing 2–4 competing **Ideas** (mechanisms/proofs/algorithms) that solve the exact stated topic. | `multi-candidate` |
+| **`idea-driven`** | L4: Concrete proposed idea | Do **not** brainstorm unrelated topics. Run a targeted novelty check, closest prior-theorem comparison, and trivial-baseline check directly on the user's idea, then fast-track to `SPECIFY` -> `RED_TEAM`. | `focused` |
 
 ---
 
@@ -39,8 +48,8 @@ Report the inferred configuration concisely in 2–3 lines (entry mode, oversigh
 
 | Oversight Mode | Milestone Behavior | Stops / Pauses |
 | :--- | :--- | :--- |
-| **`guided`** | Writes `checkpoints/CP_*.md` and **pauses** for human approval at key junctions. | Pauses after `SELECT` (topic/idea lock), before major scope pivots or portfolio pruning, and before `PACKAGE`. |
-| **`review-on-demand`** *(default)* | Runs autonomously while writing clean `checkpoints/CP_*.md` after `SELECT`, `SPECIFY`, `VERIFY`, and `PACKAGE`. | Never blocks unnecessarily; human can inspect, steer, or pause at any checkpoint. |
+| **`guided`** | Writes `checkpoints/CP_*.md` and **pauses** for human approval at key junctions. | Pauses after `SELECT` (topic/track lock), before major scope pivots or portfolio pruning, and before `PACKAGE`. |
+| **`review-on-demand`** *(default)* | Runs autonomously while writing clean `checkpoints/CP_*.md` after `SELECT`, `SPECIFY`, `VERIFY`, and `PACKAGE`. | Continues smoothly; human inspects, steers, or pauses anytime. |
 | **`autonomous`** | Executes end-to-end inside strict `max_rounds`, `max_wall_seconds`, and `max_execution_runs` budgets. | Stops only on budget exhaustion (`incomplete_budget_stop`), missing permissions, or irreplaceable external blockers. |
 
 ---
@@ -51,20 +60,20 @@ Managed deterministically by `scripts/track_manager.py` (`ar_cli.py track ...`) 
 
 | Strategy | Working Mechanism | CLI Lifecycle (`ar_cli.py track ...`) | Best For |
 | :--- | :--- | :--- | :--- |
-| **`focused`** | Lock **1** idea track (`TRK-001`) and drive it deeply end-to-end (maximum depth per unit budget). | `track add` (auto-promotes single track; refuses > 1 active track). | `idea-driven` runs or tight compute/round budgets. |
-| **`multi-candidate`** | Explore **multiple** candidate tracks (`TRK-001..TRK-00K`) concurrently, run cheap early falsification/trivial-baseline probes, and **prune weak or refuted directions** by objective early evidence. | `track add` (multiple) -> early probes -> `track score` -> `track prune --reason ...`. | Uncertain `topic-driven` or `domain-driven` problems where early empirical/counterexample elimination saves deep effort. |
-| **`adaptive`** *(default for topic/domain)* | **Phase 1 (Explore):** Register and probe 2–4 candidate tracks with a bounded exploration budget.<br>**Phase 2 (Focus):** Score tracks strictly on objective criteria (`verifiability`, `baseline_beat`, `novelty`, `resource_fit`, `falsification_status`), prune refuted tracks, and call `track focus` to concentrate 100% of remaining budget on the winning track. | `track add` -> `track score` -> `track prune` -> `track focus --id TRK-00X`. | Best default balance of breadth + depth for `topic-driven` and `domain-driven` research. |
-| **`portfolio`** | Maintain **multiple independent research projects** simultaneously under one workspace (`tracks/<track-id>/`), each with its own isolated `state.json`, `claims/ledger.jsonl`, sealed `runs/`, and `release/` bundle, sharing a top-level budget supervisor. | `track add` -> `track init-subproject --id TRK-001` (and `TRK-002`, ...) -> drive each child workspace independently. | Multi-paper lab agendas, parallel orthogonal hypotheses, or overnight multi-project exploration. |
+| **`focused`** | Lock **1** idea track (`TRK-001`) and drill deep end-to-end. | `track add` (auto-promotes single track; blocks > 1 active track). | `idea-driven` runs or tight compute budgets. |
+| **`multi-candidate`** | Explore **multiple** candidate ideas concurrently, run cheap early falsification probes, and **prune weaker/refuted directions** strictly by early objective evidence. | `track add` (multiple) -> early probes -> `track score` -> `track prune --reason ...`. | `topic-driven` problems with several competing technical approaches. |
+| **`adaptive`** | **Explore** multiple candidates early with bounded budget, score objectively (`verifiability`, `baseline_beat`, `novelty`, `resource_fit`, `falsification_status`), prune weak tracks, then call `track focus` to concentrate 100% of remaining resources on the strongest surviving direction. | `track add` -> `track score` -> `track prune` -> `track focus --id TRK-00X`. | `domain-driven` and `direction-driven` discovery balancing breadth and depth. |
+| **`portfolio`** | Maintain **multiple independent research projects** simultaneously under `tracks/<track-id>/`, each with isolated `state.json`, `claims/ledger.jsonl`, sealed `runs/`, and `release/` bundles. | `track add` -> `track init-subproject --id TRK-001` (and `TRK-002`, ...). | Parallel multi-paper agendas or overnight independent explorations. |
 
-**Integrity Rule for Multi-Track Progression:** Never prune or promote a track using simulated reviewer scores (`"Oral"`, `"9/10"`). Pruned and parked tracks are preserved transparently in `tracks/tracks.json` and summarized in `release/limitations.md`.
+**Integrity Rule:** Never prune or promote tracks using simulated reviewer scores (`"Oral"`, `"9/10"`). Pruned and parked tracks are preserved transparently in `tracks/tracks.json` and `release/limitations.md`.
 
 ---
 
-## 5. 24 First-Level Disciplines & Optional Target Venues
+## 5. 24 First-Level Domains (Style Guides) & 97 Venue Modes
 
-Every built-in discipline lives in `registry/disciplines.json` with a dedicated mode guide in `references/disciplines/<discipline-id>.md`, and every built-in conference/journal lives in `registry/venues.json` with a dedicated mode guide in `references/venues/<discipline-id>/<venue-id>.md`.
+Every built-in domain lives in `registry/domains.json` with a dedicated style guide in `references/domains/<domain-id>.md`, and every built-in conference/journal lives in `registry/venues.json` with a dedicated guide in `references/venues/<domain-id>/<venue-id>.md`.
 
-| # | Discipline ID | Discipline (EN / ZH) | Built-In Venue Options |
+| # | Domain ID | Domain (EN / ZH) | Built-In Venue Options |
 | :-: | :--- | :--- | :--- |
 | 1 | `mathematics` | Mathematics / 数学 | `annals-of-mathematics`, `jams`, `inventiones`, `advances-in-mathematics` |
 | 2 | `physics` | Theoretical & Computational Physics / 理论与计算物理 | `prl`, `jhep`, `prd`, `jcp-physics` |
@@ -91,37 +100,26 @@ Every built-in discipline lives in `registry/disciplines.json` with a dedicated 
 | 23 | `earth-space-sciences` | Computational Earth & Space Sciences / 计算地球与空间科学 | `james`, `grl`, `apj`, `gmd` |
 | 24 | `computational-social-science` | Computational Social Science & Humanities / 计算社会科学与人文 | `pnas`, `nature-human-behaviour`, `icwsm`, `cscw` |
 
-Always load **ONLY** the 1 active discipline guide (`references/disciplines/<id>.md`) and 1 active venue guide (`references/venues/<discipline>/<venue>.md`) listed in `state.json["mode_guides"]`. Never bulk-load other disciplines or venues into context.
+Always load **ONLY** the 1 active domain style guide (`references/domains/<id>.md`) and 1 active venue style guide (`references/venues/<domain>/<venue>.md`) listed in `state.json["mode_guides"]`.
 
 ---
 
-## 6. Extending the Catalog: User-Defined Custom Disciplines & Venues
+## 6. Adding User-Defined Custom Domains & Venues
 
-Users can promote ANY custom research field or target journal/conference into a **first-class mode** (complete with structured metadata, auto-inference aliases, and an automatically generated mode guidance `.md` file):
+Promote ANY custom field or target journal/conference into a **first-class mode** (complete with auto-inference aliases, `example_directions`, and an automatically generated `.md` style guide):
 
 ```bash
-# 1. Add a custom discipline (via flags or --from-json assets/templates/custom_discipline_spec.json)
-python3 <skill_dir>/scripts/ar_cli.py catalog add-discipline \
-  --id quantum-error-correction \
-  --name-en "Quantum Error Correction" \
-  --name-zh "量子纠错" \
-  --legacy-profile theo-hep-physics \
-  --alias "qec" --alias "量子纠错" \
-  --gate "Verify stabilizer commutation and exact [[n,k,d]] parameters algebraically."
+# Add a custom domain (via flags or --from-json assets/templates/custom_domain_spec.json)
+python3 <skill_dir>/scripts/ar_cli.py catalog add-domain \
+  --from-json <skill_dir>/assets/templates/custom_domain_spec.json
 
-# 2. Add a custom conference or journal under any built-in or custom discipline
+# Add a custom conference or journal under any built-in or custom domain
 python3 <skill_dir>/scripts/ar_cli.py catalog add-venue \
-  --id prx-quantum \
-  --discipline quantum-error-correction \
-  --name "PRX Quantum" \
-  --short-name "PRX Quantum" \
-  --type journal \
-  --page-limit 18 \
-  --review-style single-blind-refereed
+  --from-json <skill_dir>/assets/templates/custom_venue_spec.json
 
-# 3. Inspect or remove custom entries without affecting built-in catalog
-python3 <skill_dir>/scripts/ar_cli.py catalog show --discipline quantum-error-correction --venue prx-quantum
+# Inspect or cleanly remove custom entries
+python3 <skill_dir>/scripts/ar_cli.py catalog show --domain quantum-information-engineering --venue prx-quantum
 python3 <skill_dir>/scripts/ar_cli.py catalog remove-custom --venue prx-quantum
 ```
 
-Pass `--custom-dir <path>` to store custom modes inside a project workspace instead of modifying the global skill directory.
+Pass `--custom-dir <path>` to store custom modes inside a project workspace without mutating the global skill directory.

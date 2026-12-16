@@ -1,6 +1,6 @@
-# Venue Mode Guide: WINE (Conference on Web and Internet Economics) (`WINE`)
+# Venue Style Guide: WINE (Conference on Web and Internet Economics) (`WINE`)
 
-> **Venue ID:** `wine` | **Discipline:** [Computational Economics & Game Theory (计算经济学与博弈论)](../../disciplines/computational-economics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `wine` | **Domain:** [Computational Economics & Game Theory (计算经济学与博弈论)](../../domains/computational-economics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 18 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computational-economics` (Computational Economics & Game Theory) |
+| **Parent Domain** | `computational-economics` (Computational Economics & Game Theory) |
 | **Core Editorial Focus** | Algorithmic game theory, online/platform markets, equilibrium computation, fair division, ad auctions, and decentralized/blockchain incentives. |
 
 ---

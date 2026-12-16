@@ -4,16 +4,16 @@
 
 > **只需要一句话——“帮我在 xxx，并完成一项面向 xxx 的研究”——就能用你已有的 AI 订阅驱动端到端、可审计的科学研究工作流：无需天价 API 账单、不强迫填写繁琐配置表、绝不编造引用或靠模拟“Strong Accept / Oral”绕过硬门控。**
 
-`autoresearch-skill` 将渐进式披露的 **Open Agent Skill**（`skills/autoresearch/SKILL.md`）与**零第三方依赖的 Python 3.10+ 标准库确定性路由/门控/多轨道验证引擎**（`skills/autoresearch/scripts/ar_cli.py`）结合在一起。内置 **24 个一级学科 × 97 个顶会/顶刊专属研究与写作引导模式**，并支持用户随时添加自定义学科与期刊/会议模式。
+`autoresearch-skill` 将渐进式披露的 **Open Agent Skill**（`skills/autoresearch/SKILL.md`）与**零第三方依赖的 Python 3.10+ 标准库确定性路由/门控/多轨道引擎**（`skills/autoresearch/scripts/ar_cli.py`）结合在一起。由 **Agent 本身驱动科研探索与问题求解**，而内置的 **24 个一级学科（Domain）× 97 个顶会/顶刊（Venue）模式指南**（支持用户随时自定义扩展）负责精准校准不同学科与期刊会议的研究风格、推进规范、验证门控与写作节奏。
 
 ---
 
 ## 核心特色
 
-- **一句话极简启动（零表单摩擦）：** 只需输入一句自然语言（如 *“帮我在人工智能领域，并完成一项面向 NeurIPS 的研究”*），系统自动推断**使用入口模式**（`idea-driven` / `topic-driven` / `domain-driven`）、**人类参与模式**（`guided` / `review-on-demand` / `autonomous`）、**Idea 推进策略**（`focused` / `multi-candidate` / `adaptive` / `portfolio`），以及对应的**学科引导手册 + 会议/期刊引导手册**。
-- **订阅优先，零高额 API 费用：** 原生适配 Codex、Claude Code、Google Antigravity、TRAE、DeepSeek Harness (`dsh`) 与 WorkBuddy（App / IDE / CLI）。
-- **零强制依赖的本地确定性工具链：** 全部 13 个核心脚本仅依赖 **Python 3.10+ 标准库**（`pyproject.toml` 零必需运行时依赖）；`pdflatex`、`pdftoppm`、`matplotlib`、`sympy`、`pytest` 自动探测并优雅降级。
-- **支持用户扩展的一等自定义模式：** 通过 `ar_cli.py catalog add-discipline` / `add-venue` 可一键添加任意自定义领域与期刊/会议，自动写入注册表、接入一句话自动推断，并**自动生成完整的模式引导 `.md` 文档**。
+- **一句话极简启动（四级粒度自动识别）：** 无论你现在处于 `Domain（大领域）-> Direction（研究方向）-> Topic（具体课题）-> Idea（具体方案）` 哪一层，只需输入一句自然语言，系统自动推断入口模式、人类参与模式、Idea 推进策略以及对应的学科与会议/期刊风格手册。
+- **Agent 驱动探索，Domain 指引风格：** 24 个一级学科不是死板脚本，而是帮助 Agent 遵循各学科独特的研究推进习惯与严谨度门槛；真正的选题发散、证明推演与实验攻坚由 Agent 自主完成。
+- **订阅优先，零强制第三方依赖：** 原生适配 Codex、Claude Code、Google Antigravity、TRAE、DeepSeek Harness (`dsh`) 与 WorkBuddy；全部核心脚本仅依赖 Python 3.10+ 标准库。
+- **支持用户扩展的一等自定义模式：** 通过 `ar_cli.py catalog add-domain` / `add-venue` 一键注册自定义领域与期刊/会议，自动接入一句话推断并**自动生成完整的模式引导 `.md` 手册**。
 
 ---
 
@@ -39,57 +39,54 @@ Windows PowerShell：
 .\install.ps1 -ExportZip .\autoresearch-skill.zip
 ```
 
-各宿主详细安装教程：[Codex](docs/install/codex.md) · [Claude Code](docs/install/claude-code.md) · [Antigravity](docs/install/antigravity.md) · [TRAE](docs/install/trae.md) · [DeepSeek Harness (`dsh`)](docs/install/dsh.md) · [WorkBuddy](docs/install/workbuddy.md) ｜ 诚实实测状态矩阵：[docs/compatibility.md](docs/compatibility.md)
+各宿主安装指南：[Codex](docs/install/codex.md) · [Claude Code](docs/install/claude-code.md) · [Antigravity](docs/install/antigravity.md) · [TRAE](docs/install/trae.md) · [DeepSeek Harness (`dsh`)](docs/install/dsh.md) · [WorkBuddy](docs/install/workbuddy.md) ｜ 诚实实测状态矩阵：[docs/compatibility.md](docs/compatibility.md)
 
-### 2. 一句话直接启动（自动推断模式）
+### 2. 四级粒度一句话直接启动
 
-```text
-帮我在人工智能领域，并完成一项面向 NeurIPS 的研究。
-```
-或：
-```text
-我有一个 idea：用低秩投影加速最优传输 Sinkhorn 迭代，面向 ICML 完成验证并写稿。
-```
-或：
-```text
-全自动在密码学领域同时维护多个独立课题，面向 CRYPTO。
-```
+| 粒度层级 | 一句话示例 | 自动推断配置 |
+| :--- | :--- | :--- |
+| **Domain** (`domain-driven`) | `帮我在人工智能领域，并完成一项面向 NeurIPS 的研究` | `domain-driven` · `review-on-demand` · `adaptive` · AI / NeurIPS |
+| **Direction** (`direction-driven`) | `帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究` | `direction-driven` · `review-on-demand` · `adaptive` · 计算机系统 / OSDI |
+| **Topic** (`topic-driven`) | `帮我在 LLM 推理系统中研究 KV Cache 管理问题，面向 OSDI` | `topic-driven` · `review-on-demand` · `multi-candidate` · 计算机系统 / OSDI |
+| **Idea** (`idea-driven`) | `基于访问模式预测的动态 KV Cache 缓存调度，面向 OSDI` | `idea-driven` · `review-on-demand` · `focused` · 计算机系统 / OSDI |
 
-### 3. 本地确定性 CLI 快速体验
+更多四级粒度示例见 [examples/quickstart_prompts.md](examples/quickstart_prompts.md)。
+
+### 3. 本地 CLI 快速体验
 
 ```bash
-# 体验一句话自动推断（模式 + 学科 + 会议/期刊 + 引导手册路径）
+# 体验一句话自动推断
 python3 skills/autoresearch/scripts/ar_cli.py infer \
-  --prompt "帮我在形式化验证领域研究 SMT 求解器并行启发式，面向 CAV，同时探索多个方向优胜劣汰"
+  --prompt "帮我在运筹学的最优传输方向，完成一项面向 Mathematical Programming 的研究"
 
-# 一句话直接初始化标准化研究工作区
+# 一句话初始化标准化研究工作区
 python3 skills/autoresearch/scripts/ar_cli.py init \
   --workspace ./my_research --prompt "帮我在人工智能领域，并完成一项面向 NeurIPS 的研究"
 
-# 查看全部 24 个一级学科与 97 个会议/期刊，或添加你自己的自定义模式
-python3 skills/autoresearch/scripts/ar_cli.py catalog list-disciplines
-python3 skills/autoresearch/scripts/ar_cli.py catalog list-venues --discipline artificial-intelligence
-python3 skills/autoresearch/scripts/ar_cli.py catalog add-discipline --from-json skills/autoresearch/assets/templates/custom_discipline_spec.json
-python3 skills/autoresearch/scripts/ar_cli.py catalog add-venue --from-json skills/autoresearch/assets/templates/custom_venue_spec.json
+# 查看全部 24 个领域与 97 个会议/期刊，或添加你自己的自定义模式
+python3 skills/autoresearch/scripts/ar_cli.py catalog list-domains
+python3 skills/autoresearch/scripts/ar_cli.py catalog list-venues --domain computer-systems
+python3 skills/autoresearch/scripts/ar_cli.py catalog add-domain --from-json examples/custom_mode_example/custom_domain_spec.json
+python3 skills/autoresearch/scripts/ar_cli.py catalog add-venue --from-json examples/custom_mode_example/custom_venue_spec.json
 ```
 
 ---
 
 ## 三大核心使用模式矩阵
 
-完整说明见 [docs/modes-and-disciplines.md](docs/modes-and-disciplines.md)：
+完整说明见 [docs/modes-and-domains.md](docs/modes-and-domains.md)：
 
 | 模式维度 | 可选模式 | 核心机制 |
 | :--- | :--- | :--- |
-| **1. 用户使用模式 (`entry_mode`)** | **`idea-driven`**（已有具体 idea）<br>**`topic-driven`**（给出具体子题）<br>**`domain-driven`**（给出模糊大领域） | 决定 `SCOUT/SELECT` 的发散深度：已有 idea 直接做新颖性与平凡基线体检并快速进入形式化与红队；具体子题聚焦 3–5 个切入点；模糊领域做全景 3–7 方向侦察。 |
-| **2. 用户参与模式 (`mode`)** | **`guided`**（关键节点人工审批）<br>**`review-on-demand`**（默认，自动推进+里程碑检查点）<br>**`autonomous`**（硬预算内无人值守自跑） | 平衡人类掌控感与省心程度，断线后随时通过 `ar_cli.py state resume` 无损续跑。 |
-| **3. Idea 推进模式 (`progression_mode`)** | **`focused`**（聚焦单一 Idea 持续深入）<br>**`multi-candidate`**（同时探索多方向，按早期证据淘汰弱项）<br>**`adaptive`**（先多路探索，再集中资源攻克最优方向）<br>**`portfolio`**（同时维护多个独立子研究项目 `tracks/<id>/`） | 由 `ar_cli.py track` 确定性管理轨道登记、客观早期评分、淘汰剪枝、资源收敛与独立子项目初始化；所有被淘汰轨道透明保留在 `release/limitations.md`。 |
+| **1. 用户入口模式 (`entry_mode`)** | **`domain-driven`**（一级学科大领域）<br>**`direction-driven`**（具体研究方向/子领域）<br>**`topic-driven`**（具体研究课题/问题）<br>**`idea-driven`**（已有具体核心方法/假设） | 对应 `Domain -> Direction -> Topic -> Idea` 四级颗粒度，自动调整 `SCOUT/SELECT` 的发散宽度与起跑位置。 |
+| **2. 人类参与模式 (`mode`)** | **`guided`**（关键节点人工审批）<br>**`review-on-demand`**（默认，自动推进+里程碑检查点）<br>**`autonomous`**（硬预算内无人值守自跑） | 平衡人工把关与省心程度，断线后随时通过 `ar_cli.py state resume` 无损续跑。 |
+| **3. Idea 推进模式 (`progression_mode`)** | **`focused`**（聚焦单一 Idea 持续深入）<br>**`multi-candidate`**（同时探索多方向，按早期证据淘汰弱项）<br>**`adaptive`**（先多路探索，再集中资源攻克最优方向）<br>**`portfolio`**（同时维护多个独立子研究项目 `tracks/<id>/`） | 由 `ar_cli.py track` 确定性管理轨道登记、客观早期评分、剪枝淘汰、收敛聚焦与独立子工作区管理；所有被淘汰轨道诚实留档在 `release/limitations.md`。 |
 
 ---
 
-## 24 个一级学科 × 97 个会议/期刊专属模式引导（支持自定义扩展）
+## 24 个一级学科（Domain）× 97 个会议/期刊风格指南
 
-每个学科均配有独立模式引导文档（`skills/autoresearch/references/disciplines/<id>.md`），每个会议/期刊均配有独立的研究设计、证据标尺、写作节奏与常见拒稿防雷指南（`skills/autoresearch/references/venues/<discipline>/<venue>.md`）：
+每个领域均配有独立的研究与推进风格手册（`skills/autoresearch/references/domains/<id>.md`），每个会议/期刊均配有独立的证据标尺、写作节奏与常见拒稿防雷指南（`skills/autoresearch/references/venues/<domain>/<venue>.md`）：
 
 1. **数学（Mathematics）**：Annals of Mathematics · JAMS · Inventiones Mathematicae · Advances in Mathematics
 2. **理论与计算物理（Physics）**：PRL · JHEP · PRD · JCP
@@ -127,13 +124,14 @@ python3 skills/autoresearch/scripts/ar_cli.py catalog add-venue --from-json skil
 
 ---
 
-## 示例回放与测试验证
+## 示例与测试验证
 
-```bash
-pytest -v
-# 或零依赖标准库测试：
-python3 -m unittest discover -s tests -v
-```
+- 使用示例与自定义模式示例：[examples/](examples/README.md)
+- 自动化测试套件与离线回放夹具（`tests/fixtures/`）：
+  ```bash
+  pytest -v
+  python3 -m unittest discover -s tests -v
+  ```
 
 ## 开源协议
 

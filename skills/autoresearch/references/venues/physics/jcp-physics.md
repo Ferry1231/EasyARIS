@@ -1,6 +1,6 @@
-# Venue Mode Guide: Journal of Computational Physics (`JCP`)
+# Venue Style Guide: Journal of Computational Physics (`JCP`)
 
-> **Venue ID:** `jcp-physics` | **Discipline:** [Theoretical & Computational Physics (理论与计算物理)](../../disciplines/physics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `jcp-physics` | **Domain:** [Theoretical & Computational Physics (理论与计算物理)](../../domains/physics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `physics` (Theoretical & Computational Physics) |
+| **Parent Domain** | `physics` (Theoretical & Computational Physics) |
 | **Core Editorial Focus** | Novel numerical methods, structure-preserving discretizations, and high-accuracy solvers for physical PDEs and kinetic/quantum systems. |
 
 ---

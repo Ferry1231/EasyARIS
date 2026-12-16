@@ -1,6 +1,6 @@
-# Venue Mode Guide: Annals of Mathematics (`Annals`)
+# Venue Style Guide: Annals of Mathematics (`Annals`)
 
-> **Venue ID:** `annals-of-mathematics` | **Discipline:** [Mathematics (数学)](../../disciplines/mathematics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `annals-of-mathematics` | **Domain:** [Mathematics (数学)](../../domains/mathematics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `mathematics` (Mathematics) |
+| **Parent Domain** | `mathematics` (Mathematics) |
 | **Core Editorial Focus** | Landmark, field-shaping solutions to major open mathematical problems and deep structural theorems of broad significance. |
 
 ---

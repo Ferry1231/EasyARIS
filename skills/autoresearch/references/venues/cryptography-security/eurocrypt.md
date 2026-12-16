@@ -1,6 +1,6 @@
-# Venue Mode Guide: IACR EUROCRYPT (`EUROCRYPT`)
+# Venue Style Guide: IACR EUROCRYPT (`EUROCRYPT`)
 
-> **Venue ID:** `eurocrypt` | **Discipline:** [Cryptography & Security (密码学与安全)](../../disciplines/cryptography-security.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `eurocrypt` | **Domain:** [Cryptography & Security (密码学与安全)](../../domains/cryptography-security.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 30 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `cryptography-security` (Cryptography & Security) |
+| **Parent Domain** | `cryptography-security` (Cryptography & Security) |
 | **Core Editorial Focus** | Foundational and applied cryptography, symmetric/asymmetric cryptanalysis, lattice/isogeny/code-based crypto, ZK proofs, and secure computation. |
 
 ---

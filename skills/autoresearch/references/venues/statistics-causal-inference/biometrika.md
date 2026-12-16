@@ -1,6 +1,6 @@
-# Venue Mode Guide: Biometrika (`Biometrika`)
+# Venue Style Guide: Biometrika (`Biometrika`)
 
-> **Venue ID:** `biometrika` | **Discipline:** [Statistics & Causal Inference (统计学与因果推断)](../../disciplines/statistics-causal-inference.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `biometrika` | **Domain:** [Statistics & Causal Inference (统计学与因果推断)](../../domains/statistics-causal-inference.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 16 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `statistics-causal-inference` (Statistics & Causal Inference) |
+| **Parent Domain** | `statistics-causal-inference` (Statistics & Causal Inference) |
 | **Core Editorial Focus** | Concise, high-precision statistical theory and methodology, survival/longitudinal/causal analysis, and exact/asymptotic inference. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: IEEE Symposium on Security and Privacy (S&P / Oakland) (`IEEE S&P`)
+# Venue Style Guide: IEEE Symposium on Security and Privacy (S&P / Oakland) (`IEEE S&P`)
 
-> **Venue ID:** `ieee-sp` | **Discipline:** [Cryptography & Security (密码学与安全)](../../disciplines/cryptography-security.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `ieee-sp` | **Domain:** [Cryptography & Security (密码学与安全)](../../domains/cryptography-security.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 13 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `cryptography-security` (Cryptography & Security) |
+| **Parent Domain** | `cryptography-security` (Cryptography & Security) |
 | **Core Editorial Focus** | Systems security, applied cryptography, privacy/DP, ML security, software/hardware security, and network/web security. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: Nature Neuroscience (`Nat. Neurosci.`)
+# Venue Style Guide: Nature Neuroscience (`Nat. Neurosci.`)
 
-> **Venue ID:** `nature-neuroscience` | **Discipline:** [Computational Neuroscience (计算神经科学)](../../disciplines/computational-neuroscience.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `nature-neuroscience` | **Domain:** [Computational Neuroscience (计算神经科学)](../../domains/computational-neuroscience.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 10 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-neuroscience` (Computational Neuroscience) |
+| **Parent Domain** | `computational-neuroscience` (Computational Neuroscience) |
 | **Core Editorial Focus** | High-impact mechanistic and computational discoveries advancing fundamental understanding of brain circuits, behavior, and neural computation. |
 
 ---

@@ -1,8 +1,7 @@
-"""Tests for 24-discipline / 97-venue catalog, single-sentence mode inference, and custom mode registration."""
+"""Tests for 24-domain / 97-venue style catalog, 4-level inference (Domain/Direction/Topic/Idea), and custom mode registration."""
 
 from __future__ import annotations
 
-import json
 import sys
 import tempfile
 import unittest
@@ -32,12 +31,15 @@ class TestModesAndCatalog(unittest.TestCase):
     def tearDown(self) -> None:
         self._tmp.cleanup()
 
-    def test_builtin_24_disciplines_97_venues_and_guides_exist(self) -> None:
+    def test_builtin_24_domains_97_venues_guides_exist_and_profiles_removed(self) -> None:
+        # Legacy profiles/ folder should be cleanly gone
+        self.assertFalse((REPO_ROOT / "skills" / "autoresearch" / "references" / "profiles").exists())
+
         cat = catalog_manager.load_catalog()
-        disciplines = cat["disciplines"]
+        domains = cat["domains"]
         venues = cat["venues"]
 
-        builtin_d = [d for d in disciplines.values() if d.get("source") == "builtin"]
+        builtin_d = [d for d in domains.values() if d.get("source") == "builtin"]
         builtin_v = [v for v in venues.values() if v.get("source") == "builtin"]
 
         self.assertEqual(len(builtin_d), 24)
@@ -45,68 +47,105 @@ class TestModesAndCatalog(unittest.TestCase):
         self.assertGreaterEqual(len(builtin_v), 96)
 
         for d in builtin_d:
+            self.assertNotIn("legacy_profile", d)
             self.assertGreaterEqual(len(d["venue_ids"]), 4, f"{d['id']} has < 4 venues")
+            self.assertGreaterEqual(len(d["example_directions"]), 4, f"{d['id']} missing example_directions")
             guide = catalog_manager.resolve_guide_file(d)
-            self.assertTrue(guide.is_file(), f"Missing discipline guide: {guide}")
+            self.assertTrue(guide.is_file(), f"Missing domain guide: {guide}")
             text = guide.read_text(encoding="utf-8")
             self.assertIn(d["name_en"], text)
             self.assertIn(d["name_zh"], text)
+            self.assertIn("The agent itself drives scientific discovery", text)
 
         for v in builtin_v:
-            self.assertIn(v["discipline_id"], disciplines)
+            self.assertIn(v["domain_id"], domains)
             guide = catalog_manager.resolve_guide_file(v)
             self.assertTrue(guide.is_file(), f"Missing venue guide: {guide}")
             text = guide.read_text(encoding="utf-8")
             self.assertIn(v["name"], text)
             self.assertIn("Common Rejection Modes", text)
 
-    def test_zero_friction_single_sentence_inference_cn_and_en(self) -> None:
-        # 1. Domain-driven CN + NeurIPS -> domain-driven, review-on-demand, adaptive
+    def test_four_level_granularity_inference_domain_direction_topic_idea(self) -> None:
+        # L1: domain-driven -> adaptive
         r1 = infer_research_config("帮我在人工智能领域，并完成一项面向 NeurIPS 的研究")
         self.assertEqual(r1["entry_mode"], "domain-driven")
         self.assertEqual(r1["oversight_mode"], "review-on-demand")
         self.assertEqual(r1["progression_mode"], "adaptive")
-        self.assertEqual(r1["discipline_id"], "artificial-intelligence")
+        self.assertEqual(r1["domain_id"], "artificial-intelligence")
         self.assertEqual(r1["venue_id"], "neurips")
-        self.assertEqual(r1["page_limit"], 9)
 
-        # 2. Idea-driven CN + ICML -> idea-driven, focused
-        r2 = infer_research_config("我有一个idea：用稀疏投影加速最优传输，面向ICML验证")
-        self.assertEqual(r2["entry_mode"], "idea-driven")
-        self.assertEqual(r2["oversight_mode"], "review-on-demand")
-        self.assertEqual(r2["progression_mode"], "focused")
-        self.assertEqual(r2["venue_id"], "icml")
-        self.assertEqual(r2["page_limit"], 8)
+        # L2: direction-driven across multiple real domains (AI/Multimodal, Systems/LLM Inference, OR/OT, Physics/QI)
+        r2a = infer_research_config("帮我在人工智能的多模态大模型方向，完成一项面向 CVPR 的研究")
+        self.assertEqual(r2a["entry_mode"], "direction-driven")
+        self.assertEqual(r2a["progression_mode"], "adaptive")
+        self.assertEqual(r2a["domain_id"], "artificial-intelligence")
+        self.assertEqual(r2a["direction_hint"], "多模态大模型")
+        self.assertEqual(r2a["venue_id"], "cvpr")
 
-        # 3. Topic-driven CN + CAV + multi-candidate
-        r3 = infer_research_config("帮我在形式化验证领域研究 SMT 求解器并行启发式，面向 CAV，同时探索多个方向优胜劣汰")
-        self.assertEqual(r3["entry_mode"], "topic-driven")
-        self.assertEqual(r3["progression_mode"], "multi-candidate")
-        self.assertEqual(r3["discipline_id"], "formal-methods")
-        self.assertEqual(r3["venue_id"], "cav")
+        r2b = infer_research_config("帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究")
+        self.assertEqual(r2b["entry_mode"], "direction-driven")
+        self.assertEqual(r2b["domain_id"], "computer-systems")
+        self.assertEqual(r2b["direction_hint"], "LLM 推理系统")
+        self.assertEqual(r2b["venue_id"], "osdi")
 
-        # 4. Autonomous + portfolio + CRYPTO
-        r4 = infer_research_config("全自动在密码学领域同时维护多个独立课题，面向CRYPTO")
-        self.assertEqual(r4["oversight_mode"], "autonomous")
-        self.assertEqual(r4["progression_mode"], "portfolio")
-        self.assertEqual(r4["discipline_id"], "cryptography-security")
-        self.assertEqual(r4["venue_id"], "crypto")
+        r2c = infer_research_config("帮我在运筹学的最优传输方向，完成一项面向 Mathematical Programming 的研究")
+        self.assertEqual(r2c["entry_mode"], "direction-driven")
+        self.assertEqual(r2c["domain_id"], "operations-research")
+        self.assertEqual(r2c["direction_hint"], "最优传输")
+        self.assertEqual(r2c["venue_id"], "mathematical-programming")
 
-        # 5. Guided English prompt targeting Mathematical Finance
-        r5 = infer_research_config("Guided research on rough volatility pricing targeting Mathematical Finance")
-        self.assertEqual(r5["oversight_mode"], "guided")
-        self.assertEqual(r5["entry_mode"], "topic-driven")
-        self.assertEqual(r5["discipline_id"], "computational-finance")
-        self.assertEqual(r5["venue_id"], "mathematical-finance")
+        r2d = infer_research_config("帮我在理论物理的量子信息方向，完成一项面向 PRL 的研究")
+        self.assertEqual(r2d["entry_mode"], "direction-driven")
+        self.assertEqual(r2d["domain_id"], "physics")
+        self.assertEqual(r2d["direction_hint"], "量子信息")
+        self.assertEqual(r2d["venue_id"], "prl")
 
-        # 6. Explicit overrides take precedence over inference
+        # L3: topic-driven -> multi-candidate
+        r3a = infer_research_config("帮我在 LLM 推理系统中研究 KV Cache 管理问题，面向 OSDI")
+        self.assertEqual(r3a["entry_mode"], "topic-driven")
+        self.assertEqual(r3a["progression_mode"], "multi-candidate")
+        self.assertEqual(r3a["domain_id"], "computer-systems")
+        self.assertEqual(r3a["venue_id"], "osdi")
+
+        r3b = infer_research_config("帮我在人工智能的 Agent 方向研究持续学习问题，面向 ICML")
+        self.assertEqual(r3b["entry_mode"], "topic-driven")
+        self.assertEqual(r3b["progression_mode"], "multi-candidate")
+        self.assertEqual(r3b["domain_id"], "artificial-intelligence")
+        self.assertEqual(r3b["venue_id"], "icml")
+
+        # L4: idea-driven -> focused
+        r4a = infer_research_config("基于跨模态一致性的视觉幻觉抑制方法，帮我面向 NeurIPS 验证并写稿")
+        self.assertEqual(r4a["entry_mode"], "idea-driven")
+        self.assertEqual(r4a["progression_mode"], "focused")
+        self.assertEqual(r4a["domain_id"], "artificial-intelligence")
+        self.assertEqual(r4a["venue_id"], "neurips")
+
+        r4b = infer_research_config("利用稀疏 SOS 证书改进特定超图的 Turán 密度上界，面向 JAMS")
+        self.assertEqual(r4b["entry_mode"], "idea-driven")
+        self.assertEqual(r4b["progression_mode"], "focused")
+        self.assertEqual(r4b["domain_id"], "mathematics")
+        self.assertEqual(r4b["venue_id"], "jams")
+
+        r4c = infer_research_config("基于链式稀疏 SOS 的多边际鞅最优传输数据驱动可认证界，面向 Mathematical Programming")
+        self.assertEqual(r4c["entry_mode"], "idea-driven")
+        self.assertEqual(r4c["progression_mode"], "focused")
+        self.assertEqual(r4c["domain_id"], "operations-research")
+        self.assertEqual(r4c["venue_id"], "mathematical-programming")
+
+        # Oversight + portfolio + explicit override checks
+        r5 = infer_research_config("全自动在密码学领域同时维护多个独立课题，面向CRYPTO")
+        self.assertEqual(r5["oversight_mode"], "autonomous")
+        self.assertEqual(r5["progression_mode"], "portfolio")
+        self.assertEqual(r5["domain_id"], "cryptography-security")
+        self.assertEqual(r5["venue_id"], "crypto")
+
         r6 = infer_research_config(
             "帮我在人工智能领域做一篇 NeurIPS 研究",
-            entry_mode="idea-driven",
+            entry_mode="direction-driven",
             oversight_mode="guided",
             progression_mode="focused",
         )
-        self.assertEqual(r6["entry_mode"], "idea-driven")
+        self.assertEqual(r6["entry_mode"], "direction-driven")
         self.assertEqual(r6["oversight_mode"], "guided")
         self.assertEqual(r6["progression_mode"], "focused")
 
@@ -114,36 +153,35 @@ class TestModesAndCatalog(unittest.TestCase):
         ws = self.tmp_root / "prompt_ws"
         summary = init_workspace(
             workspace=ws,
-            prompt="帮我在机器人与工程仿真领域，完成一项面向 RSS 的研究",
+            prompt="帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究",
             skip_probe=True,
         )
-        self.assertEqual(summary["discipline_id"], "robotics-engineering")
-        self.assertEqual(summary["venue_id"], "rss")
-        self.assertEqual(summary["entry_mode"], "domain-driven")
+        self.assertEqual(summary["domain_id"], "computer-systems")
+        self.assertEqual(summary["direction_hint"], "LLM 推理系统")
+        self.assertEqual(summary["venue_id"], "osdi")
+        self.assertEqual(summary["entry_mode"], "direction-driven")
         self.assertEqual(summary["mode"], "review-on-demand")
         self.assertEqual(summary["progression_mode"], "adaptive")
-        self.assertEqual(summary["page_limit"], 8)
-        self.assertIn("references/disciplines/robotics-engineering.md", summary["mode_guides"])
-        self.assertIn("references/venues/robotics-engineering/rss.md", summary["mode_guides"])
+        self.assertEqual(summary["page_limit"], 12)
+        self.assertIn("references/domains/computer-systems.md", summary["mode_guides"])
+        self.assertIn("references/venues/computer-systems/osdi.md", summary["mode_guides"])
         self.assertTrue((ws / "tracks" / "tracks.json").is_file())
 
-    def test_custom_discipline_and_venue_registration_with_auto_guides_and_inference(self) -> None:
+    def test_custom_domain_and_venue_registration_with_auto_guides_and_inference(self) -> None:
         custom_dir = self.tmp_root / "custom_registry"
 
-        # Register custom discipline from template JSON
         rc1 = ar_cli.main(
             [
                 "catalog",
                 "--custom-dir",
                 str(custom_dir),
-                "add-discipline",
+                "add-domain",
                 "--from-json",
-                str(TEMPLATES_DIR / "custom_discipline_spec.json"),
+                str(TEMPLATES_DIR / "custom_domain_spec.json"),
             ]
         )
         self.assertEqual(rc1, 0)
 
-        # Register custom venue under that custom discipline
         rc2 = ar_cli.main(
             [
                 "catalog",
@@ -156,28 +194,28 @@ class TestModesAndCatalog(unittest.TestCase):
         )
         self.assertEqual(rc2, 0)
 
-        # Verify generated Markdown guides exist and contain rich custom criteria
-        disc_guide = custom_dir / "references" / "disciplines" / "quantum-information-engineering.md"
+        dom_guide = custom_dir / "references" / "domains" / "quantum-information-engineering.md"
         venue_guide = custom_dir / "references" / "venues" / "quantum-information-engineering" / "prx-quantum.md"
-        self.assertTrue(disc_guide.is_file())
+        self.assertTrue(dom_guide.is_file())
         self.assertTrue(venue_guide.is_file())
-        self.assertIn("PRX Quantum", disc_guide.read_text(encoding="utf-8"))
-        self.assertIn("Quantum Information & Error Correction", disc_guide.read_text(encoding="utf-8"))
+        self.assertIn("PRX Quantum", dom_guide.read_text(encoding="utf-8"))
+        self.assertIn("Quantum Information & Error Correction", dom_guide.read_text(encoding="utf-8"))
         self.assertIn("PRX Quantum", venue_guide.read_text(encoding="utf-8"))
 
-        # Verify single-sentence auto-inference immediately recognizes custom discipline & venue!
+        # Single-sentence auto-inference recognizes the custom domain, direction, and journal!
         inferred = infer_research_config(
-            "帮我在量子纠错领域，完成一项面向 PRX Quantum 的研究",
+            "帮我在量子纠错方向，完成一项面向 PRX Quantum 的研究",
             custom_dir=custom_dir,
         )
-        self.assertEqual(inferred["discipline_id"], "quantum-information-engineering")
+        self.assertEqual(inferred["entry_mode"], "direction-driven")
+        self.assertEqual(inferred["domain_id"], "quantum-information-engineering")
         self.assertEqual(inferred["venue_id"], "prx-quantum")
         self.assertEqual(inferred["page_limit"], 18)
 
-        # Also test attaching a custom venue to a built-in discipline
+        # Attach custom venue to a built-in domain
         res_ai_v = catalog_manager.add_custom_venue(
             venue_id="aaai-custom",
-            discipline_id="artificial-intelligence",
+            domain_id="artificial-intelligence",
             name="AAAI Conference on Artificial Intelligence",
             short_name="AAAI",
             venue_type="conference",
@@ -187,44 +225,42 @@ class TestModesAndCatalog(unittest.TestCase):
         self.assertTrue(res_ai_v["ok"])
         self.assertTrue(Path(res_ai_v["guide_file"]).is_file())
 
-        # Refuses overwriting a built-in discipline or venue
+        # Refuses overwriting built-in domain or venue
         with self.assertRaises(ValueError):
-            catalog_manager.add_custom_discipline(
-                discipline_id="mathematics",
+            catalog_manager.add_custom_domain(
+                domain_id="mathematics",
                 name_en="Fake Math",
                 custom_dir=custom_dir,
             )
         with self.assertRaises(ValueError):
             catalog_manager.add_custom_venue(
                 venue_id="neurips",
-                discipline_id="artificial-intelligence",
+                domain_id="artificial-intelligence",
                 name="Fake NeurIPS",
                 custom_dir=custom_dir,
             )
 
-        # Remove custom entries cleanly
         rm = catalog_manager.remove_custom_entry(
-            discipline_id="quantum-information-engineering",
+            domain_id="quantum-information-engineering",
             custom_dir=custom_dir,
         )
-        self.assertIn("discipline:quantum-information-engineering", rm["removed"])
+        self.assertIn("domain:quantum-information-engineering", rm["removed"])
         self.assertIn("venue:prx-quantum", rm["removed"])
-        self.assertFalse(disc_guide.exists())
+        self.assertFalse(dom_guide.exists())
         self.assertFalse(venue_guide.exists())
 
-    def test_export_zip_bundles_registry_and_all_discipline_venue_guides(self) -> None:
+    def test_export_zip_bundles_domains_registry_without_legacy_profiles(self) -> None:
         zip_path = self.tmp_root / "full_skill.zip"
         install_skill.run_installer(hosts=[], export_zip=zip_path)
         with zipfile.ZipFile(zip_path, "r") as zf:
             names = set(zf.namelist())
-            self.assertIn("autoresearch/registry/disciplines.json", names)
+            self.assertIn("autoresearch/registry/domains.json", names)
             self.assertIn("autoresearch/registry/venues.json", names)
             self.assertIn("autoresearch/references/usage-modes.md", names)
-            self.assertIn("autoresearch/references/disciplines/mathematics.md", names)
+            self.assertIn("autoresearch/references/domains/mathematics.md", names)
             self.assertIn("autoresearch/references/venues/artificial-intelligence/neurips.md", names)
-            self.assertIn("autoresearch/scripts/mode_router.py", names)
-            self.assertIn("autoresearch/scripts/catalog_manager.py", names)
-            self.assertIn("autoresearch/scripts/track_manager.py", names)
+            self.assertFalse(any("references/profiles/" in n for n in names))
+            self.assertFalse(any("references/disciplines/" in n for n in names))
 
 
 if __name__ == "__main__":

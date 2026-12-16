@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACL (Annual Meeting of the Association for Computational Linguistics) (`ACL`)
+# Venue Style Guide: ACL (Annual Meeting of the Association for Computational Linguistics) (`ACL`)
 
-> **Venue ID:** `acl` | **Discipline:** [Artificial Intelligence (人工智能)](../../disciplines/artificial-intelligence.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `acl` | **Domain:** [Artificial Intelligence (人工智能)](../../domains/artificial-intelligence.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 8 main-body pages |
 | **Review Model** | `double-blind-arr` |
-| **Parent Discipline** | `artificial-intelligence` (Artificial Intelligence) |
+| **Parent Domain** | `artificial-intelligence` (Artificial Intelligence) |
 | **Core Editorial Focus** | Computational linguistics, natural language processing, LLM reasoning/alignment/evaluation, multilingual NLP, and human-centered language technology. |
 
 ---

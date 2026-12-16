@@ -1,6 +1,6 @@
-# Venue Mode Guide: The Journal of Finance (`JF`)
+# Venue Style Guide: The Journal of Finance (`JF`)
 
-> **Venue ID:** `journal-of-finance` | **Discipline:** [Computational Finance (计算金融)](../../disciplines/computational-finance.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `journal-of-finance` | **Domain:** [Computational Finance (计算金融)](../../domains/computational-finance.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 45 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-finance` (Computational Finance) |
+| **Parent Domain** | `computational-finance` (Computational Finance) |
 | **Core Editorial Focus** | Premier empirical and theoretical financial economics: asset pricing, corporate finance, market microstructure, and empirical ML in asset pricing. |
 
 ---

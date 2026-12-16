@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM CCS (Computer and Communications Security) (`ACM CCS`)
+# Venue Style Guide: ACM CCS (Computer and Communications Security) (`ACM CCS`)
 
-> **Venue ID:** `ccs` | **Discipline:** [Cryptography & Security (密码学与安全)](../../disciplines/cryptography-security.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `ccs` | **Domain:** [Cryptography & Security (密码学与安全)](../../domains/cryptography-security.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 12 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `cryptography-security` (Cryptography & Security) |
+| **Parent Domain** | `cryptography-security` (Cryptography & Security) |
 | **Core Editorial Focus** | Applied cryptography, privacy-enhancing technologies, systems/AI/blockchain/network security, and formal security verification. |
 
 ---

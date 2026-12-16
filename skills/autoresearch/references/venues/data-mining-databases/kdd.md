@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM SIGKDD (`KDD`)
+# Venue Style Guide: ACM SIGKDD (`KDD`)
 
-> **Venue ID:** `kdd` | **Discipline:** [Data Mining & Databases (数据挖掘与数据库)](../../disciplines/data-mining-databases.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `kdd` | **Domain:** [Data Mining & Databases (数据挖掘与数据库)](../../domains/data-mining-databases.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 9 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `data-mining-databases` (Data Mining & Databases) |
+| **Parent Domain** | `data-mining-databases` (Data Mining & Databases) |
 | **Core Editorial Focus** | Data mining, knowledge discovery, graph/time-series/tabular modeling, recommender systems, anomaly detection, and scalable applied ML. |
 
 ---

@@ -1,35 +1,36 @@
 ---
 name: autoresearch
-description: This skill should be used when the user wants to run an automated or semi-automated scientific research workflow from a single sentence across 24 academic disciplines and target conferences or journals — auto-inferring entry mode, oversight mode, and idea progression strategy while enforcing proof auditing, sealed experiments, blind review, TikZ/Matplotlib figures, and section-by-section LaTeX writing.
+description: This skill should be used when the user wants to run an automated or semi-automated scientific research workflow from a single sentence across 24 academic domains and 97 target conferences or journals — auto-inferring domain/direction/topic/idea entry mode, oversight mode, and progression strategy while enforcing proof auditing, sealed experiments, blind review, TikZ/Matplotlib figures, and section-by-section LaTeX writing.
 ---
 
 # AutoResearch: Subscription-First Auditable Research Workflow
 
-Run an end-to-end, deterministic, and scientifically honest research pipeline from a **single sentence** — across **24 first-level academic disciplines**, **97 flagship conference/journal modes**, and **user-defined custom modes** — all the way to verified artifacts or an honest negative/budget-stop report, without costly API bills or fabricated review scores.
+Run an end-to-end, deterministic, and scientifically honest research pipeline from a **single sentence** — guided by **24 first-level domain style playbooks**, **97 conference/journal playbooks**, and **user-defined custom modes** — all the way to verified artifacts or an honest negative/budget-stop report, without costly API bills or fabricated review scores.
 
-This skill operates as a **progressive-disclosure router**. Keep context lean: do **not** read every file under `references/` upfront. Load only the active mode guide, the single active discipline guide, the single active venue guide, and the reference file needed for your current state.
+The **agent itself drives scientific discovery, hypothesis generation, and problem solving**. Domain and venue guides calibrate **research & progression style, rigor gates, baseline norms, and writing rhythm** — never load all guides upfront; load only the single active domain guide, the single active venue guide, and the reference file needed for your current state.
 
 ---
 
 ## 1. Zero-Friction One-Sentence Contract & Three Mode Axes
 
-**Never force the user to fill out a configuration form.** A single sentence is sufficient:
-> *"帮我在人工智能领域，并完成一项面向 NeurIPS 的研究。"* / *"Help me test my idea on sparse Sinkhorn projection targeting ICML."*
+**Never force the user to fill out a configuration form.** One natural sentence at any clarity level is enough:
+> *"帮我在人工智能领域，并完成一项面向 NeurIPS 的研究。"* / *"帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究。"* / *"利用稀疏 SOS 证书改进特定超图的 Turán 密度上界，面向 JAMS。"*
 
-Run `ar_cli.py infer --prompt "..."` (or `ar_cli.py init --workspace <dir> --prompt "..."`) to automatically infer all three orthogonal mode axes plus the target discipline and venue, report the inferred setup in 2–3 lines, and start immediately:
+Run `ar_cli.py infer --prompt "..."` (or `ar_cli.py init --workspace <dir> --prompt "..."`) to auto-infer all three orthogonal mode axes plus domain and target venue, report the inferred setup in 2–3 lines, and start immediately:
 
-1. **Entry Mode (`entry_mode`):**
-   - `idea-driven`: User provides a concrete idea/hypothesis -> targeted novelty & trivial-baseline check, then fast-track to `SPECIFY` -> `RED_TEAM`.
-   - `topic-driven`: User specifies a focused sub-problem -> scout 3–5 distinct angles within that topic.
-   - `domain-driven`: User gives a broad or fuzzy domain -> full landscape scouting across 3–7 sub-problems calibrated to the target venue.
+1. **Entry Mode (`entry_mode`) — Four-Level Granularity (`Domain -> Direction -> Topic -> Idea`):**
+   - `domain-driven`: Broad first-level domain (e.g., *人工智能*, *数学*) -> scout promising Directions & Topics calibrated to the target venue.
+   - `direction-driven`: Specific sub-field / direction (e.g., *多模态大模型*, *LLM 推理系统*, *最优传输*, *量子信息*) -> skip broad discipline scouting; map 3–6 sharp open Topics within that direction.
+   - `topic-driven`: Concrete research problem (e.g., *视觉幻觉*, *KV Cache 管理*, *极值超图理论*) -> formulate and stress-test 2–4 competing Ideas solving that exact topic.
+   - `idea-driven`: Concrete proposed method/proof (e.g., *基于访问模式预测的动态缓存调度*) -> audit novelty and trivial baselines directly on the user's idea, then fast-track to `SPECIFY` -> `RED_TEAM`.
 2. **Human Oversight Mode (`mode`, default: `review-on-demand`):**
    - `guided`: Pause for human approval after `SELECT`, before major pivots/pruning, and prior to `PACKAGE`.
    - `review-on-demand`: Run autonomously while writing crisp `checkpoints/CP_*.md` milestones after `SELECT`, `SPECIFY`, `VERIFY`, and `PACKAGE`.
    - `autonomous`: Run end-to-end inside hard budgets (`max_rounds`, `max_wall_seconds`, `max_execution_runs`); stop only on budget exhaustion, missing permissions, or external blockers.
 3. **Idea Progression Strategy (`progression_mode`):**
    - `focused` *(default for `idea-driven`)*: Lock 1 idea track and drill deep end-to-end.
-   - `multi-candidate`: Explore multiple candidate tracks (`ar_cli.py track ...`) and prune weaker/refuted directions by early objective evidence.
-   - `adaptive` *(default for `topic-driven` / `domain-driven`)*: Probe multiple candidates early, score objectively, then concentrate remaining budget onto the single winning track (`track focus`).
+   - `multi-candidate` *(default for `topic-driven`)*: Explore multiple candidate tracks (`ar_cli.py track ...`) and prune weaker/refuted directions by early objective evidence.
+   - `adaptive` *(default for `domain-driven` / `direction-driven`)*: Explore multiple candidates early, score objectively, then concentrate remaining budget onto the single winning track (`track focus`).
    - `portfolio`: Maintain multiple independent research projects under `tracks/<track-id>/` with isolated ledgers, seals, and release bundles (`track init-subproject`).
 
 ---
@@ -39,16 +40,16 @@ Run `ar_cli.py infer --prompt "..."` (or `ar_cli.py init --workspace <dir> --pro
 Never assume optional binaries (`pdflatex`, `pdftoppm`, `nvidia-smi`, `matplotlib`, `sympy`, `pytest`) exist. Run the deterministic stdlib-only CLI (`<skill_dir>/scripts/ar_cli.py`, or `autoresearch-kit` if installed):
 
 ```bash
-# 1. One-sentence zero-friction initialization (auto-probes env & infers modes/discipline/venue)
+# 1. One-sentence zero-friction initialization (auto-probes env & infers modes/domain/venue)
 python3 <skill_dir>/scripts/ar_cli.py init \
   --workspace ./research_workspace \
-  --prompt "帮我在人工智能领域，并完成一项面向 NeurIPS 的研究"
+  --prompt "帮我在计算机系统的 LLM 推理系统方向，完成一项面向 OSDI 的研究"
 
-# 2. Browse 24 disciplines & 97 venues, or register a custom discipline/journal/conference mode
-python3 <skill_dir>/scripts/ar_cli.py catalog list-disciplines
-python3 <skill_dir>/scripts/ar_cli.py catalog list-venues --discipline artificial-intelligence
-python3 <skill_dir>/scripts/ar_cli.py catalog add-discipline --id <slug> --name-en "<Name>"
-python3 <skill_dir>/scripts/ar_cli.py catalog add-venue --id <slug> --discipline <disc> --name "<Venue>"
+# 2. Browse 24 domains & 97 venues, or register a custom domain/conference/journal style mode
+python3 <skill_dir>/scripts/ar_cli.py catalog list-domains
+python3 <skill_dir>/scripts/ar_cli.py catalog list-venues --domain computer-systems
+python3 <skill_dir>/scripts/ar_cli.py catalog add-domain --id <slug> --name-en "<Name>"
+python3 <skill_dir>/scripts/ar_cli.py catalog add-venue --id <slug> --domain <dom> --name "<Venue>"
 
 # 3. Inspect or resume an interrupted session from disk (never guess from chat memory)
 python3 <skill_dir>/scripts/ar_cli.py state resume --workspace ./research_workspace
@@ -64,8 +65,8 @@ Advance strictly through valid transitions enforced by `scripts/state_manager.py
 
 | # | State | Core Objective | Required Artifacts & CLI Actions | Next / Backtrack Targets |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | `INIT` | Infer modes, probe tools, init workspace, lock budgets & guides. | `environment_capabilities.json`, `research.yaml`, `state.json` | `SCOUT`, `STOP` |
-| 2 | `SCOUT` | Scout candidates (or audit user's idea), verify prior work & trivial baselines. | `topics/candidates.json`, `tracks/tracks.json`, `literature/ledger.jsonl` | `SELECT`, `STOP` |
+| 1 | `INIT` | Infer modes, probe tools, init workspace, lock budgets & style guides. | `environment_capabilities.json`, `research.yaml`, `state.json` | `SCOUT`, `STOP` |
+| 2 | `SCOUT` | Scout directions/topics/ideas (calibrated to `entry_mode`), verify prior work & baselines. | `topics/candidates.json`, `tracks/tracks.json`, `literature/ledger.jsonl` | `SELECT`, `STOP` |
 | 3 | `SELECT` | Rank/prune tracks by objective early evidence; pick focus or launch portfolio. | `ar_cli.py track score/prune/focus`, `decisions/DEC_*.json`, `checkpoints/CP_*.md` | `SPECIFY`, `SCOUT`, `STOP` |
 | 4 | `SPECIFY` | Lock exact definitions, quantifiers, assumptions, baselines, falsification plan. | `plans/PLAN-*.json`, `claims/ledger.jsonl`, `checkpoints/CP_*.md` | `RED_TEAM`, `SELECT`, `SCOUT`, `STOP` |
 | 5 | `RED_TEAM` | Run context-isolated blind critique on plan & definitions before heavy work. | `ar_cli.py handoff build`, `reviews/REV-*.json` | `EXECUTE`, `SPECIFY`, `SCOUT`, `DECIDE`, `STOP` |
@@ -88,22 +89,21 @@ Advance strictly through valid transitions enforced by `scripts/state_manager.py
 
 ## 4. Progressive-Disclosure Reference Map
 
-Load **only** the file listed for the active phase, plus the single active discipline guide and single active venue guide recorded in `state.json["mode_guides"]`.
+Load **only** the file listed for the active phase, plus the single active domain style guide and single active venue style guide recorded in `state.json["mode_guides"]`.
 
 | Entering Phase / Need | Read ONLY This File |
 | :--- | :--- |
-| 3-axis mode matrix, 24-discipline index, multi-track strategies, custom mode setup | [references/usage-modes.md](references/usage-modes.md) |
-| Active discipline mode guide (1 of 24 built-in or custom) | `references/disciplines/<discipline_id>.md` |
-| Active target conference/journal mode guide (1 of 97 built-in or custom) | `references/venues/<discipline_id>/<venue_id>.md` |
+| 4-level entry hierarchy, 3-axis mode matrix, 24-domain index, custom mode setup | [references/usage-modes.md](references/usage-modes.md) |
+| Active domain research & progression style guide (1 of 24 built-in or custom) | `references/domains/<domain_id>.md` |
+| Active target conference/journal style guide (1 of 97 built-in or custom) | `references/venues/<domain_id>/<venue_id>.md` |
 | State transitions, backtracking, checkpoints, budget wrap-up | [references/workflow-state-machine.md](references/workflow-state-machine.md) |
 | Structured handoff schemas & blind-review isolation protocol | [references/handoff-protocol.md](references/handoff-protocol.md) |
 | Gate definitions `G0`–`G7` & theory vs. experimental claim statuses | [references/quality-gates.md](references/quality-gates.md) |
 | Role-specific instructions (8 modular research roles) | [references/role-prompts.md](references/role-prompts.md) |
 | TikZ teaser design, Matplotlib decoupled plotting, 300 DPI QA loop | [references/figure-studio.md](references/figure-studio.md) |
 | Section-by-section drafting, proof-first order, whole-paper micro-typography | [references/paper-pipeline.md](references/paper-pipeline.md) |
-| Legacy base integrity profiles (mapped automatically by discipline) | `references/profiles/{math-combinatorics,ml-theory-ot,theo-hep-physics,cs-ai-systems}.md` |
 
-Starter templates (including `custom_discipline_spec.json` and `custom_venue_spec.json`) live under `assets/templates/`.
+Starter templates (including `custom_domain_spec.json` and `custom_venue_spec.json`) live under `assets/templates/`.
 
 ---
 
@@ -137,4 +137,4 @@ python3 <skill_dir>/scripts/ar_cli.py paper-audit --workspace ./research_workspa
 python3 <skill_dir>/scripts/ar_cli.py release --workspace ./research_workspace
 ```
 
-Follow the state machine, calibrate research depth and writing strictly to the active discipline and venue guides, and prefer an airtight verified result or sharp negative finding over an overstated claim.
+Let the agent drive genuine scientific discovery while calibrating rigor, baselines, and writing strictly to the active domain and venue guides.

@@ -1,6 +1,6 @@
-# Venue Mode Guide: The Astrophysical Journal (`ApJ`)
+# Venue Style Guide: The Astrophysical Journal (`ApJ`)
 
-> **Venue ID:** `apj` | **Discipline:** [Computational Earth & Space Sciences (计算地球与空间科学)](../../disciplines/earth-space-sciences.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `apj` | **Domain:** [Computational Earth & Space Sciences (计算地球与空间科学)](../../domains/earth-space-sciences.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 20 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `earth-space-sciences` (Computational Earth & Space Sciences) |
+| **Parent Domain** | `earth-space-sciences` (Computational Earth & Space Sciences) |
 | **Core Editorial Focus** | Theoretical, computational, and observational astrophysics, cosmology, fluid/MHD/N-body simulations, radiative transfer, and astrostatistics. |
 
 ---

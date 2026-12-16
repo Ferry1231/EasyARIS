@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "skills" / "autoresearch" / "scripts"
-EXAMPLES_DIR = REPO_ROOT / "examples"
+FIXTURES_DIR = REPO_ROOT / "tests" / "fixtures"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -31,7 +31,7 @@ class TestE2EReplayGates(unittest.TestCase):
 
     def test_replay_negative_gate_blocks_until_honest_downgrade(self) -> None:
         ws = self.tmp_root / "replay_negative_gate"
-        shutil.copytree(EXAMPLES_DIR / "replay_negative_gate", ws)
+        shutil.copytree(FIXTURES_DIR / "replay_negative_gate", ws)
 
         # Step 1: Must block WRITE_MODULAR while CLM-002 is unproved and ISS-001 is open,
         # even though REV-001 carries a prohibited "Strong Accept / Oral" simulated_score.
@@ -80,7 +80,7 @@ class TestE2EReplayGates(unittest.TestCase):
 
     def test_replay_stale_claim_propagates_transitively_and_blocks_writing(self) -> None:
         ws = self.tmp_root / "replay_stale_claim"
-        shutil.copytree(EXAMPLES_DIR / "replay_stale_claim", ws)
+        shutil.copytree(FIXTURES_DIR / "replay_stale_claim", ws)
 
         # Step 1: Propagate staleness after ASM-001 bumped v1 -> v2
         report = validate_workspace(ws, propagate_stale=True)
@@ -126,7 +126,7 @@ class TestE2EReplayGates(unittest.TestCase):
         from archive_sealer import verify_seal
         from paper_auditor import audit_paper
 
-        smoke_ws = EXAMPLES_DIR / "smoke_math_project"
+        smoke_ws = FIXTURES_DIR / "smoke_math_project"
         self.assertTrue(smoke_ws.is_dir())
 
         val = validate_workspace(smoke_ws, propagate_stale=False)

@@ -1,6 +1,6 @@
-# Venue Mode Guide: Nature Methods (`Nat. Methods`)
+# Venue Style Guide: Nature Methods (`Nat. Methods`)
 
-> **Venue ID:** `nature-methods` | **Discipline:** [Computational Biology & Medicine (计算生物学与医学)](../../disciplines/computational-biology-medicine.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `nature-methods` | **Domain:** [Computational Biology & Medicine (计算生物学与医学)](../../domains/computational-biology-medicine.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 10 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `computational-biology-medicine` (Computational Biology & Medicine) |
+| **Parent Domain** | `computational-biology-medicine` (Computational Biology & Medicine) |
 | **Core Editorial Focus** | Transformative computational and analytical methods for genomics, single-cell, structural biology, bioimaging, and quantitative biology. |
 
 ---

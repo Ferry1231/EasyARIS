@@ -33,7 +33,7 @@ class TestTrackProgression(unittest.TestCase):
             project_id="focused-test",
             entry_mode="idea-driven",
             progression_mode="focused",
-            discipline="mathematics",
+            domain="mathematics",
             venue="advances-in-mathematics",
             skip_probe=True,
         )
@@ -54,7 +54,7 @@ class TestTrackProgression(unittest.TestCase):
             project_id="adaptive-test",
             entry_mode="topic-driven",
             progression_mode="adaptive",
-            discipline="formal-methods",
+            domain="formal-methods",
             venue="cav",
             skip_probe=True,
         )
@@ -109,7 +109,7 @@ class TestTrackProgression(unittest.TestCase):
             entry_mode="domain-driven",
             mode="autonomous",
             progression_mode="portfolio",
-            discipline="cryptography-security",
+            domain="cryptography-security",
             venue="crypto",
             max_rounds=12,
             skip_probe=True,

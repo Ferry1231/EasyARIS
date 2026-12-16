@@ -1,6 +1,6 @@
-# Venue Mode Guide: RECOMB (Research in Computational Molecular Biology) (`RECOMB`)
+# Venue Style Guide: RECOMB (Research in Computational Molecular Biology) (`RECOMB`)
 
-> **Venue ID:** `recomb` | **Discipline:** [Computational Biology & Medicine (计算生物学与医学)](../../disciplines/computational-biology-medicine.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `recomb` | **Domain:** [Computational Biology & Medicine (计算生物学与医学)](../../domains/computational-biology-medicine.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 15 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `computational-biology-medicine` (Computational Biology & Medicine) |
+| **Parent Domain** | `computational-biology-medicine` (Computational Biology & Medicine) |
 | **Core Editorial Focus** | Algorithmic, combinatorial, and statistical foundations of computational molecular biology. |
 
 ---

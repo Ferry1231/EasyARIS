@@ -1,6 +1,6 @@
-# Venue Mode Guide: CAV (International Conference on Computer Aided Verification) (`CAV`)
+# Venue Style Guide: CAV (International Conference on Computer Aided Verification) (`CAV`)
 
-> **Venue ID:** `cav` | **Discipline:** [Formal Methods & Automated Reasoning (形式化验证与自动推理)](../../disciplines/formal-methods.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `cav` | **Domain:** [Formal Methods & Automated Reasoning (形式化验证与自动推理)](../../domains/formal-methods.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 18 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `formal-methods` (Formal Methods & Automated Reasoning) |
+| **Parent Domain** | `formal-methods` (Formal Methods & Automated Reasoning) |
 | **Core Editorial Focus** | Flagship venue for automated verification, SAT/SMT, model checking, neural-network/cyber-physical verification, synthesis, and proof-producing tools. |
 
 ---

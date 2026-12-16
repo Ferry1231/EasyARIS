@@ -1,6 +1,6 @@
-# Venue Mode Guide: The Journal of Chemical Physics (`J. Chem. Phys.`)
+# Venue Style Guide: The Journal of Chemical Physics (`J. Chem. Phys.`)
 
-> **Venue ID:** `jcp-chem` | **Discipline:** [Computational Chemistry & Materials Science (计算化学与材料科学)](../../disciplines/chemistry-materials.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `jcp-chem` | **Domain:** [Computational Chemistry & Materials Science (计算化学与材料科学)](../../domains/chemistry-materials.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 15 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `chemistry-materials` (Computational Chemistry & Materials Science) |
+| **Parent Domain** | `chemistry-materials` (Computational Chemistry & Materials Science) |
 | **Core Editorial Focus** | Fundamental physical chemistry, statistical mechanics, quantum dynamics, spectroscopy theory, and molecular simulation algorithms. |
 
 ---

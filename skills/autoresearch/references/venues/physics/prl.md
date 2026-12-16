@@ -1,6 +1,6 @@
-# Venue Mode Guide: Physical Review Letters (`PRL`)
+# Venue Style Guide: Physical Review Letters (`PRL`)
 
-> **Venue ID:** `prl` | **Discipline:** [Theoretical & Computational Physics (理论与计算物理)](../../disciplines/physics.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `prl` | **Domain:** [Theoretical & Computational Physics (理论与计算物理)](../../domains/physics.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 5 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `physics` (Theoretical & Computational Physics) |
+| **Parent Domain** | `physics` (Theoretical & Computational Physics) |
 | **Core Editorial Focus** | Concise, high-impact conceptual or methodological physics breakthroughs of broad cross-subfield interest. |
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: Numerische Mathematik (`Numer. Math.`)
+# Venue Style Guide: Numerische Mathematik (`Numer. Math.`)
 
-> **Venue ID:** `numerische-mathematik` | **Discipline:** [Computational Mathematics & Numerical Analysis (计算数学与数值分析)](../../disciplines/numerical-analysis.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `numerische-mathematik` | **Domain:** [Computational Mathematics & Numerical Analysis (计算数学与数值分析)](../../domains/numerical-analysis.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | Flexible / Archival journal length |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `numerical-analysis` (Computational Mathematics & Numerical Analysis) |
+| **Parent Domain** | `numerical-analysis` (Computational Mathematics & Numerical Analysis) |
 | **Core Editorial Focus** | Classic flagship numerical analysis: finite elements, geometric integrators, eigenvalue/matrix computations, inverse problems, and uncertainty quantification. |
 
 ---

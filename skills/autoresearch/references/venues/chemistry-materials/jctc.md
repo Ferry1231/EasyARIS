@@ -1,6 +1,6 @@
-# Venue Mode Guide: Journal of Chemical Theory and Computation (`JCTC`)
+# Venue Style Guide: Journal of Chemical Theory and Computation (`JCTC`)
 
-> **Venue ID:** `jctc` | **Discipline:** [Computational Chemistry & Materials Science (计算化学与材料科学)](../../disciplines/chemistry-materials.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `jctc` | **Domain:** [Computational Chemistry & Materials Science (计算化学与材料科学)](../../domains/chemistry-materials.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `journal` |
 | **Typical Main Page Budget** | 15 main-body pages |
 | **Review Model** | `single-blind-refereed` |
-| **Parent Discipline** | `chemistry-materials` (Computational Chemistry & Materials Science) |
+| **Parent Domain** | `chemistry-materials` (Computational Chemistry & Materials Science) |
 | **Core Editorial Focus** | Quantum chemistry methods, DFT/wavefunction theory, molecular dynamics, enhanced sampling, and physically rigorous ML force fields. |
 
 ---

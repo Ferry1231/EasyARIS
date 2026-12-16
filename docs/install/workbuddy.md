@@ -39,12 +39,9 @@ cp -R skills/autoresearch ~/.workbuddy/skills/autoresearch
 
 ## 2. Invoking the Skill
 
-Open WorkBuddy in your project workspace and start a task:
+Open WorkBuddy in your project workspace and start a task with one sentence:
 ```text
-Use the autoresearch skill.
-Domain: Compute-matched agent routing benchmarks with strict split isolation
-Profile: cs-ai-systems
-Mode: guided
+Use the autoresearch skill: 引导模式，帮我在人工智能的 Agent 方向研究持续学习，面向 ICML。
 ```
 
 ---

@@ -1,6 +1,6 @@
-# Venue Mode Guide: ACM STOC (Symposium on Theory of Computing) (`STOC`)
+# Venue Style Guide: ACM STOC (Symposium on Theory of Computing) (`STOC`)
 
-> **Venue ID:** `stoc` | **Discipline:** [Algorithms & Learning Theory (算法与学习理论)](../../disciplines/algorithms-learning-theory.md) | **Origin:** Built-in Venue Mode
+> **Venue ID:** `stoc` | **Domain:** [Algorithms & Learning Theory (算法与学习理论)](../../domains/algorithms-learning-theory.md) | **Origin:** Built-in Venue Mode
 
 ---
 
@@ -11,7 +11,7 @@
 | **Venue Type** | `conference` |
 | **Typical Main Page Budget** | 10 main-body pages |
 | **Review Model** | `double-blind` |
-| **Parent Discipline** | `algorithms-learning-theory` (Algorithms & Learning Theory) |
+| **Parent Domain** | `algorithms-learning-theory` (Algorithms & Learning Theory) |
 | **Core Editorial Focus** | Foundational theoretical computer science: algorithms, complexity theory, approximation, streaming, sublinear, randomness, and fine-grained/SOS complexity. |
 
 ---

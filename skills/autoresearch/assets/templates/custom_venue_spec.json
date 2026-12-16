@@ -1,6 +1,6 @@
 {
   "id": "prx-quantum",
-  "discipline_id": "quantum-information-engineering",
+  "domain_id": "quantum-information-engineering",
   "name": "PRX Quantum",
   "short_name": "PRX Quantum",
   "venue_type": "journal",

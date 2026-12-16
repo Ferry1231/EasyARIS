@@ -379,6 +379,31 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope user
 
 ---
 
+<!-- section:community -->
+<a id="community"></a>
+## 微信交流群
+
+欢迎扫码加入 EasyARIS 微信交流群，一起分享自动科研实践、反馈问题与探讨改进（若某个群已满，请扫描其他群二维码）：
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/community/wechat-group-1.jpg" alt="EasyARIS 微信交流 1 群二维码" width="220"><br>
+      <strong>EasyARIS 交流 1 群</strong>
+    </td>
+    <td align="center">
+      <img src="assets/community/wechat-group-2.jpg" alt="EasyARIS 微信交流 2 群二维码" width="220"><br>
+      <strong>EasyARIS 交流 2 群</strong>
+    </td>
+    <td align="center">
+      <img src="assets/community/wechat-group-3.jpg" alt="EasyARIS 微信交流 3 群二维码" width="220"><br>
+      <strong>EasyARIS 交流 3 群</strong>
+    </td>
+  </tr>
+</table>
+
+---
+
 <!-- section:contributing -->
 <a id="contributing"></a>
 ## 参与贡献与开源协议

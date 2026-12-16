@@ -381,6 +381,31 @@ Full 7-method hub & compatibility breakdown: [docs/install/README.md](docs/insta
 
 ---
 
+<!-- section:community -->
+<a id="community"></a>
+## Community
+
+Welcome to join our WeChat discussion groups to share research workflows, feedback, and tips (if one group is full, please scan another):
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/community/wechat-group-1.jpg" alt="EasyARIS WeChat Group 1 QR Code" width="220"><br>
+      <strong>EasyARIS Group 1</strong>
+    </td>
+    <td align="center">
+      <img src="assets/community/wechat-group-2.jpg" alt="EasyARIS WeChat Group 2 QR Code" width="220"><br>
+      <strong>EasyARIS Group 2</strong>
+    </td>
+    <td align="center">
+      <img src="assets/community/wechat-group-3.jpg" alt="EasyARIS WeChat Group 3 QR Code" width="220"><br>
+      <strong>EasyARIS Group 3</strong>
+    </td>
+  </tr>
+</table>
+
+---
+
 <!-- section:contributing -->
 <a id="contributing"></a>
 ## Contributing and license

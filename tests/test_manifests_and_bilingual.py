@@ -318,6 +318,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
             "verification",
             "install",
             "docs",
+            "community",
             "contributing",
         ]
         section_re = re.compile(r"<!--\s*section:([a-z0-9_-]+)\s*-->")
@@ -357,7 +358,10 @@ class TestManifestsAndBilingual(unittest.TestCase):
                 for p in re.findall(r'(?:src|srcset)="([^"]+)"', text)
                 if not p.startswith(("http://", "https://"))
             ]
-            self.assertEqual(len(img_paths), 6, f"Expected 3 light/dark image pairs in {label}")
+            theme_imgs = [p for p in img_paths if p.startswith("assets/readme/")]
+            qr_imgs = [p for p in img_paths if p.startswith("assets/community/")]
+            self.assertEqual(len(theme_imgs), 6, f"Expected 3 light/dark image pairs in {label}")
+            self.assertEqual(len(qr_imgs), 3, f"Expected 3 WeChat community QR images in {label}")
             for rel_img in img_paths:
                 img_file = REPO_ROOT / rel_img
                 self.assertTrue(img_file.is_file(), f"Missing visual asset {rel_img} referenced in {label}")

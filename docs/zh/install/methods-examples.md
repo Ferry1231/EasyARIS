@@ -227,7 +227,7 @@ npx skills add Ferry1231/EasyARIS --skill autoresearch -a qwen-code -g
    - 核对终端输出的目标路径中已存在 `SKILL.md` 与 `scripts/ar_cli.py`（例如 `.agents/skills/autoresearch/SKILL.md` 或 `~/.claude/skills/autoresearch/SKILL.md`）。
    - 在软件中发送：“请列出当前可用的技能，并确认 `autoresearch` 已加载。”
 
-> **说明：** `npx skills add` 安装的是跨软件通用的技能说明、18 个纯标准库脚本、24 个学科指南与 97 个顶会顶刊指南，不会自动附加某款软件独有的原生插件扩展（如 Claude Code 的独立盲审子代理文件）。如需原生扩展，优先使用方式 1 或方式 2。
+> **说明：** `npx skills add` 安装的是跨软件通用的技能说明、19 个纯标准库脚本、24 个学科指南与 97 个顶会顶刊指南，不会自动附加某款软件独有的原生插件扩展（如 Claude Code 的独立盲审子代理文件）。如需原生扩展，优先使用方式 1 或方式 2。
 
 ---
 
@@ -277,7 +277,7 @@ python3 ~/.claude/skills/autoresearch/scripts/ar_cli.py --help
 
 ### 第 1 步：导出纯净技能压缩包
 
-EasyARIS 内置的导出工具会自动剔除 `__pycache__/`、`*.pyc` 与 `.DS_Store`，只打包 `autoresearch/SKILL.md`、18 个标准库脚本、24 个学科与 97 个会议期刊指南：
+EasyARIS 内置的导出工具会自动剔除 `__pycache__/`、`*.pyc` 与 `.DS_Store`，只打包 `autoresearch/SKILL.md`、19 个标准库脚本、24 个学科与 97 个会议期刊指南：
 
 **macOS / Linux：**
 
@@ -309,7 +309,7 @@ autoresearch/
 ├── references/
 │   ├── domains/ （24 份一级学科风格指南）
 │   └── venues/  （97 份会议期刊指南）
-├── scripts/     （18 个 Python 纯标准库校验模块）
+├── scripts/     （19 个 Python 纯标准库校验模块）
 └── assets/      （模板与科研配色方案）
 ```
 

@@ -451,7 +451,7 @@ def _workflow_html(lang: str, theme_name: str) -> str:
         hdr_title = "智能体负责探索与推导，本地工具负责证据与校验"
         band1_label = "上层：AI 智能体驱动研究推进"
         band2_label = "下层：本地校验工具链（ar_cli.py · 仅依赖 Python 3.10+ 标准库）"
-        n1_t, n1_s, n1_st = "1. 输入与初始化", "识别粒度、学科与工具", "INIT"
+        n1_t, n1_s, n1_st = "1. 输入与初始化", "识别起点、学科与工具", "INIT"
         n2_t, n2_s, n2_st = "2. 调研与选题", "文献核验、筛除弱分支", "SCOUT → SELECT"
         n3_t, n3_s, n3_st = "3. 定型与预审", "锁定定义、隔离盲审", "SPECIFY → RED_TEAM"
         n4_t, n4_s, n4_st = "4. 执行与验证", "证明推导、实验与复核", "EXECUTE → VERIFY"

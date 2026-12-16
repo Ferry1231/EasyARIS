@@ -132,5 +132,5 @@ codebuddy plugin uninstall autoresearch@easyaris-marketplace
 
 ## 软件与命令行说明
 
-- 导出的压缩包会自动过滤 `__pycache__`、`.pyc` 与 `.DS_Store` 等冗余文件，同时完整打包 `SKILL.md`、全部 18 个标准库脚本以及 24 个领域与 97 个会议期刊引导手册。
+- 导出的压缩包会自动过滤 `__pycache__`、`.pyc` 与 `.DS_Store` 等冗余文件，同时完整打包 `SKILL.md`、全部 19 个标准库脚本以及 24 个领域与 97 个会议期刊引导手册。
 - 桌面端请使用 `--software workbuddy`（安装至 `~/.workbuddy/skills/autoresearch`），命令行版请使用 `--software codebuddy`（别名 `--software workbuddy-cli`，安装至 `~/.codebuddy/skills/autoresearch`）。

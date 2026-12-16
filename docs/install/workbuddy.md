@@ -132,5 +132,5 @@ codebuddy plugin uninstall autoresearch@easyaris-marketplace
 
 ## Software & CLI Notes
 
-- The exported `.zip` excludes `__pycache__`, `.pyc`, and `.DS_Store` while bundling `SKILL.md`, all 18 Python stdlib scripts, 24 domain guides, and 97 venue guides.
+- The exported `.zip` excludes `__pycache__`, `.pyc`, and `.DS_Store` while bundling `SKILL.md`, all 19 Python stdlib scripts, 24 domain guides, and 97 venue guides.
 - Use `--software workbuddy` for `~/.workbuddy/skills/autoresearch` (Desktop) and `--software codebuddy` (alias `--software workbuddy-cli`) for `~/.codebuddy/skills/autoresearch` (CLI).

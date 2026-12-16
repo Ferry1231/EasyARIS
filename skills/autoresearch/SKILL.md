@@ -18,7 +18,7 @@ The **agent itself drives scientific inquiry, hypothesis generation, and problem
 
 Run `ar_cli.py infer --prompt "..."` (or `ar_cli.py init --workspace <dir> --prompt "..."`) to auto-infer all three independent mode dimensions plus domain and target venue, report the inferred setup in 2–3 lines, and start immediately:
 
-1. **Entry Mode (`entry_mode`) — Four-Level Granularity (`Domain -> Direction -> Topic -> Idea`):**
+1. **Research Starting Point (`entry_mode`) — Four Starting Levels (`Domain -> Direction -> Topic -> Idea`):**
    - `domain-driven`: Broad first-level domain (e.g., *Artificial Intelligence*, *Mathematics*) -> explore promising Directions & Topics calibrated to the target venue.
    - `direction-driven`: Specific sub-field / direction (e.g., *Multimodal LLMs*, *LLM Inference Systems*, *Optimal Transport*, *Quantum Information*) -> skip broad discipline exploration; map 3–6 well-scoped open Topics within that direction.
    - `topic-driven`: Concrete research problem (e.g., *Visual Hallucination*, *KV Cache Management*, *Extremal Hypergraph Theory*) -> formulate and test 2–4 competing Ideas solving that exact topic.
@@ -104,7 +104,7 @@ Load **only** the file listed for the active phase, plus the single active domai
 
 | Entering Phase / Need | Read ONLY This File |
 | :--- | :--- |
-| 4-level entry hierarchy, 3-axis mode matrix, 24-domain index, custom & auto-custom mode setup | [references/usage-modes.md](references/usage-modes.md) |
+| 4 research starting points, 3-axis mode matrix, 24-domain index, custom & auto-custom mode setup | [references/usage-modes.md](references/usage-modes.md) |
 | Active domain research & progression style guide (built-in or auto-customized) | `references/domains/<domain_id>.md` |
 | Active target conference/journal style guide (built-in or auto-customized) | `references/venues/<domain_id>/<venue_id>.md` |
 | State transitions, backtracking, checkpoints, budget wrap-up | [references/workflow-state-machine.md](references/workflow-state-machine.md) |

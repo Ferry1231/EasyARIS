@@ -2,7 +2,7 @@
 
 **English** | [Chinese](README_ZH.md)
 
-Clean, practical examples showing how to use EasyARIS (`autoresearch-skill`) with a single sentence across all four research entry granularities (`domain-driven`, `direction-driven`, `topic-driven`, `idea-driven`), all three oversight modes, all four progression strategies, automatic unlisted-domain setup, and explicit custom mode registration.
+Clean, practical examples showing how to use EasyARIS (`autoresearch-skill`) with a single sentence across all four research starting points (`domain-driven`, `direction-driven`, `topic-driven`, `idea-driven`), all three oversight modes, all four progression strategies, automatic unlisted-domain setup, and explicit custom mode registration.
 
 | Example | What It Demonstrates |
 | :--- | :--- |

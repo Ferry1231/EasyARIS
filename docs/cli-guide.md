@@ -16,12 +16,12 @@ The EasyARIS local CLI is a **Python 3.10+ standard-library-only** toolkit that 
 
 ### Automatic Workspace Discovery (No Need to Repeat `-w`)
 
-Every workspace command resolves the target workspace automatically in this order:
+All everyday workspace commands (`report`, `peer-review`, `revise`, `review-loop`, `review`, `status`, `pause`, `resume`, `check`, `validate`, `env`, `template`, `tracks`, `audit`, `release`) resolve the target workspace automatically in this order (advanced low-level controllers `state`, `track`, and `handoff` take explicit `--workspace <dir>`):
 1. Explicit positional path or `-w <dir>` / `--workspace <dir>`
 2. Environment variable `EASYARIS_WORKSPACE`
 3. Current working directory `.` or the nearest parent directory containing `state.json`
 
-Once you `cd ./research_workspace`, commands shorten to `easyaris report`, `easyaris check`, `easyaris pause`, and `easyaris review "..."`.
+Once you `cd ./research_workspace`, commands shorten to `easyaris report`, `easyaris peer-review`, `easyaris check`, `easyaris pause`, and `easyaris review "..."`.
 
 ---
 
@@ -29,7 +29,7 @@ Once you `cd ./research_workspace`, commands shorten to `easyaris report`, `easy
 
 | Goal | Concise Command | What It Does |
 | :--- | :--- | :--- |
-| **Preview routing** | `easyaris infer "Find a topic in optimal transport targeting ICML."` | Auto-infers entry mode, oversight mode, progression strategy, domain, venue, and template (add `--brief` for a 1-line summary). |
+| **Preview routing** | `easyaris infer "Find a topic in optimal transport targeting ICML."` | Auto-infers research starting point, oversight mode, progression strategy, domain, venue, and template (add `--brief` for a 1-line summary). |
 | **Start in one line** | `easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"` | Initializes `./research_workspace` (or `-w <dir>`), customizes unlisted domains/venues, binds the template, and auto-sets up `<ws>/.venv`. |
 | **Inspect progress & outputs** | `easyaris report` | Prints a human-readable Markdown dashboard of stage progress, budgets, gates `G0`–`G7`, branches, literature, claims, proofs, runs, reviews, revisions, active review loop, and blockers (add `--save` or `--json`). |
 | **Independent paper review** | `easyaris peer-review` | Auto-routes to your domain & target venue rubric, audits full project deliverables, builds a blind packet, and writes a scholarly Review Report (`reviews/PEER_REV-*.md`). |
@@ -185,7 +185,7 @@ All legacy and low-level commands remain 100% supported (whether invoked via `ea
 | `probe` | Probe OS, CPU/RAM/GPU, TeX, solvers, and Python / `.venv` capabilities | `easyaris probe --workspace ./ws` |
 | `catalog` | List 24 domains & 97 venues, or register reusable custom styles | `easyaris catalog list-domains` / `easyaris catalog list-venues --domain computer-systems` |
 | `track` | Full candidate branch lifecycle (`add`, `score`, `prune`, `focus`, `init-subproject`, `status`) | `easyaris track add --workspace ./ws --title "Sparse SOS bound"` |
-| `state` | Low-level state machine transitions, gates, run logging, decisions, checkpoints | `easyaris state transition --workspace ./ws --to SCOUT` |
+| `state` | Low-level state machine controller (`transition`, `set-gate`, `record-run`, `decide`, `checkpoint`, `pause`, `unpause`, `resume`) | `easyaris state transition --workspace ./ws --to SCOUT` |
 | `validate` | Fine-grained ledger, citation, review, and seal validation (`--propagate-stale`, `--fail-on-stale`) | `easyaris validate ./ws --propagate-stale --fail-on-stale` |
 | `seal` | Create or verify immutable SHA-256 run archive seals | `easyaris seal create --run-dir ./ws/runs/run_001` / `easyaris seal verify --run-dir ./ws/runs/run_001` |
 | `handoff` | Build stripped blind-review packets (removes promotional phrasing & simulated scores) | `easyaris handoff build --workspace ./ws --role critical_reviewer --round 1` |

@@ -16,12 +16,12 @@ EasyARIS 本地命令行工具仅依赖 **Python 3.10 及以上版本标准库**
 
 ### 自动识别当前工作区（不必反复输入 `-w`）
 
-所有工作区命令按以下顺序自动定位目标目录：
+全部日常高频工作区命令（`report`、`peer-review`、`revise`、`review-loop`、`review`、`status`、`pause`、`resume`、`check`、`validate`、`env`、`template`、`tracks`、`audit`、`release`）均按以下顺序自动定位目标目录（底层控制器 `state`、`track`、`handoff` 需显式传 `--workspace <目录>`）：
 1. 显式传入的位置路径，或 `-w <目录>` / `--workspace <目录>`；
 2. 环境变量 `EASYARIS_WORKSPACE`；
 3. 当前目录 `.` 或向上最近包含 `state.json` 的父目录。
 
-进入研究目录（例如 `cd ./research_workspace`）后，直接输入 `easyaris report`、`easyaris check`、`easyaris pause`、`easyaris review "..."` 即可。
+进入研究目录（例如 `cd ./research_workspace`）后，直接输入 `easyaris report`、`easyaris peer-review`、`easyaris check`、`easyaris pause`、`easyaris review "..."` 即可。
 
 ---
 
@@ -29,7 +29,7 @@ EasyARIS 本地命令行工具仅依赖 **Python 3.10 及以上版本标准库**
 
 | 目标 | 简洁命令 | 作用说明 |
 | :--- | :--- | :--- |
-| **预览一句话推断结果** | `easyaris infer "帮我在最优传输方向找可控课题，目标 ICML。"` | 自动推断入口粒度、监督模式、推进策略、学科、会议与模板（追加 `--brief` 只输出单行摘要）。 |
+| **预览一句话推断结果** | `easyaris infer "帮我在最优传输方向找可控课题，目标 ICML。"` | 自动推断研究起点、监督模式、推进策略、学科、会议与模板（追加 `--brief` 只输出单行摘要）。 |
 | **一句话启动并建环境** | `easyaris start "研究大模型 KV Cache 压缩，面向 ICML，用 ./icml.zip 模板"` | 初始化 `./research_workspace`（可用 `-w` 指定目录）、自动定制未内置领域、绑定模板并自动配置 `<ws>/.venv`。 |
 | **审查当前进度与产出** | `easyaris report` | 输出人类可读的 Markdown 审阅面板：12 阶段进度条、预算余量、门控 `G0`–`G7`、分支评分、文献/结论/证明/实验/审稿/修订与多轮循环状态及阻塞项（支持 `--save` 与 `--json`）。 |
 | **论文/科研级独立审稿** | `easyaris peer-review` | 自动路由到当前学科与目标会议/期刊的审稿标准，审计完整项目产出、生成去偏盲审包并输出审稿报告（`reviews/PEER_REV-*.md`）。 |

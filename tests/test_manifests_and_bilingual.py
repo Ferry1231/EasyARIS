@@ -418,12 +418,16 @@ class TestManifestsAndBilingual(unittest.TestCase):
         for f in doc_files:
             txt = f.read_text(encoding="utf-8")
             self.assertNotIn("宿主", txt, f"Found awkward term '宿主' in {f.relative_to(REPO_ROOT)}")
+            self.assertNotIn("研究粒度", txt, f"Found old term '研究粒度' in {f.relative_to(REPO_ROOT)}")
+            self.assertNotIn("入口粒度", txt, f"Found old term '入口粒度' in {f.relative_to(REPO_ROOT)}")
             host_hits = re.findall(r"\bhosts?\b", txt, flags=re.IGNORECASE)
             self.assertEqual(
                 host_hits,
                 [],
                 f"Found 'host' wording in {f.relative_to(REPO_ROOT)}: {host_hits[:5]}",
             )
+        self.assertIn("Where can you start?", (REPO_ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("你可以从哪里开始研究？", (REPO_ROOT / "README_ZH.md").read_text(encoding="utf-8"))
 
     def test_core_scripts_and_installer_are_stdlib_only(self) -> None:
         allowed_local = {p.stem for p in (REPO_ROOT / "skills/autoresearch/scripts").glob("*.py")}

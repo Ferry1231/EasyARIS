@@ -1,12 +1,12 @@
-# Quickstart Prompts: Four-Level Entry Granularity & Unlisted Domain Setup
+# Quickstart Prompts: Research Starting Points & Unlisted Domain Setup
 
 **English** | [Chinese](quickstart_prompts_zh.md)
 
-You never need to fill out a configuration form. Start with one natural sentence at whichever level of clarity you currently have — the router infers the entry mode, oversight mode, progression strategy, domain style guide, and target venue guide automatically, and auto-customizes unlisted domains or venues.
+You never need to fill out a configuration form. Start with one natural sentence from whichever starting point you currently have — the router infers the research starting point (`entry_mode`), oversight mode, progression strategy, domain style guide, and target venue guide automatically, and auto-customizes unlisted domains or venues.
 
 ---
 
-## 1. The Four-Level Research Granularity Spectrum
+## 1. The Four Research Starting Points
 
 | Domain (First-Level Discipline) | Direction (Sub-Field) | Topic (Concrete Problem) | Idea (Proposed Method / Proof) |
 | :--- | :--- | :--- | :--- |
@@ -19,7 +19,7 @@ You never need to fill out a configuration form. Start with one natural sentence
 
 ---
 
-## 2. Single-Sentence Prompt Examples (Try with `ar_cli.py infer`)
+## 2. Single-Sentence Prompt Examples (Try with `easyaris infer` or `ar_cli.py infer`)
 
 ### Level 1 — `domain-driven` (Broad First-Level Domain)
 ```text

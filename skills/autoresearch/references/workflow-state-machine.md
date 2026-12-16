@@ -69,7 +69,7 @@ Every state transition is validated and persisted atomically by `scripts/state_m
      - `multi-candidate` / `adaptive`: Score tracks (`ar_cli.py track score`), prune refuted/weak tracks (`ar_cli.py track prune`), and (for `adaptive`) converge onto the single winning track (`ar_cli.py track focus`).
      - `portfolio`: Launch isolated child workspaces (`ar_cli.py track init-subproject`) for each independent project track.
   2. Write checkpoint `checkpoints/CP_<round>.md`.
-  3. **Mode Check:** If `mode == "guided"`, pause cleanly (`ar_cli.py state pause --reason "Awaiting human topic/track approval"`). In `review-on-demand` or `autonomous`, proceed to `SPECIFY`.
+  3. **Mode Check:** If `mode == "guided"`, pause cleanly (`ar_cli.py state pause --workspace <ws> --reason "Awaiting human topic/track approval"`, or `easyaris pause "Awaiting human topic/track approval"`). In `review-on-demand` or `autonomous`, proceed to `SPECIFY`.
 - **Exit:** Selection/pruning decision recorded; gate `G1_literature` evaluated.
 
 ### State 4: `SPECIFY`

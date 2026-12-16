@@ -1,8 +1,8 @@
-# Usage Modes, Four-Level Entry Hierarchy & 24-Domain Style Catalog
+# Usage Modes, Research Starting Points & 24-Domain Style Catalog
 
 **English** | [Chinese](zh/modes-and-domains.md)
 
-EasyARIS separates **how you start** (`entry_mode`), **how closely you supervise** (`mode`), **how many candidate ideas run in parallel** (`progression_mode`), and **which discipline/venue style applies** (`domain_id` + `venue_id`) — while requiring **only one natural-language sentence** from the user.
+EasyARIS separates **your research starting point** (`entry_mode`), **how closely you supervise** (`mode`), **how many candidate ideas run in parallel** (`progression_mode`), and **which discipline/venue style applies** (`domain_id` + `venue_id`) — while requiring **only one natural-language sentence** from the user.
 
 > **Core Philosophy:** The **agent itself drives genuine scientific inquiry, ideation, proof construction, and execution**. The 24 Domain style guides and 97 Venue style guides (plus any automatically customized guides) calibrate each discipline's research conventions, verification checks, baseline standards, and writing structure.
 
@@ -10,28 +10,24 @@ EasyARIS separates **how you start** (`entry_mode`), **how closely you supervise
 
 ## 1. One-Sentence Quickstart
 
-Never fill out a multi-field configuration form. A single sentence at any level of clarity works immediately:
+Never fill out a multi-field configuration form. A single sentence at any starting point works immediately (using either concise `easyaris` / `./easyaris` or direct `python3 skills/autoresearch/scripts/ar_cli.py`):
 
 ```bash
 # Preview auto-inferred modes without writing files
-python3 skills/autoresearch/scripts/ar_cli.py infer \
-  --prompt "Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI"
+easyaris infer "Help me conduct research in the LLM inference systems direction of computer systems targeting OSDI"
 
 # Initialize workspace directly from one sentence (auto-customizes unlisted domains/venues, binds template & sets up <ws>/.venv)
-python3 skills/autoresearch/scripts/ar_cli.py init \
-  --workspace ./my_research \
-  --prompt "Help me research KV cache compression targeting ICML using ./icml2026.zip template" \
-  --auto-setup-venv
+easyaris start "Help me research KV cache compression targeting ICML using ./icml2026.zip template" -w ./my_research
 ```
 
 ### Zero-Friction LaTeX Templates & Tiered Auto-Environment Setup
 
-- **Prompt-specified conference templates (`ar_cli.py template`):** Mention a local `.zip`/folder/`.tex` path, a named class/venue (such as `IEEEtran`, `acmart`, `NeurIPS`, or `ICML`), or a template URL right inside your prompt. Local paths and locally installed TeX classes are wired into `manuscript/` automatically; missing venue styles scaffold an immediately compilable layout-matched starter (`single` or `two` column + venue page limit); remote template URLs always require one-time user confirmation (`--allow-network`).
-- **Workspace `.venv` auto-setup (`ar_cli.py setup-env`):** Missing Python packages (`numpy`, `scipy`, `matplotlib`, `pytest`, domain solvers such as `sympy`/`cvxpy`/`z3-solver`, plus `pypdfium2` as a no-sudo 300 DPI fallback when `pdftoppm` is absent) are installed **automatically inside isolated `<workspace>/.venv`** without modifying global Python. Any system package manager command (`sudo`, `apt`, `brew`, `winget`, TeX Live/Tectonic) is never executed silently — EasyARIS presents the exact plan once for user approval or degrades gracefully.
+- **Prompt-specified conference templates (`easyaris template`):** Mention a local `.zip`/folder/`.tex` path, a named class/venue (such as `IEEEtran`, `acmart`, `NeurIPS`, or `ICML`), or a template URL right inside your prompt. Local paths and locally installed TeX classes are wired into `manuscript/` automatically; missing venue styles scaffold an immediately compilable layout-matched starter (`single` or `two` column + venue page limit); remote template URLs always require one-time user confirmation (`--allow-network`).
+- **Workspace `.venv` auto-setup (`easyaris env` / `ar_cli.py setup-env`):** Missing Python packages (`numpy`, `scipy`, `matplotlib`, `pytest`, domain solvers such as `sympy`/`cvxpy`/`z3-solver`, plus `pypdfium2` as a no-sudo 300 DPI fallback when `pdftoppm` is absent) are installed **automatically inside isolated `<workspace>/.venv`** without modifying global Python. Any system package manager command (`sudo`, `apt`, `brew`, `winget`, TeX Live/Tectonic) is never executed silently — EasyARIS presents the exact plan once for user approval or degrades gracefully.
 
 ---
 
-## 2. Four-Level Entry Hierarchy (`Domain -> Direction -> Topic -> Idea`)
+## 2. Four Research Starting Points (`Domain -> Direction -> Topic -> Idea`)
 
 | Domain (First-Level Discipline) | Direction (Sub-Field) | Topic (Concrete Problem) | Idea (Proposed Method / Proof) |
 | :--- | :--- | :--- | :--- |
@@ -42,9 +38,9 @@ python3 skills/autoresearch/scripts/ar_cli.py init \
 | Computer Systems | LLM Inference Systems | KV Cache Management | Access-pattern-predictive dynamic KV cache scheduling |
 | Operations Research | Optimal Transport | Multi-Marginal Martingale OT | Data-driven certified bounds via chained sparse SOS hierarchies |
 
-### How Each Entry Mode Adapts the Workflow
+### How Each Research Starting Point Adapts the Workflow
 
-| Entry Mode | Granularity | Initial Exploration & Selection Behavior | Default Progression |
+| Entry Mode | Research Starting Point | Initial Exploration & Selection Behavior | Default Progression |
 | :--- | :--- | :--- | :--- |
 | **`domain-driven`** | L1: Broad first-level domain | Explores promising **Directions** and **Topics** calibrated to the domain and venue; runs quick baseline and resource feasibility checks before narrowing. | `adaptive` |
 | **`direction-driven`** | L2: Research sub-field / direction | Skips broad discipline exploration; maps 3–6 well-scoped open **Topics** and early **Ideas** inside that direction, auditing closest prior work. | `adaptive` |

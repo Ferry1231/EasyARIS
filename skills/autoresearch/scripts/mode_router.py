@@ -2,8 +2,8 @@
 """Zero-friction single-sentence intent, mode, and custom-domain router for EasyARIS.
 
 Infers:
-  1. Entry Mode (`domain-driven` | `direction-driven` | `topic-driven` | `idea-driven`)
-     matching the 4-level granularity hierarchy: Domain -> Direction -> Topic -> Idea
+  1. Research Starting Point / Entry Mode (`domain-driven` | `direction-driven` | `topic-driven` | `idea-driven`)
+     matching the 4 research starting points: Domain -> Direction -> Topic -> Idea
   2. Oversight Mode (`guided` | `review-on-demand` | `autonomous`)
   3. Idea Progression Strategy (`focused` | `multi-candidate` | `adaptive` | `portfolio`)
   4. Target Domain (from 24 built-in domains + registered custom domains, OR automatic

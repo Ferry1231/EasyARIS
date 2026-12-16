@@ -227,7 +227,7 @@ npx skills add Ferry1231/EasyARIS --skill autoresearch -a qwen-code -g
    - Confirm `SKILL.md` and `scripts/ar_cli.py` exist in the destination directory printed by `npx skills add` (e.g., `.agents/skills/autoresearch/SKILL.md` or `~/.claude/skills/autoresearch/SKILL.md`).
    - Open your AI coding software in that workspace and ask: `"List my available skills and confirm autoresearch is loaded."`
 
-> **Note:** `npx skills add` installs the portable skill (`SKILL.md`, 18 stdlib scripts, 24 domain guides, 97 venue guides). It does not install software-specific native plugin extras such as Claude Code's bundled subagent definitions — use Method 1 or Method 2 if you want those native extras.
+> **Note:** `npx skills add` installs the portable skill (`SKILL.md`, 19 stdlib scripts, 24 domain guides, 97 venue guides). It does not install software-specific native plugin extras such as Claude Code's bundled subagent definitions — use Method 1 or Method 2 if you want those native extras.
 
 ---
 
@@ -277,7 +277,7 @@ Use this method for desktop apps with a graphical **Upload Skill / Upload Plugin
 
 ### Step 1 — Export a Clean `.zip` Bundle
 
-The EasyARIS exporter builds a clean archive containing `autoresearch/SKILL.md`, all 18 stdlib Python scripts, all 24 domain guides, and all 97 venue guides while automatically stripping `__pycache__/`, `*.pyc`, and `.DS_Store`:
+The EasyARIS exporter builds a clean archive containing `autoresearch/SKILL.md`, all 19 stdlib Python scripts, all 24 domain guides, and all 97 venue guides while automatically stripping `__pycache__/`, `*.pyc`, and `.DS_Store`:
 
 **macOS / Linux:**
 
@@ -309,7 +309,7 @@ autoresearch/
 ├── references/
 │   ├── domains/ (24 guides)
 │   └── venues/  (97 guides)
-├── scripts/     (18 Python stdlib modules)
+├── scripts/     (19 Python stdlib modules)
 └── assets/      (templates & palettes)
 ```
 
@@ -442,7 +442,7 @@ After finishing **any** of the 7 methods above, run these two quick checks:
 1. **Local CLI sanity check (no LLM needed):**
 
 ```bash
-# Replace the path with your installed location (or run ./easyaris from the EasyARIS repo)
+# Replace the path with your installed location (or run `./easyaris infer "..." --brief` from the EasyARIS repo)
 python3 <installed-skill-path>/scripts/ar_cli.py infer \
   --prompt "Find a feasible topic in optimal transport targeting ICML." --brief
 ```

@@ -131,9 +131,9 @@ Full state machine and checkpoints: [workflow-state-machine.md](skills/autoresea
 
 Every session combines **three independent choices** (inferred automatically from one sentence or overridden explicitly):
 
-### 1. Entry level (`entry_mode`)
+### 1. Where can you start? (`entry_mode`)
 
-| Entry level | Identifier | Example input | What the agent does first |
+| Starting point | Identifier | Example input | What the agent does first |
 | :--- | :--- | :--- | :--- |
 | **Domain** | `domain-driven` | *Artificial Intelligence* | Surveys directions and topics, screening feasibility before narrowing. |
 | **Direction** | `direction-driven` | *Multimodal LLMs* | Maps well-scoped open topics inside that sub-field. |

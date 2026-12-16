@@ -1,4 +1,4 @@
-# Usage Modes, Four-Level Entry Hierarchy & 24-Domain Style Catalog
+# Usage Modes, Research Starting Points & 24-Domain Style Catalog
 
 `autoresearch-skill` organizes every research session along **three independent operational dimensions** plus **24 first-level Domain style guides × 97 flagship Venue guides** — with **automatic setup for unlisted custom domains and venues** — while requiring **only a single natural-language sentence** from the user.
 
@@ -8,7 +8,7 @@
 
 ## 1. One-Sentence Entry
 
-**NEVER force the user to fill out a multi-field configuration form.** A single sentence at any level of clarity is sufficient:
+**NEVER force the user to fill out a multi-field configuration form.** A single sentence at any starting point is sufficient:
 - *"Help me conduct research in artificial intelligence targeting NeurIPS."*
 - *"Help me work in the LLM inference systems direction of computer systems targeting OSDI."*
 - *"Help me study extremal hypergraph theory targeting Advances in Mathematics."*
@@ -22,9 +22,9 @@ python3 <skill_dir>/scripts/ar_cli.py init --workspace ./research_workspace --pr
 
 ---
 
-## 2. Dimension 1: Four-Level Entry Mode (`entry_mode`)
+## 2. Dimension 1: Research Starting Point (`entry_mode`)
 
-Research requests naturally sit along a **4-level granularity hierarchy (`Domain -> Direction -> Topic -> Idea`)**:
+Research requests naturally start at one of **4 research starting points (`Domain -> Direction -> Topic -> Idea`)**:
 
 | Domain (First-Level Discipline) | Direction (Research Sub-Field) | Topic (Concrete Research Problem) | Idea (Proposed Method / Proof) |
 | :--- | :--- | :--- | :--- |
@@ -35,7 +35,7 @@ Research requests naturally sit along a **4-level granularity hierarchy (`Domain
 | Computer Systems | LLM Inference Systems | KV Cache Management | Access-pattern-predictive dynamic KV cache scheduling |
 | Operations Research | Optimal Transport | Multi-Marginal Martingale OT | Data-driven certified bounds via chained sparse SOS hierarchies |
 
-| Entry Mode | Granularity | How `SCOUT` & `SELECT` Adapt | Auto-Paired Progression |
+| Entry Mode | Research Starting Point | How `SCOUT` & `SELECT` Adapt | Auto-Paired Progression |
 | :--- | :--- | :--- | :--- |
 | **`domain-driven`** | L1: Broad first-level domain | Explore promising **Directions** & **Topics** across the domain calibrated to the target venue; run simple-baseline & resource-fit checks. | `adaptive` |
 | **`direction-driven`** | L2: Research sub-field / direction | Skip broad discipline exploration; map 3–6 well-scoped open **Topics** & early **Ideas** inside that exact direction, checking closest prior art & strong baselines. | `adaptive` |

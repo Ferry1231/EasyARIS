@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 import shutil
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -585,10 +586,142 @@ def run_installer(
     }
 
 
+def run_updater(
+    hosts: list[str] | None = None,
+    scope: str = "global",
+    workspace: Path | None = None,
+    home: Path | None = None,
+    legacy_codex: bool = False,
+    install_plugin: bool = False,
+    target_dir: Path | None = None,
+    export_zip: Path | None = None,
+    no_pull: bool = False,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Pull latest EasyARIS commits (if in a git clone) and refresh all already-installed skill copies."""
+    home_dir = _resolve_home(home)
+    operations: list[dict[str, Any]] = []
+    notes: list[str] = []
+
+    # Step 1: Optionally git pull if running inside a git clone
+    if not no_pull and (REPO_ROOT / ".git").exists():
+        if dry_run:
+            operations.append(
+                {
+                    "action": "dry_run_git_pull",
+                    "repo_root": str(REPO_ROOT),
+                    "ok": True,
+                }
+            )
+        else:
+            proc = subprocess.run(
+                ["git", "pull", "--ff-only"],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=60,
+            )
+            if proc.returncode != 0:
+                notes.append(
+                    f"git pull skipped/failed ({(proc.stderr or proc.stdout).strip()}); "
+                    "refreshing installed skills from current local checkout."
+                )
+            else:
+                operations.append(
+                    {
+                        "action": "git_pull",
+                        "repo_root": str(REPO_ROOT),
+                        "detail": proc.stdout.strip() or "Already up to date.",
+                        "ok": True,
+                    }
+                )
+
+    # Step 2: Refresh explicitly requested software OR auto-discover every existing installation
+    candidate_hosts = (
+        [normalize_host(h) for h in hosts]
+        if hosts
+        else list(SUPPORTED_HOSTS)
+    )
+    explicit = bool(hosts)
+    seen_dests: set[Path] = set()
+    refreshed = 0
+
+    for host in candidate_hosts:
+        if host == "all":
+            continue
+        for target in resolve_target_paths(
+            host=host,
+            scope=scope,
+            home_dir=home_dir,
+            workspace_dir=workspace,
+            legacy_codex=legacy_codex,
+            target_dir=target_dir,
+        ):
+            dest: Path = target["path"]
+            if dest in seen_dests:
+                continue
+            exists = dest.exists() or dest.is_symlink()
+            if not explicit and not exists:
+                continue
+            seen_dests.add(dest)
+
+            if dest.is_symlink():
+                operations.append(
+                    {
+                        "host": target["host"],
+                        "action": "symlink_already_live",
+                        "destination": str(dest),
+                        "target": str(dest.resolve()),
+                        "ok": True,
+                    }
+                )
+                refreshed += 1
+            else:
+                op = _install_one(SKILL_SOURCE, dest, mode="copy", dry_run=dry_run)
+                op["host"] = target["host"]
+                op["action"] = "dry_run_update" if dry_run else "updated"
+                operations.append(op)
+                refreshed += 1
+
+    # Also refresh native Claude Code plugin copy if present (or explicitly requested)
+    claude_base = (
+        (workspace.expanduser().resolve() / ".claude")
+        if (scope == "workspace" and workspace)
+        else (home_dir / ".claude")
+    )
+    claude_plugin_dest = claude_base / "plugins" / "autoresearch"
+    if install_plugin or claude_plugin_dest.exists():
+        operations.append(_install_claude_plugin(scope, home_dir, workspace, dry_run=dry_run))
+        refreshed += 1
+
+    if export_zip is not None:
+        operations.append(export_skill_zip(export_zip, dry_run=dry_run))
+
+    if refreshed == 0 and export_zip is None:
+        notes.append(
+            "No existing EasyARIS skill installations were detected in this scope. "
+            "Run `./install.sh --software <name>` to install first."
+        )
+    else:
+        notes.append("Restart or open a fresh session in your AI software if it caches skills at startup.")
+
+    return {
+        "ok": True,
+        "skill_source": str(SKILL_SOURCE),
+        "scope": scope,
+        "update": True,
+        "dry_run": dry_run,
+        "refreshed_count": refreshed,
+        "operations": operations,
+        "notes": notes,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     valid_choices = sorted(set(SUPPORTED_HOSTS) | set(HOST_ALIASES.keys()) | {"all"})
     parser = argparse.ArgumentParser(
-        description="Install, uninstall, or package EasyARIS AutoResearch Skill across 18 AI coding tools."
+        description="Install, update, uninstall, or package EasyARIS AutoResearch Skill across 20 AI coding tools."
     )
     parser.add_argument(
         "--software",
@@ -629,10 +762,28 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Build a clean .zip bundle for WorkBuddy / GUI skill upload",
     )
+    parser.add_argument("--update", action="store_true", help="Pull latest repo commits and refresh already-installed skill copies")
+    parser.add_argument("--no-pull", action="store_true", help="Skip `git pull` during --update (refresh from current checkout only)")
     parser.add_argument("--dry-run", action="store_true", help="Print planned operations without writing files")
     parser.add_argument("--uninstall", action="store_true", help="Remove installed skill from target software")
 
     args = parser.parse_args(argv)
+    if args.update:
+        result = run_updater(
+            hosts=args.software,
+            scope=args.scope,
+            workspace=args.workspace,
+            home=args.home,
+            legacy_codex=args.legacy_codex,
+            install_plugin=args.install_plugin,
+            target_dir=args.target_dir,
+            export_zip=args.export_zip,
+            no_pull=args.no_pull,
+            dry_run=args.dry_run,
+        )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+
     targets = args.software or ([] if args.export_zip else ["agents"])
 
     result = run_installer(

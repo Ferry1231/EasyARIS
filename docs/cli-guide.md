@@ -45,6 +45,7 @@ Once you `cd ./research_workspace`, commands shorten to `easyaris config`, `easy
 | **View candidate branches** | `easyaris tracks` | Lists active, promoted, and pruned research branches and objective scores. |
 | **Audit LaTeX manuscript** | `easyaris audit` | Checks table captions above tabulars, code-identifier leaks, citations, logs, dangling tail lines, and PDF page limits. |
 | **Build hashed release** | `easyaris release` | Generates `release/` (`manifest.json`, `claim_evidence.md`, `limitations.md`, `disclosure.md`, `reproduction.md`). |
+| **Check & update skill** | `easyaris update --check` / `easyaris update --all-installed` | Compares local skill version/commit against GitHub (`main` or `--ref`), atomically refreshes installed skill copies across all 20 software paths (or from offline `--source`), and optionally builds a fresh `--export-zip` archive. |
 
 ---
 

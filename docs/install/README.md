@@ -58,3 +58,19 @@ Every supported software tool below has a dedicated guide covering its CLI comma
 - **Python 3.10+** on `PATH` (all core toolkit scripts under `skills/autoresearch/scripts/` use the Python standard library only; no `pip install` required).
 - Optional tools (detected automatically on `init`): `pdflatex`/`latexmk`, `pdftoppm`, `matplotlib`, `numpy`, `sympy`, `pytest`.
 - Compatibility and honest testing status across every software tool: [docs/compatibility.md](../compatibility.md).
+
+---
+
+## 4. Keeping EasyARIS Up to Date
+
+- **Ask your agent (any software):** `"Update my installed EasyARIS autoresearch skill to the latest version from https://github.com/Ferry1231/EasyARIS, then verify it loads cleanly."`
+- **Built-in self-updater (works even without a git clone):**
+  ```bash
+  easyaris update --check
+  easyaris update --all-installed
+  # Or directly from an installed skill folder:
+  python3 <skill_dir>/scripts/ar_cli.py update --all-installed
+  ```
+- **Cloned repository universal script:** `./install.sh --update` (macOS/Linux) or `.\install.ps1 -Update` (Windows) pulls the latest commits and refreshes every detected skill copy automatically (or add `--export-zip ./autoresearch-skill.zip` for GUI ZIP upload tools).
+- **Native plugin / CLI managers:** Run your software's native update command (e.g., `claude plugin update autoresearch@easyaris-marketplace`, `grok plugin update autoresearch@easyaris-marketplace`, `qoder plugins update autoresearch@easyaris-marketplace`, `gemini extensions update autoresearch`, `qwen extensions update autoresearch`, `npx skills add Ferry1231/EasyARIS --skill autoresearch`, or `gh skill install Ferry1231/EasyARIS autoresearch --scope user --force`).
+

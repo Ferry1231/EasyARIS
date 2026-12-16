@@ -80,6 +80,32 @@ You can also try the short local CLI directly without calling any external model
 ./easyaris review-loop start --rounds 5 -w ./tests/fixtures/smoke_math_project
 ```
 
+### How to update EasyARIS
+
+When EasyARIS gets new features or bug fixes, update your installed skill using whichever method is easiest for you:
+
+- **Easiest (any AI software):** Paste one sentence to your agent:
+  ```text
+  Update my installed EasyARIS autoresearch skill to the latest version from https://github.com/Ferry1231/EasyARIS, then verify it loads cleanly.
+  ```
+- **Built-in self-update CLI** *(works even if you never cloned the repo — also runnable as `python3 <skill_dir>/scripts/ar_cli.py update`)*:
+  ```bash
+  easyaris update --check                                # check installed version vs. latest GitHub commit
+  easyaris update --all-installed                        # pull or download latest & atomically refresh all installed copies
+  easyaris update --export-zip ./autoresearch-skill.zip  # also build a fresh ZIP for GUI upload tools
+  ```
+- **Or update via your original installation channel:**
+
+| How you installed | Update command |
+| :--- | :--- |
+| **Custom Marketplace CLI** | `claude plugin update autoresearch@easyaris-marketplace` *(or `grok` / `qoder` / `qodercn` / `droid` / `traecli` / `codebuddy`)* |
+| **Direct Plugin / Extension CLI** | `gemini extensions update autoresearch` · `qwen extensions update autoresearch` · `agy plugin install https://github.com/Ferry1231/EasyARIS` · `pi update` |
+| **`npx skills` / `gh skill`** | `npx skills add Ferry1231/EasyARIS --skill autoresearch` *(add `-g` for global)* · `gh skill install Ferry1231/EasyARIS autoresearch --scope user --force` |
+| **Cloned repo / universal script** | `./install.sh --update` *(macOS/Linux)* or `.\install.ps1 -Update` *(Windows)* — runs `git pull` and refreshes all installed copies *(symlinks update on `git pull` automatically)* |
+| **GUI ZIP upload** | Run `easyaris update --export-zip ./autoresearch-skill.zip` and re-upload the ZIP in your software's Skill / Plugin menu |
+
+*(Restart your AI software or open a fresh session afterward if it caches skills at startup.)*
+
 **Software guides:** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [Antigravity](docs/install/antigravity.md) · [Cursor / Grok Build](docs/install/cursor.md) · [Gemini CLI](docs/install/gemini-cli.md) · [Qoder](docs/install/qoder.md) · [WorkBuddy / CodeBuddy](docs/install/workbuddy.md) · [TRAE](docs/install/trae.md) · [All 20 software guides](docs/install/README.md)
 
 ---
@@ -314,8 +340,9 @@ Alternative cross-software channels:
 # GitHub CLI skill installer (requires gh v2.90+)
 gh skill install Ferry1231/EasyARIS autoresearch --scope user
 
-# Repository installer (copy / symlink / uninstall / ZIP export)
+# Repository installer (install / update / uninstall / ZIP export)
 ./install.sh --software claude-code --scope global --install-plugin
+./install.sh --update
 ./install.sh --software claude-code --scope global --uninstall
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```

@@ -38,6 +38,7 @@ import mode_router  # noqa: E402
 import paper_auditor  # noqa: E402
 import progress_reporter  # noqa: E402
 import review_revision_engine  # noqa: E402
+import skill_updater  # noqa: E402
 import state_manager  # noqa: E402
 import template_manager  # noqa: E402
 import track_manager  # noqa: E402
@@ -226,6 +227,7 @@ EVERYDAY_COMMANDS = {
     "tracks": ("List research candidate branches, scores, and pruned history", _cmd_tracks),
     "audit": ("Audit LaTeX manuscript sources, captions, citations & PDF", paper_auditor.main),
     "release": ("Build final hashed release bundle with honest outcome status", build_release_bundle.main),
+    "update": ("Check for updates or safely update installed EasyARIS skill copies", skill_updater.main),
 }
 
 ADVANCED_COMMANDS = {
@@ -267,6 +269,7 @@ def _print_help() -> None:
     print("  easyaris peer-review")
     print("  easyaris revise --mode internal   # or --mode external-prompt / --mode external --file rev.md")
     print("  easyaris review-loop start --rounds 5")
+    print("  easyaris update --check           # or `easyaris update --all-installed`")
     print("\nRun `easyaris <command> --help` for subcommand options.")
 
 

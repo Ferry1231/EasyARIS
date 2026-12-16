@@ -58,3 +58,19 @@ EasyARIS（`Ferry1231/EasyARIS`）现已支持 **20 款主流 AI 编程软件**�
 - 系统路径中已安装 **Python 3.10 及以上版本**（`skills/autoresearch/scripts/` 下全部核心工具脚本均仅依赖标准库，无需额外安装第三方包）。
 - 可选增强工具（工作区初始化时会自动检测并记录）：`pdflatex` / `latexmk`、`pdftoppm`、`matplotlib`、`numpy`、`sympy`、`pytest`。
 - 各软件的兼容性与实测状态说明请查阅：[软件兼容性与实测状态说明](../compatibility.md)。
+
+---
+
+## 四、如何更新已安装的技能
+
+- **最省心（所有软件通用）：** 直接发一句话给当前 AI 智能体：“请把当前软件里已安装的 EasyARIS autoresearch 技能更新到 https://github.com/Ferry1231/EasyARIS 的最新版本，并确认加载正常。”
+- **内置一键自更新命令行（即使当初没克隆本仓库也能用）：**
+  ```bash
+  easyaris update --check
+  easyaris update --all-installed
+  # 或者直接运行已安装技能目录里的脚本：
+  python3 <skill_dir>/scripts/ar_cli.py update --all-installed
+  ```
+- **克隆仓库通用更新脚本：** `./install.sh --update`（macOS / Linux）或 `.\install.ps1 -Update`（Windows）会自动 `git pull` 并刷新本机已检测到的全部技能副本；如需给图形界面重新上传压缩包，加上 `--export-zip ./autoresearch-skill.zip`。
+- **原生插件 / 命令行工具：** 使用对应软件的更新命令（如 `claude plugin update autoresearch@easyaris-marketplace`、`grok plugin update autoresearch@easyaris-marketplace`、`qoder plugins update autoresearch@easyaris-marketplace`、`gemini extensions update autoresearch`、`qwen extensions update autoresearch`、`npx skills add Ferry1231/EasyARIS --skill autoresearch` 或 `gh skill install Ferry1231/EasyARIS autoresearch --scope user --force`）。
+

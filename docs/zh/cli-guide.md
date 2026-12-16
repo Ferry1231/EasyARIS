@@ -45,6 +45,7 @@ EasyARIS 本地命令行工具仅依赖 **Python 3.10 及以上版本标准库**
 | **查看候选分支对比** | `easyaris tracks` | 列出所有活跃、晋级与淘汰的研究分支及客观评分。 |
 | **审计 LaTeX 论文稿** | `easyaris audit` | 检查表题位置、代码标识符泄露、未核验引用、编译日志、孤行与页数限制。 |
 | **打包带哈希发布产物** | `easyaris release` | 生成 `release/`（含 `manifest.json`、`claim_evidence.md`、`limitations.md`、`disclosure.md`、`reproduction.md`）。 |
+| **检查与更新技能版本** | `easyaris update --check` / `easyaris update --all-installed` | 对比本地已安装版本与 GitHub 最新提交（支持 `--ref` 或离线 `--source`），原子刷新全部 20 款软件的技能副本，并可加 `--export-zip` 生成最新图形上传压缩包。 |
 
 ---
 

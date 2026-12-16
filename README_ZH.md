@@ -78,6 +78,32 @@ npx skills add Ferry1231/EasyARIS --skill autoresearch
 ./easyaris review-loop start --rounds 5 -w ./tests/fixtures/smoke_math_project
 ```
 
+### 如何更新 EasyARIS
+
+当本仓库发布新功能或修复问题后，你可以任选以下一种方式把已安装的技能更新到最新版：
+
+- **最省心（所有软件通用）：** 直接发一句话给当前 AI 智能体：
+  ```text
+  请把当前软件里已安装的 EasyARIS autoresearch 技能更新到 https://github.com/Ferry1231/EasyARIS 的最新版本，并确认加载正常。
+  ```
+- **内置一键自更新命令** *（即使当初没有克隆本仓库也能直接用，也可运行 `python3 <skill_dir>/scripts/ar_cli.py update`）*：
+  ```bash
+  easyaris update --check                                # 检查本地版本与 GitHub 最新提交是否有更新
+  easyaris update --all-installed                        # 拉取或下载最新版本，原子替换所有已安装的技能目录
+  easyaris update --export-zip ./autoresearch-skill.zip  # 同步导出最新压缩包，方便图形界面上传覆盖
+  ```
+- **或者按你最初的安装方式直接更新：**
+
+| 最初的安装方式 | 一键更新命令 |
+| :--- | :--- |
+| **自建市场命令行** | `claude plugin update autoresearch@easyaris-marketplace` *（`grok` / `qoder` / `qodercn` / `droid` / `traecli` / `codebuddy` 同理）* |
+| **直连插件 / 扩展命令行** | `gemini extensions update autoresearch` · `qwen extensions update autoresearch` · `agy plugin install https://github.com/Ferry1231/EasyARIS` · `pi update` |
+| **`npx skills` / `gh skill`** | `npx skills add Ferry1231/EasyARIS --skill autoresearch` *（全局加 `-g`）* · `gh skill install Ferry1231/EasyARIS autoresearch --scope user --force` |
+| **克隆仓库 / 通用脚本** | `./install.sh --update` *（macOS / Linux）* 或 `.\install.ps1 -Update` *（Windows）* —— 自动 `git pull` 并刷新所有已安装的技能副本 *（软链接安装只需 `git pull` 即生效）* |
+| **图形界面压缩包上传** | 运行 `easyaris update --export-zip ./autoresearch-skill.zip` 生成新版压缩包，在软件的技能/插件管理界面重新上传覆盖 |
+
+*（部分软件会在启动时缓存技能列表，更新完成后重启软件或新开一次对话即可生效。）*
+
 **常用软件指南：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [Antigravity](docs/zh/install/antigravity.md) · [Cursor / Grok Build](docs/zh/install/cursor.md) · [Gemini CLI](docs/zh/install/gemini-cli.md) · [Qoder / Qoder CN](docs/zh/install/qoder-cn.md) · [WorkBuddy / CodeBuddy](docs/zh/install/workbuddy.md) · [TRAE](docs/zh/install/trae.md) · [全部 20 款软件指南](docs/zh/install/README.md)
 
 ---
@@ -312,8 +338,9 @@ EasyARIS 把一整套科研流程拆成 **12 个清晰阶段**（11 个工作阶
 # 通过 GitHub CLI 安装（需 gh v2.90 及以上版本）
 gh skill install Ferry1231/EasyARIS autoresearch --scope user
 
-# 使用本仓库跨平台通用脚本（支持复制、软链接、卸载与导出压缩包）
+# 使用本仓库跨平台通用脚本（支持安装、更新、卸载与导出压缩包）
 ./install.sh --software claude-code --scope global --install-plugin
+./install.sh --update
 ./install.sh --software claude-code --scope global --uninstall
 ./install.sh --export-zip ./autoresearch-skill.zip
 ```

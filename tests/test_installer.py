@@ -216,6 +216,135 @@ class TestInstaller(unittest.TestCase):
         self.assertEqual(rc_sw, 0)
         self.assertEqual(rc_legacy, 0)
 
+    def test_installer_update_refreshes_installed_copies_and_skips_uninstalled(self) -> None:
+        # Install into Claude Code (+ plugin) and Qoder, plus a symlink in TRAE
+        install_skill.run_installer(
+            hosts=["claude-code", "qoder"],
+            scope="global",
+            home=self.fake_home,
+            install_plugin=True,
+        )
+        install_skill.run_installer(
+            hosts=["trae"],
+            scope="global",
+            home=self.fake_home,
+            mode="symlink",
+        )
+        # Simulate an older copied version by inserting a stale marker file in Qoder copy
+        stale_file = self.fake_home / ".qoder" / "skills" / "autoresearch" / "STALE_OLD_VERSION.txt"
+        stale_file.write_text("old", encoding="utf-8")
+
+        upd = install_skill.run_updater(
+            scope="global",
+            home=self.fake_home,
+            no_pull=True,
+        )
+        self.assertTrue(upd["ok"])
+        self.assertTrue(upd["update"])
+        self.assertGreaterEqual(upd["refreshed_count"], 4)  # claude-code, qoder, trae symlink, claude plugin
+        self.assertFalse(stale_file.exists(), "Stale file should be cleaned during skill update")
+        self.assertTrue((self.fake_home / ".qoder" / "skills" / "autoresearch" / "SKILL.md").is_file())
+        self.assertTrue((self.fake_home / ".trae" / "skills" / "autoresearch").is_symlink())
+        # Uninstalled tools (e.g., cursor) must NOT be created by --update
+        self.assertFalse((self.fake_home / ".cursor" / "skills" / "autoresearch").exists())
+
+    def test_easyaris_update_cli_offline_zip_atomic_replace_and_zip_slip_guard(self) -> None:
+        import json
+        import subprocess
+
+        # 1. Create an installed standalone copy in fake_home (Claude Code + WorkBuddy)
+        install_skill.run_installer(
+            hosts=["claude-code", "workbuddy"],
+            scope="global",
+            home=self.fake_home,
+        )
+        wb_skill = self.fake_home / ".workbuddy" / "skills" / "autoresearch"
+        cl_skill = self.fake_home / ".claude" / "skills" / "autoresearch"
+        stale_wb = wb_skill / "OLD_ARTIFACT.txt"
+        stale_wb.write_text("stale", encoding="utf-8")
+
+        # 2. Build a fresh upstream zip package from current skill source
+        upstream_zip = self.tmp_root / "upstream_easyaris.zip"
+        install_skill.export_skill_zip(upstream_zip)
+
+        # 3. Check update via `easyaris update --check --source <zip>`
+        p_chk = subprocess.run(
+            [
+                sys.executable,
+                str(REPO_ROOT / "easyaris"),
+                "update",
+                "--check",
+                "--source",
+                str(upstream_zip),
+                "--home",
+                str(self.fake_home),
+                "--json",
+            ],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(p_chk.returncode, 0, p_chk.stderr)
+        chk_data = json.loads(p_chk.stdout)
+        self.assertTrue(chk_data["ok"])
+        self.assertGreaterEqual(len(chk_data["installed_locations"]), 2)
+
+        # 4. Run `easyaris update --source <zip> --all-installed --export-zip <out>`
+        out_zip = self.tmp_root / "fresh_upload.zip"
+        p_upd = subprocess.run(
+            [
+                sys.executable,
+                str(REPO_ROOT / "easyaris"),
+                "update",
+                "--source",
+                str(upstream_zip),
+                "--all-installed",
+                "--home",
+                str(self.fake_home),
+                "--export-zip",
+                str(out_zip),
+                "--json",
+            ],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(p_upd.returncode, 0, p_upd.stderr)
+        upd_data = json.loads(p_upd.stdout)
+        self.assertTrue(upd_data["ok"])
+        self.assertFalse(stale_wb.exists(), "Atomic replace must remove stale files from old copy")
+        self.assertTrue((wb_skill / ".easyaris_version.json").is_file())
+        self.assertTrue((cl_skill / ".easyaris_version.json").is_file())
+        self.assertFalse(
+            (REPO_ROOT / "skills" / "autoresearch" / ".easyaris_version.json").exists(),
+            "Local git clone must remain protected from zip overwrite",
+        )
+        self.assertTrue(out_zip.is_file())
+
+        # 5. Zip-Slip archive must be rejected cleanly
+        bad_zip = self.tmp_root / "evil_zip_slip.zip"
+        with zipfile.ZipFile(bad_zip, "w") as zf:
+            zf.writestr("../../pwned.txt", "nope")
+        p_bad = subprocess.run(
+            [
+                sys.executable,
+                str(REPO_ROOT / "easyaris"),
+                "update",
+                "--source",
+                str(bad_zip),
+                "--target",
+                str(wb_skill),
+            ],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertNotEqual(p_bad.returncode, 0)
+        self.assertIn("Zip-Slip", p_bad.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

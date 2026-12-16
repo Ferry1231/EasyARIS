@@ -401,6 +401,8 @@ class TestManifestsAndBilingual(unittest.TestCase):
                 "easyaris revise --mode external",
                 "easyaris review-loop start",
                 "easyaris config --review-rounds",
+                "easyaris update --check",
+                "./install.sh --update",
             ):
                 self.assertIn(cmd_snippet, text, f"Missing CLI example {cmd_snippet!r} in {label}")
             for token in (

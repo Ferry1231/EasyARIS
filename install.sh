@@ -55,7 +55,8 @@ echo "  21) Qoder International (~/.qoder/skills/autoresearch)"
 echo "  22) Qoder CN / China Edition (~/.qoder-cn/skills/autoresearch)"
 echo "  23) All supported software"
 echo "  24) Export clean .zip bundle (for GUI Upload Skill)"
-read -rp "Choice [1-24] (default 1): " choice
+echo "  25) Update EasyARIS (git pull + refresh all installed skills)"
+read -rp "Choice [1-25] (default 1): " choice
 choice="${choice:-1}"
 
 case "${choice}" in
@@ -87,6 +88,7 @@ case "${choice}" in
     zpath="${zpath:-./autoresearch-skill.zip}"
     exec python3 "${INSTALLER_PY}" --export-zip "${zpath}"
     ;;
+  25) exec python3 "${INSTALLER_PY}" --update ;;
   *)
     echo "Invalid selection: ${choice}" >&2
     exit 1

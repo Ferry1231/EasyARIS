@@ -29,6 +29,8 @@ param(
   [string]$ExportZip = "",
   [switch]$LegacyCodex,
   [switch]$InstallPlugin,
+  [switch]$Update,
+  [switch]$NoPull,
   [switch]$DryRun,
   [switch]$Uninstall
 )
@@ -46,7 +48,7 @@ if (-not $PythonCmd) {
   exit 1
 }
 
-if (-not $Software -and -not $ExportZip) {
+if (-not $Software -and -not $ExportZip -and -not $Update) {
   Write-Host "============================================================"
   Write-Host "  EasyARIS AutoResearch Universal Installer (Windows)"
   Write-Host "============================================================"
@@ -74,7 +76,8 @@ if (-not $Software -and -not $ExportZip) {
   Write-Host "  22) Qoder CN / China Edition (~/.qoder-cn/skills)"
   Write-Host "  23) All supported software"
   Write-Host "  24) Export clean .zip bundle"
-  $Choice = Read-Host "Choice [1-24] (default 1)"
+  Write-Host "  25) Update EasyARIS (git pull + refresh installed skills)"
+  $Choice = Read-Host "Choice [1-25] (default 1)"
   if (-not $Choice) { $Choice = "1" }
   switch ($Choice) {
     "1"  { $Software = "agents" }
@@ -101,6 +104,7 @@ if (-not $Software -and -not $ExportZip) {
     "22" { $Software = "qoder-cn" }
     "23" { $Software = "all"; $InstallPlugin = $true }
     "24" { $ExportZip = ".\autoresearch-skill.zip" }
+    "25" { $Update = $true }
     default { Write-Error "Invalid choice: $Choice"; exit 1 }
   }
 }
@@ -112,6 +116,8 @@ if ($TargetDir) { $ArgsList += @("--target-dir", $TargetDir) }
 if ($ExportZip) { $ArgsList += @("--export-zip", $ExportZip) }
 if ($LegacyCodex) { $ArgsList += "--legacy-codex" }
 if ($InstallPlugin) { $ArgsList += "--install-plugin" }
+if ($Update) { $ArgsList += "--update" }
+if ($NoPull) { $ArgsList += "--no-pull" }
 if ($DryRun) { $ArgsList += "--dry-run" }
 if ($Uninstall) { $ArgsList += "--uninstall" }
 

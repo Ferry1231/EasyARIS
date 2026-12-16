@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EasyARIS — Easy Auto-Research In Sleep</title>
+  <meta
+    name="description"
+    content="Low-cost, end-to-end automated scientific research using only the AI coding subscription you already have — from one sentence to runnable code, sealed experiments, a complete LaTeX paper, and multi-round independent review."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EasyARIS — Easy Auto-Research In Sleep" />
+  <meta
+    property="og:description"
+    content="One sentence to verified code, experiments, a complete LaTeX paper, and a 5-round independent Review–Revision Loop across 20 AI coding software tools and 24 × 97 disciplines and venues."
+  />
+  <meta property="og:image" content="assets/social-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand-link" href="#top" aria-label="EasyARIS Home">
+        <img class="brand-mark" src="assets/logo.svg" alt="" width="30" height="30" />
+        <span>EasyARIS</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#demo" data-i18n="nav_demo">Router Demo</a></li>
+          <li><a href="#workflow" data-i18n="nav_workflow">Workflow</a></li>
+          <li><a href="#evidence" data-i18n="nav_evidence">Verification</a></li>
+          <li><a href="#catalog" data-i18n="nav_catalog">Modes &amp; 24×97</a></li>
+          <li><a href="#install" data-i18n="nav_install">Install</a></li>
+          <li><a href="#commands" data-i18n="nav_commands">CLI</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" id="lang-en-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="lang-zh-btn" data-lang="zh">中文</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle color theme" title="Toggle theme">
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a class="nav-github" href="https://github.com/Ferry1231/EasyARIS" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <ul>
+        <li><a href="#demo" data-i18n="nav_demo">Router Demo</a></li>
+        <li><a href="#workflow" data-i18n="nav_workflow">Workflow</a></li>
+        <li><a href="#evidence" data-i18n="nav_evidence">Verification</a></li>
+        <li><a href="#catalog" data-i18n="nav_catalog">Modes &amp; 24×97</a></li>
+        <li><a href="#install" data-i18n="nav_install">Install</a></li>
+        <li><a href="#commands" data-i18n="nav_commands">CLI</a></li>
+        <li><a href="https://github.com/Ferry1231/EasyARIS" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-masthead-meta">
+          <strong>Easy Auto-Research In Sleep</strong>
+          <span class="meta-sep">/</span>
+          <span data-i18n="meta_sub">Subscription-Only</span>
+          <span class="meta-sep">/</span>
+          <span>Python 3.10+ Stdlib</span>
+          <span class="meta-sep">/</span>
+          <span>Open Agent Skills</span>
+          <span class="meta-sep">/</span>
+          <span id="meta-version">v0.3.0 · MIT</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">EasyARIS</h1>
+            <p class="hero-expansion" data-i18n="hero_expansion">Easy Auto-Research In Sleep</p>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <p class="hero-desc" data-i18n="hero_desc">
+              Low-cost, end-to-end automated research using only the AI coding subscription you already have —
+              from one sentence to runnable code, SHA-256-sealed experiments, a complete LaTeX paper, and a
+              multi-round independent Review–Revision Loop.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#install" data-i18n="hero_cta_install">Install in One Prompt</a>
+              <a class="btn btn-secondary" href="#demo" data-i18n="hero_cta_demo">Try Interactive Router</a>
+              <a class="btn btn-ghost" href="https://github.com/Ferry1231/EasyARIS" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_github">Repository &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Interactive Research Branching Schematic -->
+          <div class="schematic-folio">
+            <div class="schematic-top">
+              <span data-i18n="fig_tag">FIG. 01 · ARCHITECTURE</span>
+              <span data-i18n="fig_hint">Click node to inspect</span>
+            </div>
+
+            <svg class="schematic-svg" viewBox="0 0 560 300" role="img" aria-label="Interactive EasyARIS research workflow schematic">
+              <!-- Subtle vertical stage columns -->
+              <line x1="68" y1="24" x2="68" y2="270" stroke="var(--border-soft)" stroke-width="1" />
+              <line x1="178" y1="24" x2="178" y2="270" stroke="var(--border-soft)" stroke-width="1" />
+              <line x1="296" y1="24" x2="296" y2="270" stroke="var(--border-soft)" stroke-width="1" />
+              <line x1="406" y1="24" x2="406" y2="270" stroke="var(--border-soft)" stroke-width="1" />
+
+              <!-- Pruned upper branch -->
+              <path d="M 68 150 C 110 150, 120 64, 178 64 L 288 64" fill="none" stroke="var(--copper)" stroke-width="2.3" stroke-dasharray="6 6" />
+              <g stroke="var(--copper)" stroke-width="2.5" stroke-linecap="round">
+                <line x1="288" y1="56" x2="304" y2="72" />
+                <line x1="304" y1="56" x2="288" y2="72" />
+              </g>
+
+              <!-- Pruned middle-upper branch -->
+              <path d="M 178 150 C 218 150, 232 108, 296 108 L 342 108" fill="none" stroke="var(--copper)" stroke-width="2" stroke-dasharray="5 5" opacity="0.85" />
+              <g stroke="var(--copper)" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+                <line x1="344" y1="102" x2="356" y2="114" />
+                <line x1="356" y1="102" x2="344" y2="114" />
+              </g>
+
+              <!-- Secondary candidate explored then pruned -->
+              <path d="M 68 150 C 114 150, 126 232, 178 232 L 296 232 C 330 232, 342 254, 366 254" fill="none" stroke="var(--ink-subtle)" stroke-width="1.8" opacity="0.55" />
+              <g stroke="var(--copper)" stroke-width="2.2" stroke-linecap="round">
+                <line x1="368" y1="248" x2="380" y2="260" />
+                <line x1="380" y1="248" x2="368" y2="260" />
+              </g>
+
+              <!-- Review-Revision Loop arc (backtrack from Gate to Execute/Verify) -->
+              <path d="M 296 164 C 296 206, 198 206, 184 166" fill="none" stroke="var(--copper)" stroke-width="2.2" stroke-dasharray="5 4" />
+              <polygon points="184,162 178,172 190,171" fill="var(--copper)" />
+
+              <!-- Surviving verified main path -->
+              <line x1="68" y1="150" x2="458" y2="150" stroke="var(--accent)" stroke-width="3.6" stroke-linecap="round" />
+
+              <!-- Node 1: Prompt -->
+              <g class="schematic-node is-selected" data-node="prompt" tabindex="0" role="button" aria-label="One-sentence prompt">
+                <circle class="node-ring" cx="68" cy="150" r="14" fill="var(--ink)" stroke="var(--ink)" stroke-width="2" />
+                <circle cx="68" cy="150" r="5" fill="var(--surface)" />
+                <text x="68" y="182" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--ink-subtle)">PROMPT</text>
+              </g>
+
+              <!-- Node 2: Pruned counterexample -->
+              <g class="schematic-node" data-node="prune" tabindex="0" role="button" aria-label="Pruned hypothesis">
+                <circle class="node-ring" cx="178" cy="64" r="9" fill="var(--surface)" stroke="var(--copper)" stroke-width="2.4" />
+                <text x="178" y="46" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--copper)">PRUNED</text>
+              </g>
+
+              <!-- Node 3: Specify & Execute -->
+              <g class="schematic-node" data-node="execute" tabindex="0" role="button" aria-label="Specify and execute">
+                <circle class="node-ring" cx="178" cy="150" r="11" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.8" />
+                <text x="178" y="130" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ink-subtle)">EXECUTE</text>
+              </g>
+
+              <!-- Node 4: Review-Revision Loop -->
+              <g class="schematic-node" data-node="loop" tabindex="0" role="button" aria-label="Multi-round review and revision loop">
+                <circle class="node-ring" cx="296" cy="150" r="11" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.8" />
+                <text x="242" y="213" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--copper)">REVIEW LOOP ×5</text>
+              </g>
+
+              <!-- Node 5: Deterministic Verification Gate -->
+              <g class="schematic-node" data-node="gate" tabindex="0" role="button" aria-label="Deterministic hard gate">
+                <polygon class="node-ring" points="406,128 428,150 406,172 384,150" fill="var(--accent)" stroke="var(--accent)" stroke-width="2" />
+                <path d="M 397 150 L 403 156 L 416 143" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="406" y="191" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--accent)">GATES G0–G7</text>
+              </g>
+
+              <!-- Node 6: Verified Folio / Paper + Code -->
+              <g class="schematic-node" data-node="deliverable" tabindex="0" role="button" aria-label="Verified paper and code bundle">
+                <rect x="466" y="96" width="68" height="106" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.4" />
+                <rect class="node-ring" x="458" y="88" width="68" height="106" rx="6" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.2" />
+                <line x1="471" y1="106" x2="508" y2="106" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="471" y1="118" x2="496" y2="118" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" />
+                <line x1="471" y1="130" x2="513" y2="130" stroke="var(--border)" stroke-width="1.8" stroke-linecap="round" />
+                <line x1="471" y1="139" x2="510" y2="139" stroke="var(--border)" stroke-width="1.8" stroke-linecap="round" />
+                <rect x="471" y="148" width="42" height="24" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" />
+                <polyline points="476,166 485,161 495,163 508,154" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="509" cy="182" r="3.5" fill="var(--accent)" />
+                <text x="492" y="218" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ink-subtle)">PAPER + CODE</text>
+              </g>
+            </svg>
+
+            <div class="schematic-caption-box" aria-live="polite">
+              <div class="schematic-caption-label" id="schematic-label">01 · ONE-SENTENCE ENTRY</div>
+              <p class="schematic-caption-text" id="schematic-text">
+                Start from a discipline, direction, topic, or concrete idea. EasyARIS infers modes, discipline, venue, and template automatically.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Metric Ledger -->
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <div class="metric-num" id="metric-software">20</div>
+            <div class="metric-label" data-i18n="m_software">AI coding software families</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">4</div>
+            <div class="metric-label" data-i18n="m_starts">Research starting points</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num" id="metric-catalog">24 × 97</div>
+            <div class="metric-label" data-i18n="m_catalog">Disciplines &amp; venues (+ auto-custom)</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">12</div>
+            <div class="metric-label" data-i18n="m_stages">Audited workflow stages</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">5×</div>
+            <div class="metric-label" data-i18n="m_loop">Default Review–Revision Loop</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">$0</div>
+            <div class="metric-label" data-i18n="m_cost">Extra inference API required</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE CORE PILLARS -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="pillars_eyebrow">Why EasyARIS</span>
+          <h2 class="section-title" data-i18n="pillars_title">Built for real researchers, not toy prompt chains.</h2>
+          <p class="section-lead" data-i18n="pillars_lead">
+            Run full research projects overnight on the AI subscription you already pay for — backed by local verification gates that refuse to fabricate citations, proofs, or experiment results.
+          </p>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <article class="pillar-col">
+            <div class="pillar-index">01</div>
+            <h3 class="pillar-title" data-i18n="p1_title">Low-Cost, Subscription-Only</h3>
+            <p class="pillar-body" data-i18n="p1_body">
+              No extra inference API key or cloud orchestrator bill. Install EasyARIS directly into WorkBuddy, Codex, Claude Code, Antigravity, Cursor / Grok Build, Qoder, Gemini CLI, or 13 other AI coding tools.
+            </p>
+          </article>
+          <article class="pillar-col">
+            <div class="pillar-index">02</div>
+            <h3 class="pillar-title" data-i18n="p2_title">One Sentence, Four Starting Points</h3>
+            <p class="pillar-body" data-i18n="p2_body">
+              Begin with a broad discipline, a research direction, a concrete topic, or your own specific idea. One sentence drives literature verification, derivations, runnable code, figures, and a complete LaTeX paper.
+            </p>
+          </article>
+          <article class="pillar-col">
+            <div class="pillar-index">03</div>
+            <h3 class="pillar-title" data-i18n="p3_title">Verifiable Outputs &amp; Review Loop</h3>
+            <p class="pillar-body" data-i18n="p3_body">
+              20 zero-dependency local Python scripts guard citations, assumption propagation, and SHA-256 experiment seals — paired with a domain-routed independent peer-review and whole-project revision loop (default 5 rounds, external models supported).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ONE-SENTENCE ROUTER -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="demo_eyebrow">Interactive Preview</span>
+          <h2 class="section-title" data-i18n="demo_title">One sentence is all you need to start.</h2>
+          <p class="section-lead" data-i18n="demo_lead">
+            Type any research goal below — or pick a sample across all four starting points — to preview how EasyARIS routes your starting point, oversight level, progression strategy, discipline, venue, and auto-custom guide.
+          </p>
+        </div>
+
+        <div class="router-layout reveal">
+          <div class="router-panel">
+            <label class="router-label" for="router-input" data-i18n="demo_input_label">Your research prompt (EN or 中文)</label>
+            <textarea id="router-input" class="router-textarea" rows="4"></textarea>
+
+            <div class="preset-row" id="router-presets" aria-label="Sample prompts"></div>
+          </div>
+
+          <div class="router-panel" aria-live="polite">
+            <span class="router-label" data-i18n="demo_output_label">Inferred Research Configuration</span>
+
+            <div class="ladder" id="router-ladder">
+              <div class="ladder-step" data-level="domain-driven">
+                <span class="ladder-step-num">L1</span>
+                <span class="ladder-step-name" data-i18n="lvl_domain">Domain</span>
+              </div>
+              <div class="ladder-step" data-level="direction-driven">
+                <span class="ladder-step-num">L2</span>
+                <span class="ladder-step-name" data-i18n="lvl_direction">Direction</span>
+              </div>
+              <div class="ladder-step" data-level="topic-driven">
+                <span class="ladder-step-num">L3</span>
+                <span class="ladder-step-name" data-i18n="lvl_topic">Topic</span>
+              </div>
+              <div class="ladder-step" data-level="idea-driven">
+                <span class="ladder-step-num">L4</span>
+                <span class="ladder-step-name" data-i18n="lvl_idea">Idea</span>
+              </div>
+            </div>
+
+            <div class="router-readout">
+              <div class="readout-cell">
+                <div class="readout-key" data-i18n="ro_domain">Discipline</div>
+                <div class="readout-val is-accent" id="ro-domain-val">—</div>
+              </div>
+              <div class="readout-cell">
+                <div class="readout-key" data-i18n="ro_venue">Target Venue</div>
+                <div class="readout-val" id="ro-venue-val">—</div>
+              </div>
+              <div class="readout-cell">
+                <div class="readout-key" data-i18n="ro_oversight">Oversight Mode</div>
+                <div class="readout-val" id="ro-oversight-val">—</div>
+              </div>
+              <div class="readout-cell">
+                <div class="readout-key" data-i18n="ro_progression">Progression Strategy</div>
+                <div class="readout-val" id="ro-progression-val">—</div>
+              </div>
+            </div>
+
+            <p class="router-note" id="ro-note"></p>
+
+            <div class="code-block">
+              <div class="code-header">
+                <span data-i18n="ro_cmd_label">Generated bootstrap command</span>
+                <button type="button" class="copy-btn" data-copy-target="ro-cmd-code" data-i18n="copy">Copy</button>
+              </div>
+              <pre class="code-pre"><code id="ro-cmd-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12-STAGE WORKFLOW + REVIEW-REVISION LOOP -->
+    <section class="section section-tinted" id="workflow">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="wf_eyebrow">State Machine &amp; Quality Loop</span>
+          <h2 class="section-title" data-i18n="wf_title">Twelve audited stages, plus a multi-round Review–Revision Loop.</h2>
+          <p class="section-lead" data-i18n="wf_lead">
+            Every stage is persisted on disk by <code>state_manager.py</code> — resumable across sessions, with automatic upstream backtracking whenever a proof breaks or a baseline beats the idea.
+          </p>
+        </div>
+
+        <div class="workflow-track reveal" id="workflow-track" role="tablist" aria-label="12 Research Stages"></div>
+
+        <div class="stage-detail reveal" id="stage-detail" aria-live="polite">
+          <div>
+            <div class="eyebrow" id="sd-badge">STAGE 01 / 12</div>
+            <h3 class="stage-detail-title" id="sd-title">INIT — Bootstrap &amp; Environment</h3>
+            <p class="stage-detail-desc" id="sd-desc"></p>
+          </div>
+          <div class="stage-meta-list">
+            <div class="stage-meta-row">
+              <div class="stage-meta-label" data-i18n="sd_artifacts_lbl">Artifacts &amp; CLI</div>
+              <div class="stage-meta-value" id="sd-artifacts"></div>
+            </div>
+            <div class="stage-meta-row">
+              <div class="stage-meta-label" data-i18n="sd_gate_lbl">Gate / Verification Check</div>
+              <div class="stage-meta-value" id="sd-gate"></div>
+            </div>
+            <div class="stage-meta-row">
+              <div class="stage-meta-label" data-i18n="sd_next_lbl">Valid Transitions &amp; Backtracks</div>
+              <div class="stage-meta-value" id="sd-next"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="loop-callout reveal">
+          <div>
+            <h3 data-i18n="loop_title">Multi-Round Independent Review &amp; Whole-Project Revision</h3>
+            <p data-i18n="loop_desc">
+              Once deliverables are ready, run <code>easyaris review-loop start</code> (default 5 rounds, customizable via <code>easyaris config --review-rounds</code>). Each round emits a scholarly Review Report and pauses cleanly so you can continue or stop. Revisions span the entire project — problem scope, literature, proofs, baselines/code, and manuscript — never just cosmetic prose edits.
+            </p>
+          </div>
+          <div class="loop-modes">
+            <span><strong>MODE A</strong> <em data-i18n="loop_a">Internal independent review auto-routed to your discipline &amp; venue rubric</em></span>
+            <span><strong>MODE B</strong> <em data-i18n="loop_b">Export a bias-stripped review prompt for any external frontier model &amp; import its feedback</em></span>
+            <span><strong>MODE C</strong> <em data-i18n="loop_c">Paste or pass an external peer-review directly to drive upstream project-wide revision</em></span>
+          </div>
+        </div>
+
+        <div class="outcomes-grid reveal">
+          <div class="outcome-card">
+            <span class="outcome-tag">verified_draft</span>
+            <h4 data-i18n="out1_title">Verified Paper + Code Bundle</h4>
+            <p data-i18n="out1_desc">Every headline theorem proved, citations verified, experiment runs SHA-256 sealed, and LaTeX manuscript audited with zero open blockers.</p>
+          </div>
+          <div class="outcome-card">
+            <span class="outcome-tag is-copper">negative_result</span>
+            <h4 data-i18n="out2_title">Honest Negative Result</h4>
+            <p data-i18n="out2_desc">When a counterexample refutes the conjecture or baselines prevail, EasyARIS packages the exact falsification evidence instead of hiding failures.</p>
+          </div>
+          <div class="outcome-card">
+            <span class="outcome-tag is-copper">incomplete_budget_stop</span>
+            <h4 data-i18n="out3_title">Clean Budget-Limit Pause</h4>
+            <p data-i18n="out3_desc">When round, runtime, or execution caps are reached, progress is saved cleanly with resumable checkpoints and exact remaining TODOs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL VERIFICATION EVIDENCE -->
+    <section class="section" id="evidence">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="ev_eyebrow">Verifiable Outputs</span>
+          <h2 class="section-title" data-i18n="ev_title">Not just generated text — hard checks enforced on disk.</h2>
+          <p class="section-lead" data-i18n="ev_lead">
+            Below is a real local capture of <code>ar_cli.py</code> running on the repository's reproducible test fixtures: routing a prompt, blocking an unproved theorem even when a fake <code>"Strong Accept / Oral"</code> score is injected, verifying workspace ledgers, and sealing a hashed release.
+          </p>
+        </div>
+
+        <figure class="walkthrough-frame reveal">
+          <img
+            id="walkthrough-img"
+            src="assets/walkthrough-en-light.png"
+            alt="Real local EasyARIS CLI capture showing prompt routing, blocking an unproved theorem despite a fake Oral score, passing workspace checks, and SHA-256 release output"
+          />
+        </figure>
+
+        <div class="fixtures-table-wrap reveal">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th data-i18n="tbl_fixture">Offline Test Fixture</th>
+                <th data-i18n="tbl_tests">What It Guards</th>
+                <th data-i18n="tbl_result">Deterministic Outcome</th>
+                <th data-i18n="tbl_link">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="fx1_name">Negative-Gate Replay</strong></td>
+                <td data-i18n="fx1_what">False theorem promotion &amp; hype scores</td>
+                <td data-i18n="fx1_out">Blocks drafting when <code>CLM-002</code> is disproved by <code>f(x)=x^2</code>, ignoring an injected <code>"Strong Accept / Oral (9/10)"</code> score until downgraded honestly.</td>
+                <td><a href="https://github.com/Ferry1231/EasyARIS/tree/main/tests/fixtures/replay_negative_gate" target="_blank" rel="noopener noreferrer">replay_negative_gate</a></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fx2_name">Bernstein vs. SOS Smoke</strong></td>
+                <td data-i18n="fx2_what">Exact proofs, citations &amp; SHA-256 seals</td>
+                <td data-i18n="fx2_out">Verifies exact rational proof artifacts, citations, and immutable run fingerprints, then builds a hashed <code>release/</code> bundle.</td>
+                <td><a href="https://github.com/Ferry1231/EasyARIS/tree/main/tests/fixtures/smoke_math_project" target="_blank" rel="noopener noreferrer">smoke_math_project</a></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="fx3_name">Stale-Claim Propagation</strong></td>
+                <td data-i18n="fx3_what">Silent assumption drift</td>
+                <td data-i18n="fx3_out">Automatically flags downstream dependent theorems <code>stale: true</code> whenever an upstream assumption changes, blocking writing until re-verified.</td>
+                <td><a href="https://github.com/Ferry1231/EasyARIS/tree/main/tests/fixtures/replay_stale_claim" target="_blank" rel="noopener noreferrer">replay_stale_claim</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="honest-note" data-i18n="ev_honest_note">
+          These are deterministic offline replay tests of the local toolkit itself (run <code>pytest tests/test_e2e_replay_gates.py -v</code> locally), not claimed external conference submissions. Human researchers always hold final authorship responsibility; EasyARIS never auto-submits papers.
+        </p>
+      </div>
+    </section>
+
+    <!-- MODES & 24 x 97 CATALOG EXPLORER -->
+    <section class="section section-tinted" id="catalog">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="cat_eyebrow">Modes &amp; Discipline Calibration</span>
+          <h2 class="section-title" data-i18n="cat_title">Choose how you research across 24 disciplines and 97 venues.</h2>
+          <p class="section-lead" data-i18n="cat_lead">
+            Every run combines three clean settings — auto-inferred from one sentence or overridden anytime — plus automatic custom guide scaffolding for any discipline outside the 24 built-in fields.
+          </p>
+        </div>
+
+        <!-- 3-Axis Modes Tabs -->
+        <div class="modes-tabs reveal" role="tablist" aria-label="Research mode dimensions">
+          <button type="button" class="tab-btn is-active" data-mode-tab="start" role="tab" aria-selected="true" data-i18n="mtab_start">1. Where can you start?</button>
+          <button type="button" class="tab-btn" data-mode-tab="oversight" role="tab" aria-selected="false" data-i18n="mtab_oversight">2. How hands-on?</button>
+          <button type="button" class="tab-btn" data-mode-tab="progression" role="tab" aria-selected="false" data-i18n="mtab_progression">3. Focus or parallel?</button>
+        </div>
+
+        <div class="mode-cards-grid reveal" id="mode-cards-grid"></div>
+
+        <!-- Live Searchable 24 x 97 Catalog Explorer -->
+        <div class="catalog-controls reveal">
+          <div class="cluster-filters" id="cluster-filters" role="group" aria-label="Filter disciplines"></div>
+          <label class="sr-only" for="catalog-search" data-i18n="cat_search_ph">Search disciplines or venues</label>
+          <input
+            type="search"
+            id="catalog-search"
+            class="catalog-search"
+            placeholder="Search 24 disciplines or 97 venues (e.g. ICML, OSDI, Math)..."
+          />
+        </div>
+
+        <div class="catalog-layout reveal">
+          <div class="domain-list" id="domain-list"></div>
+          <aside class="domain-inspector" id="domain-inspector" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL & UPDATE HUB (20 AI TOOLS) -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="inst_eyebrow">Install &amp; Keep Updated</span>
+          <h2 class="section-title" data-i18n="inst_title">Works across 20 AI coding software families — no official store review needed.</h2>
+          <p class="section-lead" data-i18n="inst_lead">
+            Pick <strong>one</strong> installation channel per tool to avoid duplicate skills. Only <strong>Python 3.10+</strong> on <code>PATH</code> is required; missing research packages auto-install into an isolated workspace <code>.venv</code>.
+          </p>
+        </div>
+
+        <div class="install-shell reveal">
+          <div class="modes-tabs" role="tablist" aria-label="Installation methods">
+            <button type="button" class="tab-btn is-active" data-inst-tab="prompt" role="tab" aria-selected="true" data-i18n="itab_prompt">1. Ask Your Agent (Recommended)</button>
+            <button type="button" class="tab-btn" data-inst-tab="software" role="tab" aria-selected="false" data-i18n="itab_software">2. Pick Your Software (20 Tools)</button>
+            <button type="button" class="tab-btn" data-inst-tab="cli" role="tab" aria-selected="false" data-i18n="itab_cli">3. Cross-Software CLI &amp; Self-Update</button>
+          </div>
+
+          <!-- Tab 1: Ask Your Agent -->
+          <div id="inst-pane-prompt">
+            <div class="prompt-stack">
+              <div class="code-block">
+                <div class="code-header">
+                  <span data-i18n="inst_prompt_lbl">One-Sentence Install Prompt (Any AI Software)</span>
+                  <button type="button" class="copy-btn" data-copy-target="install-prompt-code" data-i18n="copy">Copy</button>
+                </div>
+                <pre class="code-pre"><code id="install-prompt-code"></code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-header">
+                  <span data-i18n="upd_prompt_lbl">One-Sentence Update Prompt (Any AI Software)</span>
+                  <button type="button" class="copy-btn" data-copy-target="update-prompt-code" data-i18n="copy">Copy</button>
+                </div>
+                <pre class="code-pre"><code id="update-prompt-code"></code></pre>
+              </div>
+            </div>
+            <p class="honest-note" data-i18n="inst_honest_note">
+              Honest testing note: All 20 local Python stdlib scripts, 22 JSON plugin/marketplace manifests, and installers are tested locally in CI. Because third-party AI desktop/CLI apps are not installed in the container, per-tool integrations are marked spec-aligned / manifest-checked.
+            </p>
+          </div>
+
+          <!-- Tab 2: 20 Software Picker -->
+          <div id="inst-pane-software" hidden>
+            <div class="software-grid" id="software-grid"></div>
+            <div class="sw-detail-grid" id="sw-detail-grid">
+              <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                <div class="code-block">
+                  <div class="code-header">
+                    <span id="sw-install-header">Install command</span>
+                    <button type="button" class="copy-btn" data-copy-target="sw-install-code" data-i18n="copy">Copy</button>
+                  </div>
+                  <pre class="code-pre"><code id="sw-install-code"></code></pre>
+                </div>
+                <div class="code-block">
+                  <div class="code-header">
+                    <span id="sw-update-header">Update command</span>
+                    <button type="button" class="copy-btn" data-copy-target="sw-update-code" data-i18n="copy">Copy</button>
+                  </div>
+                  <pre class="code-pre"><code id="sw-update-code"></code></pre>
+                </div>
+              </div>
+              <div class="sw-meta-box" id="sw-meta-box"></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Universal CLI & Built-in Self-Updater -->
+          <div id="inst-pane-cli" hidden>
+            <div class="prompt-stack">
+              <div class="code-block">
+                <div class="code-header">
+                  <span data-i18n="cli_uni_install">Universal Installers (npx / gh / install.sh / ZIP)</span>
+                  <button type="button" class="copy-btn" data-copy-target="cli-uni-install-code" data-i18n="copy">Copy</button>
+                </div>
+                <pre class="code-pre"><code id="cli-uni-install-code"></code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-header">
+                  <span data-i18n="cli_uni_update">Built-in Self-Updater (works with or without git clone)</span>
+                  <button type="button" class="copy-btn" data-copy-target="cli-uni-update-code" data-i18n="copy">Copy</button>
+                </div>
+                <pre class="code-pre"><code id="cli-uni-update-code"></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMON WORKFLOWS & CLI CHEATSHEET -->
+    <section class="section section-tinted" id="commands">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow" data-i18n="cmd_eyebrow">Everyday CLI</span>
+          <h2 class="section-title" data-i18n="cmd_title">Common workflows at your fingertips.</h2>
+          <p class="section-lead" data-i18n="cmd_lead">
+            Run these directly in your terminal — or simply ask your AI agent in plain language. Inside any research workspace, <code>-w &lt;dir&gt;</code> is auto-detected and optional.
+          </p>
+        </div>
+
+        <div class="commands-panel reveal">
+          <div class="cmd-nav" id="cmd-nav" role="tablist" aria-label="CLI command categories"></div>
+          <div class="code-block">
+            <div class="code-header">
+              <span id="cmd-active-title">1. Mid-stage report &amp; human review</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-active-code" data-i18n="copy">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="cmd-active-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CITATION & DOCS -->
+    <section class="section">
+      <div class="container">
+        <div class="citation-box reveal">
+          <div class="citation-top">
+            <h3 data-i18n="cite_title">Cite EasyARIS</h3>
+            <button type="button" class="copy-btn" data-copy-target="bibtex-code" style="color: var(--ink); border-color: var(--border);" data-i18n="copy_bib">Copy BibTeX</button>
+          </div>
+          <div class="code-block">
+            <pre class="code-pre"><code id="bibtex-code">@software{easyaris2026,
+  title   = {EasyARIS: Easy Auto-Research In Sleep},
+  author  = {EasyARIS Contributors},
+  year    = {2026},
+  version = {0.3.0},
+  license = {MIT},
+  url     = {https://github.com/Ferry1231/EasyARIS}
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-link" href="#top">
+            <img class="brand-mark" src="assets/logo.svg" alt="" width="28" height="28" />
+            <span>EasyARIS</span>
+          </a>
+          <p data-i18n="footer_tagline">
+            Easy Auto-Research In Sleep — low-cost, subscription-based, verifiable end-to-end automated research across 20 AI coding tools.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ft_guides">Documentation</h4>
+          <ul>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/blob/main/docs/cli-guide.md" target="_blank" rel="noopener noreferrer" data-i18n="ft_cli">CLI &amp; Review Loop Guide</a></li>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/blob/main/docs/modes-and-domains.md" target="_blank" rel="noopener noreferrer" data-i18n="ft_modes">Modes &amp; 24 × 97 Catalog</a></li>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/blob/main/docs/install/README.md" target="_blank" rel="noopener noreferrer" data-i18n="ft_install">20-Software Install Hub</a></li>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/blob/main/docs/install/methods-examples.md" target="_blank" rel="noopener noreferrer" data-i18n="ft_methods">Step-by-Step Install Examples</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ft_rigor">Scientific Standards</h4>
+          <ul>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/blob/main/docs/research-integrity.md" target="_blank" rel="noopener noreferrer" data-i18n="ft_integrity">Research Integrity Policy</a></li>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/blob/main/docs/figure-aesthetics-guide.md" target="_blank" rel="noopener noreferrer" data-i18n="ft_figures">Publication Figure Guide</a></li>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/blob/main/docs/section-by-section-writing.md" target="_blank" rel="noopener noreferrer" data-i18n="ft_writing">Modular LaTeX Writing</a></li>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/blob/main/docs/compatibility.md" target="_blank" rel="noopener noreferrer" data-i18n="ft_compat">Compatibility &amp; Verification</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ft_project">Project</h4>
+          <ul>
+            <li><a href="https://github.com/Ferry1231/EasyARIS" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/blob/main/README_ZH.md" target="_blank" rel="noopener noreferrer">简体中文 README</a></li>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/issues" target="_blank" rel="noopener noreferrer" data-i18n="ft_issues">Issues &amp; Feedback</a></li>
+            <li><a href="https://github.com/Ferry1231/EasyARIS/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>EasyARIS · MIT License</span>
+        <span data-i18n="ft_disclaimer">Never auto-submits papers · Human authors retain full scientific responsibility.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

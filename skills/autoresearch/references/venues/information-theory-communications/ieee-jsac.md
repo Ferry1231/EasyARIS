@@ -2,6 +2,8 @@
 
 > **Venue ID:** `ieee-jsac` | **Domain:** [Information Theory & Communications (信息论与通信理论)](../../domains/information-theory-communications.md) | **Origin:** Built-in Venue Mode
 
+> **Literature Search Scope (Non-Negotiable):** This guide calibrates **evaluation rigor, baseline standards, and manuscript formatting for `IEEE JSAC` ONLY** — it MUST NEVER restrict literature retrieval or prior-art comparisons to past `IEEE JSAC` papers. Always search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the internet unless the user explicitly asks to limit to a single venue.
+
 ---
 
 ## 1. Venue Profile
@@ -32,6 +34,7 @@
 
 ## 5. Venue-Specific Pre-Release Gate Checklist
 - [ ] All mandatory gates of `information-theory-communications` verified with zero open `blocker` review issues and zero `stale` claims.
+- [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `IEEE JSAC`).
 - [ ] Evidence balance matches `IEEE JSAC` standards (Spectral/energy efficiency trade-offs, imperfect CSI robustness, complexity analysis, and realistic channel models (3GPP/Rayleigh/Rician).).
 - [ ] Manuscript respects `IEEE JSAC` length/structure conventions (14 main-body pages) without layout hacks.
 - [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.

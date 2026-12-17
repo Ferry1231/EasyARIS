@@ -2,6 +2,8 @@
 
 > **Venue ID:** `siam-jnum` | **Domain:** [Computational Mathematics & Numerical Analysis (计算数学与数值分析)](../../domains/numerical-analysis.md) | **Origin:** Built-in Venue Mode
 
+> **Literature Search Scope (Non-Negotiable):** This guide calibrates **evaluation rigor, baseline standards, and manuscript formatting for `SINUM` ONLY** — it MUST NEVER restrict literature retrieval or prior-art comparisons to past `SINUM` papers. Always search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the internet unless the user explicitly asks to limit to a single venue.
+
 ---
 
 ## 1. Venue Profile
@@ -32,6 +34,7 @@
 
 ## 5. Venue-Specific Pre-Release Gate Checklist
 - [ ] All mandatory gates of `numerical-analysis` verified with zero open `blocker` review issues and zero `stale` claims.
+- [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `SINUM`).
 - [ ] Evidence balance matches `SINUM` standards (Complete functional-analytic proofs (Sobolev/Banach spaces, discrete inf-sup, energy estimates) corroborated by exact mesh-refinement rate tables.).
 - [ ] Manuscript respects `SINUM` length/structure conventions (Flexible / Archival journal length) without layout hacks.
 - [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.

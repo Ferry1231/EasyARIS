@@ -33,7 +33,7 @@ Apply a top-venue bar to internal, external and loop reviews. Start by trying to
 | **Major** (`major`) | A substantive result needs new analysis, evidence or a narrower specification even if the central contribution survives. |
 | **Minor** (`minor`) | A local presentation defect whose repair changes no scientific meaning, evidence or reproducibility. |
 
-A **weak baseline**, **unproved claim** presented as established, **missing ablation for a core component** or **overclaimed generality** is always Blocker or Major, never Minor. Use Blocker when the headline depends on it. Apply this floor even if an imported review rates it lower.
+A **weak baseline**, **unproved claim** presented as established, **missing ablation for a core component**, **overclaimed generality**, or **single-venue literature tunnel vision** (searching/citing only prior editions of the target conference/journal while missing relevant work in other venues, journals, or preprints such as arXiv/OpenReview/bioRxiv/SSRN/ePrint) is always Blocker or Major, never Minor. Use Blocker when the headline depends on it. Apply this floor even if an imported review rates it lower.
 
 Reject a refuted central claim as stated. Request `revise` for repairable defects. Withhold `pass` until every decisive test has been performed, the evidence supports the stated scope and no blocker or major remains. An automatic `pass` is provisional until this review is complete.
 

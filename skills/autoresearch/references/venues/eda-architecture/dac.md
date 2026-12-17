@@ -2,6 +2,8 @@
 
 > **Venue ID:** `dac` | **Domain:** [EDA & Computer Architecture (芯片设计与计算机体系结构)](../../domains/eda-architecture.md) | **Origin:** Built-in Venue Mode
 
+> **Literature Search Scope (Non-Negotiable):** This guide calibrates **evaluation rigor, baseline standards, and manuscript formatting for `DAC` ONLY** — it MUST NEVER restrict literature retrieval or prior-art comparisons to past `DAC` papers. Always search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the internet unless the user explicitly asks to limit to a single venue.
+
 ---
 
 ## 1. Venue Profile
@@ -32,6 +34,7 @@
 
 ## 5. Venue-Specific Pre-Release Gate Checklist
 - [ ] All mandatory gates of `eda-architecture` verified with zero open `blocker` review issues and zero `stale` claims.
+- [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `DAC`).
 - [ ] Evidence balance matches `DAC` standards (Standard EDA benchmark suites (ISPD/EPFL/IWLS/OpenROAD), exact QoR + runtime trade-off tables, and zero legality/DRC violations.).
 - [ ] Manuscript respects `DAC` length/structure conventions (6 main-body pages) without layout hacks.
 - [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.

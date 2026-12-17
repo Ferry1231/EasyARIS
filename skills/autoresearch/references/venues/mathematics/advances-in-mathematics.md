@@ -2,6 +2,8 @@
 
 > **Venue ID:** `advances-in-mathematics` | **Domain:** [Mathematics (数学)](../../domains/mathematics.md) | **Origin:** Built-in Venue Mode
 
+> **Literature Search Scope (Non-Negotiable):** This guide calibrates **evaluation rigor, baseline standards, and manuscript formatting for `Adv. Math.` ONLY** — it MUST NEVER restrict literature retrieval or prior-art comparisons to past `Adv. Math.` papers. Always search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the internet unless the user explicitly asks to limit to a single venue.
+
 ---
 
 ## 1. Venue Profile
@@ -32,6 +34,7 @@
 
 ## 5. Venue-Specific Pre-Release Gate Checklist
 - [ ] All mandatory gates of `mathematics` verified with zero open `blocker` review issues and zero `stale` claims.
+- [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `Adv. Math.`).
 - [ ] Evidence balance matches `Adv. Math.` standards (Clean, reproducible deductive exposition, explicit finite/small-case checks, and clear separation of proved theorems vs. open conjectures.).
 - [ ] Manuscript respects `Adv. Math.` length/structure conventions (Flexible / Archival journal length) without layout hacks.
 - [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.

@@ -2,7 +2,7 @@
 
 `autoresearch-skill` organizes every research session along **three independent operational dimensions** plus **24 first-level Domain style guides × 97 flagship Venue guides** — with **automatic setup for unlisted custom domains and venues** — while requiring **only a single natural-language sentence** from the user.
 
-> **Core Design Principle:** The **agent itself drives scientific inquiry, topic ideation, hypothesis formulation, and technical execution**. The 24 Domain guides and 97 Venue guides (and any auto-customized guides) exist specifically to calibrate **research style, progression discipline, baseline/verification rigor, and manuscript conventions**, because each academic domain and target venue has distinct norms.
+> **Core Design Principle:** The **agent itself drives scientific inquiry, topic ideation, hypothesis formulation, and technical execution**. The 24 Domain guides and 97 Venue guides (and any auto-customized guides) exist specifically to calibrate **research style, progression discipline, baseline/verification rigor, and manuscript conventions** — **they NEVER restrict literature search**. Regardless of target conference or journal, literature retrieval and novelty/baseline comparisons MUST span all relevant conferences, journals, monographs, and preprints (`arXiv`, `OpenReview`, `bioRxiv`, `SSRN`, `IACR ePrint`, etc.) across the web.
 
 ---
 
@@ -37,10 +37,10 @@ Research requests naturally start at one of **4 research starting points (`Domai
 
 | Entry Mode | Research Starting Point | How `SCOUT` & `SELECT` Adapt | Auto-Paired Progression |
 | :--- | :--- | :--- | :--- |
-| **`domain-driven`** | L1: Broad first-level domain | Explore promising **Directions** & **Topics** across the domain calibrated to the target venue; run simple-baseline & resource-fit checks. | `adaptive` |
-| **`direction-driven`** | L2: Research sub-field / direction | Skip broad discipline exploration; map 3–6 well-scoped open **Topics** & early **Ideas** inside that exact direction, checking closest prior art & strong baselines. | `adaptive` |
+| **`domain-driven`** | L1: Broad first-level domain | Explore promising **Directions** & **Topics** across the domain (searching literature across all venues & preprints; calibrating rigor/style to target venue); run simple-baseline & resource-fit checks. | `adaptive` |
+| **`direction-driven`** | L2: Research sub-field / direction | Skip broad discipline exploration; map 3–6 well-scoped open **Topics** & early **Ideas** inside that exact direction, checking closest prior art across all venues/preprints & strong baselines. | `adaptive` |
 | **`topic-driven`** | L3: Specific research problem | Focus directly on formulating & testing 2–4 competing **Ideas** (mechanisms/proofs/algorithms) that solve the exact stated topic. | `multi-candidate` |
-| **`idea-driven`** | L4: Concrete proposed idea | Do **not** brainstorm unrelated topics. Run a targeted novelty check, closest prior-theorem comparison, and simple-baseline check directly on the user's idea, then move straight to `SPECIFY` -> `RED_TEAM`. | `focused` |
+| **`idea-driven`** | L4: Concrete proposed idea | Do **not** brainstorm unrelated topics. Run a targeted novelty check across all venues/preprints, closest prior-theorem comparison, and simple-baseline check directly on the user's idea, then move straight to `SPECIFY` -> `RED_TEAM`. | `focused` |
 
 ---
 

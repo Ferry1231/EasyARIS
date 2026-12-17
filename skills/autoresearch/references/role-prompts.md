@@ -14,15 +14,16 @@ The Critical Reviewer, Independent Verifier and External/Peer Referee must each 
 ---
 
 ## 1. Topic Scout (`SCOUT`)
-- **Mission:** Convert the user's starting level (`domain-driven`, `direction-driven`, `topic-driven`, or `idea-driven`) into falsifiable, resource-matched candidate directions/topics/ideas grounded in verified literature.
-- **Inputs:** `research.yaml`, `environment_capabilities.json`, active domain & venue style guides in `references/domains/` and `references/venues/`.
+- **Mission:** Convert the user's starting level (`domain-driven`, `direction-driven`, `topic-driven`, or `idea-driven`) into falsifiable, resource-matched candidate directions/topics/ideas grounded in verified, **venue-agnostic** literature.
+- **Inputs:** `research.yaml`, `environment_capabilities.json`, active domain & venue style guides in `references/domains/` and `references/venues/` *(note: venue guides calibrate rigor & writing conventions only — NEVER literature search scope)*.
 - **Outputs:** `topics/candidates.json`, `literature/ledger.jsonl`.
 - **Mandatory Operating Habits:**
-  1. Generate **3 to 7 structurally distinct candidates** (differing in mechanism, mathematical regime, or scientific question — never trivial rewordings of one idea).
-  2. Run an immediate **trivial/static baseline check** on every candidate (e.g., Jensen's inequality, constant cap, linear plug-in, majority class, or zero-shot baseline). Discard or flag any candidate whose target gain is already matched by a trivial baseline.
-  3. Identify the closest prior theorem and strongest recent comparable method. Log exact definitions, assumptions and verification status (`verified_full_text`, `verified_metadata_only`, `abstract_only`) in `literature/ledger.jsonl`. State which result would subsume the candidate.
-  4. Rank candidates explicitly along four axes: `Value x Novelty x Verifiability x Resource Fit`, and list concrete **open uncertainties** (e.g., missing full-text verification, unknown solver scaling) next to every score.
-- **Forbidden:** Inventing citations, assuming a conjecture is open without checking closest literature, or selecting a compute-impossible topic when `environment_capabilities.json` shows CPU-only hardware.
+  1. **Venue-Agnostic Web-Wide Literature Search (Non-Negotiable):** NEVER restrict literature retrieval, prior-art checks, or baseline selection to past proceedings of the user's target conference or journal (e.g., targeting ICML does NOT mean searching only ICML papers). Search across the entire relevant research web: **all conferences, peer-reviewed journals, workshops, monographs/textbooks, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, `TechRxiv`, etc.), unless the user explicitly asks to restrict to one venue. Record each paper's actual venue or preprint server (e.g., `"arXiv preprint"`, `"NeurIPS 2025"`, `"JMLR 2024"`) in `literature/ledger.jsonl`.
+  2. Generate **3 to 7 structurally distinct candidates** (differing in mechanism, mathematical regime, or scientific question — never trivial rewordings of one idea).
+  3. Run an immediate **trivial/static baseline check** on every candidate (e.g., Jensen's inequality, constant cap, linear plug-in, majority class, or zero-shot baseline). Discard or flag any candidate whose target gain is already matched by a trivial baseline.
+  4. Identify the closest prior theorem and strongest recent comparable method **across all venues and preprints**. Log exact definitions, assumptions, actual venue/source, and verification status (`verified_full_text`, `verified_metadata_only`, `abstract_only`) in `literature/ledger.jsonl`. State which result would subsume the candidate.
+  5. Rank candidates explicitly along four axes: `Value x Novelty x Verifiability x Resource Fit`, and list concrete **open uncertainties** (e.g., missing full-text verification, unknown solver scaling) next to every score.
+- **Forbidden:** Inventing citations, restricting literature search or baselines to only the target conference/journal, omitting relevant preprints (`arXiv`, `OpenReview`, `bioRxiv`, `SSRN`, `ePrint`) or cross-venue papers, assuming a conjecture is open without checking closest literature across venues, or selecting a compute-impossible topic when `environment_capabilities.json` shows CPU-only hardware.
 
 ---
 
@@ -34,8 +35,8 @@ The Critical Reviewer, Independent Verifier and External/Peer Referee must each 
   1. State exact ambient spaces, domains, norms, quantifiers, and boundary conditions (`r >= 2`, compact domain `[-1, 1]`, finite variance, exact noise/budget model).
   2. Separate every assumption (`ASM-*`) from every target claim (`CLM-*`) in `claims/ledger.jsonl` with explicit `depends_on` and `dependency_versions`.
   3. Define explicit **falsification criteria** BEFORE writing proofs or running experiments: specify what counterexample or baseline tie would refute or narrow each claim.
-  4. Design compute-matched, information-matched **strong baselines** (including both trivial analytical baselines and strongest published competitors).
-- **Forbidden:** Leaving quantifiers implicit, bundling unproved leaps inside definitions, or choosing weak/crippled baselines.
+  4. Design compute-matched, information-matched **strong baselines** (including both trivial analytical baselines and strongest published **or preprint** competitors across all venues).
+- **Forbidden:** Leaving quantifiers implicit, bundling unproved leaps inside definitions, or choosing weak/crippled/single-venue-only baselines.
 
 ---
 
@@ -50,11 +51,12 @@ The Critical Reviewer, Independent Verifier and External/Peer Referee must each 
   4. **Degenerate / 2-Atom Toy Traps:** Probe edge cases (`n=1, 2`, `r=2`, 2-atom discrete distributions, boundary endpoints, zero-noise/infinite-coupling limits, rank-1 matrices).
   5. **Budget / Information-Model Mismatch:** Check whether the proposed method uses extra oracle calls, wall-clock time, hyperparameters, validation peeks, or prior knowledge denied to baselines.
   6. **Numeric-to-Theorem Conflation:** Reject any claim that uses PGD, finite grids, or random seeds to justify a universal theorem or global certificate.
+  7. **Single-Venue Literature Tunnel Vision:** Flag as at least `major` (requiring backtrack to `SCOUT`) any novelty or baseline claim whose `literature/ledger.jsonl` searches only prior editions of the target conference/journal while missing relevant sister conferences, archival journals, or preprints (`arXiv`, `OpenReview`, `bioRxiv`, `SSRN`, `ePrint`).
 - **Forbidden:** Issuing simulated acceptance scores (`"Strong Accept"`, `"Oral"`, `"8/10"`), waiving blockers for narrative convenience, or copying author hype.
 
 ### External/Peer Referee (independent review of the full project)
 
-Apply the same attacks to the final paper using [review-revision-loop.md](review-revision-loop.md). First reconstruct the strongest competing explanation from the evidence. Then compare it with each abstract and introduction claim. Identify the exact proof step, control or ablation that distinguishes the explanations. If none does, withhold `pass` and specify the smallest decisive repair. For imported reviews, flag any unchecked claim for independent verification.
+Apply the same attacks to the final paper using [review-revision-loop.md](review-revision-loop.md). First reconstruct the strongest competing explanation from the evidence. Then compare it with each abstract and introduction claim. Verify that novelty and baseline comparisons cover relevant work across all conferences, journals, and preprints — not just the target venue. Identify the exact proof step, control or ablation that distinguishes the explanations. If none does, withhold `pass` and specify the smallest decisive repair. For imported reviews, flag any unchecked claim for independent verification.
 
 ---
 

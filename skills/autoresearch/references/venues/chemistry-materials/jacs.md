@@ -2,6 +2,8 @@
 
 > **Venue ID:** `jacs` | **Domain:** [Computational Chemistry & Materials Science (计算化学与材料科学)](../../domains/chemistry-materials.md) | **Origin:** Built-in Venue Mode
 
+> **Literature Search Scope (Non-Negotiable):** This guide calibrates **evaluation rigor, baseline standards, and manuscript formatting for `JACS` ONLY** — it MUST NEVER restrict literature retrieval or prior-art comparisons to past `JACS` papers. Always search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the internet unless the user explicitly asks to limit to a single venue.
+
 ---
 
 ## 1. Venue Profile
@@ -32,6 +34,7 @@
 
 ## 5. Venue-Specific Pre-Release Gate Checklist
 - [ ] All mandatory gates of `chemistry-materials` verified with zero open `blocker` review issues and zero `stale` claims.
+- [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `JACS`).
 - [ ] Evidence balance matches `JACS` standards (Mechanistic clarity (transition states, reaction barriers, selectivity drivers), functional/basis sensitivity checks, and honest scope boundaries when purely computational.).
 - [ ] Manuscript respects `JACS` length/structure conventions (12 main-body pages) without layout hacks.
 - [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.

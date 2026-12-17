@@ -543,10 +543,14 @@ def classify_issue_layer(text: str, category: str = "") -> str:
             "abstract_only",
             "unverified",
             "cite",
+            "preprint",
+            "arxiv",
+            "tunnel vision",
             "文献",
             "引用",
             "新颖",
             "相关工作",
+            "预印本",
         )
     ):
         return "literature"
@@ -876,6 +880,27 @@ def _run_deterministic_review_checks(
         else:
             strengths.append(
                 f"Literature ledger records {len(literature)} references ({full_text_cnt} verified full-text)."
+            )
+
+        lit_audit = ws_audit["literature"]
+        if lit_audit.get("single_venue_tunnel_vision"):
+            t_label = lit_audit.get("target_venue_label") or rubric["venue_short_name"]
+            add_issue(
+                "major",
+                "single_venue_literature_tunnel_vision",
+                "literature",
+                (
+                    f"Single-venue literature tunnel vision detected: {lit_audit.get('target_venue_matches', 0)}/"
+                    f"{len(literature)} logged references match only the target venue `{t_label}` "
+                    f"(other venues={lit_audit.get('other_venue_count', 0)}, preprints={lit_audit.get('preprint_count', 0)})."
+                ),
+                (
+                    f"Target venue `{t_label}` calibrates review rigor, baseline standards, and manuscript formatting ONLY — "
+                    "never literature search scope. Backtrack to `SCOUT` and run a venue-agnostic web-wide search across all "
+                    "relevant conferences, peer-reviewed journals, workshops, and preprints "
+                    "(arXiv, OpenReview, bioRxiv, medRxiv, chemRxiv, SSRN, IACR ePrint, HAL, etc.), then log verified entries in `literature/ledger.jsonl`."
+                ),
+                evidence_ref="literature/ledger.jsonl",
             )
 
     if family == "theory_math":
@@ -1321,6 +1346,7 @@ def _render_blind_review_packet_md(
         f"- **Domain:** {rubric['domain_name_en']} (`{rubric['domain_id']}`, family=`{rubric['domain_family']}`)",
         f"- **Research Paradigm:** {rubric['research_paradigm']}",
         f"- **Target Venue:** {rubric['venue_name']} (`{rubric['venue_type']}`, review=`{rubric['review_style']}`, typical pages=`{rubric['typical_page_limit'] or 'flexible'}`)",
+        "- **Literature Search Scope:** Venue-agnostic (target venue sets review rigor & formatting ONLY; prior work MUST cover all relevant conferences, peer-reviewed journals, workshops, and preprints such as arXiv, OpenReview, bioRxiv, SSRN, IACR ePrint).",
         f"- **Venue Focus:** {rubric['venue_focus']}",
         f"- **Venue Acceptance Bar:** {rubric['acceptance_bar']}",
         f"- **Venue Research Emphasis:** {rubric['research_emphasis']}",
@@ -1375,8 +1401,9 @@ def _render_blind_review_packet_md(
     lines.extend(["", "### Literature Ledger"])
     if snapshot["literature"]:
         for lit in snapshot["literature"][:25]:
+            venue_tag = f" [{lit.get('venue')}]" if lit.get("venue") else ""
             lines.append(
-                f"- `{lit.get('cite_key')}` ({lit.get('year')}): {lit.get('title')} [`{lit.get('verification_status')}`]"
+                f"- `{lit.get('cite_key')}` ({lit.get('year')}){venue_tag}: {lit.get('title')} [`{lit.get('verification_status')}`]"
             )
     else:
         lines.append("- _No literature entries._")
@@ -1531,6 +1558,7 @@ def export_external_review_prompt(
         "## Domain & Target Venue Standards",
         f"- **Domain Paradigm:** {rubric['research_paradigm']}",
         f"- **Venue Type & Review Style:** {rubric['venue_type']} | {rubric['review_style']} | Typical Page Limit: {rubric['typical_page_limit'] or 'Flexible'}",
+        "- **Literature Search Scope:** Venue-agnostic — the target venue calibrates evaluation rigor and manuscript formatting ONLY. Flag single-venue literature tunnel vision as at least a `major` issue if prior work ignores relevant conferences, peer-reviewed journals, workshops, or preprints (arXiv, OpenReview, bioRxiv, SSRN, IACR ePrint, etc.).",
         f"- **Acceptance Bar:** {rubric['acceptance_bar'] or 'High scholarly rigor, originality, and reproducibility.'}",
         f"- **Research Emphasis:** {rubric['research_emphasis'] or 'Sound methodology and fair baseline comparisons.'}",
         "- **Mandatory Domain Verification Gates:**",
@@ -1588,7 +1616,8 @@ def export_external_review_prompt(
     lines.extend(["", "### Literature Snapshot"])
     if snapshot["literature"]:
         for lit in snapshot["literature"][:20]:
-            lines.append(f"- `{lit.get('cite_key')}` ({lit.get('year')}): {lit.get('title')} [{lit.get('verification_status')}]")
+            venue_tag = f" [{lit.get('venue')}]" if lit.get("venue") else ""
+            lines.append(f"- `{lit.get('cite_key')}` ({lit.get('year')}){venue_tag}: {lit.get('title')} [{lit.get('verification_status')}]")
     else:
         lines.append("- _No literature entries logged._")
 

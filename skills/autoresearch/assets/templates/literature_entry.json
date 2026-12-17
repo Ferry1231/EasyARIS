@@ -4,7 +4,7 @@
   "title": "Exact Verified Title of the Reference Paper",
   "authors": ["First Author", "Second Author"],
   "year": 2024,
-  "venue": "Conference or Journal Name",
+  "venue": "Conference, Journal, Workshop, or Preprint (e.g., arXiv preprint)",
   "identifier": "arXiv:2401.00001",
   "verification_status": "verified_full_text",
   "source_url_or_path": "https://arxiv.org/abs/2401.00001",

@@ -9,6 +9,7 @@ domain_id: "artificial-intelligence"
 direction_hint: null
 venue_id: "neurips"
 target_venue: "neurips"
+literature_search_scope: "all_venues_and_preprints"
 page_limit: 9
 mode_guides:
   - "references/usage-modes.md"
@@ -26,4 +27,5 @@ guardrails:
   require_sealed_runs: true
   require_blind_review: true
   allow_unverified_citations: false
+  venue_restricted_literature_search: false
   min_figure_qa_passes: 2

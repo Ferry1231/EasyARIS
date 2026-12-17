@@ -50,15 +50,15 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 - **Entry:** `G0_capabilities` recorded (and active discipline/venue mode guides resolved in `state.json["mode_guides"]`; see [usage-modes.md](usage-modes.md)).
 - **Role:** `Topic Scout` (see [role-prompts.md](role-prompts.md)).
 - **Actions (Adapted by `entry_mode` & `progression_mode`):**
-  1. Survey literature and log every inspected paper into `literature/ledger.jsonl` with explicit `verification_status`.
+  1. **Venue-Agnostic Literature Survey:** Search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the web — **NEVER restrict retrieval to the target conference/journal** unless the user explicitly asks to. Log every inspected paper (with its real `venue` or preprint server and explicit `verification_status`) into `literature/ledger.jsonl`.
   2. Scope candidate generation by `entry_mode` (`Domain -> Direction -> Topic -> Idea`):
      - `domain-driven`: Scout promising sub-directions and 3–7 structurally distinct candidate topics across the domain.
      - `direction-driven`: Skip broad domain scouting; map 3–6 sharp open topics and early ideas inside the specified direction.
      - `topic-driven`: Formulate 2–4 competing concrete technical ideas targeting the stated topic.
-     - `idea-driven`: Audit the user's concrete idea directly (closest prior work + trivial/static baseline check) without brainstorming unrelated directions.
+     - `idea-driven`: Audit the user's concrete idea directly (closest prior work across all venues/preprints + trivial/static baseline check) without brainstorming unrelated directions.
   3. Register candidate tracks via `ar_cli.py track add` when `progression_mode` is `multi-candidate`, `adaptive`, or `portfolio`.
-  4. Score each candidate on objective early criteria (`verifiability`, `baseline_beat`, `novelty`, `resource_fit`) and flag open uncertainties. Compare even a user-supplied idea with the strongest recent alternative under [quality-gates.md](quality-gates.md).
-- **Exit:** Candidates/tracks logged and `literature/ledger.jsonl` passes `ar_cli.py validate`.
+  4. Score each candidate on objective early criteria (`verifiability`, `baseline_beat`, `novelty`, `resource_fit`) and flag open uncertainties. Compare even a user-supplied idea with the strongest recent alternative across all venues and preprints under [quality-gates.md](quality-gates.md).
+- **Exit:** Candidates/tracks logged and `literature/ledger.jsonl` passes `ar_cli.py validate` (with zero single-venue tunnel-vision warnings).
 
 ### State 3: `SELECT`
 - **Entry:** Candidate list / early tracks exist.

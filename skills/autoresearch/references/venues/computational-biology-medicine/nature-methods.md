@@ -2,6 +2,8 @@
 
 > **Venue ID:** `nature-methods` | **Domain:** [Computational Biology & Medicine (计算生物学与医学)](../../domains/computational-biology-medicine.md) | **Origin:** Built-in Venue Mode
 
+> **Literature Search Scope (Non-Negotiable):** This guide calibrates **evaluation rigor, baseline standards, and manuscript formatting for `Nat. Methods` ONLY** — it MUST NEVER restrict literature retrieval or prior-art comparisons to past `Nat. Methods` papers. Always search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the internet unless the user explicitly asks to limit to a single venue.
+
 ---
 
 ## 1. Venue Profile
@@ -32,6 +34,7 @@
 
 ## 5. Venue-Specific Pre-Release Gate Checklist
 - [ ] All mandatory gates of `computational-biology-medicine` verified with zero open `blocker` review issues and zero `stale` claims.
+- [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `Nat. Methods`).
 - [ ] Evidence balance matches `Nat. Methods` standards (Comprehensive multi-axis benchmarking against SOTA tools, strict homology/donor splits, runtime/memory scalability on large omics datasets, and usability.).
 - [ ] Manuscript respects `Nat. Methods` length/structure conventions (10 main-body pages) without layout hacks.
 - [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.

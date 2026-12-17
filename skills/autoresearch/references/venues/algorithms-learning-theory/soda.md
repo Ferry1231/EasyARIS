@@ -2,6 +2,8 @@
 
 > **Venue ID:** `soda` | **Domain:** [Algorithms & Learning Theory (算法与学习理论)](../../domains/algorithms-learning-theory.md) | **Origin:** Built-in Venue Mode
 
+> **Literature Search Scope (Non-Negotiable):** This guide calibrates **evaluation rigor, baseline standards, and manuscript formatting for `SODA` ONLY** — it MUST NEVER restrict literature retrieval or prior-art comparisons to past `SODA` papers. Always search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the internet unless the user explicitly asks to limit to a single venue.
+
 ---
 
 ## 1. Venue Profile
@@ -32,6 +34,7 @@
 
 ## 5. Venue-Specific Pre-Release Gate Checklist
 - [ ] All mandatory gates of `algorithms-learning-theory` verified with zero open `blocker` review issues and zero `stale` claims.
+- [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `SODA`).
 - [ ] Evidence balance matches `SODA` standards (Exact runtime/space complexity, amortized/worst-case guarantees, clean pseudocode, and explicit matching or near-matching lower bounds.).
 - [ ] Manuscript respects `SODA` length/structure conventions (10 main-body pages) without layout hacks.
 - [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.

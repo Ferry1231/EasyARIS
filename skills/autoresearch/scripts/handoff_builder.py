@@ -210,6 +210,7 @@ def build_handoff_packet(
         "project_id": state.get("project_id"),
         "domain_id": dom_label,
         "venue_id": state.get("venue_id"),
+        "literature_search_scope": state.get("literature_search_scope") or "all_venues_and_preprints",
         "mode_guides": active_guides,
         "current_state": state.get("current_state"),
         "round": rnd,
@@ -219,7 +220,7 @@ def build_handoff_packet(
         "instructions": (
             "Act strictly as an adversarial, counterexample-first technical referee. "
             "Do NOT issue simulated acceptance scores or venue-tier predictions. "
-            "Audit ONLY the claims, definitions, proof artifacts, and raw sealed metrics below."
+            "Audit ONLY the claims, definitions, proof artifacts, literature coverage (must be venue-agnostic across conferences, journals, and preprints), and raw sealed metrics below."
             if is_blind
             else f"Execute role {role!r} strictly against the workspace artifacts listed below."
         ),
@@ -232,10 +233,12 @@ def build_handoff_packet(
     }
 
     guides_line = ", ".join(f"`{g}`" for g in active_guides) if active_guides else "_none_"
+    lit_scope = packet_body["literature_search_scope"]
     md_lines = [
         f"# Handoff Packet: `{role}` (Round {rnd})",
         "",
         f"- **Project:** `{state.get('project_id')}` | **Domain:** `{dom_label}` | **Venue:** `{state.get('venue_id') or 'generic-preprint'}` | **State:** `{state.get('current_state')}`",
+        f"- **Literature Search Scope:** `{lit_scope}` (target venue sets rigor & formatting ONLY; always cover all relevant conferences, journals, and preprints)",
         f"- **Active Mode Guides:** {guides_line}",
         f"- **Blind Review Isolation:** `{is_blind}`",
         "",
@@ -268,8 +271,9 @@ def build_handoff_packet(
     md_lines.extend(["", "## Literature Ledger Snapshot"])
     if literature:
         for lit in literature:
+            venue_tag = f" [{lit.get('venue')}]" if lit.get("venue") else ""
             md_lines.append(
-                f"- `{lit.get('cite_key')}` ({lit.get('year')}): {lit.get('title')} "
+                f"- `{lit.get('cite_key')}` ({lit.get('year')}){venue_tag}: {lit.get('title')} "
                 f"[status=`{lit.get('verification_status')}`]"
             )
     else:

@@ -2,6 +2,8 @@
 
 > **Venue ID:** `siam-jopt` | **Domain:** [Operations Research & Optimization (运筹学与优化)](../../domains/operations-research.md) | **Origin:** Built-in Venue Mode
 
+> **Literature Search Scope (Non-Negotiable):** This guide calibrates **evaluation rigor, baseline standards, and manuscript formatting for `SIOPT` ONLY** — it MUST NEVER restrict literature retrieval or prior-art comparisons to past `SIOPT` papers. Always search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the internet unless the user explicitly asks to limit to a single venue.
+
 ---
 
 ## 1. Venue Profile
@@ -32,6 +34,7 @@
 
 ## 5. Venue-Specific Pre-Release Gate Checklist
 - [ ] All mandatory gates of `operations-research` verified with zero open `blocker` review issues and zero `stale` claims.
+- [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `SIOPT`).
 - [ ] Evidence balance matches `SIOPT` standards (Exact stationarity/subdifferential definitions, explicit Lipschitz/KL/metric-regularity constants, and clean separation of deterministic vs. stochastic rates.).
 - [ ] Manuscript respects `SIOPT` length/structure conventions (Flexible / Archival journal length) without layout hacks.
 - [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.

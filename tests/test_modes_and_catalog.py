@@ -56,6 +56,7 @@ class TestModesAndCatalog(unittest.TestCase):
             self.assertIn(d["name_en"], text)
             self.assertIn(d["name_zh"], text)
             self.assertIn("The agent itself drives scientific discovery", text)
+            self.assertIn("Literature search is always venue-agnostic", text)
 
         for v in builtin_v:
             self.assertIn(v["domain_id"], domains)
@@ -63,6 +64,7 @@ class TestModesAndCatalog(unittest.TestCase):
             self.assertTrue(guide.is_file(), f"Missing venue guide: {guide}")
             text = guide.read_text(encoding="utf-8")
             self.assertIn(v["name"], text)
+            self.assertIn("Literature Search Scope (Non-Negotiable)", text)
             self.assertIn("Common Rejection Modes", text)
 
     def test_four_level_granularity_inference_domain_direction_topic_idea(self) -> None:
@@ -73,6 +75,7 @@ class TestModesAndCatalog(unittest.TestCase):
         self.assertEqual(r1["progression_mode"], "adaptive")
         self.assertEqual(r1["domain_id"], "artificial-intelligence")
         self.assertEqual(r1["venue_id"], "neurips")
+        self.assertEqual(r1["literature_search_scope"], "all_venues_and_preprints")
 
         # L2: direction-driven across multiple real domains (AI/Multimodal, Systems/LLM Inference, OR/OT, Physics/QI)
         r2a = infer_research_config("帮我在人工智能的多模态大模型方向，完成一项面向 CVPR 的研究")

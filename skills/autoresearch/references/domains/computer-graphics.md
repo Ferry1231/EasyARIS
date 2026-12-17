@@ -36,7 +36,7 @@
 
 ## 6. Supported Target Venue Modes (Conferences & Journals)
 
-Select any venue below (or register a custom venue via `ar_cli.py catalog add-venue`) to calibrate research depth, evidence balance, and manuscript structure:
+Select any venue below (or register a custom venue via `ar_cli.py catalog add-venue`) to calibrate research depth, evidence balance, and manuscript structure. **Literature search is always venue-agnostic:** never restrict retrieval to the chosen target venue — always survey all relevant conferences, peer-reviewed journals, workshops, and preprints (`arXiv`, `OpenReview`, `bioRxiv`, `SSRN`, `IACR ePrint`, etc.) across the internet:
 
 | Venue ID | Conference / Journal | Type | Typical Main Pages | Review Style | Mode Guide |
 | :--- | :--- | :--- | :---: | :--- | :--- |

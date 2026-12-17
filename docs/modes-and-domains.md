@@ -4,7 +4,7 @@
 
 EasyARIS separates **your research starting point** (`entry_mode`), **how closely you supervise** (`mode`), **how many candidate ideas run in parallel** (`progression_mode`), and **which discipline/venue style applies** (`domain_id` + `venue_id`) — while requiring **only one natural-language sentence** from the user.
 
-> **Core Philosophy:** The **agent itself drives genuine scientific inquiry, ideation, proof construction, and execution**. The 24 Domain style guides and 97 Venue style guides (plus any automatically customized guides) calibrate each discipline's research conventions, verification checks, baseline standards, and writing structure.
+> **Core Philosophy:** The **agent itself drives genuine scientific inquiry, ideation, proof construction, and execution**. The 24 Domain style guides and 97 Venue style guides (plus any automatically customized guides) calibrate each discipline's research conventions, verification checks, baseline standards, and writing structure — **never** the scope of literature search. Even when targeting a specific conference or journal (e.g., ICML, OSDI, PRL), literature retrieval always stays **venue-agnostic** (`literature_search_scope: "all_venues_and_preprints"`), covering all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the web unless you explicitly ask to restrict to a single venue.
 
 ---
 

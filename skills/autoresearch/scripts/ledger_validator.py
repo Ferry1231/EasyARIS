@@ -357,8 +357,176 @@ def validate_claims(
     }
 
 
+PREPRINT_SOURCE_HINTS = (
+    "arxiv",
+    "biorxiv",
+    "medrxiv",
+    "chemrxiv",
+    "ssrn",
+    "openreview",
+    "eprint",
+    "preprint",
+    "techrxiv",
+    "psyarxiv",
+    "socarxiv",
+    "osfrxiv",
+    "eartharxiv",
+    "research square",
+    "working paper",
+    "hal-",
+    "hal:",
+    "hal ",
+)
+
+GENERIC_TARGET_VENUES = {
+    "",
+    "none",
+    "generic-preprint",
+    "preprint",
+    "arxiv",
+}
+
+
+def _normalize_venue_label(raw: str) -> str:
+    cleaned = re.sub(r"\b(?:19|20)\d{2}\b", "", raw).strip()
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" -_,;:()[]")
+    return cleaned
+
+
+def _compile_venue_matchers(tokens: list[str]) -> list[re.Pattern[str]]:
+    patterns: list[re.Pattern[str]] = []
+    seen: set[str] = set()
+    for raw in tokens:
+        tok = raw.strip().lower()
+        if len(tok) < 2 or tok in seen:
+            continue
+        seen.add(tok)
+        if re.fullmatch(r"[a-z0-9/&-]+", tok):
+            patterns.append(re.compile(rf"(?<![a-z0-9]){re.escape(tok)}(?![a-z0-9])", re.IGNORECASE))
+        else:
+            patterns.append(re.compile(re.escape(tok), re.IGNORECASE))
+    return patterns
+
+
+def _is_preprint_text(text: str) -> bool:
+    low = text.strip().lower()
+    if not low:
+        return False
+    if low == "hal":
+        return True
+    return any(h in low for h in PREPRINT_SOURCE_HINTS)
+
+
+def _audit_literature_venue_diversity(
+    workspace: Path,
+    entries: list[dict[str, Any]],
+) -> tuple[dict[str, Any], list[str]]:
+    """Detect single-venue literature tunnel vision when a target conference/journal is configured."""
+    target_venue_id: str | None = None
+    target_venue_label: str | None = None
+    custom_dir: Path | None = None
+
+    state_path = workspace / "state.json"
+    if state_path.is_file():
+        try:
+            st = load_json(state_path)
+            raw_vid = st.get("venue_id") or st.get("target_venue")
+            if isinstance(raw_vid, str) and raw_vid.strip().lower() not in GENERIC_TARGET_VENUES:
+                target_venue_id = raw_vid.strip()
+                target_venue_label = target_venue_id
+            cdir_raw = st.get("custom_registry_dir")
+            if isinstance(cdir_raw, str) and cdir_raw.strip():
+                cand = Path(cdir_raw)
+                cand = cand if cand.is_absolute() else (workspace / cand)
+                if cand.exists():
+                    custom_dir = cand.resolve()
+        except Exception:
+            pass
+
+    target_tokens: list[str] = []
+    if target_venue_id:
+        target_tokens.extend([target_venue_id, target_venue_id.replace("-", " ")])
+        try:
+            from catalog_manager import load_catalog  # local import avoids import-order fragility
+
+            cat = load_catalog(custom_dir=custom_dir)
+            ven_meta = cat["venues"].get(target_venue_id)
+            if ven_meta:
+                target_venue_label = ven_meta.get("short_name") or ven_meta.get("name") or target_venue_id
+                for val in (ven_meta.get("short_name"), ven_meta.get("name")):
+                    if isinstance(val, str) and val.strip():
+                        target_tokens.append(val.strip())
+                for alias in ven_meta.get("aliases") or []:
+                    if isinstance(alias, str) and alias.strip():
+                        target_tokens.append(alias.strip())
+        except Exception:
+            pass
+
+    target_patterns = _compile_venue_matchers(target_tokens) if target_venue_id else []
+    target_matches = 0
+    other_venue_count = 0
+    preprint_count = 0
+    unknown_venue_count = 0
+    distinct_venues: list[str] = []
+    distinct_seen: set[str] = set()
+
+    for entry in entries:
+        venue_raw = str(entry.get("venue") or "").strip()
+        id_raw = str(entry.get("identifier") or "").strip()
+        src_raw = str(entry.get("source_url_or_path") or "").strip()
+
+        norm_v = _normalize_venue_label(venue_raw)
+        if norm_v and norm_v.lower() not in distinct_seen:
+            distinct_seen.add(norm_v.lower())
+            distinct_venues.append(norm_v)
+
+        if target_patterns and venue_raw and any(pat.search(venue_raw) for pat in target_patterns):
+            target_matches += 1
+        elif _is_preprint_text(venue_raw) or (not venue_raw and _is_preprint_text(f"{id_raw} {src_raw}")):
+            preprint_count += 1
+        elif venue_raw:
+            other_venue_count += 1
+        else:
+            unknown_venue_count += 1
+
+    tunnel_vision = False
+    warnings: list[str] = []
+    if target_venue_id and len(entries) >= 3:
+        only_target_venue = (
+            target_matches >= 3 and other_venue_count == 0 and preprint_count == 0
+        )
+        overwhelmingly_target_venue = (
+            len(entries) >= 8 and (target_matches / len(entries)) >= 0.90
+        )
+        if only_target_venue or overwhelmingly_target_venue:
+            tunnel_vision = True
+            t_disp = target_venue_label or target_venue_id
+            warnings.append(
+                f"Potential single-venue literature tunnel vision: {target_matches}/{len(entries)} logged "
+                f"references match only target venue {t_disp!r} "
+                f"(other_venues={other_venue_count}, preprints={preprint_count}). "
+                "Target venue guides calibrate review rigor and manuscript formatting ONLY — never literature search scope. "
+                "Broaden SCOUT retrieval across other conferences, peer-reviewed journals, workshops, and preprints "
+                "(e.g. arXiv, OpenReview, bioRxiv, medRxiv, chemRxiv, SSRN, IACR ePrint, HAL)."
+            )
+
+    return (
+        {
+            "target_venue_id": target_venue_id,
+            "target_venue_label": target_venue_label,
+            "single_venue_tunnel_vision": tunnel_vision,
+            "target_venue_matches": target_matches,
+            "other_venue_count": other_venue_count,
+            "preprint_count": preprint_count,
+            "unknown_venue_count": unknown_venue_count,
+            "distinct_venues": distinct_venues,
+        },
+        warnings,
+    )
+
+
 def validate_literature(workspace: Path) -> dict[str, Any]:
-    """Validate literature/ledger.jsonl and cross-check citations used in manuscript/."""
+    """Validate literature/ledger.jsonl, venue diversity, and cross-check citations used in manuscript/."""
     lit_path = workspace / "literature" / "ledger.jsonl"
     errors: list[str] = []
     warnings: list[str] = []
@@ -385,6 +553,9 @@ def validate_literature(workspace: Path) -> dict[str, Any]:
         v_stat = entry.get("verification_status")
         if v_stat not in VALID_LIT_STATUSES:
             errors.append(f"Literature {key}: invalid verification_status {v_stat!r}")
+
+    diversity_info, diversity_warnings = _audit_literature_venue_diversity(workspace, entries)
+    warnings.extend(diversity_warnings)
 
     # Cross-check citations in manuscript/*.tex
     manuscript_dir = workspace / "manuscript"
@@ -426,6 +597,7 @@ def validate_literature(workspace: Path) -> dict[str, Any]:
     return {
         "count": len(entries),
         "cited_keys_in_manuscript": sorted(cited_keys),
+        **diversity_info,
         "errors": errors,
         "warnings": warnings,
     }

@@ -328,6 +328,140 @@ This is a Strong Accept / Oral (9/10) paper overall, except for two critical gap
             self.assertEqual(p_ep.returncode, 0, p_ep.stderr)
             self.assertTrue(json.loads(p_ep.stdout)["ok"])
 
+    def test_venue_agnostic_literature_guardrail_and_tunnel_vision_audit(self) -> None:
+        from _common import load_yaml_file, write_jsonl_atomic
+        from handoff_builder import build_handoff_packet
+        from ledger_validator import validate_workspace
+
+        with tempfile.TemporaryDirectory() as td:
+            ws = Path(td) / "icml_lit_ws"
+            summary = init_workspace(
+                workspace=ws,
+                prompt="帮我在人工智能领域研究视觉幻觉，面向 ICML",
+                skip_probe=True,
+            )
+            self.assertEqual(summary["venue_id"], "icml")
+            self.assertEqual(summary["literature_search_scope"], "all_venues_and_preprints")
+            st = load_state(ws)
+            self.assertEqual(st["literature_search_scope"], "all_venues_and_preprints")
+            cfg = load_yaml_file(ws / "research.yaml")
+            self.assertEqual(cfg["literature_search_scope"], "all_venues_and_preprints")
+            self.assertFalse(cfg["guardrails"]["venue_restricted_literature_search"])
+
+            icml_only_entries = [
+                {
+                    "schema_version": "1.0",
+                    "cite_key": "alpha2023icml",
+                    "title": "Alpha Study on Vision Alignment",
+                    "authors": ["A. Researcher"],
+                    "year": 2023,
+                    "venue": "ICML 2023",
+                    "identifier": "PMLR:202:1001",
+                    "verification_status": "verified_full_text",
+                },
+                {
+                    "schema_version": "1.0",
+                    "cite_key": "beta2024icml",
+                    "title": "Beta Study on Hallucination Decoding",
+                    "authors": ["B. Researcher"],
+                    "year": 2024,
+                    "venue": "ICML 2024",
+                    "identifier": "arXiv:2402.00001",
+                    "verification_status": "verified_full_text",
+                },
+                {
+                    "schema_version": "1.0",
+                    "cite_key": "gamma2025icml",
+                    "title": "Gamma Study on Multimodal Grounding",
+                    "authors": ["C. Researcher"],
+                    "year": 2025,
+                    "venue": "International Conference on Machine Learning (ICML 2025)",
+                    "identifier": "PMLR:235:2048",
+                    "verification_status": "verified_full_text",
+                },
+            ]
+            write_jsonl_atomic(ws / "literature" / "ledger.jsonl", icml_only_entries)
+
+            # 1. Validator detects single-venue tunnel vision across ICML-only references
+            audit1 = validate_workspace(ws)
+            self.assertTrue(audit1["literature"]["single_venue_tunnel_vision"])
+            self.assertEqual(audit1["literature"]["target_venue_matches"], 3)
+            self.assertEqual(audit1["literature"]["other_venue_count"], 0)
+            self.assertEqual(audit1["literature"]["preprint_count"], 0)
+            self.assertTrue(
+                any("single-venue literature tunnel vision" in w for w in audit1["literature"]["warnings"])
+            )
+
+            # 2. Independent peer review raises major SCOUT-routed issue & exposes venue tags in packets
+            rev1 = run_independent_review(ws)
+            tv_issues = [
+                iss
+                for iss in rev1["review"]["issues"]
+                if iss.get("category") == "single_venue_literature_tunnel_vision"
+            ]
+            self.assertEqual(len(tv_issues), 1)
+            self.assertEqual(tv_issues[0]["severity"], "major")
+            self.assertEqual(tv_issues[0]["project_layer"], "literature")
+            self.assertEqual(tv_issues[0]["recommended_stage"], "SCOUT")
+            self.assertEqual(rev1["recommended_backtrack_state"], "SCOUT")
+
+            packet_txt = (ws / rev1["packet_file"]).read_text(encoding="utf-8")
+            self.assertIn("Literature Search Scope:", packet_txt)
+            self.assertIn("[ICML 2024]", packet_txt)
+
+            ext_prompt = export_external_review_prompt(ws)
+            ext_txt = (ws / ext_prompt["prompt_file"]).read_text(encoding="utf-8")
+            self.assertIn("Literature Search Scope:", ext_txt)
+            self.assertIn("[ICML 2024]", ext_txt)
+
+            handoff = build_handoff_packet(ws, role="critical_reviewer", round_num=1)
+            handoff_txt = Path(handoff["md_path"]).read_text(encoding="utf-8")
+            self.assertIn("all_venues_and_preprints", handoff_txt)
+            self.assertIn("[ICML 2024]", handoff_txt)
+
+            # 3. Adding an arXiv preprint clears tunnel vision immediately
+            with_preprint = icml_only_entries + [
+                {
+                    "schema_version": "1.0",
+                    "cite_key": "delta2025arxiv",
+                    "title": "Cross-Modal Calibration Without Venue Bias",
+                    "authors": ["D. Researcher"],
+                    "year": 2025,
+                    "venue": "arXiv preprint",
+                    "identifier": "arXiv:2501.09999",
+                    "verification_status": "verified_full_text",
+                }
+            ]
+            write_jsonl_atomic(ws / "literature" / "ledger.jsonl", with_preprint)
+            audit2 = validate_workspace(ws)
+            self.assertFalse(audit2["literature"]["single_venue_tunnel_vision"])
+            self.assertEqual(audit2["literature"]["preprint_count"], 1)
+            rev2 = run_independent_review(ws)
+            self.assertFalse(
+                any(
+                    iss.get("category") == "single_venue_literature_tunnel_vision"
+                    for iss in rev2["review"]["issues"]
+                )
+            )
+
+            # 4. Adding a different conference/journal (e.g. CVPR / JMLR) also clears tunnel vision
+            with_other_venue = icml_only_entries + [
+                {
+                    "schema_version": "1.0",
+                    "cite_key": "eps2024cvpr",
+                    "title": "Visual Grounding Under Distribution Shift",
+                    "authors": ["E. Researcher"],
+                    "year": 2024,
+                    "venue": "CVPR 2024",
+                    "identifier": "doi:10.1109/CVPR.2024.0001",
+                    "verification_status": "verified_full_text",
+                }
+            ]
+            write_jsonl_atomic(ws / "literature" / "ledger.jsonl", with_other_venue)
+            audit3 = validate_workspace(ws)
+            self.assertFalse(audit3["literature"]["single_venue_tunnel_vision"])
+            self.assertEqual(audit3["literature"]["other_venue_count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

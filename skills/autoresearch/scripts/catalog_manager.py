@@ -181,7 +181,7 @@ def render_domain_guide_md(
             "",
             "## 6. Supported Target Venue Modes (Conferences & Journals)",
             "",
-            "Select any venue below (or register a custom venue via `ar_cli.py catalog add-venue`) to calibrate research depth, evidence balance, and manuscript structure:",
+            "Select any venue below (or register a custom venue via `ar_cli.py catalog add-venue`) to calibrate research depth, evidence balance, and manuscript structure. **Literature search is always venue-agnostic:** never restrict retrieval to the chosen target venue — always survey all relevant conferences, peer-reviewed journals, workshops, and preprints (`arXiv`, `OpenReview`, `bioRxiv`, `SSRN`, `IACR ePrint`, etc.) across the internet:",
             "",
             "| Venue ID | Conference / Journal | Type | Typical Main Pages | Review Style | Mode Guide |",
             "| :--- | :--- | :--- | :---: | :--- | :--- |",
@@ -229,6 +229,8 @@ def render_venue_guide_md(
         "",
         f"> **Venue ID:** `{venue['id']}` | **Domain:** [{dom_label}](../../domains/{domain['id']}.md) | **Origin:** {source_label}",
         "",
+        f"> **Literature Search Scope (Non-Negotiable):** This guide calibrates **evaluation rigor, baseline standards, and manuscript formatting for `{venue['short_name']}` ONLY** — it MUST NEVER restrict literature retrieval or prior-art comparisons to past `{venue['short_name']}` papers. Always search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the internet unless the user explicitly asks to limit to a single venue.",
+        "",
     ]
     if venue.get("auto_generated"):
         lines.extend(
@@ -273,6 +275,7 @@ def render_venue_guide_md(
             "",
             "## 5. Venue-Specific Pre-Release Gate Checklist",
             f"- [ ] All mandatory gates of `{domain['id']}` verified with zero open `blocker` review issues and zero `stale` claims.",
+            f"- [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `{venue['short_name']}`).",
             f"- [ ] Evidence balance matches `{venue['short_name']}` standards ({venue['research_emphasis']}).",
             f"- [ ] Manuscript respects `{venue['short_name']}` length/structure conventions ({pages}) without layout hacks.",
             "- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.",

@@ -1254,6 +1254,7 @@ def infer_research_config(
         "template_request": template_req,
         "page_limit": page_limit,
         "available_venues_in_domain": matched_dom.get("venue_ids", []),
+        "literature_search_scope": "all_venues_and_preprints",
         "mode_guides": mode_guides,
         "inference_reasons": reasons,
         "human_summary": human_summary,

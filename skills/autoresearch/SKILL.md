@@ -7,7 +7,7 @@ description: Run an automated or semi-automated scientific research workflow fro
 
 Run an end-to-end, deterministic, and scientifically honest research workflow from a **single sentence** — guided by **24 first-level domain style guides**, **97 conference/journal guides**, and **automatic custom domain/venue setup** — all the way to verified artifacts or an honest negative/budget-stop report, without extra API bills or fabricated review scores.
 
-The **agent itself drives scientific inquiry, hypothesis generation, and problem solving**. Domain and venue guides calibrate **research and progression style, verification checks, baseline standards, and writing structure** — never load all guides upfront; load only the single active domain guide, the single active venue guide, and the reference file needed for your current state.
+The **agent itself drives inquiry, ideation, and execution**. Domain/venue guides calibrate **rigor, baselines, and writing style only** — **never restrict literature search to the target venue** (search all conferences, journals, and preprints across the web). Load only the active domain guide, active venue guide, and current-phase reference.
 
 ---
 
@@ -19,7 +19,7 @@ The **agent itself drives scientific inquiry, hypothesis generation, and problem
 Run `ar_cli.py infer --prompt "..."` (or `ar_cli.py init --workspace <dir> --prompt "..."`) to auto-infer all three independent mode dimensions plus domain and target venue, report the inferred setup in 2–3 lines, and start immediately:
 
 1. **Research Starting Point (`entry_mode`) — Four Starting Levels (`Domain -> Direction -> Topic -> Idea`):**
-   - `domain-driven`: Broad first-level domain (e.g., *Artificial Intelligence*, *Mathematics*) -> explore promising Directions & Topics calibrated to the target venue.
+   - `domain-driven`: Broad first-level domain (e.g., *Artificial Intelligence*, *Mathematics*) -> explore Directions & Topics (literature search across all venues & preprints; calibrate rigor to target venue).
    - `direction-driven`: Specific sub-field / direction (e.g., *Multimodal LLMs*, *LLM Inference Systems*, *Optimal Transport*, *Quantum Information*) -> skip broad discipline exploration; map 3–6 well-scoped open Topics within that direction.
    - `topic-driven`: Concrete research problem (e.g., *Visual Hallucination*, *KV Cache Management*, *Extremal Hypergraph Theory*) -> formulate and test 2–4 competing Ideas solving that exact topic.
    - `idea-driven`: Concrete proposed method/proof (e.g., *Access-pattern-predictive dynamic KV cache scheduling*) -> audit novelty and simple baselines directly on the user's idea, then move directly to `SPECIFY` -> `RED_TEAM`.
@@ -77,7 +77,7 @@ Advance strictly through valid transitions enforced by `scripts/state_manager.py
 | # | State | Core Objective | Required Artifacts & CLI Actions | Next / Backtrack Targets |
 | :-: | :--- | :--- | :--- | :--- |
 | 1 | `INIT` | Infer modes, probe tools, init workspace, lock budgets, enrich any auto-created custom guides. | `environment_capabilities.json`, `research.yaml`, `state.json` | `SCOUT`, `STOP` |
-| 2 | `SCOUT` | Explore directions/topics/ideas (calibrated to `entry_mode`), verify prior work & baselines. | `topics/candidates.json`, `tracks/tracks.json`, `literature/ledger.jsonl` | `SELECT`, `STOP` |
+| 2 | `SCOUT` | Explore directions/topics/ideas; verify prior work across all venues, journals & preprints (never target-venue-only). | `topics/candidates.json`, `tracks/tracks.json`, `literature/ledger.jsonl` | `SELECT`, `STOP` |
 | 3 | `SELECT` | Rank/prune branches by objective early evidence; pick focus or launch portfolio. | `ar_cli.py track score/prune/focus`, `decisions/DEC_*.json`, `checkpoints/CP_*.md` | `SPECIFY`, `SCOUT`, `STOP` |
 | 4 | `SPECIFY` | Lock exact definitions, quantifiers, assumptions, baselines, falsification plan. | `plans/PLAN-*.json`, `claims/ledger.jsonl`, `checkpoints/CP_*.md` | `RED_TEAM`, `SELECT`, `SCOUT`, `STOP` |
 | 5 | `RED_TEAM` | Run context-isolated blind critique on plan & definitions before heavy work. | `ar_cli.py handoff build`, `reviews/REV-*.json` | `EXECUTE`, `SPECIFY`, `SCOUT`, `DECIDE`, `STOP` |

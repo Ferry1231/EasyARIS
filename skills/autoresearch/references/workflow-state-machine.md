@@ -39,46 +39,52 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 ## 2. Detailed State Entry & Exit Criteria
 
 ### State 1: `INIT`
-- **Entry:** User supplies a coarse domain (plus optional profile, venue, budgets, and mode).
+- **Entry:** User supplies a research prompt (plus optional domain, venue, budgets, template, and mode).
 - **Actions:**
   1. Run `ar_cli.py probe --out <workspace>/environment_capabilities.json`.
-  2. Run `ar_cli.py init ...` to scaffold standard directories and `research.yaml`.
+  2. Run `ar_cli.py init ...` to scaffold standard directories, `research.yaml`, separated `literature/context/research_context.json` (venue-free) vs. quarantined `literature/context/venue_context.json`, initial `literature/search/research_space.json`, and standalone `literature/search/retrieval_brief.md`.
   3. Mark gate `G0_capabilities` (`pass` if core runtime meets domain requirements; `conditional` if optional tools like `pdflatex` or GPU are missing, with explicit fallback noted).
-- **Exit:** `environment_capabilities.json`, `research.yaml`, `state.json`, and `events.jsonl` exist and validate.
+  4. **Do NOT load `references/venues/<domain>/<venue>.md` yet** — defer target venue guides until Stage-2 `SELECT` so `SCOUT` starts completely free of venue bias.
+- **Exit:** `environment_capabilities.json`, `research.yaml`, `state.json`, `literature/context/research_context.json`, `literature/search/retrieval_brief.md`, and `events.jsonl` exist and validate.
 
-### State 2: `SCOUT`
-- **Entry:** `G0_capabilities` recorded (and active discipline/venue mode guides resolved in `state.json["mode_guides"]`; see [usage-modes.md](usage-modes.md)).
-- **Role:** `Topic Scout` (see [role-prompts.md](role-prompts.md)).
+### State 2: `SCOUT` *(Strictly Venue-Blind Global Retrieval & Novelty Audit)*
+- **Entry:** `G0_capabilities` recorded and `literature/search/retrieval_brief.md` generated (`zero_venue_leakage == true`). See [literature/search-protocol.md](literature/search-protocol.md) and [literature/role-briefs.md](literature/role-briefs.md).
+- **Roles:** Standalone Retrieval Unit (`Search Planner` -> `Literature Scout` + `Cross-Domain Scout` -> `Paper Reader` -> `Novelty Reviewer`).
 - **Actions (Adapted by `entry_mode` & `progression_mode`):**
-  1. **Venue-Agnostic Literature Survey:** Search across **all relevant conferences, peer-reviewed journals, workshops, monographs, and preprints** (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, etc.) across the web — **NEVER restrict retrieval to the target conference/journal** unless the user explicitly asks to. Log every inspected paper (with its real `venue` or preprint server and explicit `verification_status`) into `literature/ledger.jsonl`.
-  2. Scope candidate generation by `entry_mode` (`Domain -> Direction -> Topic -> Idea`):
+  1. **Quarantine `Venue Context`:** NEVER pass `venue_context.json`, `references/venues/*`, or raw submission clauses into retrieval or novelty prompts. Execute retrieval from `literature/search/retrieval_brief.md` (or role-specific `easyaris lit brief --role ...`) inside the highest available isolated context (`L3`/`L2`/`L1`, disclosing `L0` honestly if single-context).
+  2. **12-Dimension Dynamic Space & Cross-Domain Discovery:** Populate `literature/search/research_space.json` across applicable independent dimensions (`problem`, `object`, `method`, `theory`, `mechanism`, `objective`, `assumption`, `equivalence`, `generalization`, `application`, `negative_result`, `historical`) and discover adjacent communities beyond the 24 starter domains.
+  3. **Recall-First Search, Dedup & Adversarial Novelty Review:** Search across all conferences, peer-reviewed journals, workshops, monographs, doctoral theses, code repos, and preprints (`arXiv`, `OpenReview`, `bioRxiv`, `medRxiv`, `chemRxiv`, `SSRN`, `IACR ePrint`, `HAL`, `TechRxiv`). Log queries (`easyaris lit log-query`), upsert deduplicated papers (`easyaris lit add-paper`), and run an isolated `novelty_reviewer` audit (`easyaris lit novelty`).
+  4. Scope candidate generation by `entry_mode` (`Domain -> Direction -> Topic -> Idea`):
      - `domain-driven`: Scout promising sub-directions and 3–7 structurally distinct candidate topics across the domain.
      - `direction-driven`: Skip broad domain scouting; map 3–6 sharp open topics and early ideas inside the specified direction.
      - `topic-driven`: Formulate 2–4 competing concrete technical ideas targeting the stated topic.
      - `idea-driven`: Audit the user's concrete idea directly (closest prior work across all venues/preprints + trivial/static baseline check) without brainstorming unrelated directions.
-  3. Register candidate tracks via `ar_cli.py track add` when `progression_mode` is `multi-candidate`, `adaptive`, or `portfolio`.
-  4. Score each candidate on objective early criteria (`verifiability`, `baseline_beat`, `novelty`, `resource_fit`) and flag open uncertainties. Compare even a user-supplied idea with the strongest recent alternative across all venues and preprints under [quality-gates.md](quality-gates.md).
-- **Exit:** Candidates/tracks logged and `literature/ledger.jsonl` passes `ar_cli.py validate` (with zero single-venue tunnel-vision warnings).
+  5. Register candidate tracks via `ar_cli.py track add` when `progression_mode` is `multi-candidate`, `adaptive`, or `portfolio`.
+  6. Run `easyaris lit audit` to verify quantitative coverage, saturation status, and absence of unjustified venue bias (`R_target`, `R_largest`, `H_venue`, query venue-name bias).
+- **Exit:** Candidates/tracks logged, `easyaris lit audit` shows zero unjustified major bias flags, and `literature/ledger.jsonl` passes `ar_cli.py validate`.
 
-### State 3: `SELECT`
-- **Entry:** Candidate list / early tracks exist.
-- **Role:** `Supervisor` + `Research Architect`.
+### State 3: `SELECT` *(Stage 1: Scientific Value -> Stage 2: Venue Alignment)*
+- **Entry:** Venue-blind candidate list, verified literature ledger, and Stage-1 novelty assessments exist.
+- **Roles:** `Research Strategist` (Stage 1 venue-free -> Stage 2 venue-aligned) + `Venue Analyst` + `Supervisor`.
 - **Actions:**
-  1. Apply `progression_mode`:
+  1. **Stage 1 (Venue-Free Value):** Rank candidates purely on unsolved scientific value, verifiability, novelty evidence, and local resource fit.
+  2. **Stage 2 (Load Quarantined `Venue Context`):** Now load `literature/context/venue_context.json` and `references/venues/<domain>/<venue>.md` via `easyaris lit brief --role venue_analyst` to produce `literature/assessment/venue_alignment.md` (audience framing, benchmark/baseline norms, page budget). NEVER drop cross-domain or preprint literature discovered in `SCOUT` and NEVER override a Stage-1 novelty conflict for venue appeal.
+  3. Apply `progression_mode`:
      - `focused`: Lock 1 track (`TRK-001`) and record rejected alternatives in `decisions/DEC_<round>.json`.
      - `multi-candidate` / `adaptive`: Score tracks (`ar_cli.py track score`), prune refuted/weak tracks (`ar_cli.py track prune`), and (for `adaptive`) converge onto the single winning track (`ar_cli.py track focus`).
      - `portfolio`: Launch isolated child workspaces (`ar_cli.py track init-subproject`) for each independent project track.
-  2. Write checkpoint `checkpoints/CP_<round>.md`.
-  3. **Mode Check:** If `mode == "guided"`, pause cleanly (`ar_cli.py state pause --workspace <ws> --reason "Awaiting human topic/track approval"`, or `easyaris pause "Awaiting human topic/track approval"`). In `review-on-demand` or `autonomous`, proceed to `SPECIFY`.
+  4. Write checkpoint `checkpoints/CP_<round>.md`.
+  5. **Mode Check:** If `mode == "guided"`, pause cleanly (`ar_cli.py state pause --workspace <ws> --reason "Awaiting human topic/track approval"`, or `easyaris pause "Awaiting human topic/track approval"`). In `review-on-demand` or `autonomous`, proceed to `SPECIFY`.
 - **Exit:** Selection/pruning decision recorded; gate `G1_literature` evaluated.
 
 ### State 4: `SPECIFY`
 - **Entry:** Topic selected.
 - **Role:** `Research Architect`.
 - **Actions:**
-  1. Write `plans/PLAN-<id>.json` specifying exact ambient space, quantifiers, definitions, assumptions (`ASM-*`), hypotheses (`CLM-*`), strong baselines, proof obligations, compute budgets, and explicit falsification criteria.
+  1. Write `plans/PLAN-<id>.json` specifying exact ambient space, quantifiers, definitions, assumptions (`ASM-*`), hypotheses (`CLM-*`), strong cross-venue baselines, proof obligations, compute budgets, and explicit falsification criteria.
   2. Register every assumption and hypothesis in `claims/ledger.jsonl` with explicit `depends_on` and `dependency_versions`.
-  3. Write `checkpoints/CP_<round>.md`.
+  3. Whenever assumptions, methods, or theorem statements change during `SPECIFY`/`RED_TEAM`/`EXECUTE`, run `easyaris lit update-spec --trigger <event> --summary "..."` to selectively mark impacted novelty verdicts `stale` and execute targeted `refresh` retrieval.
+  4. Write `checkpoints/CP_<round>.md`.
 - **Exit:** `ar_cli.py validate` passes cleanly; gate `G2_specification` set to `pending_red_team`.
 
 ### State 5: `RED_TEAM`

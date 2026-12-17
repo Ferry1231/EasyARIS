@@ -469,6 +469,8 @@ def _audit_literature_venue_diversity(
     unknown_venue_count = 0
     distinct_venues: list[str] = []
     distinct_seen: set[str] = set()
+    venue_counts: dict[str, int] = {}
+    known_pub_venue_count = 0
 
     for entry in entries:
         venue_raw = str(entry.get("venue") or "").strip()
@@ -482,15 +484,70 @@ def _audit_literature_venue_diversity(
 
         if target_patterns and venue_raw and any(pat.search(venue_raw) for pat in target_patterns):
             target_matches += 1
+            known_pub_venue_count += 1
+            bucket = (target_venue_label or target_venue_id or norm_v or "target").lower()
+            venue_counts[bucket] = venue_counts.get(bucket, 0) + 1
         elif _is_preprint_text(venue_raw) or (not venue_raw and _is_preprint_text(f"{id_raw} {src_raw}")):
             preprint_count += 1
+            bucket = (norm_v or "preprint").lower()
+            venue_counts[bucket] = venue_counts.get(bucket, 0) + 1
         elif venue_raw:
             other_venue_count += 1
+            known_pub_venue_count += 1
+            bucket = (norm_v or venue_raw).lower()
+            venue_counts[bucket] = venue_counts.get(bucket, 0) + 1
         else:
             unknown_venue_count += 1
 
+    known_source_total = target_matches + other_venue_count + preprint_count
+    denom_pub = known_pub_venue_count if known_pub_venue_count > 0 else known_source_total
+    r_target = round(target_matches / denom_pub, 4) if (target_venue_id and denom_pub > 0) else 0.0
+    r_largest = round(max(venue_counts.values()) / known_source_total, 4) if (venue_counts and known_source_total > 0) else 0.0
+    h_venue = round(sum((c / known_source_total) ** 2 for c in venue_counts.values()), 4) if (venue_counts and known_source_total > 0) else 0.0
+
+    # Audit logged search queries for target-venue query bias
+    query_venue_leak_count = 0
+    query_total = 0
+    sh_path = workspace / "literature" / "search" / "search_history.jsonl"
+    if sh_path.is_file() and target_patterns:
+        try:
+            q_rows = read_jsonl(sh_path)
+            query_total = len(q_rows)
+            for qr in q_rows:
+                q_txt = str(qr.get("query") or "")
+                if any(pat.search(q_txt) for pat in target_patterns):
+                    query_venue_leak_count += 1
+        except Exception:
+            pass
+    query_venue_leak_rate = round(query_venue_leak_count / query_total, 4) if query_total > 0 else 0.0
+
+    # Check if an evidence-backed concentration_justification was recorded
+    has_justification = False
+    vbr_path = workspace / "literature" / "verification" / "venue_bias_report.json"
+    if vbr_path.is_file():
+        try:
+            vbr = load_json(vbr_path)
+            has_justification = bool(str(vbr.get("concentration_justification") or "").strip())
+        except Exception:
+            pass
+
+    # Check stale novelty assessments
+    stale_novelty_ids: list[str] = []
+    nov_path = workspace / "literature" / "assessment" / "novelty_assessments.jsonl"
+    if nov_path.is_file():
+        try:
+            for nr in read_jsonl(nov_path):
+                if nr.get("stale") and nr.get("contribution_id"):
+                    stale_novelty_ids.append(str(nr["contribution_id"]))
+        except Exception:
+            pass
+
     tunnel_vision = False
+    target_concentration_bias = False
+    query_venue_bias = False
     warnings: list[str] = []
+    t_disp = target_venue_label or target_venue_id or "target-venue"
+
     if target_venue_id and len(entries) >= 3:
         only_target_venue = (
             target_matches >= 3 and other_venue_count == 0 and preprint_count == 0
@@ -500,21 +557,46 @@ def _audit_literature_venue_diversity(
         )
         if only_target_venue or overwhelmingly_target_venue:
             tunnel_vision = True
-            t_disp = target_venue_label or target_venue_id
             warnings.append(
                 f"Potential single-venue literature tunnel vision: {target_matches}/{len(entries)} logged "
                 f"references match only target venue {t_disp!r} "
                 f"(other_venues={other_venue_count}, preprints={preprint_count}). "
                 "Target venue guides calibrate review rigor and manuscript formatting ONLY — never literature search scope. "
-                "Broaden SCOUT retrieval across other conferences, peer-reviewed journals, workshops, and preprints "
+                "Run `easyaris lit brief` for a venue-blind search across other conferences, peer-reviewed journals, workshops, and preprints "
                 "(e.g. arXiv, OpenReview, bioRxiv, medRxiv, chemRxiv, SSRN, IACR ePrint, HAL)."
             )
+        elif denom_pub >= 5 and r_target > 0.40 and not has_justification:
+            target_concentration_bias = True
+            warnings.append(
+                f"Potential target-venue concentration bias: R_target={r_target:.2f} (>0.40, H_venue={h_venue:.2f}) — "
+                f"{target_matches}/{denom_pub} known-venue papers come from {t_disp!r}. "
+                "Run supplementary venue-blind retrieval (`easyaris lit brief --role cross_domain_scout`) or document an evidence-backed concentration justification via `easyaris lit audit --justify-concentration`."
+            )
+
+    if query_total >= 4 and query_venue_leak_count >= 2 and query_venue_leak_rate > 0.25:
+        query_venue_bias = True
+        warnings.append(
+            f"Query-level venue bias detected: {query_venue_leak_count}/{query_total} ({query_venue_leak_rate:.0%}) "
+            f"logged queries explicitly embedded target venue {t_disp!r}. Re-run venue-blind queries from `literature/search/retrieval_brief.md`."
+        )
+
+    if stale_novelty_ids:
+        warnings.append(
+            f"Stale novelty assessments require incremental refresh: {', '.join(stale_novelty_ids)}."
+        )
 
     return (
         {
             "target_venue_id": target_venue_id,
             "target_venue_label": target_venue_label,
             "single_venue_tunnel_vision": tunnel_vision,
+            "target_venue_concentration_bias": target_concentration_bias,
+            "query_venue_bias": query_venue_bias,
+            "r_target": r_target,
+            "r_largest": r_largest,
+            "h_venue": h_venue,
+            "query_venue_leak_rate": query_venue_leak_rate,
+            "stale_novelty_assessments": stale_novelty_ids,
             "target_venue_matches": target_matches,
             "other_venue_count": other_venue_count,
             "preprint_count": preprint_count,

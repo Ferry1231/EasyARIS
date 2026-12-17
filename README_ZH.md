@@ -190,6 +190,23 @@ easyaris config --review-rounds 3 --max-rounds 15 --max-runs 30 --max-hours 6
 easyaris config --mode guided --progression adaptive --venue neurips --page-limit 9
 ```
 
+### 5. 与目标会议隔离的独立文献检索与创新性核查（`easyaris lit`）
+
+把“全球是否已有人做过”与“适合投哪个会议”彻底解耦——自动拆分无会议偏置的研究上下文与隔离的会议上下文，生成可交由独立会话/子代理执行的独立检索提示文件（`literature/search/retrieval_brief.md`），定量检测会议集中度偏置（`R_target`、`R_largest`、`H_venue` 与检索式泄露），并在研究假设变化时增量刷新创新性判断：
+
+```bash
+# 生成剥离了目标会议与主观偏置的独立检索提示文件（支持 8 个逻辑角色）
+easyaris lit brief --role standalone_retrieval --mode scout
+easyaris lit brief --role cross_domain_scout --mode deep
+easyaris lit brief --role novelty_reviewer --mode adversarial
+
+# 定量审计文献覆盖度、饱和状态与会议偏置（R_target / R_largest / H_venue）
+easyaris lit audit
+
+# 当核心假设或方法发生变化时，定向将受影响的创新性结论标为过期并触发增量检索
+easyaris lit update-spec --trigger assumption_change --summary "放宽紧致性前提条件"
+```
+
 更多完整命令与参数说明见 [命令行、独立审稿与多轮修订指南](docs/zh/cli-guide.md)。
 
 ---

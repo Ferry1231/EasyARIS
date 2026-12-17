@@ -16,12 +16,12 @@ The EasyARIS local CLI is a **Python 3.10+ standard-library-only** toolkit that 
 
 ### Automatic Workspace Discovery (No Need to Repeat `-w`)
 
-All everyday workspace commands (`config`, `report`, `peer-review`, `revise`, `review-loop`, `review`, `status`, `pause`, `resume`, `check`, `validate`, `env`, `template`, `tracks`, `audit`, `release`) resolve the target workspace automatically in this order (advanced low-level controllers `state`, `track`, and `handoff` take explicit `--workspace <dir>`):
+All everyday workspace commands (`lit`, `config`, `report`, `peer-review`, `revise`, `review-loop`, `review`, `status`, `pause`, `resume`, `check`, `validate`, `env`, `template`, `tracks`, `audit`, `release`) resolve the target workspace automatically in this order (advanced low-level controllers `state`, `track`, and `handoff` take explicit `--workspace <dir>`):
 1. Explicit positional path or `-w <dir>` / `--workspace <dir>`
 2. Environment variable `EASYARIS_WORKSPACE`
 3. Current working directory `.` or the nearest parent directory containing `state.json`
 
-Once you `cd ./research_workspace`, commands shorten to `easyaris config`, `easyaris report`, `easyaris peer-review`, `easyaris check`, `easyaris pause`, and `easyaris review "..."`.
+Once you `cd ./research_workspace`, commands shorten to `easyaris lit brief`, `easyaris config`, `easyaris report`, `easyaris peer-review`, `easyaris check`, `easyaris pause`, and `easyaris review "..."`.
 
 ---
 
@@ -30,7 +30,8 @@ Once you `cd ./research_workspace`, commands shorten to `easyaris config`, `easy
 | Goal | Concise Command | What It Does |
 | :--- | :--- | :--- |
 | **Preview routing** | `easyaris infer "Find a topic in optimal transport targeting ICML."` | Auto-infers research starting point, oversight mode, progression strategy, domain, venue, and template (add `--brief` for a 1-line summary). |
-| **Start in one line** | `easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"` | Initializes `./research_workspace` (or `-w <dir>`), customizes unlisted domains/venues, binds the template, and auto-sets up `<ws>/.venv`. Also accepts `--review-rounds`, `--max-rounds`, `--max-runs`, `--max-hours`, and `--page-limit`. |
+| **Start in one line** | `easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"` | Initializes `./research_workspace` (or `-w <dir>`), splits venue-free `Research Context` from quarantined `Venue Context`, generates `literature/search/retrieval_brief.md`, binds the template, and sets up `<ws>/.venv`. |
+| **Venue-blind literature retrieval** | `easyaris lit brief` / `easyaris lit audit` | Generates a standalone, target-venue-stripped retrieval prompt (`retrieval_brief.md` or 8 role briefs: `search_planner`, `literature_scout`, `cross_domain_scout`, `paper_reader`, `novelty_reviewer`, `citation_verifier`, `research_strategist`, `venue_analyst`), deduplicates papers (`lit add-paper`/`lit dedup`), audits venue bias (`R_target`, `R_largest`, `H_venue`, query bias) & saturation, and refreshes stale novelty verdicts (`lit update-spec`). |
 | **View / set parameters** | `easyaris config --review-rounds 3 --max-rounds 15 --mode guided` | Views or updates workspace parameters (`--review-rounds`, `--max-rounds`, `--max-runs`, `--max-hours` / `--max-wall-seconds`, `--mode`, `--entry-mode`, `--progression`, `--domain`, `--venue`, `--page-limit`) and syncs `state.json`, `tracks.json`, `loop_state.json`, and `research.yaml`. |
 | **Inspect progress & outputs** | `easyaris report` | Prints a human-readable Markdown dashboard of stage progress, budgets, gates `G0`–`G7`, branches, literature, claims, proofs, runs, reviews, revisions, active review loop, and blockers (add `--save` or `--json`). |
 | **Independent paper review** | `easyaris peer-review` | Auto-routes to your domain & target venue rubric, audits full project deliverables, builds a blind packet, and writes a scholarly Review Report (`reviews/PEER_REV-*.md`). |

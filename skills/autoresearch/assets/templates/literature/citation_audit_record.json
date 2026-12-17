@@ -1,0 +1,13 @@
+{
+  "citation_key": "author2024example",
+  "claim_id": "CLM-001",
+  "metadata_verified": true,
+  "full_text_accessed": true,
+  "claim_support": "partial",
+  "evidence_location": "Theorem 3.1, p. 12",
+  "missing_conditions": [
+    "Cited theorem assumes smooth bounded densities; manuscript invokes it without smoothness."
+  ],
+  "required_revision": "Restrict manuscript claim to smooth bounded densities or prove the general case.",
+  "verification_status": "needs_revision"
+}

@@ -192,6 +192,23 @@ easyaris config --review-rounds 3 --max-rounds 15 --max-runs 30 --max-hours 6
 easyaris config --mode guided --progression adaptive --venue neurips --page-limit 9
 ```
 
+### 5. Venue-blind literature retrieval and novelty audit (`easyaris lit`)
+
+Keep global prior-art discovery strictly isolated from your target conference or journal — generate a clean, venue-stripped standalone retrieval brief (`literature/search/retrieval_brief.md`), run cross-domain & adversarial novelty checks, audit venue concentration (`R_target`, `R_largest`, `H_venue`), and refresh stale novelty verdicts whenever assumptions change:
+
+```bash
+# Generate standalone venue-blind retrieval brief (zero target-venue leakage)
+easyaris lit brief --role standalone_retrieval --mode scout
+easyaris lit brief --role cross_domain_scout --mode deep
+easyaris lit brief --role novelty_reviewer --mode adversarial
+
+# Audit coverage, saturation & venue bias (R_target / R_largest / H_venue / query bias)
+easyaris lit audit
+
+# Incrementally refresh impacted novelty verdicts after changing an assumption or method
+easyaris lit update-spec --trigger assumption_change --summary "Relaxed compactness assumption"
+```
+
 Full command reference and flags: [EasyARIS CLI Guide](docs/cli-guide.md).
 
 ---

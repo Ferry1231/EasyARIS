@@ -204,12 +204,20 @@ def build_handoff_packet(
     artifact_hashes = _collect_artifact_hashes(ws, artifact_paths)
 
     dom_label = state.get("domain_id") or state.get("domain_profile")
-    active_guides = list(state.get("mode_guides") or [])
+    venue_quarantined = role == "topic_scout"
+    raw_guides = list(state.get("mode_guides") or [])
+    active_guides = (
+        [g for g in raw_guides if "references/venues/" not in str(g)]
+        if venue_quarantined
+        else raw_guides
+    )
+    exposed_venue = None if venue_quarantined else state.get("venue_id")
     packet_body: dict[str, Any] = {
         "schema_version": "1.0",
         "project_id": state.get("project_id"),
         "domain_id": dom_label,
-        "venue_id": state.get("venue_id"),
+        "venue_id": exposed_venue,
+        "venue_context_quarantined": venue_quarantined,
         "literature_search_scope": state.get("literature_search_scope") or "all_venues_and_preprints",
         "mode_guides": active_guides,
         "current_state": state.get("current_state"),
@@ -222,7 +230,12 @@ def build_handoff_packet(
             "Do NOT issue simulated acceptance scores or venue-tier predictions. "
             "Audit ONLY the claims, definitions, proof artifacts, literature coverage (must be venue-agnostic across conferences, journals, and preprints), and raw sealed metrics below."
             if is_blind
-            else f"Execute role {role!r} strictly against the workspace artifacts listed below."
+            else (
+                "Execute venue-blind literature scouting strictly from `literature/search/retrieval_brief.md` and `literature/context/research_context.json`. "
+                "Target venue context is intentionally quarantined until Stage-2 alignment."
+                if venue_quarantined
+                else f"Execute role {role!r} strictly against the workspace artifacts listed below."
+            )
         ),
         "plans": plans,
         "claims": claims,
@@ -234,10 +247,15 @@ def build_handoff_packet(
 
     guides_line = ", ".join(f"`{g}`" for g in active_guides) if active_guides else "_none_"
     lit_scope = packet_body["literature_search_scope"]
+    venue_header_line = (
+        f"- **Project:** `{state.get('project_id')}` | **Domain:** `{dom_label}` | **Venue Context:** `QUARANTINED (venue-blind retrieval)` | **State:** `{state.get('current_state')}`"
+        if venue_quarantined
+        else f"- **Project:** `{state.get('project_id')}` | **Domain:** `{dom_label}` | **Venue:** `{exposed_venue or 'generic-preprint'}` | **State:** `{state.get('current_state')}`"
+    )
     md_lines = [
         f"# Handoff Packet: `{role}` (Round {rnd})",
         "",
-        f"- **Project:** `{state.get('project_id')}` | **Domain:** `{dom_label}` | **Venue:** `{state.get('venue_id') or 'generic-preprint'}` | **State:** `{state.get('current_state')}`",
+        venue_header_line,
         f"- **Literature Search Scope:** `{lit_scope}` (target venue sets rigor & formatting ONLY; always cover all relevant conferences, journals, and preprints)",
         f"- **Active Mode Guides:** {guides_line}",
         f"- **Blind Review Isolation:** `{is_blind}`",

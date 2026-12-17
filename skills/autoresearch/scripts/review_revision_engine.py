@@ -883,8 +883,8 @@ def _run_deterministic_review_checks(
             )
 
         lit_audit = ws_audit["literature"]
+        t_label = lit_audit.get("target_venue_label") or rubric["venue_short_name"]
         if lit_audit.get("single_venue_tunnel_vision"):
-            t_label = lit_audit.get("target_venue_label") or rubric["venue_short_name"]
             add_issue(
                 "major",
                 "single_venue_literature_tunnel_vision",
@@ -896,11 +896,50 @@ def _run_deterministic_review_checks(
                 ),
                 (
                     f"Target venue `{t_label}` calibrates review rigor, baseline standards, and manuscript formatting ONLY — "
-                    "never literature search scope. Backtrack to `SCOUT` and run a venue-agnostic web-wide search across all "
+                    "never literature search scope. Backtrack to `SCOUT`, run a venue-blind search from `easyaris lit brief` across all "
                     "relevant conferences, peer-reviewed journals, workshops, and preprints "
                     "(arXiv, OpenReview, bioRxiv, medRxiv, chemRxiv, SSRN, IACR ePrint, HAL, etc.), then log verified entries in `literature/ledger.jsonl`."
                 ),
                 evidence_ref="literature/ledger.jsonl",
+            )
+        elif lit_audit.get("target_venue_concentration_bias"):
+            add_issue(
+                "major",
+                "target_venue_concentration_bias",
+                "literature",
+                (
+                    f"Target-venue literature concentration detected: R_target={lit_audit.get('r_target', 0):.2f} (>0.40), "
+                    f"H_venue={lit_audit.get('h_venue', 0):.2f} for target venue `{t_label}`."
+                ),
+                (
+                    "Run supplementary venue-blind cross-domain scouting via `easyaris lit brief --role cross_domain_scout` "
+                    "(or record an evidence-backed justification via `easyaris lit audit --justify-concentration` if the topic is genuinely specialized)."
+                ),
+                evidence_ref="literature/verification/venue_bias_report.json",
+            )
+
+        if lit_audit.get("query_venue_bias"):
+            add_issue(
+                "major",
+                "query_venue_name_bias",
+                "literature",
+                (
+                    f"Search query venue bias detected: {lit_audit.get('query_venue_leak_rate', 0):.0%} of logged queries "
+                    f"explicitly embedded target venue `{t_label}`."
+                ),
+                "Generate a clean venue-blind brief (`easyaris lit brief`) and re-run cross-community problem/equivalence queries without target venue names.",
+                evidence_ref="literature/search/search_history.jsonl",
+            )
+
+        stale_nov = lit_audit.get("stale_novelty_assessments") or []
+        if stale_nov:
+            add_issue(
+                "major",
+                "stale_novelty_assessments",
+                "literature",
+                f"{len(stale_nov)} contribution novelty assessment(s) are marked stale after spec updates: {', '.join(stale_nov[:5])}.",
+                "Execute incremental refresh search tasks (`easyaris lit brief --role novelty_reviewer --mode refresh`) and update `literature/assessment/novelty_assessments.jsonl`.",
+                evidence_ref="literature/assessment/novelty_assessments.jsonl",
             )
 
     if family == "theory_math":

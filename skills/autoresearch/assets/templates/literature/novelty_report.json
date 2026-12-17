@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "research_spec_version": "v1",
+  "contribution_id": "C001",
+  "novelty_status": "potentially_novel",
+  "evaluated_against": ["author2024example"],
+  "technical_basis": "Explicit assumption comparison, theorem boundary check, or algorithmic mapping.",
+  "linked_assumptions": ["ASM-001"],
+  "linked_methods": ["Method-A"],
+  "isolation_tier": "L2",
+  "last_reviewed": "2026-01-01T00:00:00Z",
+  "stale": false,
+  "stale_reason": null
+}

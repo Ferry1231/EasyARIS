@@ -520,6 +520,17 @@ def init_workspace(
     elif probe_report is not None:
         env_plan = plan_environment_setup(ws, domain_id=resolved_domain, probe_report=probe_report)
 
+    from literature_engine import (  # local import avoids import-order fragility
+        build_retrieval_brief,
+        build_split_contexts,
+        init_or_update_research_space,
+    )
+
+    split_ctx = build_split_contexts(ws, preserve_existing_fields=False)
+    init_or_update_research_space(ws)
+    brief_mode = "screen" if resolved_entry == "idea-driven" else "scout"
+    lit_brief = build_retrieval_brief(ws, role="standalone_retrieval", budget_mode=brief_mode)
+
     return {
         "workspace": str(ws),
         "project_id": resolved_project_id,
@@ -536,6 +547,9 @@ def init_workspace(
         "custom_registry_dir": custom_registry_rel,
         "custom_guides_created": custom_guides_created,
         "literature_search_scope": "all_venues_and_preprints",
+        "research_context": split_ctx["research_context_path"],
+        "venue_context": split_ctx["venue_context_path"],
+        "retrieval_brief": lit_brief["md_path"],
         "template": template_result,
         "environment_plan": env_plan,
         "environment_setup": env_setup_result,

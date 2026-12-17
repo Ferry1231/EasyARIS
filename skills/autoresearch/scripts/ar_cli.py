@@ -34,6 +34,7 @@ import figure_qa  # noqa: E402
 import handoff_builder  # noqa: E402
 import init_project  # noqa: E402
 import ledger_validator  # noqa: E402
+import literature_engine  # noqa: E402
 import mode_router  # noqa: E402
 import paper_auditor  # noqa: E402
 import progress_reporter  # noqa: E402
@@ -115,6 +116,8 @@ def _cmd_start(argv: list[str]) -> int:
     print(f"Workspace ready: {summary['workspace']}")
     if summary.get("inferred_summary"):
         print(summary["inferred_summary"])
+    if summary.get("retrieval_brief"):
+        print(f"Venue-blind retrieval brief: {summary['retrieval_brief']} (Venue Context quarantined in {summary.get('venue_context')})")
     tmpl = summary.get("template")
     if isinstance(tmpl, dict):
         print(f"Template: {tmpl.get('status')} ({tmpl.get('source')})")
@@ -130,7 +133,7 @@ def _cmd_start(argv: list[str]) -> int:
         )
     if t2:
         print(f"Optional system installs (ask-once): {len(t2)} item(s) — run `easyaris env --plan` to inspect.")
-    print("Next: check or tune parameters with `easyaris config`, inspect progress with `easyaris report`, run review via `easyaris peer-review`, or start a loop via `easyaris review-loop start`.")
+    print("Next: inspect `easyaris lit brief` for venue-blind scouting, tune parameters with `easyaris config`, view progress with `easyaris report`, or run `easyaris peer-review`.")
     return 0
 
 
@@ -212,6 +215,7 @@ def _cmd_tracks(argv: list[str]) -> int:
 EVERYDAY_COMMANDS = {
     "start": ("Initialize workspace, template & .venv from one sentence", _cmd_start),
     "infer": ("Preview inferred modes, domain, venue & template from one sentence", mode_router.main),
+    "lit": ("Venue-blind literature retrieval brief, 12D space, dedup, bias audit & incremental refresh", literature_engine.main),
     "config": ("View or update rounds, modes, budgets, domain/venue & page limit", state_manager.main_config),
     "report": ("Inspect stage progress, deliverables, gates & blockers (Markdown/JSON)", progress_reporter.main_report),
     "peer-review": ("Run domain/venue-routed independent paper/research review on full deliverables", review_revision_engine.main_peer_review),
@@ -231,6 +235,7 @@ EVERYDAY_COMMANDS = {
 }
 
 ADVANCED_COMMANDS = {
+    "literature": ("Alias for lit (venue-blind literature retrieval & bias auditing)", literature_engine.main),
     "set": ("Short alias for config (view or update workspace parameters)", state_manager.main_config),
     "loop": ("Short alias for review-loop (multi-round internal review & revision)", review_revision_engine.main_review_loop),
     "init": ("Initialize a workspace with full explicit flags", init_project.main),

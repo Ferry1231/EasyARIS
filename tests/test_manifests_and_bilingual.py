@@ -508,6 +508,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
             *sorted((REPO_ROOT / "examples").rglob("*.md")),
             *sorted((REPO_ROOT / "plugins").rglob("README.md")),
             *sorted((REPO_ROOT / "skills/autoresearch/references").glob("*.md")),
+            *sorted((REPO_ROOT / "skills/autoresearch/references/literature").glob("*.md")),
         ]
         for f in doc_files:
             txt = f.read_text(encoding="utf-8")
@@ -530,6 +531,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
             *sorted((REPO_ROOT / "skills/autoresearch/scripts").glob("*.py")),
             REPO_ROOT / "installers/install_skill.py",
             REPO_ROOT / "scripts/update_star_history.py",
+            REPO_ROOT / "scripts/eval_literature_retrieval.py",
             REPO_ROOT / ".hermes-plugin/__init__.py",
         ]
         for py in py_files:

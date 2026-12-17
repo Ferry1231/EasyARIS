@@ -426,8 +426,8 @@ Released under the **MIT License** — see [LICENSE](LICENSE).
 
 <a href="https://www.star-history.com/#Ferry1231/EasyARIS&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ferry1231/EasyARIS&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Ferry1231/EasyARIS&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Ferry1231/EasyARIS&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/star-history/star-history-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/star-history/star-history-light.svg" />
+    <img alt="EasyARIS Star History Chart" src="assets/star-history/star-history-light.svg" width="100%" />
   </picture>
 </a>

@@ -419,8 +419,82 @@ class TestManifestsAndBilingual(unittest.TestCase):
             ):
                 self.assertIn(token, text, f"Expected live metric {token!r} in {label}")
 
-        self.assertIn("api.star-history.com/svg?repos=Ferry1231/EasyARIS", en_md)
+        self.assertIn("assets/star-history/star-history-light.svg", en_md)
+        self.assertIn("assets/star-history/star-history-dark.svg", en_md)
+        self.assertNotIn("api.star-history.com/svg", en_md)
         self.assertNotIn("api.star-history.com", zh_md)
+
+    def test_star_history_generator_and_workflow(self) -> None:
+        import tempfile
+
+        wf_path = REPO_ROOT / ".github/workflows/star-history.yml"
+        script_path = REPO_ROOT / "scripts/update_star_history.py"
+        self.assertTrue(wf_path.is_file())
+        self.assertTrue(script_path.is_file())
+
+        wf_txt = wf_path.read_text(encoding="utf-8")
+        self.assertIn("watch:", wf_txt)
+        self.assertIn("schedule:", wf_txt)
+        self.assertIn("workflow_dispatch:", wf_txt)
+        self.assertIn("contents: write", wf_txt)
+        self.assertIn("scripts/update_star_history.py", wf_txt)
+
+        for rel in (
+            "assets/star-history/history.json",
+            "assets/star-history/star-history-light.svg",
+            "assets/star-history/star-history-dark.svg",
+        ):
+            p = REPO_ROOT / rel
+            self.assertTrue(p.is_file(), f"Missing Star History artifact: {rel}")
+            self.assertGreater(p.stat().st_size, 0)
+
+        spec = importlib.util.spec_from_file_location("easyaris_star_history", script_path)
+        assert spec and spec.loader
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["easyaris_star_history"] = mod
+        spec.loader.exec_module(mod)
+
+        # Render tests across 0 stars, multi-wave 24 stars, and high-scale 50k stars
+        sample_cases = [
+            {
+                "repo": "Ferry1231/EasyARIS",
+                "created_at": "2026-12-15T16:43:30Z",
+                "updated_date": "2026-12-17",
+                "updated_at": "2026-12-17T03:55:00Z",
+                "stargazers_count": 0,
+                "points": [{"t": "2026-12-15T16:43:30Z", "stars": 0}],
+            },
+            json.loads((REPO_ROOT / "assets/star-history/history.json").read_text(encoding="utf-8")),
+            {
+                "repo": "Ferry1231/EasyARIS",
+                "created_at": "2025-01-01T00:00:00Z",
+                "updated_date": "2026-12-17",
+                "updated_at": "2026-12-17T03:55:00Z",
+                "stargazers_count": 52400,
+                "points": [
+                    {"t": "2025-01-01T00:00:00Z", "stars": 0},
+                    {"t": "2025-06-01T00:00:00Z", "stars": 12000},
+                    {"t": "2026-06-01T00:00:00Z", "stars": 38000},
+                    {"t": "2026-12-17T03:55:00Z", "stars": 52400},
+                ],
+            },
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            for idx, hist in enumerate(sample_cases):
+                case_dir = out_dir / f"case_{idx}"
+                res1 = mod.write_star_history_assets(hist, case_dir)
+                self.assertTrue(res1["changed"])
+                light = (case_dir / "star-history-light.svg").read_text(encoding="utf-8")
+                dark = (case_dir / "star-history-dark.svg").read_text(encoding="utf-8")
+                self.assertIn("<svg ", light)
+                self.assertIn("</svg>", light)
+                self.assertIn("Ferry1231/EasyARIS", light)
+                self.assertIn("Ferry1231/EasyARIS", dark)
+                self.assertNotEqual(light, dark)
+                # Idempotent second write must skip rewrite when nothing changed
+                res2 = mod.write_star_history_assets(hist, case_dir)
+                self.assertFalse(res2["changed"])
 
     def test_docs_use_software_terminology_without_host_or_suju(self) -> None:
         doc_files = [
@@ -455,6 +529,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
         py_files = [
             *sorted((REPO_ROOT / "skills/autoresearch/scripts").glob("*.py")),
             REPO_ROOT / "installers/install_skill.py",
+            REPO_ROOT / "scripts/update_star_history.py",
             REPO_ROOT / ".hermes-plugin/__init__.py",
         ]
         for py in py_files:

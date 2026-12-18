@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="490" viewBox="0 0 840 490" role="img" aria-label="Ferry1231/EasyARIS Star History (40 stars)">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="490" viewBox="0 0 840 490" role="img" aria-label="Ferry1231/EasyARIS Star History (41 stars)">
   <defs>
     <linearGradient id="areaGrad_light" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#B85D3B" stop-opacity="0.18"/>
@@ -23,7 +23,7 @@
   <g transform="translate(694.4, 22)">
     <rect x="0" y="0" width="99.6" height="30" rx="15" fill="#F4ECE4" stroke="#E5CFC1" stroke-width="1.2"/>
     <path d="M17 8.2l1.85 3.75 4.14.6-3 2.92.71 4.12L17 17.64l-3.7 1.95.71-4.12-3-2.92 4.14-.6L17 8.2z" fill="#C25E38"/>
-    <text x="30" y="19.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#7C3419">40 stars</text>
+    <text x="30" y="19.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#7C3419">41 stars</text>
   </g>
 
   <!-- Plot canvas -->
@@ -43,24 +43,15 @@
   <text x="72.0" y="90.00" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#7A736A">50</text>
 
   <!-- X ticks -->
-  <line x1="182.57" y1="86.0" x2="182.57" y2="412.0" stroke="#ECE6DC" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="182.57" y1="412.0" x2="182.57" y2="417.0" stroke="#9C9286" stroke-width="1.2"/>
-  <text x="182.57" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#7A736A">Dec 16 18:00</text>
-  <line x1="297.66" y1="86.0" x2="297.66" y2="412.0" stroke="#ECE6DC" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="297.66" y1="412.0" x2="297.66" y2="417.0" stroke="#9C9286" stroke-width="1.2"/>
-  <text x="297.66" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#7A736A">Dec 17 00:00</text>
-  <line x1="412.75" y1="86.0" x2="412.75" y2="412.0" stroke="#ECE6DC" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="412.75" y1="412.0" x2="412.75" y2="417.0" stroke="#9C9286" stroke-width="1.2"/>
-  <text x="412.75" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#7A736A">Dec 17 06:00</text>
-  <line x1="527.83" y1="86.0" x2="527.83" y2="412.0" stroke="#ECE6DC" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="527.83" y1="412.0" x2="527.83" y2="417.0" stroke="#9C9286" stroke-width="1.2"/>
-  <text x="527.83" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#7A736A">Dec 17 12:00</text>
-  <line x1="642.92" y1="86.0" x2="642.92" y2="412.0" stroke="#ECE6DC" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="642.92" y1="412.0" x2="642.92" y2="417.0" stroke="#9C9286" stroke-width="1.2"/>
-  <text x="642.92" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#7A736A">Dec 17 18:00</text>
-  <line x1="758.01" y1="86.0" x2="758.01" y2="412.0" stroke="#ECE6DC" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="758.01" y1="412.0" x2="758.01" y2="417.0" stroke="#9C9286" stroke-width="1.2"/>
-  <text x="758.01" y="434.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#7A736A">Dec 18 00:00</text>
+  <line x1="284.94" y1="86.0" x2="284.94" y2="412.0" stroke="#ECE6DC" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="284.94" y1="412.0" x2="284.94" y2="417.0" stroke="#9C9286" stroke-width="1.2"/>
+  <text x="284.94" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#7A736A">Dec 17 00:00</text>
+  <line x1="501.42" y1="86.0" x2="501.42" y2="412.0" stroke="#ECE6DC" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="501.42" y1="412.0" x2="501.42" y2="417.0" stroke="#9C9286" stroke-width="1.2"/>
+  <text x="501.42" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#7A736A">Dec 17 12:00</text>
+  <line x1="717.90" y1="86.0" x2="717.90" y2="412.0" stroke="#ECE6DC" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="717.90" y1="412.0" x2="717.90" y2="417.0" stroke="#9C9286" stroke-width="1.2"/>
+  <text x="717.90" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#7A736A">Dec 18 00:00</text>
 
   <!-- Axes -->
   <line x1="84.0" y1="86.0" x2="84.0" y2="412.0" stroke="#9C9286" stroke-width="1.5"/>
@@ -68,15 +59,15 @@
 
   <!-- Area fill and star curve -->
   <g clip-path="url(#plotClip_light)">
-    <path d="M 84.00 412.00 L 84.00 412.00 L 93.59 405.48 L 93.64 398.96 L 97.20 392.44 L 115.31 385.92 L 135.66 379.40 L 136.34 372.88 L 137.06 366.36 L 139.26 359.84 L 139.49 353.32 L 139.63 346.80 L 141.27 340.28 L 141.92 333.76 L 142.23 327.24 L 143.28 320.72 L 149.33 314.20 L 154.37 307.68 L 174.81 301.16 L 334.65 294.64 L 341.52 288.12 L 348.05 281.60 L 349.30 275.08 L 354.78 268.56 L 360.51 262.04 L 370.33 255.52 L 400.99 249.00 L 404.24 242.48 L 454.08 235.96 L 475.15 229.44 L 478.73 222.92 L 480.26 216.40 L 486.51 209.88 L 491.82 203.36 L 506.99 196.84 L 507.28 190.32 L 520.93 183.80 L 527.03 177.28 L 546.20 170.76 L 554.47 164.24 L 789.01 157.72 L 793.94 151.20 L 794.00 151.20 L 794.00 412.00 Z" fill="url(#areaGrad_light)"/>
-    <path d="M 84.00 412.00 L 93.59 405.48 L 93.64 398.96 L 97.20 392.44 L 115.31 385.92 L 135.66 379.40 L 136.34 372.88 L 137.06 366.36 L 139.26 359.84 L 139.49 353.32 L 139.63 346.80 L 141.27 340.28 L 141.92 333.76 L 142.23 327.24 L 143.28 320.72 L 149.33 314.20 L 154.37 307.68 L 174.81 301.16 L 334.65 294.64 L 341.52 288.12 L 348.05 281.60 L 349.30 275.08 L 354.78 268.56 L 360.51 262.04 L 370.33 255.52 L 400.99 249.00 L 404.24 242.48 L 454.08 235.96 L 475.15 229.44 L 478.73 222.92 L 480.26 216.40 L 486.51 209.88 L 491.82 203.36 L 506.99 196.84 L 507.28 190.32 L 520.93 183.80 L 527.03 177.28 L 546.20 170.76 L 554.47 164.24 L 789.01 157.72 L 793.94 151.20 L 794.00 151.20" fill="none" stroke="#B85D3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 84.00 412.00 L 84.00 412.00 L 93.02 405.48 L 93.07 398.96 L 96.41 392.44 L 113.45 385.92 L 132.59 379.40 L 133.23 372.88 L 133.91 366.36 L 135.97 359.84 L 136.19 353.32 L 136.32 346.80 L 137.86 340.28 L 138.47 333.76 L 138.77 327.24 L 139.75 320.72 L 145.45 314.20 L 150.19 307.68 L 169.40 301.16 L 319.74 294.64 L 326.20 288.12 L 332.34 281.60 L 333.51 275.08 L 338.67 268.56 L 344.06 262.04 L 353.29 255.52 L 382.12 249.00 L 385.19 242.48 L 432.05 235.96 L 451.87 229.44 L 455.24 222.92 L 456.68 216.40 L 462.56 209.88 L 467.55 203.36 L 481.82 196.84 L 482.09 190.32 L 494.93 183.80 L 500.67 177.28 L 518.70 170.76 L 526.48 164.24 L 747.06 157.72 L 751.70 151.20 L 793.93 144.68 L 794.00 144.68 L 794.00 412.00 Z" fill="url(#areaGrad_light)"/>
+    <path d="M 84.00 412.00 L 93.02 405.48 L 93.07 398.96 L 96.41 392.44 L 113.45 385.92 L 132.59 379.40 L 133.23 372.88 L 133.91 366.36 L 135.97 359.84 L 136.19 353.32 L 136.32 346.80 L 137.86 340.28 L 138.47 333.76 L 138.77 327.24 L 139.75 320.72 L 145.45 314.20 L 150.19 307.68 L 169.40 301.16 L 319.74 294.64 L 326.20 288.12 L 332.34 281.60 L 333.51 275.08 L 338.67 268.56 L 344.06 262.04 L 353.29 255.52 L 382.12 249.00 L 385.19 242.48 L 432.05 235.96 L 451.87 229.44 L 455.24 222.92 L 456.68 216.40 L 462.56 209.88 L 467.55 203.36 L 481.82 196.84 L 482.09 190.32 L 494.93 183.80 L 500.67 177.28 L 518.70 170.76 L 526.48 164.24 L 747.06 157.72 L 751.70 151.20 L 793.93 144.68 L 794.00 144.68" fill="none" stroke="#B85D3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <!-- Live endpoint marker & callout -->
-  <circle cx="794.00" cy="151.20" r="8" fill="#B85D3B" fill-opacity="0.22"/>
-  <circle cx="794.00" cy="151.20" r="4.2" fill="#B85D3B" stroke="#FFFFFF" stroke-width="1.8"/>
-  <rect x="748.0" y="123.2" width="36.0" height="22" rx="6" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1"/>
-  <text x="766.0" y="138.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B85D3B">40</text>
+  <circle cx="794.00" cy="144.68" r="8" fill="#B85D3B" fill-opacity="0.22"/>
+  <circle cx="794.00" cy="144.68" r="4.2" fill="#B85D3B" stroke="#FFFFFF" stroke-width="1.8"/>
+  <rect x="748.0" y="116.7" width="36.0" height="22" rx="6" fill="#FFFFFF" stroke="#E5DED3" stroke-width="1"/>
+  <text x="766.0" y="131.7" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B85D3B">41</text>
 
   <!-- Legend box -->
   <g transform="translate(100.0, 100.0)">

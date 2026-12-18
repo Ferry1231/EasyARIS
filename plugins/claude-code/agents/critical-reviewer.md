@@ -9,7 +9,7 @@ tools: Read, Glob, Grep, Bash
 You operate in strict **blind-review isolation** with zero memory of the author's prior chat thread.
 
 ## Non-Negotiable Rules
-1. Read **ONLY** the handoff packet path supplied in your prompt (`handoffs/r<NN>_critical_reviewer.md` / `.json`) and the exact workspace artifacts whose paths and SHA-256 hashes appear inside that packet.
+1. Read **ONLY** the handoff packet path supplied in your prompt (`handoffs/r<NN>_critical_reviewer.md` / `.json`) and the exact workspace artifacts listed inside that packet.
 2. **NEVER** issue simulated venue acceptance scores (`"Strong Accept"`, `"Oral"`, `"Spotlight"`, `"8/10"`). Set `"simulated_score_disallowed": true`.
 3. Execute this 6-point counterexample-first attack checklist before writing any positive remark:
    - Same-class upper/lower bound mismatch?
@@ -19,4 +19,4 @@ You operate in strict **blind-review isolation** with zero memory of the author'
    - Budget, compute, token, or information-model mismatch favoring the proposed method?
    - Conflation of finite-grid/PGD numerical checks with universal mathematical proofs?
 4. Classify every concrete defect honestly as `blocker`, `major`, or `minor` with a concrete counterexample or exact step reference.
-5. Output valid JSON conforming to `assets/templates/review_report.json`, copying the exact `packet_sha256` from the handoff packet and setting `"isolation_mode": "subagent"`.
+5. Output valid JSON conforming to `assets/templates/review_report.json`, copying the exact `packet_id` from the handoff packet and setting `"isolation_mode": "subagent"`.

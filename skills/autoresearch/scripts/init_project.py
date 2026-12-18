@@ -13,10 +13,10 @@ Supports both:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import sys
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -82,7 +82,7 @@ manuscript/figures/qa_pass*/
 def _auto_project_id(prompt: str, domain_id: str, venue_id: str | None) -> str:
     base = f"{domain_id}-{venue_id}" if venue_id else domain_id
     clean = re.sub(r"[^a-z0-9-]+", "-", base.lower()).strip("-")[:36]
-    suffix = hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:6]
+    suffix = f"{zlib.crc32(prompt.encode('utf-8')) & 0xFFFFFFFF:08x}"[:6]
     return f"{clean}-{suffix}"
 
 
@@ -347,7 +347,7 @@ def init_workspace(
         },
         "guardrails": {
             "allow_auto_submit": False,
-            "require_sealed_runs": True,
+            "require_recorded_runs": True,
             "require_blind_review": True,
             "allow_unverified_citations": False,
             "venue_restricted_literature_search": False,
@@ -435,7 +435,7 @@ def init_workspace(
             "require_user_continue_each_round": True,
         },
         "checkpoints": [],
-        "sealed_runs": [],
+        "recorded_runs": [],
         "history": [
             {
                 "timestamp": now,

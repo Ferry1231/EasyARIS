@@ -19,7 +19,7 @@
     "runs/run_001_baseline_check/metrics.json",
     "runs/run_001_baseline_check/plot_data/summary.json"
   ],
-  "seal_manifest": "runs/run_001_baseline_check/seal_manifest.json",
+  "run_manifest": "runs/run_001_baseline_check/run_manifest.json",
   "negative_or_anomalous_observations": [],
   "completed_at": "2026-01-01T00:00:00Z"
 }

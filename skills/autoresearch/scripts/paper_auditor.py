@@ -33,7 +33,7 @@ DEFAULT_CODE_LEAK_BLOCKLIST = (
     "cheb_l1_robust",
     "run_001",
     "plot_data",
-    "seal_manifest",
+    "run_manifest",
     "ar_cli",
     "TODO",
     "FIXME",

@@ -6,7 +6,7 @@
   "reviewer_role": "critical_reviewer",
   "isolation_mode": "subagent",
   "packet_path": "handoffs/r01_critical_reviewer.md",
-  "packet_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "packet_id": "r01_critical_reviewer",
   "simulated_score_disallowed": true,
   "verdict": "revise",
   "issues": [

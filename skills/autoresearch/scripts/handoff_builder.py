@@ -20,11 +20,9 @@ from _common import (  # noqa: E402
     atomic_write_text,
     load_json,
     read_jsonl,
-    sha256_file,
-    sha256_text,
     utc_now,
 )
-from archive_sealer import SEAL_FILENAME  # noqa: E402
+from run_recorder import RUN_MANIFEST_FILENAME  # noqa: E402
 
 BLIND_ROLES = {"critical_reviewer", "independent_verifier"}
 VALID_ROLES = {
@@ -112,7 +110,7 @@ def sanitize_structure(obj: Any, counter: dict[str, int]) -> Any:
     return obj
 
 
-def _collect_artifact_hashes(workspace: Path, rel_paths: list[str]) -> list[dict[str, Any]]:
+def _collect_referenced_artifacts(workspace: Path, rel_paths: list[str]) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     seen: set[str] = set()
     for rel in sorted(rel_paths):
@@ -125,12 +123,11 @@ def _collect_artifact_hashes(workspace: Path, rel_paths: list[str]) -> list[dict
                 {
                     "path": rel,
                     "exists": True,
-                    "sha256": sha256_file(full),
                     "size_bytes": full.stat().st_size,
                 }
             )
         else:
-            records.append({"path": rel, "exists": False, "sha256": None, "size_bytes": 0})
+            records.append({"path": rel, "exists": False, "size_bytes": 0})
     return records
 
 
@@ -140,7 +137,7 @@ def build_handoff_packet(
     round_num: int | None = None,
     extra_artifacts: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Assemble a clean, token-efficient handoff packet (.md and .json) with SHA-256."""
+    """Assemble a clean, token-efficient handoff packet (.md and .json) for isolated review."""
     if role not in VALID_ROLES:
         raise ValueError(f"Unsupported role {role!r}; choose from {sorted(VALID_ROLES)}")
 
@@ -150,7 +147,7 @@ def build_handoff_packet(
     is_blind = role in BLIND_ROLES
     strip_counter = {"stripped_fields": 0, "stripped_phrases": 0}
 
-    # Load claims, literature, plans, proofs, sealed runs
+    # Load claims, literature, plans, proofs, recorded runs
     claims = read_jsonl(ws / "claims" / "ledger.jsonl")
     literature = read_jsonl(ws / "literature" / "ledger.jsonl")
 
@@ -160,29 +157,30 @@ def build_handoff_packet(
         for pf in sorted(plans_dir.glob("*.json")):
             plans.append(load_json(pf))
 
-    sealed_runs: list[dict[str, Any]] = []
+    recorded_runs: list[dict[str, Any]] = []
     runs_dir = ws / "runs"
     if runs_dir.exists():
         for rdir in sorted(runs_dir.iterdir()):
             if not rdir.is_dir():
                 continue
-            seal_path = rdir / SEAL_FILENAME
-            if not seal_path.exists():
+            manifest_path = rdir / RUN_MANIFEST_FILENAME
+            if not manifest_path.exists():
                 continue
-            seal = load_json(seal_path)
+            run_meta = load_json(manifest_path)
             metrics_path = rdir / "metrics.json"
             metrics = load_json(metrics_path) if metrics_path.exists() else None
-            sealed_runs.append(
+            recorded_runs.append(
                 {
                     "run_id": rdir.name,
-                    "seal_manifest": f"runs/{rdir.name}/{SEAL_FILENAME}",
-                    "bundle_sha256": seal.get("bundle_sha256"),
-                    "file_count": seal.get("file_count"),
+                    "run_manifest": f"runs/{rdir.name}/{RUN_MANIFEST_FILENAME}",
+                    "status": run_meta.get("status", "completed"),
+                    "command": run_meta.get("command", ""),
+                    "file_count": run_meta.get("file_count"),
                     "metrics": metrics,
                 }
             )
 
-    # Gather artifact paths for hashing
+    # Gather artifact paths for reviewer reference
     artifact_paths: list[str] = list(extra_artifacts or [])
     proofs_dir = ws / "proofs"
     if proofs_dir.exists():
@@ -192,16 +190,16 @@ def build_handoff_packet(
     for c in claims:
         for pa in c.get("proof_artifacts") or []:
             artifact_paths.append(pa)
-    for sr in sealed_runs:
-        artifact_paths.append(sr["seal_manifest"])
+    for rr in recorded_runs:
+        artifact_paths.append(rr["run_manifest"])
 
     if is_blind:
         claims = sanitize_structure(claims, strip_counter)
         plans = sanitize_structure(plans, strip_counter)
         literature = sanitize_structure(literature, strip_counter)
-        sealed_runs = sanitize_structure(sealed_runs, strip_counter)
+        recorded_runs = sanitize_structure(recorded_runs, strip_counter)
 
-    artifact_hashes = _collect_artifact_hashes(ws, artifact_paths)
+    referenced_artifacts = _collect_referenced_artifacts(ws, artifact_paths)
 
     dom_label = state.get("domain_id") or state.get("domain_profile")
     venue_quarantined = role == "topic_scout"
@@ -212,8 +210,10 @@ def build_handoff_packet(
         else raw_guides
     )
     exposed_venue = None if venue_quarantined else state.get("venue_id")
+    stem = f"r{rnd:02d}_{role}"
     packet_body: dict[str, Any] = {
         "schema_version": "1.0",
+        "packet_id": stem,
         "project_id": state.get("project_id"),
         "domain_id": dom_label,
         "venue_id": exposed_venue,
@@ -228,7 +228,7 @@ def build_handoff_packet(
         "instructions": (
             "Act strictly as an adversarial, counterexample-first technical referee. "
             "Do NOT issue simulated acceptance scores or venue-tier predictions. "
-            "Audit ONLY the claims, definitions, proof artifacts, literature coverage (must be venue-agnostic across conferences, journals, and preprints), and raw sealed metrics below."
+            "Audit ONLY the claims, definitions, proof artifacts, literature coverage (must be venue-agnostic across conferences, journals, and preprints), and raw experiment metrics below."
             if is_blind
             else (
                 "Execute venue-blind literature scouting strictly from `literature/search/retrieval_brief.md` and `literature/context/research_context.json`. "
@@ -240,8 +240,8 @@ def build_handoff_packet(
         "plans": plans,
         "claims": claims,
         "literature": literature,
-        "sealed_runs": sealed_runs,
-        "artifact_hashes": artifact_hashes,
+        "recorded_runs": recorded_runs,
+        "referenced_artifacts": referenced_artifacts,
         "stripping_audit": strip_counter if is_blind else None,
     }
 
@@ -256,9 +256,9 @@ def build_handoff_packet(
         f"# Handoff Packet: `{role}` (Round {rnd})",
         "",
         venue_header_line,
+        f"- **Packet ID:** `{stem}` | **Blind Review Isolation:** `{is_blind}`",
         f"- **Literature Search Scope:** `{lit_scope}` (target venue sets rigor & formatting ONLY; always cover all relevant conferences, journals, and preprints)",
         f"- **Active Mode Guides:** {guides_line}",
-        f"- **Blind Review Isolation:** `{is_blind}`",
         "",
         "## Mandate",
         packet_body["instructions"],
@@ -276,15 +276,16 @@ def build_handoff_packet(
     else:
         md_lines.append("- _No claims registered yet._")
 
-    md_lines.extend(["", "## Sealed Runs & Raw Verified Metrics"])
-    if sealed_runs:
-        for sr in sealed_runs:
+    md_lines.extend(["", "## Experiment Runs & Raw Metrics"])
+    if recorded_runs:
+        for rr in recorded_runs:
+            cmd_tag = f" | cmd=`{rr['command']}`" if rr.get("command") else ""
             md_lines.append(
-                f"- **`{sr['run_id']}`** | `bundle_sha256={sr['bundle_sha256']}` | "
-                f"metrics=`{json.dumps(sr['metrics'], sort_keys=True)}`"
+                f"- **`{rr['run_id']}`** (status=`{rr['status']}`{cmd_tag}) | "
+                f"metrics=`{json.dumps(rr['metrics'], sort_keys=True)}`"
             )
     else:
-        md_lines.append("- _No sealed runs yet._")
+        md_lines.append("- _No recorded runs yet._")
 
     md_lines.extend(["", "## Literature Ledger Snapshot"])
     if literature:
@@ -297,23 +298,20 @@ def build_handoff_packet(
     else:
         md_lines.append("- _No literature entries logged yet._")
 
-    md_lines.extend(["", "## Artifact SHA-256 Digests"])
-    if artifact_hashes:
-        for ah in artifact_hashes:
+    md_lines.extend(["", "## Referenced Artifacts"])
+    if referenced_artifacts:
+        for art in referenced_artifacts:
             md_lines.append(
-                f"- `{ah['path']}` | exists=`{ah['exists']}` | sha256=`{ah['sha256']}`"
+                f"- `{art['path']}` | exists=`{art['exists']}` | size_bytes=`{art['size_bytes']}`"
             )
     else:
         md_lines.append("- _No artifact files indexed._")
 
     md_lines.append("")
     md_text = "\n".join(md_lines)
-    packet_sha256 = sha256_text(md_text)
-    packet_body["packet_sha256"] = packet_sha256
 
     handoffs_dir = ws / "handoffs"
     handoffs_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"r{rnd:02d}_{role}"
     md_path = handoffs_dir / f"{stem}.md"
     json_path = handoffs_dir / f"{stem}.json"
 
@@ -323,10 +321,10 @@ def build_handoff_packet(
         ws,
         "handoff_built",
         {
+            "packet_id": stem,
             "role": role,
             "round": rnd,
             "blind_isolated": is_blind,
-            "packet_sha256": packet_sha256,
             "md_path": md_path.relative_to(ws).as_posix(),
             "stripping_audit": strip_counter if is_blind else None,
         },
@@ -334,12 +332,12 @@ def build_handoff_packet(
 
     return {
         "ok": True,
+        "packet_id": stem,
         "role": role,
         "round": rnd,
         "blind_isolated": is_blind,
         "md_path": str(md_path),
         "json_path": str(json_path),
-        "packet_sha256": packet_sha256,
         "stripping_audit": strip_counter if is_blind else None,
     }
 

@@ -81,7 +81,7 @@ def save_plot_data(path: str | Path, payload: dict[str, Any]) -> Path:
 
 
 def load_plot_data(path: str | Path) -> dict[str, Any]:
-    """Load structured numeric plot data written by a sealed run."""
+    """Load structured numeric plot data written by a recorded run."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 

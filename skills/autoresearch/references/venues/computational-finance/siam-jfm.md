@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Principled mathematical-computational contribution combining sound theory (convergence/stability/arbitrage-free) with strong high-precision numerical benchmarks.
 - **Evidence & Verification Emphasis:** Error/convergence rates for pricing/Greeks/control solvers, variance-reduction factors, and work-precision comparison against standard Monte Carlo/PDE baselines.
-- **Artifact & Reproducibility Expectations:** Reproducible float64 scripts + sealed error/runtime tables.
+- **Artifact & Reproducibility Expectations:** Reproducible float64 scripts + recorded error/runtime tables.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** SIAM applied math structure: Financial Model -> Mathematical Formulation & Method -> Convergence/Error Analysis -> High-Precision Benchmarks.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `SIFIN`).
 - [ ] Evidence balance matches `SIFIN` standards (Error/convergence rates for pricing/Greeks/control solvers, variance-reduction factors, and work-precision comparison against standard Monte Carlo/PDE baselines.).
 - [ ] Manuscript respects `SIFIN` length/structure conventions (Flexible / Archival journal length) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

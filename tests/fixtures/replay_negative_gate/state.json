@@ -36,7 +36,6 @@
   "active_topic_id": "TOP-001",
   "active_plan_id": "PLAN-001",
   "checkpoints": [],
-  "sealed_runs": [],
   "history": [
     {
       "timestamp": "2026-01-10T00:00:00Z",
@@ -52,5 +51,6 @@
       "round": 2,
       "note": "Verification surfaced saturation counterexample against CLM-002"
     }
-  ]
+  ],
+  "recorded_runs": []
 }

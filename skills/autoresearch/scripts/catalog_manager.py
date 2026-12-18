@@ -278,7 +278,7 @@ def render_venue_guide_md(
             f"- [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `{venue['short_name']}`).",
             f"- [ ] Evidence balance matches `{venue['short_name']}` standards ({venue['research_emphasis']}).",
             f"- [ ] Manuscript respects `{venue['short_name']}` length/structure conventions ({pages}) without layout hacks.",
-            "- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.",
+            "- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.",
             "- [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.",
             "",
         ]
@@ -367,14 +367,14 @@ def add_custom_domain(
         "primary_artifacts": primary_artifacts
         or [
             "Formal problem specification & explicit assumptions (plans/PLAN-*.json)",
-            "Reproducible verification/experiment scripts with sealed runs/*/seal_manifest.json",
+            "Reproducible verification/experiment scripts with recorded runs/*/run_manifest.json",
             "Claim-evidence audit table (manuscript/claim_evidence.md)",
         ],
         "mandatory_gates": mandatory_gates
         or [
             "State exact definitions, quantifiers, units, and assumptions before execution.",
             "Compare against strong, fairly tuned baselines under matched compute/resource budgets.",
-            "Seal all completed numerical runs with SHA-256 manifests and verify zero tampering.",
+            "Record all completed numerical runs with reproducible run manifests (commands, seeds, and raw metrics).",
             "Keep deductive/theoretical status strictly separated from finite empirical observations.",
         ],
         "baseline_and_falsification_rules": baseline_and_falsification_rules
@@ -384,7 +384,7 @@ def add_custom_domain(
         ],
         "writing_and_figure_norms": writing_and_figure_norms
         or [
-            "Use native TikZ for conceptual/architecture diagrams and decoupled Matplotlib for sealed quantitative data.",
+            "Use native TikZ for conceptual/architecture diagrams and decoupled Matplotlib for recorded quantitative data.",
             "Follow two-tier modular writing (proofs -> tables/figures -> section-by-section -> Title & Abstract last).",
         ],
         "scope_boundaries": scope_boundaries.strip()
@@ -483,12 +483,12 @@ def add_custom_venue(
         ),
         "common_rejections": common_rejections
         or [
-            "Claims unsupported by audited proofs or sealed reproducible experiments",
+            "Claims unsupported by audited proofs or reproducible experiments",
             "Missing comparison against strong domain-standard baselines",
             "Hidden assumptions, data leakage, or omitted limitations",
         ],
         "artifact_policy": artifact_policy.strip()
-        or "Reproducible code, deterministic seeds, and SHA-256 sealed run archives.",
+        or "Reproducible code, deterministic seeds, and recorded run manifests with raw metrics.",
         "guide_path": f"references/venues/{did}/{vid}.md",
         "source": "custom",
         "auto_generated": bool(auto_generated),

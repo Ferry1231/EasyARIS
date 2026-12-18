@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Conceptually elegant statistical idea with crisp theory, clean geometry/probabilistic insight, and convincing validation.
 - **Evidence & Verification Emphasis:** Conceptual novelty and statistical elegance over brute-force complexity; sharp finite-sample or asymptotic properties.
-- **Artifact & Reproducibility Expectations:** Reproducible code & sealed Monte Carlo summary tables.
+- **Artifact & Reproducibility Expectations:** Reproducible code & recorded Monte Carlo summary tables.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** Crisp, clear British/international statistical prose; minimal notation clutter, strong conceptual motivation, clean Supplementary Material.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `JRSS-B`).
 - [ ] Evidence balance matches `JRSS-B` standards (Conceptual novelty and statistical elegance over brute-force complexity; sharp finite-sample or asymptotic properties.).
 - [ ] Manuscript respects `JRSS-B` length/structure conventions (25 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

@@ -13,7 +13,7 @@
   - Exact optimization formulation & duality proofs
   - Strong formulation/cutting-plane/decomposition theory
   - Fixed-accuracy & single-threaded BLAS runtime benchmarks (float64)
-  - Sealed primal/dual gap & wall-clock plot_data
+  - Reproducible primal/dual gap & wall-clock plot_data
 
 ## 2. Mandatory Domain Verification Gates (Non-Negotiable)
 1. Verify feasibility, boundedness, and Slater/polyhedral conditions before invoking strong duality.

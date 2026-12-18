@@ -10,7 +10,7 @@
 1. Create `manuscript/macros.tex` locking every mathematical symbol, operator, set, and norm. Verify **zero symbol overloading** (e.g., do not reuse $r$ for both degree and radius, or $d$ for both dimension and metric).
 2. Run `ar_cli.py validate --workspace <ws>` and freeze the set of claims permitted in the manuscript from `claims/ledger.jsonl`.
 3. Map every permitted claim to its exact `allowed_in_manuscript_as` label (`theorem`, `proposition`, `conjecture`, `empirical_observation`, `negative_result`).
-4. Start `manuscript/claim_evidence.md` with one row per atomic result. Record claim ID and version, permitted scope, and proof location or sealed run IDs with metric keys. Add manuscript locations as you draft. Reject any sentence that broadens a quantifier, drops an assumption or implies causation from association.
+4. Start `manuscript/claim_evidence.md` with one row per atomic result. Record claim ID and version, permitted scope, and proof location or recorded run IDs with metric keys. Add manuscript locations as you draft. Reject any sentence that broadens a quantifier, drops an assumption or implies causation from association.
 
 ### Unit 1: Appendix Proofs First
 Draft and line-audit **every proof in the appendix BEFORE writing main-text theorem statements**:
@@ -19,7 +19,7 @@ Draft and line-audit **every proof in the appendix BEFORE writing main-text theo
 3. Confirm zero forward references to unproved lemmas and zero hidden transitions from finite numerical tests to universal statements.
 
 ### Unit 2: Programmatic Tables & Publication-Grade Figures
-1. Generate every `.tex` table **programmatically** from sealed `runs/<run-id>/metrics.json` or `plot_data/*.csv` files (never transcribe numbers by hand).
+1. Generate every `.tex` table **programmatically** from recorded `runs/<run-id>/metrics.json` or `plot_data/*.csv` files (never transcribe numbers by hand).
 2. Enforce strict table formatting:
    - Place `\caption{...}` and `\label{...}` **STRICTLY ABOVE** `\begin{tabular}` (booktabs style: `\toprule`, `\midrule`, `\bottomrule`, no vertical rules).
    - **Zero raw code identifiers** in table rows, column headers, or captions (translate e.g. `cheb_l1_robust` -> `Chebyshev $L^1$-Robust`, and never print placeholder tokens like `r=0` or `run_001_exp`).
@@ -36,7 +36,7 @@ Write and polish **exactly one section per pass** in strict dependency order so 
    - Copy theorem/proposition/lemma hypotheses and conclusions **verbatim** from audited Unit 1 proofs.
    - Distinguish proven results from conjectures explicitly in environment names and surrounding prose.
 3. **Pass 3.3 — Experiments & Analysis:**
-   - Synchronize every quoted number verbatim with sealed Unit 2 tables and figures.
+   - Synchronize every quoted number verbatim with Unit 2 tables and figures generated from recorded runs.
    - Report negative results, non-zero residuals, compute budgets, and failure denominators transparently.
    - For each comparison name the strongest matched baseline, metric, units, absolute difference, tested regime and uncertainty. Distinguish percentage points from relative change. Attribute gains to a mechanism only when its controlled ablation supports that attribution.
 4. **Pass 3.4 — Related Work:**
@@ -94,5 +94,5 @@ Eliminate all of the following structural defects:
    python3 <skill_dir>/scripts/ar_cli.py paper-audit --workspace ./research_workspace
    ```
 3. Render full manuscript pages at 150–300 DPI (`pdftoppm -png`) and visually inspect every page when `pdftoppm` is installed.
-4. Cross-check every theorem, figure and table in `manuscript/claim_evidence.md` against `claims/ledger.jsonl` and the relevant proof or `runs/*/seal_manifest.json`. Read the title, abstract and introduction sentence by sentence against that map. Have the verifier retain the locators in the review record before release regenerates the table.
+4. Cross-check every theorem, figure and table in `manuscript/claim_evidence.md` against `claims/ledger.jsonl` and the relevant proof or `runs/*/run_manifest.json`. Read the title, abstract and introduction sentence by sentence against that map. Have the verifier retain the locators in the review record before release regenerates the table.
 5. Any overclaim fails `G6`. Remove or downgrade it everywhere, or return through `DECIDE` for the missing evidence. Repeat the audit after edits, including page-limit cuts.

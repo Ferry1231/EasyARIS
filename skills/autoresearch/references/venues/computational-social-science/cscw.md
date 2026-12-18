@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `CSCW`).
 - [ ] Evidence balance matches `CSCW` standards (Construct validity, contextual nuance, ethical reflexivity (positionality, harms, power/bias), and concrete actionable implications for sociotechnical design.).
 - [ ] Manuscript respects `CSCW` length/structure conventions (24 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

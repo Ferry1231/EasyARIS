@@ -2,7 +2,7 @@
 
 [英文版](../cli-guide.md) | **中文版**
 
-EasyARIS 本地命令行工具仅依赖 **Python 3.10 及以上版本标准库**，负责一句话路由推断、工作区初始化、会议 LaTeX 模板绑定、工作区隔离 `.venv` 自动配置、阶段进度与产出审查、人工反馈记录、门控校验、SHA-256 实验封印以及最终发布打包。
+EasyARIS 本地命令行工具仅依赖 **Python 3.10 及以上版本标准库**，负责一句话路由推断、工作区初始化、会议 LaTeX 模板绑定、工作区隔离 `.venv` 自动配置、阶段进度与产出审查、人工反馈记录、门控校验、可复现实验运行记录以及最终发布打包。
 
 ---
 
@@ -40,12 +40,12 @@ EasyARIS 本地命令行工具仅依赖 **Python 3.10 及以上版本标准库**
 | **记录人工审查与打回** | `easyaris review "收紧定理 2 的前置假设" -a revise` | 将人工意见结构化写入 `reviews/HUMAN_REV-*.json` 并写检查点；支持 `-a note`、`approve`、`revise`、`pause` 或 `backtrack --to <状态>`。 |
 | **查看简洁状态摘要** | `easyaris status` | 输出 JSON 续跑摘要（当前状态、剩余预算、阻塞数量与合法下一状态）。 |
 | **随时暂停 / 恢复** | `easyaris pause "先核对推导"` / `easyaris resume` | 在磁盘状态上安全挂起或恢复推进。 |
-| **全量校验与过期传播** | `easyaris check` | 执行 `validate --propagate-stale`，核查结论依赖、文献引用、审稿记录与 SHA-256 实验封印。 |
+| **全量校验与过期传播** | `easyaris check` | 执行 `validate --propagate-stale`，核查结论依赖、文献引用、审稿记录与可复现实验运行记录。 |
 | **补齐工作区 `.venv`** | `easyaris env` | 在 `<ws>/.venv` 内自动安装缺失的第一层 Python 科学计算包；用 `easyaris env --plan` 仅预览不改动磁盘。 |
 | **绑定 / 查看会议模板** | `easyaris template apply ./icml.zip` / `easyaris template inspect` | 接入本地压缩包/目录/单文件或会议起步模板；远程链接必须带 `--allow-network`。 |
 | **查看候选分支对比** | `easyaris tracks` | 列出所有活跃、晋级与淘汰的研究分支及客观评分。 |
 | **审计 LaTeX 论文稿** | `easyaris audit` | 检查表题位置、代码标识符泄露、未核验引用、编译日志、孤行与页数限制。 |
-| **打包带哈希发布产物** | `easyaris release` | 生成 `release/`（含 `manifest.json`、`claim_evidence.md`、`limitations.md`、`disclosure.md`、`reproduction.md`）。 |
+| **打包结构化发布产物** | `easyaris release` | 生成 `release/`（含 `manifest.json`、`claim_evidence.md`、`limitations.md`、`disclosure.md`、`reproduction.md`）。 |
 | **检查与更新技能版本** | `easyaris update --check` / `easyaris update --all-installed` | 对比本地已安装版本与 GitHub 最新提交（支持 `--ref` 或离线 `--source`），原子刷新全部 20 款软件的技能副本，并可加 `--export-zip` 生成最新图形上传压缩包。 |
 
 ---
@@ -82,7 +82,7 @@ easyaris review "请把定理 1 的适用范围收窄到 Lipschitz 核。" -a ba
 
 ### 4.1 自动适配领域与期刊要求的独立审稿（`peer-review`）
 
-对整个工作区的**完整产出**（研究计划、文献台账、结论台账、证明文件、实验代码、SHA-256 封印运行与论文源码）执行独立同行级审稿，并根据当前学科（24 个内置学科或自动定制学科）与目标会议/期刊（97 个顶会顶刊或自定义期刊）自动切换审稿维度与淘汰标准：
+对整个工作区的**完整产出**（研究计划、文献台账、结论台账、证明文件、实验代码、实验运行记录与论文源码）执行独立同行级审稿，并根据当前学科（24 个内置学科或自动定制学科）与目标会议/期刊（97 个顶会顶刊或自定义期刊）自动切换审稿维度与淘汰标准：
 
 ```bash
 # 按当前工作区的学科与目标会议/期刊自动路由审稿标准并输出审稿报告
@@ -103,7 +103,7 @@ easyaris peer-review record --review-id PEER_REV-001 --issues-file ./referee_fin
 
 ### 4.2 全项目修订（`revise`）—— 三种模式
 
-修订面向**整个研究项目**，严格按上游到下游顺序分层排期（`problem_scope` 问题设定 -> `literature` 文献 -> `theory_proofs` 理论证明 -> `experiments_baselines` 实验基线 -> `code_runs` 代码与封印运行 -> `manuscript_figures` 论文与图表），而不仅修改论文文字：
+修订面向**整个研究项目**，严格按上游到下游顺序分层排期（`problem_scope` 问题设定 -> `literature` 文献 -> `theory_proofs` 理论证明 -> `experiments_baselines` 实验基线 -> `code_runs` 代码与实验运行 -> `manuscript_figures` 论文与图表），而不仅修改论文文字：
 
 ```bash
 # 模式 a：直接使用内部独立审稿结果（功能 1）对整个项目生成修订计划并可自动回退阶段
@@ -119,7 +119,7 @@ easyaris revise --mode external --file ./external_model_review.md --model "外�
 easyaris revise --mode external --text "严重问题：定理 2 缺少紧致性假设；主要问题：需要补充多种子强基线对比"
 
 # 完成上游项目修订与论文同步后，标记修订完成并触发全量校验与过期传播：
-easyaris revise complete --revision-id REVISION-001 --summary "补全引理 2 证明、新增封印实验 run_004 并同步论文" --resolve-all
+easyaris revise complete --revision-id REVISION-001 --summary "补全引理 2 证明、新增记录实验 run_004 并同步论文" --resolve-all
 ```
 
 ### 4.3 可配置多轮审修循环（`review-loop`）
@@ -189,8 +189,8 @@ easyaris env --plan
 | `catalog` | 浏览 24 学科与 97 会议目录，或注册跨项目自定义风格 | `easyaris catalog list-domains` / `easyaris catalog list-venues --domain computer-systems` |
 | `track` | 完整候选分支生命周期管理（`add`、`score`、`prune`、`focus`、`init-subproject`、`status`） | `easyaris track add --workspace ./ws --title "稀疏平方和上界"` |
 | `state` | 底层状态机控制（状态转移、门控标记、运行计数、决策与检查点） | `easyaris state transition --workspace ./ws --to SCOUT` |
-| `validate` | 细粒度校验账本、引用、审稿记录与运行封印（`--propagate-stale`、`--fail-on-stale`） | `easyaris validate ./ws --propagate-stale --fail-on-stale` |
-| `seal` | 创建或校验不可变 SHA-256 实验运行封印 | `easyaris seal create --run-dir ./ws/runs/run_001` / `easyaris seal verify --run-dir ./ws/runs/run_001` |
+| `validate` | 细粒度校验账本、引用、审稿记录与实验运行记录（`--propagate-stale`、`--fail-on-stale`） | `easyaris validate ./ws --propagate-stale --fail-on-stale` |
+| `run` | 记录或校验可复现实验运行清单（`run_manifest.json`） | `easyaris run record --run-dir ./ws/runs/run_001 --command "python3 src/eval.py"` / `easyaris run check --run-dir ./ws/runs/run_001` |
 | `handoff` | 生成去偏盲审数据包（自动剥离自夸与模拟打分） | `easyaris handoff build --workspace ./ws --role critical_reviewer --round 1` |
 | `fig-render` | 编译 TikZ `.tex`（`pdflatex` / `tectonic`）或运行 Matplotlib `.py`（自动优先 `.venv`）并输出 300 DPI 质检图（`pdftoppm` / `pypdfium2`） | `easyaris fig-render --input ./ws/manuscript/figures/fig1.tex --pass-index 1` |
 | `paper-audit` | `audit` 别名，支持单独传入 `--tex` / `--bib` / `--log` / `--pdf` 审计 | `easyaris paper-audit ./ws` |

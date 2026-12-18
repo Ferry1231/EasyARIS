@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Broadly significant physical insight or crisp analytical/numerical discovery communicated tightly within ~3,750 words (~4-5 pages) plus Supplemental Material.
 - **Evidence & Verification Emphasis:** Sharp physical mechanism, universal scaling or symmetry prediction, unmistakable numerical/analytical confirmation, and broad relevance beyond a narrow niche.
-- **Artifact & Reproducibility Expectations:** Supplemental Material with full derivations plus sealed simulation/symbolic verification scripts.
+- **Artifact & Reproducibility Expectations:** Supplemental Material with full derivations plus reproducible simulation/symbolic verification scripts.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** Tight letter format (no bloated preliminaries): lead immediately with physical question and key result, move heavy derivations and convergence checks cleanly to Supplemental Material.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `PRL`).
 - [ ] Evidence balance matches `PRL` standards (Sharp physical mechanism, universal scaling or symmetry prediction, unmistakable numerical/analytical confirmation, and broad relevance beyond a narrow niche.).
 - [ ] Manuscript respects `PRL` length/structure conventions (5 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

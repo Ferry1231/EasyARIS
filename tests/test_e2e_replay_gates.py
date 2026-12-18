@@ -123,8 +123,8 @@ class TestE2EReplayGates(unittest.TestCase):
 
     def test_smoke_math_project_verified_artifacts_and_exact_replay(self) -> None:
         import subprocess
-        from archive_sealer import verify_seal
         from paper_auditor import audit_paper
+        from run_recorder import verify_run
 
         smoke_ws = FIXTURES_DIR / "smoke_math_project"
         self.assertTrue(smoke_ws.is_dir())
@@ -134,8 +134,8 @@ class TestE2EReplayGates(unittest.TestCase):
         self.assertEqual(val["claims"]["stale_claims"], [])
         self.assertEqual(val["reviews"]["open_blockers"], [])
 
-        seal = verify_seal(smoke_ws / "runs" / "run_001_exact_rational")
-        self.assertTrue(seal["ok"], f"Smoke seal errors: {seal['errors']}")
+        run_chk = verify_run(smoke_ws / "runs" / "run_001_exact_rational")
+        self.assertTrue(run_chk["ok"], f"Smoke run check errors: {run_chk['errors']}")
 
         paper = audit_paper(workspace=smoke_ws)
         self.assertTrue(paper["ok"], f"Smoke paper audit errors: {paper['errors']}")
@@ -161,8 +161,8 @@ class TestE2EReplayGates(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         replayed = load_json(out_dir / "metrics.json")
-        sealed_metrics = load_json(smoke_ws / "runs" / "run_001_exact_rational" / "metrics.json")
-        self.assertEqual(replayed, sealed_metrics)
+        recorded_metrics = load_json(smoke_ws / "runs" / "run_001_exact_rational" / "metrics.json")
+        self.assertEqual(replayed, recorded_metrics)
 
 
 if __name__ == "__main__":

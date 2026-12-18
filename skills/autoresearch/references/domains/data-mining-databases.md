@@ -13,7 +13,7 @@
   - Complexity/correctness analysis (ACID/serializability/approximation error)
   - Scalability benchmarks (data size, concurrency, selectivity, skew)
   - Memory/I/O/cache-miss breakdown
-  - Sealed query/dataset plot_data
+  - Reproducible query/dataset plot_data
 
 ## 2. Mandatory Domain Verification Gates (Non-Negotiable)
 1. Prove or verify correctness invariants (exact query equivalence, serializability/isolation level, or approximation error bounds).

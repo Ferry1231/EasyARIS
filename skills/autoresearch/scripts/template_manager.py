@@ -39,7 +39,6 @@ from _common import (  # noqa: E402
     atomic_write_json,
     atomic_write_text,
     load_json,
-    sha256_file,
     utc_now,
 )
 from catalog_manager import load_catalog  # noqa: E402
@@ -245,7 +244,7 @@ def _build_starter_main_tex(
         f"\\section{{Main Results}}\n"
         f"% Draft in Unit 3.2 verbatim from audited appendix proofs.\n\n"
         f"\\section{{Experiments and Analysis}}\n"
-        f"% Draft in Unit 3.3 strictly from sealed runs/<run-id>/ artifacts.\n\n"
+        f"% Draft in Unit 3.3 strictly from recorded runs/<run-id>/ outputs.\n\n"
         f"\\section{{Related Work}}\n"
         f"% Draft in Unit 3.4 citing only verified entries in literature/ledger.jsonl.\n\n"
         f"\\section{{Conclusion and Limitations}}\n"
@@ -506,9 +505,9 @@ def apply_template(
             raise FileNotFoundError(f"Local template source not found: {local_candidate}")
 
         copied_files: list[str] = []
-        source_sha256: str | None = None
+        source_size_bytes: int | None = None
         if local_candidate.is_file() and local_candidate.suffix.lower() == ".zip":
-            source_sha256 = sha256_file(local_candidate)
+            source_size_bytes = local_candidate.stat().st_size
             copied_files = _safe_extract_zip(local_candidate, manuscript_dir)
             source_kind = "local_zip"
         elif local_candidate.is_dir():
@@ -522,7 +521,7 @@ def apply_template(
                 copied_files.append(rel.as_posix())
             source_kind = "local_dir"
         elif local_candidate.is_file():
-            source_sha256 = sha256_file(local_candidate)
+            source_size_bytes = local_candidate.stat().st_size
             dst = manuscript_dir / local_candidate.name
             shutil.copy2(local_candidate, dst)
             copied_files.append(local_candidate.name)
@@ -564,7 +563,7 @@ def apply_template(
             "status": "applied",
             "source_kind": source_kind,
             "source": str(local_candidate.resolve()),
-            "source_sha256": source_sha256,
+            "source_size_bytes": source_size_bytes,
             "venue_id": resolved_venue,
             "page_limit": resolved_page_limit,
             "requires_user_confirmation": False,

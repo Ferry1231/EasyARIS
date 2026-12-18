@@ -19,5 +19,5 @@
     "Ignoring decoder runtime latency or routing/connectivity overhead",
     "Missing comparison against standard rotated surface codes"
   ],
-  "artifact_policy": "Reproducible simulation code, exact noise parameters, and sealed logical-error logs."
+  "artifact_policy": "Reproducible simulation code, exact noise parameters, and recorded logical-error logs."
 }

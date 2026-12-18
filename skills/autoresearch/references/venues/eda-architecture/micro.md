@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `MICRO`).
 - [ ] Evidence balance matches `MICRO` standards (Exact hardware overhead accounting (KB of metadata, logic complexity, pipeline impact), geomean speedups across standard benchmark suites, and detailed micro-event breakdown.).
 - [ ] Manuscript respects `MICRO` length/structure conventions (12 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

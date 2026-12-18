@@ -111,7 +111,7 @@
       "primary_artifacts": [
         "Locked conventions & unit-dimension audit (proofs/conventions.md)",
         "Symbolic/exact-kinematics symmetry & limit checkers",
-        "Sealed float64/Monte Carlo simulation data (runs/*/plot_data/)",
+        "Reproducible float64/Monte Carlo simulation data (runs/*/plot_data/)",
         "TikZ Feynman/RG/phase diagrams + decoupled Matplotlib scaling plots"
       ],
       "mandatory_gates": [
@@ -320,7 +320,7 @@
         "Complexity/correctness analysis (ACID/serializability/approximation error)",
         "Scalability benchmarks (data size, concurrency, selectivity, skew)",
         "Memory/I/O/cache-miss breakdown",
-        "Sealed query/dataset plot_data"
+        "Reproducible query/dataset plot_data"
       ],
       "mandatory_gates": [
         "Prove or verify correctness invariants (exact query equivalence, serializability/isolation level, or approximation error bounds).",
@@ -456,7 +456,7 @@
         "Exact optimization formulation & duality proofs",
         "Strong formulation/cutting-plane/decomposition theory",
         "Fixed-accuracy & single-threaded BLAS runtime benchmarks (float64)",
-        "Sealed primal/dual gap & wall-clock plot_data"
+        "Reproducible primal/dual gap & wall-clock plot_data"
       ],
       "mandatory_gates": [
         "Verify feasibility, boundedness, and Slater/polyhedral conditions before invoking strong duality.",
@@ -645,7 +645,7 @@
       "primary_artifacts": [
         "Achievability + matching converse proofs (proofs/*.md)",
         "Exact single-letter / finite-blocklength bound evaluations",
-        "Monte Carlo BER/FER vs. SNR (Eb/N0) sealed plot_data",
+        "Monte Carlo BER/FER vs. SNR (Eb/N0) recorded plot_data",
         "TikZ channel/coding/factor-graph diagrams"
       ],
       "mandatory_gates": [
@@ -1173,7 +1173,7 @@
         "Symmetry & physical conservation checks (E(3)/SE(3) equivariance, conservative forces F=-grad E)",
         "Strict scaffold/composition/out-of-distribution generalization splits",
         "Chemical-accuracy error tables (kcal/mol, meV/atom, meV/A) + MD stability logs",
-        "Sealed benchmark & convergence plot_data"
+        "Reproducible benchmark & convergence plot_data"
       ],
       "mandatory_gates": [
         "Enforce exact physical symmetries (translational/rotational/permutational invariance or E(3) equivariance) and energy-force consistency (F = -nabla_R E) for potentials.",

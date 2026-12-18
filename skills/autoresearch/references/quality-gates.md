@@ -12,10 +12,10 @@ CLI checks establish necessary conditions. The reviewer must also inspect the un
 | **G1** | **Literature & Novelty Differentiation** | Venue-blind retrieval run from `literature/search/retrieval_brief.md` (`zero_venue_leakage == true`), 12D `research_space.json`, >= 3 distinct candidates (when applicable), cross-domain survey across all conferences, journals, monographs & preprints (`arXiv`, `OpenReview`, `bioRxiv`, `SSRN`, `IACR ePrint`, etc.) in `literature/ledger.jsonl` (`verified_full_text` for theorem/quantitative comparisons), and `easyaris lit audit` passing without unjustified venue bias (`R_target`, `H_venue`, query venue bias) or stale novelty verdicts. | Keyword permutations, unverified citations, loading `Venue Context` during `SCOUT`, **single-venue tunnel vision** or unjustified `R_target > 0.40` / query venue-name bias, missing cross-domain or preprint prior art, or incompatible definitions. |
 | **G2** | **Exact Quantifiers & Specification** | Freeze `plans/PLAN-*.json` before testing. Require isolated `RED_TEAM` review with no open blockers or majors. | Hidden assumptions, unspecified failure conditions, missing trivial/static or strong baseline, or thresholds chosen after seeing results. |
 | **G3** | **Theory Validity** | Audit every proof in `proofs/` line by line before promotion under the matrix below. | Any missing inference, mismatched upper/lower bound classes or finite-grid/PGD evidence offered as universal proof. |
-| **G4** | **Fair Baselines & Experimental Rigor** | Reproducible scripts, `float64`, single-threaded BLAS timing (`OMP/OPENBLAS/MKL=1`), fixed seeds, separate `plot_data/` and sealed `runs/*/seal_manifest.json`. | Leakage, unequal tuning, omitted failures, missing controls or edited/unsealed outputs. |
-| **G5** | **Independent Verification** | Run `ar_cli.py seal verify` on every referenced run and `ar_cli.py validate` with zero errors. Independently replay the evidence. | Hash mismatch, stale claims, unreproduced findings or open `blocker` or `major` issues. |
+| **G4** | **Fair Baselines & Experimental Rigor** | Reproducible scripts, `float64`, single-threaded BLAS timing (`OMP/OPENBLAS/MKL=1`), fixed seeds, separate `plot_data/` and recorded `runs/*/run_manifest.json`. | Leakage, unequal tuning, omitted failures, missing controls or broken/unrecorded outputs. |
+| **G5** | **Independent Verification** | Run `ar_cli.py run check` on every referenced run and `ar_cli.py validate` with zero errors. Independently replay the evidence. | Missing or corrupted run outputs, stale claims, unreproduced findings or open `blocker` or `major` issues. |
 | **G6** | **Claim–Evidence Alignment** | Require zero `ar_cli.py paper-audit` errors. Trace every theorem, table value and figure annotation in `manuscript/` through `manuscript/claim_evidence.md`. | Overclaim, missing negative result, caption below table, raw code names in prose or undefined `\cite`/`\ref`. |
-| **G7** | **Deliverable Integrity** | Inspect `ar_cli.py release` outputs including `release/manifest.json` (SHA-256), `limitations.md`, `disclosure.md`, `reproduction.md` and `claim_evidence.md`. | Missing evidence or disclosure, wrong bundle status, stale manuscript copies or unauthorized submission. |
+| **G7** | **Deliverable Integrity** | Inspect `ar_cli.py release` outputs including `release/manifest.json`, `limitations.md`, `disclosure.md`, `reproduction.md` and `claim_evidence.md`. | Missing evidence or disclosure, wrong bundle status, stale manuscript copies or unauthorized submission. |
 
 ### G1–G2. Make the claim falsifiable before execution
 
@@ -39,9 +39,9 @@ Example decision rule for a gain strictly greater than a margin `m`, using a pre
 
 ### G5–G7. Trace every headline through release
 
-1. **G5.** Split proposed headlines into atomic claims. For each, independently check the proof step or recompute the effect from sealed observations against the frozen criterion. Record the claim ID, evidence locator, attempted falsification and replay result in the verification report. Do not infer correctness from a seal.
-2. **G6.** Match each result in the abstract and introduction one-to-one to a current ledger claim and its verified proof or sealed run evidence. Record the sentence location, exact theorem/step or run IDs and metric keys, comparator, scope and uncertainty. Check both directions for missing qualifiers and omitted contrary results. Split compound claims, including claims combining theory and measurement.
-3. **G7.** Recheck that mapping against the actual release and verify the manifest hashes. Keep sentence locations in the review record because release regenerates the claim tables. Reserve `verified_draft` for verified deliverables. Label a demonstrated failure `negative_result` and unfinished work at the budget limit `incomplete_budget_stop`. Disclose unresolved checks in either wrap-up.
+1. **G5.** Split proposed headlines into atomic claims. For each, independently check the proof step or recompute the effect from recorded run observations against the frozen criterion. Record the claim ID, evidence locator, attempted falsification and replay result in the verification report. Do not infer correctness from a manifest alone.
+2. **G6.** Match each result in the abstract and introduction one-to-one to a current ledger claim and its verified proof or recorded run evidence. Record the sentence location, exact theorem/step or run IDs and metric keys, comparator, scope and uncertainty. Check both directions for missing qualifiers and omitted contrary results. Split compound claims, including claims combining theory and measurement.
+3. **G7.** Recheck that mapping against the actual release and verify every file listed in `release/manifest.json` is present and up to date. Keep sentence locations in the review record because release regenerates the claim tables. Reserve `verified_draft` for verified deliverables. Label a demonstrated failure `negative_result` and unfinished work at the budget limit `incomplete_budget_stop`. Disclose unresolved checks in either wrap-up.
 
 At any mismatch, stop promotion. Downgrade or withdraw the claim in the ledger, propagate changes to dependents and correct every occurrence, or backtrack for new evidence. Repeat the affected checks before proceeding.
 
@@ -65,8 +65,8 @@ Every entry in `claims/ledger.jsonl` MUST track **two orthogonal status fields**
 - `not_applicable`: Purely analytical/deductive claim requiring no numerical experiment.
 - `untested`: No code run executed yet.
 - `smoke_passed`: Minimal toy or single-instance sanity run passed (insufficient for empirical claims).
-- `supported_finite`: Sealed, deterministic finite-domain experiments support the claim across specified seeds/regimes, with explicit scope and confidence intervals or exact bounds.
-- `failed`: A valid sealed experiment met the precommitted failure criterion. Record inconclusive outcomes in the claim notes and keep them out of positive and negative headlines.
+- `supported_finite`: Reproducible, recorded finite-domain experiments support the claim across specified seeds/regimes, with explicit scope and confidence intervals or exact bounds.
+- `failed`: A valid recorded experiment met the precommitted failure criterion. Record inconclusive outcomes in the claim notes and keep them out of positive and negative headlines.
 - `blocked`: Required compute, dataset, or external resource unavailable.
 
 ### C. Strict Promotion Matrix (`allowed_in_manuscript_as`)
@@ -75,8 +75,8 @@ Every entry in `claims/ledger.jsonl` MUST track **two orthogonal status fields**
 | :--- | :--- | :--- | :--- |
 | `theorem` / `proposition` / `lemma` / `corollary` | `argument_reviewed` or `formally_checked` | Any except `failed` | MUST have non-empty `proof_artifacts` and `stale == false`. **Empirical agreement (`supported_finite`) NEVER grants theorem status.** |
 | `conjecture` | `conjectured`, `draft_proof`, or `unresolved` | Any except `failed` | MUST be explicitly labeled a conjecture/open problem, never a theorem. |
-| `empirical_observation` | Any except `refuted` | `supported_finite` | MUST cite sealed `evidence_runs` and state finite parameter domain; **PGD/grid search MUST be labeled an empirical lower/upper observation, never a global certificate.** |
-| `negative_result` | `refuted` (or any if `experimental_status == "failed"`) | `failed` or `not_applicable` or `supported_finite` (confirming counterexample) | Preserve the checked counterexample or sealed failure and denominator. An `unresolved` proof alone cannot justify this label. |
+| `empirical_observation` | Any except `refuted` | `supported_finite` | MUST cite recorded `evidence_runs` and state finite parameter domain; **PGD/grid search MUST be labeled an empirical lower/upper observation, never a global certificate.** |
+| `negative_result` | `refuted` (or any if `experimental_status == "failed"`) | `failed` or `not_applicable` or `supported_finite` (confirming counterexample) | Preserve the checked counterexample or recorded failure and denominator. An `unresolved` proof alone cannot justify this label. |
 | `assumption` / `definition` | `not_applicable` | `not_applicable` | Versioned; incrementing version or modifying statement triggers automatic stale propagation to all dependents. |
 | `excluded` | Any | Any | Omitted from main claims; kept in ledger for full auditability. |
 

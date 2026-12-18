@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run_001_exact_rational",
+  "recorded_at": "2026-12-18T08:33:49Z",
+  "status": "completed",
+  "exit_code": 0,
+  "command": "python3 -S src/verify_bernstein_vs_sos.py --r-max 50 --out-dir runs/run_001_exact_rational",
+  "script": "src/verify_bernstein_vs_sos.py",
+  "seeds": [],
+  "config": {},
+  "note": "Exact rational verification over degrees r=2..50",
+  "has_metrics": true,
+  "plot_data_files": [
+    "plot_data/gap_scaling.json"
+  ],
+  "file_count": 2,
+  "files": [
+    {
+      "path": "metrics.json",
+      "size_bytes": 346,
+      "modified_at": "2026-12-15T17:02:53Z"
+    },
+    {
+      "path": "plot_data/gap_scaling.json",
+      "size_bytes": 14254,
+      "modified_at": "2026-12-15T17:02:53Z"
+    }
+  ]
+}

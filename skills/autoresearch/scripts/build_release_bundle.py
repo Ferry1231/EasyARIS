@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Assemble the final verified (or honest negative/budget-stop) release bundle with SHA-256 manifest."""
+"""Assemble the final verified (or honest negative/budget-stop) reproducible release bundle."""
 
 from __future__ import annotations
 
 import argparse
+import datetime as _dt
 import json
 import shutil
 import sys
@@ -21,12 +22,10 @@ from _common import (  # noqa: E402
     load_json,
     load_yaml_file,
     read_jsonl,
-    sha256_file,
-    sha256_text,
     utc_now,
 )
-from archive_sealer import SEAL_FILENAME  # noqa: E402
 from ledger_validator import validate_workspace  # noqa: E402
+from run_recorder import RUN_MANIFEST_FILENAME  # noqa: E402
 from state_manager import check_budget_status  # noqa: E402
 
 
@@ -79,7 +78,7 @@ def classify_bundle_status(
         or bool(audit["reviews"]["open_blockers"])
         or bool(audit["claims"]["stale_claims"])
         or bool(audit["claims"]["unverified_theorem_promotions"])
-        or bool(audit["runs"]["tampered_runs"])
+        or bool(audit["runs"]["invalid_runs"])
     )
     if has_blockers:
         reasons.append("One or more verification gates, stale claims, or blockers remain unresolved")
@@ -100,9 +99,9 @@ def render_claim_evidence_md(
     lines = [
         "# Claim-Evidence Audit Table",
         "",
-        "Auto-generated from `claims/ledger.jsonl`, `reviews/`, and sealed runs.",
+        "Auto-generated from `claims/ledger.jsonl`, `reviews/`, and recorded experiment runs.",
         "",
-        "| Claim ID | Kind | Allowed As | Theory Status | Experimental Status | Stale | Proof Artifacts | Sealed Runs |",
+        "| Claim ID | Kind | Allowed As | Theory Status | Experimental Status | Stale | Proof Artifacts | Experiment Runs |",
         "| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |",
     ]
     for c in claims:
@@ -119,11 +118,11 @@ def render_claim_evidence_md(
     lines.extend(
         [
             "",
-            "## Deterministic Audit Summary",
+            "## Verification Summary",
             f"- Open blocker review issues: `{len(audit['reviews']['open_blockers'])}`",
             f"- Unresolved stale claims: `{len(audit['claims']['stale_claims'])}`",
             f"- Unverified theorem promotions: `{len(audit['claims']['unverified_theorem_promotions'])}`",
-            f"- Tampered sealed runs: `{len(audit['runs']['tampered_runs'])}`",
+            f"- Incomplete or broken runs: `{len(audit['runs']['invalid_runs'])}`",
             f"- Literature audit errors: `{len(audit['literature']['errors'])}`",
             "",
         ]
@@ -132,7 +131,7 @@ def render_claim_evidence_md(
 
 
 def build_release_bundle(workspace: str | Path, host_model: str = "unspecified") -> dict[str, Any]:
-    """Assemble release/ deliverables and compute SHA-256 manifest."""
+    """Assemble release/ deliverables and write a structured release manifest."""
     ws = Path(workspace).resolve()
     state = load_json(ws / "state.json")
     cfg = load_yaml_file(ws / "research.yaml") if (ws / "research.yaml").exists() else {}
@@ -240,7 +239,7 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
         "## Safeguards Enforced",
         "1. Zero fabricated citations, proofs, or solver outputs; bibliography audited against `literature/ledger.jsonl`.",
         "2. No simulated reviewer scores were allowed to waive hard verification gates `G0`–`G7`.",
-        "3. Experimental runs were sealed with SHA-256 manifests (`runs/*/seal_manifest.json`) and verified for tamper resistance.",
+        "3. Experimental runs were logged with reproducible run manifests (`runs/*/run_manifest.json`) capturing commands, seeds, and raw metrics.",
         "4. Negative results, narrowed assumptions, and unresolved conjectures are explicitly documented in `limitations.md`.",
         "5. No automated submission to conferences, journals, or arXiv was performed.",
         "",
@@ -248,38 +247,40 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
     atomic_write_text(release_dir / "disclosure.md", "\n".join(disclosure_lines))
 
     # 4. reproduction.md
-    sealed_list: list[str] = []
+    recorded_list: list[str] = []
     runs_dir = ws / "runs"
     if runs_dir.exists():
         for rdir in sorted(runs_dir.iterdir()):
-            seal_p = rdir / SEAL_FILENAME
-            if seal_p.exists():
-                seal = load_json(seal_p)
-                sealed_list.append(
-                    f"- `runs/{rdir.name}` (`bundle_sha256={seal.get('bundle_sha256')}`, files=`{seal.get('file_count')}`)"
+            manifest_p = rdir / RUN_MANIFEST_FILENAME
+            if manifest_p.exists():
+                rmeta = load_json(manifest_p)
+                cmd_info = f", command=`{rmeta.get('command')}`" if rmeta.get("command") else ""
+                seeds_info = f", seeds=`{rmeta.get('seeds')}`" if rmeta.get("seeds") else ""
+                recorded_list.append(
+                    f"- `runs/{rdir.name}` (status=`{rmeta.get('status', 'completed')}`, files=`{rmeta.get('file_count')}`{seeds_info}{cmd_info})"
                 )
 
     repro_lines = [
         "# Reproduction & Verification Guide",
         "",
-        "## 1. Verify Sealed Experimental Archives",
+        "## 1. Verify Workspace Ledgers & Experiment Runs",
         "```bash",
         "python3 <skill_dir>/scripts/ar_cli.py validate --workspace .",
     ]
     if runs_dir.exists():
         for rdir in sorted(runs_dir.iterdir()):
-            if (rdir / SEAL_FILENAME).exists():
+            if (rdir / RUN_MANIFEST_FILENAME).exists():
                 repro_lines.append(
-                    f"python3 <skill_dir>/scripts/ar_cli.py seal verify --run-dir runs/{rdir.name}"
+                    f"python3 <skill_dir>/scripts/ar_cli.py run check --run-dir runs/{rdir.name}"
                 )
     repro_lines.extend(
         [
             "```",
             "",
-            "## 2. Sealed Runs Included",
+            "## 2. Recorded Experiment Runs",
         ]
     )
-    repro_lines.extend(sealed_list or ["- _No sealed runs present._"])
+    repro_lines.extend(recorded_list or ["- _No recorded runs present._"])
     repro_lines.extend(
         [
             "",
@@ -311,30 +312,31 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
         "- `claim_evidence.md` — 1-to-1 claim-to-evidence ledger audit table",
         "- `limitations.md` — negative findings, scope boundaries, and budget telemetry",
         "- `disclosure.md` — AI assistance and scientific-integrity disclosure",
-        "- `reproduction.md` — deterministic verification and archive seal replay commands",
-        "- `manifest.json` — SHA-256 integrity manifest for all release deliverables",
+        "- `reproduction.md` — reproducible experiment commands and verification checks",
+        "- `manifest.json` — structured deliverable inventory for the release bundle",
     ]
     for extra in copied_extras:
         readme_lines.append(f"- `{extra}` — exported manuscript artifact")
     readme_lines.append("")
     atomic_write_text(release_dir / "README.md", "\n".join(readme_lines))
 
-    # 6. manifest.json (SHA-256 of every file inside release/ except manifest.json)
+    # 6. manifest.json (structured inventory of every file inside release/ except manifest.json)
     manifest_files: list[dict[str, Any]] = []
-    digest_lines: list[str] = []
     for fpath in sorted(release_dir.rglob("*")):
         if not fpath.is_file() or fpath.name == "manifest.json" or fpath.name.endswith(".tmp"):
             continue
         rel = fpath.relative_to(release_dir).as_posix()
-        digest = sha256_file(fpath)
+        st = fpath.stat()
+        modified_at = _dt.datetime.fromtimestamp(
+            st.st_mtime, tz=_dt.timezone.utc
+        ).strftime("%Y-%m-%dT%H:%M:%SZ")
         manifest_files.append(
             {
                 "path": rel,
-                "sha256": digest,
-                "size_bytes": fpath.stat().st_size,
+                "size_bytes": st.st_size,
+                "modified_at": modified_at,
             }
         )
-        digest_lines.append(f"{digest}  {rel}")
 
     manifest: dict[str, Any] = {
         "schema_version": "1.0",
@@ -343,7 +345,6 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
         "status_reasons": status_reasons,
         "generated_at": utc_now(),
         "file_count": len(manifest_files),
-        "bundle_sha256": sha256_text("\n".join(digest_lines) + ("\n" if digest_lines else "")),
         "files": manifest_files,
     }
     atomic_write_json(release_dir / "manifest.json", manifest)
@@ -354,7 +355,6 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
         {
             "bundle_status": bundle_status,
             "file_count": len(manifest_files),
-            "bundle_sha256": manifest["bundle_sha256"],
         },
     )
     return manifest
@@ -363,7 +363,7 @@ def build_release_bundle(workspace: str | Path, host_model: str = "unspecified")
 def main(argv: list[str] | None = None) -> int:
     from _common import resolve_workspace
 
-    parser = argparse.ArgumentParser(description="Build hashed release bundle for an autoresearch workspace.")
+    parser = argparse.ArgumentParser(description="Build reproducible release bundle for an autoresearch workspace.")
     parser.add_argument("workspace_pos", nargs="?", default=None, help="Optional workspace path (auto-detected if omitted)")
     parser.add_argument("-w", "--workspace", dest="workspace_opt", default=None)
     parser.add_argument("--model", "--host-model", dest="host_model", default="unspecified")

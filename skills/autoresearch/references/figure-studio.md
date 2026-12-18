@@ -6,7 +6,7 @@ Before drawing anything in `manuscript/figures/`, write the scientific question 
 
 - **Quantitative figures.** State the answer in the caption with the metric, units, comparator, measured difference or bound, regime and material exception. Give sample size, independent unit and the meaning of bars or bands, including interval level and method. Distinguish seed variation from uncertainty in the estimated effect. If the result is inconclusive, say so.
 - **Scales and selection.** Label axes and transformations. Start magnitude bars at zero, use common scales for directly comparable panels and disclose any axis breaks. Show the full planned range, failed cases and relevant baselines. Do not crop a reversal or hide a negative result behind an average.
-- **Conceptual figures.** State the precise dependency or invariant the diagram explains in the caption. Label schematics explicitly and tie any displayed quantity to a proof or sealed measurement. Never invent a numerical takeaway for a schematic.
+- **Conceptual figures.** State the precise dependency or invariant the diagram explains in the caption. Label schematics explicitly and tie any displayed quantity to a proof or recorded measurement. Never invent a numerical takeaway for a schematic.
 
 ---
 
@@ -22,7 +22,7 @@ Choose the right rendering engine for each figure type — never force one tool 
 
 ### B. Quantitative & Empirical Plots -> Decoupled Publication Matplotlib
 - Use [assets/templates/matplotlib_pub_style.py](../assets/templates/matplotlib_pub_style.py) (`apply_pub_style()`, `PALETTE`, `SERIES_STYLES`, `load_plot_data()`, `save_pub_fig()`).
-- **Strict Decoupling:** Plotting scripts MUST read exclusively from checksum-locked `runs/<run-id>/plot_data/*.json` or `.csv` files. Never embed solver execution inside plotting scripts and never hardcode numeric arrays in plot code.
+- **Strict Decoupling:** Plotting scripts MUST read exclusively from recorded `runs/<run-id>/plot_data/*.json` or `.csv` files. Never embed solver execution inside plotting scripts and never hardcode numeric arrays in plot code.
 - Enforce vector-safe fonts (`pdf.fonttype = 42`, `ps.fonttype = 42`), colorblind-safe Okabe–Ito / editorial palette, and **distinct markers + linestyles** on every series so curves remain unambiguous in grayscale print.
 
 ---

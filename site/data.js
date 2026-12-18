@@ -5,7 +5,7 @@ window.EASYARIS_DATA = {
   "domain_count": 24,
   "venue_count": 97,
   "software_count": 20,
-  "script_count": 20,
+  "script_count": 21,
   "domains": [
     {
       "number": 1,

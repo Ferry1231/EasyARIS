@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `ACM CCS`).
 - [ ] Evidence balance matches `ACM CCS` standards (Concrete end-to-end latency/bandwidth costs, adaptive attacker stress-testing, formal security analysis, and clear comparison against deployed baselines.).
 - [ ] Manuscript respects `ACM CCS` length/structure conventions (12 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `STOC`).
 - [ ] Evidence balance matches `STOC` standards (Novel algorithmic or lower-bound techniques (new reductions, rounding schemes, potentials, or SOS barriers) overcoming a clear technical obstacle.).
 - [ ] Manuscript respects `STOC` length/structure conventions (10 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

@@ -9,7 +9,7 @@
   "affected_claims": ["CLM-001"],
   "evidence_refs": [
     "reviews/REV-001.json",
-    "runs/run_001_baseline_check/seal_manifest.json"
+    "runs/run_001_baseline_check/run_manifest.json"
   ],
   "human_approval_required": false,
   "human_approved": null,

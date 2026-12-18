@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** High-impact quantitative insight blending clean theory or econometric/ML methodology with compelling counterfactual/empirical validation and clear practical takeaways.
 - **Evidence & Verification Emphasis:** Policy/decision value over pure prediction accuracy, robustness checks across structural assumptions, and transparent counterfactual identification.
-- **Artifact & Reproducibility Expectations:** INFORMS reproducibility package with sealed synthetic/public validation data.
+- **Artifact & Reproducibility Expectations:** INFORMS reproducibility package with reproducible synthetic/public validation data.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** Accessible opening for broad quantitative readers, clean formal model, explicit structural/managerial propositions, comprehensive robustness appendices.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `MS`).
 - [ ] Evidence balance matches `MS` standards (Policy/decision value over pure prediction accuracy, robustness checks across structural assumptions, and transparent counterfactual identification.).
 - [ ] Manuscript respects `MS` length/structure conventions (32 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

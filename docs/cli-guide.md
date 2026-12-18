@@ -2,7 +2,7 @@
 
 **English** | [Chinese](zh/cli-guide.md)
 
-The EasyARIS local CLI is a **Python 3.10+ standard-library-only** toolkit that handles one-sentence routing, workspace initialization, LaTeX template binding, isolated `.venv` setup, stage progress inspection, human review recording, verification gates, SHA-256 run sealing, and final release packaging.
+The EasyARIS local CLI is a **Python 3.10+ standard-library-only** toolkit that handles one-sentence routing, workspace initialization, LaTeX template binding, isolated `.venv` setup, stage progress inspection, human review recording, verification gates, reproducible run logging, and final release packaging.
 
 ---
 
@@ -40,12 +40,12 @@ Once you `cd ./research_workspace`, commands shorten to `easyaris lit brief`, `e
 | **Record human review** | `easyaris review "Tighten Theorem 2 assumptions" -a revise` | Persists structured human feedback in `reviews/HUMAN_REV-*.json` and a checkpoint; supports `-a note`, `approve`, `revise`, `pause`, or `backtrack --to <STATE>`. |
 | **Check quick status** | `easyaris status` | Prints concise JSON resume summary (`current_state`, budget, blockers, `allowed_next_states`). |
 | **Pause / resume** | `easyaris pause "Reviewing proofs"` / `easyaris resume` | Suspends or resumes workflow execution cleanly on disk. |
-| **Validate & propagate stale** | `easyaris check` | Runs `validate --propagate-stale` across claims, literature, reviews, decisions, and SHA-256 run seals. |
+| **Validate & propagate stale** | `easyaris check` | Runs `validate --propagate-stale` across claims, literature, reviews, decisions, and recorded experiment runs. |
 | **Auto-setup workspace `.venv`** | `easyaris env` | Creates `<ws>/.venv` and installs missing Tier-1 Python packages; use `easyaris env --plan` to inspect without changing disk. |
 | **Bind / inspect LaTeX template** | `easyaris template apply ./icml.zip` / `easyaris template inspect` | Applies a local `.zip`/folder/`.tex` or venue layout starter into `manuscript/`; remote URLs require `--allow-network`. |
 | **View candidate branches** | `easyaris tracks` | Lists active, promoted, and pruned research branches and objective scores. |
 | **Audit LaTeX manuscript** | `easyaris audit` | Checks table captions above tabulars, code-identifier leaks, citations, logs, dangling tail lines, and PDF page limits. |
-| **Build hashed release** | `easyaris release` | Generates `release/` (`manifest.json`, `claim_evidence.md`, `limitations.md`, `disclosure.md`, `reproduction.md`). |
+| **Build release bundle** | `easyaris release` | Generates `release/` (`manifest.json`, `claim_evidence.md`, `limitations.md`, `disclosure.md`, `reproduction.md`). |
 | **Check & update skill** | `easyaris update --check` / `easyaris update --all-installed` | Compares local skill version/commit against GitHub (`main` or `--ref`), atomically refreshes installed skill copies across all 20 software paths (or from offline `--source`), and optionally builds a fresh `--export-zip` archive. |
 
 ---
@@ -82,7 +82,7 @@ Every `easyaris review` call writes a schema-validated `reviews/HUMAN_REV-*.json
 
 ### 4.1 Domain- & Venue-Routed Independent Review (`peer-review`)
 
-Audit the **complete project deliverable** (plans, literature, claims, proofs, code, sealed runs, and manuscript) using review standards automatically routed to your active discipline (24 built-in or auto-customized) and target conference/journal (97 built-in or custom):
+Audit the **complete project deliverable** (plans, literature, claims, proofs, code, recorded runs, and manuscript) using review standards automatically routed to your active discipline (24 built-in or auto-customized) and target conference/journal (97 built-in or custom):
 
 ```bash
 # Run independent review automatically routed from workspace domain & venue
@@ -119,7 +119,7 @@ easyaris revise --mode external --file ./external_model_review.md --model "Exter
 easyaris revise --mode external --text "Blocker: Theorem 2 misses compactness assumption; Major: add multi-seed baseline on ImageNet-C"
 
 # After applying project-wide fixes (proofs/code/runs/manuscript), mark completed & re-validate:
-easyaris revise complete --revision-id REVISION-001 --summary "Fixed Lemma 2, sealed run_004, synced paper" --resolve-all
+easyaris revise complete --revision-id REVISION-001 --summary "Fixed Lemma 2, recorded run_004, synced paper" --resolve-all
 ```
 
 ### 4.3 Configurable Multi-Round Review / Revision Loop (`review-loop`)
@@ -137,7 +137,7 @@ easyaris review-loop start --rounds 5
 easyaris review-loop status
 
 # After revising the project for Round 1, continue to Round 2 (emits Round 2 Review Report)
-easyaris review-loop continue --summary "Closed Theorem 2 gap and added sealed ablation run_003" --resolve-all
+easyaris review-loop continue --summary "Closed Theorem 2 gap and recorded ablation run_003" --resolve-all
 
 # Or stop manually at any round (writes reviews/LOOP-001_FINAL_SUMMARY.md)
 easyaris review-loop stop --reason "All blockers and majors resolved after Round 2"
@@ -189,8 +189,8 @@ All legacy and low-level commands remain 100% supported (whether invoked via `ea
 | `catalog` | List 24 domains & 97 venues, or register reusable custom styles | `easyaris catalog list-domains` / `easyaris catalog list-venues --domain computer-systems` |
 | `track` | Full candidate branch lifecycle (`add`, `score`, `prune`, `focus`, `init-subproject`, `status`) | `easyaris track add --workspace ./ws --title "Sparse SOS bound"` |
 | `state` | Low-level state machine controller (`transition`, `set-gate`, `record-run`, `decide`, `checkpoint`, `pause`, `unpause`, `resume`) | `easyaris state transition --workspace ./ws --to SCOUT` |
-| `validate` | Fine-grained ledger, citation, review, and seal validation (`--propagate-stale`, `--fail-on-stale`) | `easyaris validate ./ws --propagate-stale --fail-on-stale` |
-| `seal` | Create or verify immutable SHA-256 run archive seals | `easyaris seal create --run-dir ./ws/runs/run_001` / `easyaris seal verify --run-dir ./ws/runs/run_001` |
+| `validate` | Fine-grained ledger, citation, review, and run-record validation (`--propagate-stale`, `--fail-on-stale`) | `easyaris validate ./ws --propagate-stale --fail-on-stale` |
+| `run` | Record or check reproducible experiment run manifests (`run_manifest.json`) | `easyaris run record --run-dir ./ws/runs/run_001 --command "python3 src/eval.py"` / `easyaris run check --run-dir ./ws/runs/run_001` |
 | `handoff` | Build stripped blind-review packets (removes promotional phrasing & simulated scores) | `easyaris handoff build --workspace ./ws --role critical_reviewer --round 1` |
 | `fig-render` | Compile TikZ `.tex` (`pdflatex` / `tectonic`) or run Matplotlib `.py` (auto-uses `.venv`) and render 300 DPI QA PNGs (`pdftoppm` / `pypdfium2`) | `easyaris fig-render --input ./ws/manuscript/figures/fig1.tex --pass-index 1` |
 | `paper-audit` | Alias for `audit` with optional standalone `--tex` / `--bib` / `--log` / `--pdf` flags | `easyaris paper-audit ./ws` |

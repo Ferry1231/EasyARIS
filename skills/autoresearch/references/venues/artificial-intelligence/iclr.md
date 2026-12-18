@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Clean, reproducible empirical or conceptual insight that withstands public OpenReview scrutiny, with strong scaling/diagnostic experiments and clear ablations.
 - **Evidence & Verification Emphasis:** Diagnostic experiments probing representations/mechanisms, scaling curves across model/data sizes, and transparent Reproducibility & Ethics statements.
-- **Artifact & Reproducibility Expectations:** Public-ready reproducibility statement, exact prompts/seeds, and sealed evaluation outputs.
+- **Artifact & Reproducibility Expectations:** Public-ready reproducibility statement, exact prompts/seeds, and recorded evaluation outputs.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** 10-page single-column main body; clean narrative flow, rich diagnostic plots (scaling laws, representation probes, failure taxonomy), explicit Reproducibility Statement.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `ICLR`).
 - [ ] Evidence balance matches `ICLR` standards (Diagnostic experiments probing representations/mechanisms, scaling curves across model/data sizes, and transparent Reproducibility & Ethics statements.).
 - [ ] Manuscript respects `ICLR` length/structure conventions (10 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

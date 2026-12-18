@@ -12,7 +12,7 @@
 - **Expected Verification Artifacts:**
   - Achievability + matching converse proofs (proofs/*.md)
   - Exact single-letter / finite-blocklength bound evaluations
-  - Monte Carlo BER/FER vs. SNR (Eb/N0) sealed plot_data
+  - Monte Carlo BER/FER vs. SNR (Eb/N0) recorded plot_data
   - TikZ channel/coding/factor-graph diagrams
 
 ## 2. Mandatory Domain Verification Gates (Non-Negotiable)

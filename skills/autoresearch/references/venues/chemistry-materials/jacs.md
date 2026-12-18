@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `JACS`).
 - [ ] Evidence balance matches `JACS` standards (Mechanistic clarity (transition states, reaction barriers, selectivity drivers), functional/basis sensitivity checks, and honest scope boundaries when purely computational.).
 - [ ] Manuscript respects `JACS` length/structure conventions (12 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

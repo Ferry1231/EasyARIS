@@ -15,7 +15,7 @@
 - `G7_deliverables`: `pending`
 
 ## Milestone Summary
-- VER-001 passed; 49 degrees verified in exact Q arithmetic; run_001_exact_rational seal intact
+- VER-001 passed; 49 degrees verified in exact Q arithmetic; run_001_exact_rational manifest verified
 
 ## Next Step
 - Decide and enter WRITE_MODULAR

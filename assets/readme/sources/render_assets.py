@@ -306,7 +306,7 @@ def _hero_html(lang: str, theme_name: str, width: int = 1600, height: int = 560)
           <polygon points="392,152 416,176 392,200 368,176" fill="{t['accent']}"/>
           <path d="M 382 176 L 389 183 L 403 168" fill="none" stroke="{t['bg']}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Abstract archival manuscript + checksum outline (pure geometric, no fake text) -->
+          <!-- Abstract archival manuscript + evidence sheet outline (pure geometric, no fake text) -->
           <g transform="translate(442, 92)">
             <!-- back evidence sheet -->
             <rect x="14" y="14" width="102" height="148" rx="4" fill="{t['surface_alt']}" stroke="{t['border']}" stroke-width="1.6"/>
@@ -322,7 +322,7 @@ def _hero_html(lang: str, theme_name: str, width: int = 1600, height: int = 560)
             <!-- tiny abstract diagram frame -->
             <rect x="16" y="86" width="70" height="32" rx="2" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="1.4"/>
             <polyline points="24,110 38,104 54,106 76,94" fill="none" stroke="{t['accent']}" stroke-width="2.2"/>
-            <!-- verification seal tick -->
+            <!-- verification status dot -->
             <circle cx="78" cy="133" r="6" fill="{t['accent']}"/>
             <line x1="16" y1="133" x2="62" y2="133" stroke="{t['border']}" stroke-width="2"/>
           </g>
@@ -464,7 +464,7 @@ def _workflow_html(lang: str, theme_name: str) -> str:
         back_write = "写作漂移 → 退回 VERIFY / DECIDE"
         b1_t, b1_d = "状态与预算守护", "state_manager.py · 严格限制合法流转与预算"
         b2_t, b2_d = "引用与结论校验", "ledger_validator.py · 上游变更自动传播 stale"
-        b3_t, b3_d = "实验哈希锁定", "archive_sealer.py · SHA-256 检验内容完整性"
+        b3_t, b3_d = "实验记录与复现校验", "run_recorder.py · 记录命令、种子与原始指标"
         b4_t, b4_d = "盲审去偏打包", "handoff_builder.py · 剔除自夸与虚构高分"
         foot_note = "注：独立盲审隔离程度取决于所用软件能力（原生子代理 / 非交互命令行 / 独立视角复核）；同上下文自审不等价于独立同行评议。"
     else:
@@ -485,7 +485,7 @@ def _workflow_html(lang: str, theme_name: str) -> str:
         back_write = "writing drift → VERIFY / DECIDE"
         b1_t, b1_d = "State & Budget Guard", "state_manager.py · enforces allowed transitions"
         b2_t, b2_d = "Citation & Claim Audit", "ledger_validator.py · propagates stale claims"
-        b3_t, b3_d = "Checksum Run Archive", "archive_sealer.py · SHA-256 content integrity"
+        b3_t, b3_d = "Reproducible Run Logs", "run_recorder.py · logs commands, seeds & metrics"
         b4_t, b4_d = "Blind-Review Stripping", "handoff_builder.py · strips hype & self-scores"
         foot_note = "Note: True blind-review isolation depends on software support (subagents or non-interactive CLI); same-context self-review is not independent peer review."
 
@@ -781,28 +781,28 @@ def _walkthrough_html(lang: str, theme_name: str, data: dict[str, Any]) -> str:
         )
         p2_note = "模拟审稿高分无法绕过校验；必须先诚实降级为 negative_result。"
 
-        p3_tag, p3_title, p3_badge = "步骤 03", "全工作区证据与哈希完整性核验通过", f"EXIT {data['rc_val']}  ·  VERIFIED"
+        p3_tag, p3_title, p3_badge = "步骤 03", "全工作区证据与实验记录核验通过", f"EXIT {data['rc_val']}  ·  VERIFIED"
         p3_cmd = "$ python3 skills/autoresearch/scripts/ar_cli.py validate \\\n  --workspace tests/fixtures/smoke_math_project"
         p3_out = (
             f'ok: true\n'
             f'claims:     count={val["claims"]["count"]}  stale={len(val["claims"]["stale_claims"])}  unverified_theorems={len(val["claims"]["unverified_theorem_promotions"])}\n'
             f'literature: count={val["literature"]["count"]}  cited={", ".join(val["literature"]["cited_keys_in_manuscript"])}\n'
             f'reviews:    count={val["reviews"]["count"]}  open_blockers={len(val["reviews"]["open_blockers"])}\n'
-            f'runs:       sealed_count={val["runs"]["sealed_count"]}  tampered_runs={len(val["runs"]["tampered_runs"])}'
+            f'runs:       recorded_count={val["runs"]["recorded_count"]}  invalid_runs={len(val["runs"]["invalid_runs"])}'
         )
         p3_note = "来自仓库内置数学烟测样例，可本地运行 pytest 直接复现。"
 
-        p4_tag, p4_title, p4_badge = "步骤 04", "生成带 SHA-256 清单的可审计输出目录", f"STATUS: {manifest.get('bundle_status', 'verified_draft')}"
+        p4_tag, p4_title, p4_badge = "步骤 04", "生成结构化可复现发布目录", f"STATUS: {manifest.get('bundle_status', 'verified_draft')}"
         p4_cmd = "$ ls tests/fixtures/smoke_math_project/release/"
         p4_out = (
             "claim_evidence.md   # 结论-证明-实验一对一追踪表 (ASM-001, CLM-001..002)\n"
             "limitations.md      # 负结果、范围边界与预算记录\n"
             "disclosure.md       # AI 辅助披露与人工审核责任声明\n"
-            "reproduction.md     # 校验与归档复现命令\n"
-            "manifest.json       # 全部输出文件 SHA-256 哈希清单\n"
+            "reproduction.md     # 本地校验命令与实验复现指引\n"
+            "manifest.json       # 全部交付文件清单与元信息\n"
             "main.tex            # 导出的论文 LaTeX 源码"
         )
-        p4_note = f"共记录 {len(files_list)} 份可核查文件；任何文件事后改动都会在哈希复检时报错。"
+        p4_note = f"共整理 {len(files_list)} 份交付文件，附带完整证据链与一键复现指引。"
         foot = "数据来源：本机直接运行 skills/autoresearch/scripts/ar_cli.py 与 tests/fixtures/ 样例生成（非外部大模型实跑论文）。"
     else:
         kicker = "LOCAL TOOLKIT WALKTHROUGH  ·  REAL ar_cli.py OUTPUTS (NOT A FULL AUTONOMOUS PAPER RUN)"
@@ -829,28 +829,28 @@ def _walkthrough_html(lang: str, theme_name: str, data: dict[str, Any]) -> str:
         )
         p2_note = "Simulated review scores never waive gates; refuted claims must be downgraded."
 
-        p3_tag, p3_title, p3_badge = "STEP 03", "Workspace validation & SHA-256 check pass", f"EXIT {data['rc_val']}  ·  VERIFIED"
+        p3_tag, p3_title, p3_badge = "STEP 03", "Workspace & run reproducibility checks pass", f"EXIT {data['rc_val']}  ·  VERIFIED"
         p3_cmd = "$ python3 skills/autoresearch/scripts/ar_cli.py validate \\\n  --workspace tests/fixtures/smoke_math_project"
         p3_out = (
             f'ok: true\n'
             f'claims:     count={val["claims"]["count"]}  stale={len(val["claims"]["stale_claims"])}  unverified_theorems={len(val["claims"]["unverified_theorem_promotions"])}\n'
             f'literature: count={val["literature"]["count"]}  cited={", ".join(val["literature"]["cited_keys_in_manuscript"])}\n'
             f'reviews:    count={val["reviews"]["count"]}  open_blockers={len(val["reviews"]["open_blockers"])}\n'
-            f'runs:       sealed_count={val["runs"]["sealed_count"]}  tampered_runs={len(val["runs"]["tampered_runs"])}'
+            f'runs:       recorded_count={val["runs"]["recorded_count"]}  invalid_runs={len(val["runs"]["invalid_runs"])}'
         )
         p3_note = "Reproducible offline fixture included in tests/fixtures/smoke_math_project/."
 
-        p4_tag, p4_title, p4_badge = "STEP 04", "Auditable release bundle with SHA-256 manifest", f"STATUS: {manifest.get('bundle_status', 'verified_draft')}"
+        p4_tag, p4_title, p4_badge = "STEP 04", "Structured, reproducible release bundle", f"STATUS: {manifest.get('bundle_status', 'verified_draft')}"
         p4_cmd = "$ ls tests/fixtures/smoke_math_project/release/"
         p4_out = (
             "claim_evidence.md   # 1-to-1 claim-to-evidence table (ASM-001, CLM-001..002)\n"
             "limitations.md      # Negative findings, scope bounds & budget log\n"
             "disclosure.md       # AI assistance & human responsibility disclosure\n"
-            "reproduction.md     # Local verification & checksum replay commands\n"
-            "manifest.json       # SHA-256 content hashes for all bundled files\n"
+            "reproduction.md     # Local verification & experiment replay commands\n"
+            "manifest.json       # Structured inventory of all bundled deliverables\n"
             "main.tex            # Exported manuscript LaTeX source"
         )
-        p4_note = f"Tracks {len(files_list)} artifacts; post-run edits trigger checksum mismatch errors."
+        p4_note = f"Packages {len(files_list)} deliverables with full claim traceability and replay instructions."
         foot = "Source: Captured live from skills/autoresearch/scripts/ar_cli.py against repository fixtures (local toolkit check, not an external LLM paper run)."
 
     def card(tag: str, heading: str, badge: str, cmd: str, out: str, note: str, is_block: bool = False) -> str:

@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Strong theoretical modeling + closed-form/asymptotic performance analysis + realistic physical-layer/system simulations outperforming strong baselines.
 - **Evidence & Verification Emphasis:** Spectral/energy efficiency trade-offs, imperfect CSI robustness, complexity analysis, and realistic channel models (3GPP/Rayleigh/Rician).
-- **Artifact & Reproducibility Expectations:** Deterministic channel simulation scripts and sealed SNR sweep plot_data.
+- **Artifact & Reproducibility Expectations:** Deterministic channel simulation scripts and recorded SNR sweep plot_data.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** IEEE two-column journal style: System & Channel Model -> Theoretical Analysis & Algorithm -> Comprehensive Simulation Evaluation.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `IEEE JSAC`).
 - [ ] Evidence balance matches `IEEE JSAC` standards (Spectral/energy efficiency trade-offs, imperfect CSI robustness, complexity analysis, and realistic channel models (3GPP/Rayleigh/Rician).).
 - [ ] Manuscript respects `IEEE JSAC` length/structure conventions (14 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

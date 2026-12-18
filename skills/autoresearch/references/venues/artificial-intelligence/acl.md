@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Clear linguistic or NLP research question, rigorous evaluation across diverse datasets/languages, qualitative error analysis, and mandatory Limitations + Ethics sections.
 - **Evidence & Verification Emphasis:** Statistical significance testing (paired bootstrap/permutation), prompt/template sensitivity checks, fine-grained error categorization, and LLM-as-judge bias controls.
-- **Artifact & Reproducibility Expectations:** Prompt templates, split hashes, exact evaluation scripts, and clear data-licensing disclosure.
+- **Artifact & Reproducibility Expectations:** Prompt templates, exact split definitions, evaluation scripts, and clear data-licensing disclosure.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** 8-page main body + dedicated Limitations (mandatory, uncounted) + Ethics Statement + References; concrete input/output qualitative examples alongside quantitative tables.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `ACL`).
 - [ ] Evidence balance matches `ACL` standards (Statistical significance testing (paired bootstrap/permutation), prompt/template sensitivity checks, fine-grained error categorization, and LLM-as-judge bias controls.).
 - [ ] Manuscript respects `ACL` length/structure conventions (8 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

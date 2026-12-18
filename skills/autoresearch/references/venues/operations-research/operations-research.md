@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Rigorous mathematical modeling + sharp theoretical performance guarantees (e.g., fluid/regret/competitive bounds) + meaningful managerial/operational insights validated numerically.
 - **Evidence & Verification Emphasis:** Clear operational motivation, exact model transparency, strong analytical benchmarks (fluid/prophet/certainty-equivalent), and practical policy interpretability.
-- **Artifact & Reproducibility Expectations:** INFORMS Data & Code Disclosure ready: deterministic scripts and sealed instance generators.
+- **Artifact & Reproducibility Expectations:** INFORMS Data & Code Disclosure ready: deterministic scripts and reproducible instance generators.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** Journal monograph structure (<= 32 pages standard); executive managerial insights in Intro, rigorous theorems in body, detailed proofs & extra numerics in e-companion.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `OR`).
 - [ ] Evidence balance matches `OR` standards (Clear operational motivation, exact model transparency, strong analytical benchmarks (fluid/prophet/certainty-equivalent), and practical policy interpretability.).
 - [ ] Manuscript respects `OR` length/structure conventions (32 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

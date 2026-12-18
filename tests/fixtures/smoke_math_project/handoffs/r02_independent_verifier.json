@@ -1,13 +1,18 @@
 {
   "schema_version": "1.0",
+  "packet_id": "r02_independent_verifier",
   "project_id": "smoke-bernstein-vs-sos",
-  "domain_profile": "ml-theory-ot",
-  "current_state": "VERIFY",
+  "domain_id": "ml-theory-ot",
+  "venue_id": null,
+  "venue_context_quarantined": false,
+  "literature_search_scope": "all_venues_and_preprints",
+  "mode_guides": [],
+  "current_state": "STOP",
   "round": 2,
   "target_role": "independent_verifier",
   "blind_isolated": true,
-  "generated_at": "2026-12-15T17:02:56Z",
-  "instructions": "Act strictly as an adversarial, counterexample-first technical referee. Do NOT issue simulated acceptance scores or venue-tier predictions. Audit ONLY the claims, definitions, proof artifacts, and raw sealed metrics below.",
+  "generated_at": "2026-12-18T08:33:49Z",
+  "instructions": "Act strictly as an adversarial, counterexample-first technical referee. Do NOT issue simulated acceptance scores or venue-tier predictions. Audit ONLY the claims, definitions, proof artifacts, literature coverage (must be venue-agnostic across conferences, journals, and preprints), and raw experiment metrics below.",
   "plans": [
     {
       "schema_version": "1.0",
@@ -198,11 +203,12 @@
       "verified_at": "2026-12-15T16:50:00Z"
     }
   ],
-  "sealed_runs": [
+  "recorded_runs": [
     {
       "run_id": "run_001_exact_rational",
-      "seal_manifest": "runs/run_001_exact_rational/seal_manifest.json",
-      "bundle_sha256": "e6f14e3934e1e5b9dd9c7559cbca95a80f53a3db1ccaaf59087e3df7bd8db824",
+      "run_manifest": "runs/run_001_exact_rational/run_manifest.json",
+      "status": "completed",
+      "command": "python3 -S src/verify_bernstein_vs_sos.py --r-max 50 --out-dir runs/run_001_exact_rational",
       "file_count": 2,
       "metrics": {
         "r_min": 2,
@@ -220,29 +226,25 @@
       }
     }
   ],
-  "artifact_hashes": [
+  "referenced_artifacts": [
     {
       "path": "proofs/clm_001_bernstein_gap.md",
       "exists": true,
-      "sha256": "32f4ee524cdd8fbcaa2cdf5f8b472136927b5227e7b7767b7c6b5acc51cfa368",
       "size_bytes": 3060
     },
     {
       "path": "proofs/clm_002_sos_exact.md",
       "exists": true,
-      "sha256": "865ec2d33d1573e4a91c6e03aaf395b4b4a775311be539f97b70067f8c129c7b",
       "size_bytes": 1886
     },
     {
-      "path": "runs/run_001_exact_rational/seal_manifest.json",
+      "path": "runs/run_001_exact_rational/run_manifest.json",
       "exists": true,
-      "sha256": "7b927adbf8f06e32cb2a3c22adee1bfcbb8672c230a634bb88db96d5af4848e0",
-      "size_bytes": 811
+      "size_bytes": 758
     }
   ],
   "stripping_audit": {
     "stripped_fields": 0,
     "stripped_phrases": 0
-  },
-  "packet_sha256": "f837f42bb11a60d0dbdf6b1f532a457af1d96107c45a7879e3fc0b80f9341a69"
+  }
 }

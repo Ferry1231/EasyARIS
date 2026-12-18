@@ -13,7 +13,7 @@ Load this reference whenever the user requests:
    - Run `easyaris peer-review` (or `easyaris peer-review run --domain <id> --venue <id>` / `--prompt "..."`).
    - The script automatically routes the review rubric from `state.json` (or overrides) across the 24 built-in domains (or workspace auto-customized domain) and 97 venues:
      - **Theory / Math / Formal Methods / Optimization:** prioritizes proof completeness, quantifiers, edge-case counterexamples, sharpness vs. lower bounds, and symbolic/numerical checks.
-     - **Systems / Databases / PL / EDA / Graphics / Robotics:** prioritizes workload realism, tuned production baselines, tail-latency/overhead breakdowns, scaling, and artifact sealing.
+     - **Systems / Databases / PL / EDA / Graphics / Robotics:** prioritizes workload realism, tuned production baselines, tail-latency/overhead breakdowns, scaling, and artifact reproducibility.
      - **Empirical AI / ML:** prioritizes falsifiable hypotheses, compute-matched baselines, multi-seed error bars, ablations, leakage controls, and claim-to-evidence alignment.
      - **Natural / Life / Earth Sciences:** prioritizes physical/mechanistic validity, conservation/invariance checks, leakage-free splits, uncertainty quantification, and explicit wet-lab/clinical boundaries.
      - **Statistics / Economics / Finance / Social Science:** prioritizes identification/estimand clarity, asymptotic + finite-sample calibration, placebo/sensitivity checks, and causal vs. associational precision.
@@ -47,10 +47,10 @@ For both `revise` and `review-loop`, return to the earliest affected research st
 2. `literature` (`SCOUT`) — verify missing prior work to `verified_full_text` and update novelty comparisons.
 3. `theory_proofs` (`EXECUTE` / `VERIFY`) — repair proof gaps, test counterexamples, or honestly downgrade unproved theorems.
 4. `experiments_baselines` (`EXECUTE` / `VERIFY`) — add missing baselines, ablations, seeds, or stress tests.
-5. `code_runs` (`EXECUTE` / `VERIFY`) — fix code bugs, create new runs, and seal every finalized run via `easyaris seal create`.
+5. `code_runs` (`EXECUTE` / `VERIFY`) — fix code bugs, create new runs, and record every finalized run via `easyaris run record`.
 6. `manuscript_figures` (`WRITE_MODULAR` / `POLISH_WHOLE`) — update paper prose, tables, figures, and `claim_evidence.md` **only after** upstream layers pass verification.
 
-If the specification changes, repeat `RED_TEAM`. Re-audit changed proof steps and every dependent conclusion. For any change affecting measured results, return to `EXECUTE`, rerun affected methods and controls under the same protocol, assign fresh run IDs, seal outputs and repeat `VERIFY`. Preserve the original failures. If repair is infeasible, downgrade or withdraw the claim and record the loss of scope separately from a successful fix.
+If the specification changes, repeat `RED_TEAM`. Re-audit changed proof steps and every dependent conclusion. For any change affecting measured results, return to `EXECUTE`, rerun affected methods and controls under the same protocol, assign fresh run IDs, record outputs with `easyaris run record`, and repeat `VERIFY`. Preserve the original failures. If repair is infeasible, downgrade or withdraw the claim and record the loss of scope separately from a successful fix.
 
 ### Three Explicit Revision Modes
 
@@ -70,16 +70,16 @@ Before updating issue statuses, preserve the original findings. Include one row 
 
 | Issue and claim ID | Previous evidence and failure | Changed evidence | Independent retest | Disposition |
 | :--- | :--- | :--- | :--- | :--- |
-| Original IDs and any replacements | Prior proof line, plan version or run ID and failed criterion | Revised derivation, verified source, versioned plan or new sealed run IDs | Same challenge, observed result and verifier reference | Open, resolved or downgraded with reason |
+| Original IDs and any replacements | Prior proof line, plan version or run ID and failed criterion | Revised derivation, verified source, versioned plan or new recorded run IDs | Same challenge, observed result and verifier reference | Open, resolved or downgraded with reason |
 
-Mark a scientific issue `resolved` only when the underlying evidence has changed and an independent repeat of the original challenge confirms the fix. A renamed run, new hash alone, rewritten paragraph or smaller issue count supplies no such evidence. For a purely editorial minor, show the corrected passage or rendered figure and a repeat inspection. A downgrade is `wontfix_downgraded`, never a successful repair.
+Mark a scientific issue `resolved` only when the underlying evidence has changed and an independent repeat of the original challenge confirms the fix. A renamed run, rewritten paragraph, or smaller issue count supplies no such evidence. For a purely editorial minor, show the corrected passage or rendered figure and a repeat inspection. A downgrade is `wontfix_downgraded`, never a successful repair.
 
 After verification and manuscript sync, run `easyaris check` and `easyaris audit`. Use `--resolved` with comma-separated IDs for individually verified fixes. The following full-closure example applies **only** if every issue has its own verified change:
 
 ```bash
 easyaris check
 easyaris audit
-easyaris revise complete --revision-id REVISION-001 --summary "Added missing baseline run_003 (sealed), closed Lemma 2 gap, and synced manuscript" --resolve-all
+easyaris revise complete --revision-id REVISION-001 --summary "Added missing baseline run_003, closed Lemma 2 gap, and synced manuscript" --resolve-all
 ```
 
 ---

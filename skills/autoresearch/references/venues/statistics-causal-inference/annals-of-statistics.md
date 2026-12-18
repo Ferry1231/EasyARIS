@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `AoS`).
 - [ ] Evidence balance matches `AoS` standards (Exact minimax/efficiency optimality, non-asymptotic concentration, clean handling of high-dimensional scaling (p >> n), and complete technical supplements.).
 - [ ] Manuscript respects `AoS` length/structure conventions (30 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

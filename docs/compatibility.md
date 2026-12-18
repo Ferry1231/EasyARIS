@@ -12,10 +12,10 @@ Every component below was executed and verified end-to-end on Linux (`Ubuntu 24.
 
 | Component | Verification Status | Evidence |
 | :--- | :---: | :--- |
-| **Core Local Python Toolkit** (`19` stdlib modules under `skills/autoresearch/scripts/`) | **Verified Locally** | Full unit & integration test suite (`pytest -v` and `python3 -m unittest discover -s tests -v`), AST stdlib-only import check |
+| **Core Local Python Toolkit** (`20` stdlib modules under `skills/autoresearch/scripts/`) | **Verified Locally** | Full unit & integration test suite (`pytest -v` and `python3 -m unittest discover -s tests -v`), AST stdlib-only import check |
 | **Unlisted Domain & Venue Detection + Auto-Customization** (`mode_router.py`, `init_project.py`, `catalog_manager.py`) | **Verified Locally** | End-to-end tests creating workspace-local custom domains, custom venues, generated `.md` style guides, `state resume`, and `release` bundles |
 | **24 Built-In Domains × 97 Built-In Venues & Style Guides** | **Verified Locally** | Automated catalog and guide presence checks (`tests/test_modes_and_catalog.py`) |
-| **Scientific Integrity Verification Gates** (`state_manager.py`, `ledger_validator.py`, `archive_sealer.py`, `handoff_builder.py`) | **Verified Locally** | Regression tests covering open blockers, simulated score rejection, transitive stale claim propagation, checksum tamper detection, and blind-review stripping |
+| **Scientific Integrity Verification Gates** (`state_manager.py`, `ledger_validator.py`, `run_recorder.py`, `handoff_builder.py`) | **Verified Locally** | Regression tests covering open blockers, simulated score rejection, transitive stale claim propagation, reproducible run record checks, and blind-review stripping |
 | **Universal Multi-Software Installer & ZIP Exporter** (`installers/install_skill.py`, `install.sh`, `install.ps1`) | **Verified Locally** | Automated dry-run, copy, symlink, deduplication, CLI alias, `--software`, uninstall, and clean `.zip` export tests across all 20 software families (incl. `codebuddy`, `qoder`, `qoder-cn` CLI targets) (`tests/test_installer.py`) |
 | **All Root Plugin & Custom GitHub Marketplace Manifests** (`.claude-plugin/`, `.antigravity-plugin/`, `.agents/plugins/`, `.codex-plugin/`, `.cursor-plugin/`, `.devin-plugin/`, `.github/plugin/`, `.grok-plugin/`, `.kimi-plugin/`, `.muse-plugin/`, `.codebuddy-plugin/`, `.qoder-plugin/`, `.hermes-plugin/`, `gemini-extension.json`, `qwen-extension.json`, `package.json`, `.opencode/`) | **Syntax & Schema Validated Locally** | JSON/YAML/JS/Python parse & path integrity checks across all 22 JSON manifests (7 self-hosted marketplaces) + Hermes/OpenCode/Gemini entries (`tests/test_manifests_and_bilingual.py`, `node --check`, `py_compile`) |
 
@@ -55,4 +55,4 @@ Every component below was executed and verified end-to-end on Linux (`Ubuntu 24.
 `ar_cli.py probe` records local binary availability in `environment_capabilities.json` during `INIT`:
 - Missing `pdflatex` / `latexmk`: manuscript `.tex` sources and `paper-audit` still run; PDF compilation is recorded honestly as skipped rather than faked.
 - Missing `pdftoppm`: TikZ/Matplotlib source checks still run; 300 DPI visual checks report the missing renderer cleanly.
-- Missing `matplotlib` / `sympy` / `numpy`: pure-Python standard-library verification, rational checks, ledger audits, archive integrity seals, and release packaging continue unaffected.
+- Missing `matplotlib` / `sympy` / `numpy`: pure-Python standard-library verification, rational checks, ledger audits, reproducible run checks, and release packaging continue unaffected.

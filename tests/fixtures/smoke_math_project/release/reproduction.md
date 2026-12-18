@@ -1,13 +1,13 @@
 # Reproduction & Verification Guide
 
-## 1. Verify Sealed Experimental Archives
+## 1. Verify Workspace Ledgers & Experiment Runs
 ```bash
 python3 <skill_dir>/scripts/ar_cli.py validate --workspace .
-python3 <skill_dir>/scripts/ar_cli.py seal verify --run-dir runs/run_001_exact_rational
+python3 <skill_dir>/scripts/ar_cli.py run check --run-dir runs/run_001_exact_rational
 ```
 
-## 2. Sealed Runs Included
-- `runs/run_001_exact_rational` (`bundle_sha256=e6f14e3934e1e5b9dd9c7559cbca95a80f53a3db1ccaaf59087e3df7bd8db824`, files=`2`)
+## 2. Recorded Experiment Runs
+- `runs/run_001_exact_rational` (status=`completed`, files=`2`, command=`python3 -S src/verify_bernstein_vs_sos.py --r-max 50 --out-dir runs/run_001_exact_rational`)
 
 ## 3. Environment Probe
 - See `environment_capabilities.json` at the workspace root for exact OS, Python version, CPU/GPU, and TeX/package availability.

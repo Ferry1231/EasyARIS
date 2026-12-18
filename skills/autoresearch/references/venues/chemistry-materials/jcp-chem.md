@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Deep physical/statistical-mechanical insight or methodological breakthrough with clean analytical derivation and thorough numerical convergence verification.
 - **Evidence & Verification Emphasis:** Exact statistical-mechanical consistency (detailed balance, ergodicity, fluctuation-dissipation), analytical limiting checks, and controlled benchmark systems.
-- **Artifact & Reproducibility Expectations:** Deterministic simulation scripts, seeds, and sealed convergence logs.
+- **Artifact & Reproducibility Expectations:** Deterministic simulation scripts, seeds, and recorded convergence logs.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** AIP archival format: concise physical framing, exact theoretical derivation, quantitative error-bar plots, clear physical interpretation.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `J. Chem. Phys.`).
 - [ ] Evidence balance matches `J. Chem. Phys.` standards (Exact statistical-mechanical consistency (detailed balance, ergodicity, fluctuation-dissipation), analytical limiting checks, and controlled benchmark systems.).
 - [ ] Manuscript respects `J. Chem. Phys.` length/structure conventions (15 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

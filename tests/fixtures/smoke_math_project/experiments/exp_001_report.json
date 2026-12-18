@@ -24,9 +24,9 @@
     "runs/run_001_exact_rational/plot_data/gap_scaling.json",
     "manuscript/tables/tab_exact_gaps.tex"
   ],
-  "seal_manifest": "runs/run_001_exact_rational/seal_manifest.json",
   "negative_or_anomalous_observations": [
     "pdflatex, pdftoppm, and matplotlib are not installed in this minimal Linux container; figure compilation gracefully reports tool_missing without crashing."
   ],
-  "completed_at": "2026-12-15T17:02:54Z"
+  "completed_at": "2026-12-15T17:02:54Z",
+  "run_manifest": "runs/run_001_exact_rational/run_manifest.json"
 }

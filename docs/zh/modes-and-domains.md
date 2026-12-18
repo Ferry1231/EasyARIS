@@ -68,7 +68,7 @@ easyaris start "帮我研究大模型推理的 KV Cache 压缩，面向 ICML，�
 | **`focused`** | 锁定单一研究分支（`TRK-001`）持续深入直至完稿。 | `track add`（限制仅允许 1 条活跃分支） |
 | **`multi-candidate`** | 同时探索多个候选方案，严格依据早期客观证伪与基线实验结果淘汰较弱方向。 | `track add` -> `track score` -> `track prune` |
 | **`adaptive`** | 前期在有限预算内多路探索并客观评估、淘汰弱项，随后调用 `track focus` 将全部剩余资源集中于最优方向。 | `track add` -> `track score` -> `track prune` -> `track focus` |
-| **`portfolio`** | 在 `tracks/<track-id>/` 下并行维护多个完全独立的研究子项目，各自拥有独立的状态记录、结论清单、哈希归档与发布包。 | `track add` -> `track init-subproject` |
+| **`portfolio`** | 在 `tracks/<track-id>/` 下并行维护多个完全独立的研究子项目，各自拥有独立的状态记录、结论清单、实验运行记录与发布包。 | `track add` -> `track init-subproject` |
 
 ---
 

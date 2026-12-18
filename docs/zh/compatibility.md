@@ -15,7 +15,7 @@ EasyARIS 严格遵循如实标注原则：**除非在本地真实安装并运行
 | **核心本地 Python 工具链**（`skills/autoresearch/scripts/` 下 20 个纯标准库模块） | **已本地实测通过** | 全量自动化测试（`pytest -v` 与 `unittest`）及纯标准库依赖静态检查 |
 | **未内置领域与期刊会议识别及自动定制**（`mode_router.py`、`init_project.py`、`catalog_manager.py`） | **已本地实测通过** | 端到端测试：自动识别未收录领域与期刊、生成工作区局部配置与 `.md` 风格指南、`state resume` 断点恢复与 `release` 打包 |
 | **24 个内置一级学科 × 97 个顶会顶刊风格目录** | **已本地实测通过** | 自动化目录完整性与风格指南检查（`tests/test_modes_and_catalog.py`） |
-| **科研诚信校验机制**（`state_manager.py`、`ledger_validator.py`、`archive_sealer.py`、`handoff_builder.py`） | **已本地实测通过** | 回归测试：未解决严重问题拦截、拒绝虚构高分绕过、假设变更过期传播、哈希篡改检测、盲审材料去偏 |
+| **科研诚信校验机制**（`state_manager.py`、`ledger_validator.py`、`run_recorder.py`、`handoff_builder.py`） | **已本地实测通过** | 回归测试：未解决严重问题拦截、拒绝虚构高分绕过、假设变更过期传播、实验运行记录校验、盲审材料去偏 |
 | **20 款软件通用安装器与压缩包导出**（`installers/install_skill.py`、`install.sh`、`install.ps1`） | **已本地实测通过** | 覆盖全部 20 款软件家族（含 `codebuddy`、`qoder`、`qoder-cn` 命令行目标、`--software` 与各 CLI 别名）的试运行、复制、软链接、路径去重、卸载与纯净压缩包导出测试 |
 | **仓库根目录全部插件与自建市场清单**（22 份 JSON 清单含 7 套自建市场 + Hermes / OpenCode / Gemini 适配文件） | **已完成本地语法与路径校验** | JSON / YAML / JS / Python 语法检查及引用路径存在性测试（`tests/test_manifests_and_bilingual.py`） |
 
@@ -55,4 +55,4 @@ EasyARIS 严格遵循如实标注原则：**除非在本地真实安装并运行
 在初始化阶段运行 `ar_cli.py probe` 会把本机工具情况写入 `environment_capabilities.json`：
 - 缺少 `pdflatex` 或 `latexmk`：仍可完成论文源码生成与 `paper-audit` 静态检查，编译步骤如实标记为跳过而不造假。
 - 缺少 `pdftoppm`：仍可运行绘图脚本与源码检查，300 DPI 图片视觉核查会清晰提示缺少渲染工具。
-- 缺少 `matplotlib`、`sympy` 或 `numpy`：纯标准库精确计算、结论核验清单检查、实验哈希归档与最终打包均正常运行。
+- 缺少 `matplotlib`、`sympy` 或 `numpy`：纯标准库精确计算、结论核验清单检查、实验运行记录校验与最终打包均正常运行。

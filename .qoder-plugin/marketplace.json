@@ -12,7 +12,7 @@
     {
       "name": "autoresearch",
       "source": "./",
-      "description": "Subscription-based cross-software scientific research workflow across 24 academic domains and 97 venues with automatic custom-domain setup, proof auditing, sealed experiments, blind review, and modular LaTeX writing.",
+      "description": "Subscription-based cross-software scientific research workflow across 24 academic domains and 97 venues with automatic custom-domain setup, proof auditing, reproducible experiments, blind review, and modular LaTeX writing.",
       "version": "0.3.0",
       "category": "research",
       "tags": [

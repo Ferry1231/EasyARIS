@@ -135,16 +135,16 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
     # Runs inventory
     runs_summary: list[dict[str, Any]] = []
     runs_dir = ws / "runs"
-    tampered_set = set(audit["runs"]["tampered_runs"])
+    invalid_set = set(audit["runs"]["invalid_runs"])
     if runs_dir.exists():
         for child in sorted(runs_dir.iterdir()):
             if child.is_dir():
-                sealed = (child / "seal_manifest.json").is_file()
+                recorded = (child / "run_manifest.json").is_file()
                 runs_summary.append(
                     {
                         "run_id": child.name,
-                        "sealed": sealed,
-                        "tampered": child.name in tampered_set,
+                        "recorded": recorded,
+                        "valid": recorded and child.name not in invalid_set,
                     }
                 )
 
@@ -219,7 +219,7 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
             "open_blockers": audit["reviews"]["open_blockers"],
             "stale_claims": audit["claims"]["stale_claims"],
             "unverified_theorem_promotions": audit["claims"]["unverified_theorem_promotions"],
-            "tampered_runs": audit["runs"]["tampered_runs"],
+            "invalid_runs": audit["runs"]["invalid_runs"],
             "errors": audit["errors"],
             "warnings": audit["warnings"],
         },
@@ -282,7 +282,7 @@ def format_progress_markdown(report: dict[str, Any]) -> str:
             f"- **Literature:** {deliv['literature_count']} entries ({deliv['literature_by_status'] or 'none'})",
             f"- **Claims:** {deliv['claims_count']} entries (stale: {len(health['stale_claims'])}, unverified theorem promotions: {len(health['unverified_theorem_promotions'])})",
             f"- **Proofs:** {len(deliv['proofs'])} file(s)" + (f" — {', '.join(deliv['proofs'][:5])}" if deliv["proofs"] else ""),
-            f"- **Runs:** {len(deliv['runs'])} dir(s) (sealed: {sum(1 for r in deliv['runs'] if r['sealed'])}, tampered: {len(health['tampered_runs'])})",
+            f"- **Runs:** {len(deliv['runs'])} dir(s) (recorded: {sum(1 for r in deliv['runs'] if r['recorded'])}, invalid: {len(health['invalid_runs'])})",
             f"- **Reviews:** {len(deliv['reviews'])} file(s) (open blockers: {len(health['open_blockers'])}) | **Revisions:** {len(deliv.get('revisions', []))} file(s)",
             f"- **Manuscript:** {len(deliv['manuscript'])} file(s)" + (f" — {', '.join(deliv['manuscript'][:5])}" if deliv["manuscript"] else ""),
             f"- **Checkpoints:** {len(deliv['checkpoints'])} file(s) | **Release:** {len(deliv['release'])} file(s)",

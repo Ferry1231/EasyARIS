@@ -29,7 +29,7 @@
       meta_sub: "Subscription-Only",
       hero_expansion: "Easy Auto-Research In Sleep",
       hero_desc:
-        "Low-cost, end-to-end automated research using only the AI coding subscription you already have — from one sentence to runnable code, SHA-256-sealed experiments, a complete LaTeX paper, and a multi-round independent Review–Revision Loop.",
+        "Low-cost, end-to-end automated research using only the AI coding subscription you already have — from one sentence to runnable code, reproducible experiments, a complete LaTeX paper, and a multi-round independent Review–Revision Loop.",
       hero_cta_install: "Install in One Prompt",
       hero_cta_demo: "Try Interactive Router",
       hero_cta_github: "Repository →",
@@ -53,7 +53,7 @@
         "Begin with a broad discipline, a research direction, a concrete topic, or your own specific idea. One sentence drives literature verification, derivations, runnable code, figures, and a complete LaTeX paper.",
       p3_title: "Verifiable Outputs & Review Loop",
       p3_body:
-        "20 zero-dependency local Python scripts guard citations, assumption propagation, and SHA-256 experiment seals — paired with a domain-routed independent peer-review and whole-project revision loop (default 5 rounds, external models supported).",
+        "20 zero-dependency local Python scripts guard citations, assumption propagation, and reproducible experiment logs — paired with a domain-routed independent peer-review and whole-project revision loop (default 5 rounds, external models supported).",
       demo_eyebrow: "Interactive Preview",
       demo_title: "One sentence is all you need to start.",
       demo_lead:
@@ -86,7 +86,7 @@
       loop_c: "Paste or pass an external peer-review directly to drive upstream project-wide revision",
       out1_title: "Verified Paper + Code Bundle",
       out1_desc:
-        "Every headline theorem proved, citations verified, experiment runs SHA-256 sealed, and LaTeX manuscript audited with zero open blockers.",
+        "Every headline theorem proved, citations verified, experiment runs reproducibly logged, and LaTeX manuscript audited with zero open blockers.",
       out2_title: "Honest Negative Result",
       out2_desc:
         "When a counterexample refutes the conjecture or baselines prevail, EasyARIS packages the exact falsification evidence instead of hiding failures.",
@@ -96,7 +96,7 @@
       ev_eyebrow: "Verifiable Outputs",
       ev_title: "Not just generated text — hard checks enforced on disk.",
       ev_lead:
-        "Below is a real local capture of ar_cli.py running on the repository's reproducible test fixtures: routing a prompt, blocking an unproved theorem even when a fake 'Strong Accept / Oral' score is injected, verifying workspace ledgers, and sealing a hashed release.",
+        "Below is a real local capture of ar_cli.py running on the repository's reproducible test fixtures: routing a prompt, blocking an unproved theorem even when a fake 'Strong Accept / Oral' score is injected, verifying workspace ledgers, and packaging a structured release bundle.",
       tbl_fixture: "Offline Test Fixture",
       tbl_tests: "What It Guards",
       tbl_result: "Deterministic Outcome",
@@ -106,9 +106,9 @@
       fx1_out:
         "Blocks drafting when CLM-002 is disproved by f(x)=x^2, ignoring an injected 'Strong Accept / Oral (9/10)' score until downgraded honestly.",
       fx2_name: "Bernstein vs. SOS Smoke",
-      fx2_what: "Exact proofs, citations & SHA-256 seals",
+      fx2_what: "Exact proofs, citations & run logs",
       fx2_out:
-        "Verifies exact rational proof artifacts, citations, and immutable run fingerprints, then builds a hashed release/ bundle.",
+        "Verifies exact rational proof artifacts, citations, and recorded run manifests, then builds a reproducible release/ bundle.",
       fx3_name: "Stale-Claim Propagation",
       fx3_what: "Silent assumption drift",
       fx3_out:
@@ -168,7 +168,7 @@
       meta_sub: "仅需 AI 软件会员",
       hero_expansion: "Easy Auto-Research In Sleep",
       hero_desc:
-        "只靠手头已有的 AI 软件会员，就能低成本跑完一整套端到端自动科研——从一句话出发，自动产出可运行代码、带 SHA-256 指纹的实验结果、完整 LaTeX 论文，并通过多轮独立审稿与全项目修订持续打磨。",
+        "只靠手头已有的 AI 软件会员，就能低成本跑完一整套端到端自动科研——从一句话出发，自动产出可运行代码、可复现实验结果、完整 LaTeX 论文，并通过多轮独立审稿与全项目修订持续打磨。",
       hero_cta_install: "一句话安装",
       hero_cta_demo: "在线体验一句话路由",
       hero_cta_github: "访问 GitHub 仓库 →",
@@ -192,7 +192,7 @@
         "无论手头只有一个宽泛学科、一个研究方向、一个具体课题，还是已有具体方案，发一句话就能跑完查文献、推导证明、写代码跑实验、画图到写完完整 LaTeX 论文。",
       p3_title: "经得起检验的产出 + 多轮审修循环",
       p3_body:
-        "20 个零第三方依赖的本地 Python 脚本核查引用真伪、前提变动传播与 SHA-256 实验指纹，并内置默认 5 轮（可自定义、支持引入外部大模型审稿）的独立审稿与全项目修订循环。",
+        "20 个零第三方依赖的本地 Python 脚本核查引用真伪、前提变动传播与可复现实验运行记录，并内置默认 5 轮（可自定义、支持引入外部大模型审稿）的独立审稿与全项目修订循环。",
       demo_eyebrow: "交互体验",
       demo_title: "一句话就能自动选好全部科研配置。",
       demo_lead:
@@ -224,7 +224,7 @@
       loop_b: "方式 B：导出脱敏提示词交给外部大模型审稿，再导入结果驱动修订",
       loop_c: "方式 C：直接贴入外部 Peer-Review 审稿意见，反向定位并修订整个项目",
       out1_title: "通过核验的论文与代码包",
-      out1_desc: "核心定理完成证明核验、引用全部有据可查、实验目录打上 SHA-256 指纹且论文审计零阻塞项。",
+      out1_desc: "核心定理完成证明核验、引用全部有据可查、实验运行完整记录且论文审计零阻塞项。",
       out2_title: "诚实的负结果报告",
       out2_desc: "当反例推翻猜想或方法打不过强基线时，如实输出反证证据与局限报告，绝不硬凑论文。",
       out3_title: "干净的预算上限暂停",
@@ -232,7 +232,7 @@
       ev_eyebrow: "真实核验效果",
       ev_title: "不只是“写出一篇像论文的文字”，而是磁盘级硬检查。",
       ev_lead:
-        "下图是本机直接运行 ar_cli.py 测试仓库内置离线夹具的真实输出：演示一句话路由、无视虚构“Strong Accept / Oral”高分并拦截未证定理、工作区核验通过及 SHA-256 发布清单打包。",
+        "下图是本机直接运行 ar_cli.py 测试仓库内置离线夹具的真实输出：演示一句话路由、无视虚构“Strong Accept / Oral”高分并拦截未证定理、工作区核验通过及结构化发布目录打包。",
       tbl_fixture: "离线复现测试项目",
       tbl_tests: "验证的核心机制",
       tbl_result: "确定性实测结果",
@@ -241,8 +241,8 @@
       fx1_what: "未证定理与虚构高分绕过",
       fx1_out: "CLM-002 被反例 f(x)=x^2 推翻时，无视注入的“Strong Accept / Oral (9/10)”虚构高分，直接拦住写作，直到如实降级为负结果。",
       fx2_name: "数学推导烟测",
-      fx2_what: "精确证明、引用与 SHA-256 指纹",
-      fx2_out: "核对有理数精确证明产物、文献引用与不可变实验指纹，随后打包带哈希的 release/ 发布目录。",
+      fx2_what: "精确证明、引用与运行记录",
+      fx2_out: "核对有理数精确证明产物、文献引用与实验运行记录，随后打包结构化的 release/ 发布目录。",
       fx3_name: "假设改动传播测试",
       fx3_what: "防止上游假设修改后前后矛盾",
       fx3_out: "上游前提一变，所有依赖它的下游定理自动标为 stale: true，重新核验前禁止进入写作阶段。",
@@ -303,20 +303,20 @@
       zh: { label: "02 · 早期证伪与分支淘汰", copper: true, text: "打不过简单基线或遇到反例的候选思路会被尽早淘汰并记录原因，避免浪费算力写出一篇站不住脚的论文。" },
     },
     execute: {
-      en: { label: "03 · SPECIFY, PROVE & SEALED RUNS", copper: false, text: "Locks exact assumptions and falsification criteria, develops line-by-line proofs and runnable code in an isolated .venv, and seals every run with SHA-256." },
-      zh: { label: "03 · 定死假设、推导与带指纹实验", copper: false, text: "锁定前提假设与证伪标准，在隔离 .venv 中跑出可复现实验与逐行证明，并为每次运行生成 SHA-256 指纹。" },
+      en: { label: "03 · SPECIFY, PROVE & RECORDED RUNS", copper: false, text: "Locks exact assumptions and falsification criteria, develops line-by-line proofs and runnable code in an isolated .venv, and records every run's command, seeds, and raw metrics." },
+      zh: { label: "03 · 定死假设、推导与可复现实验", copper: false, text: "锁定前提假设与证伪标准，在隔离 .venv 中跑出可复现实验与逐行证明，并完整记录每次运行的命令、种子与原始指标。" },
     },
     loop: {
       en: { label: "04 · 5-ROUND REVIEW–REVISION LOOP", copper: true, text: "Domain/venue-routed independent peer-review (internal or external model) drives upstream whole-project revisions with a report and pause after every round." },
       zh: { label: "04 · 默认 5 轮独立审稿与全项目修订", copper: true, text: "按学科与期刊标准独立审稿（支持内部或引入外部大模型），驱动课题/证明/代码/论文全项目返工，每轮输出报告由你把关。" },
     },
     gate: {
-      en: { label: "05 · DETERMINISTIC HARD GATES (G0–G7)", copper: false, text: "Local Python scripts block drafting or packaging if any open blocker, stale claim, unverified citation, unproved theorem, or tampered run remains." },
-      zh: { label: "05 · 磁盘级硬门禁（G0–G7）", copper: false, text: "只要存在未解决致命问题、过期结论、未核验引用、未证定理或被篡改的实验目录，本地脚本直接拦截不放行。" },
+      en: { label: "05 · DETERMINISTIC HARD GATES (G0–G7)", copper: false, text: "Local Python scripts block drafting or packaging if any open blocker, stale claim, unverified citation, unproved theorem, or incomplete run record remains." },
+      zh: { label: "05 · 磁盘级硬门禁（G0–G7）", copper: false, text: "只要存在未解决致命问题、过期结论、未核验引用、未证定理或残缺异常的实验记录，本地脚本直接拦截不放行。" },
     },
     deliverable: {
-      en: { label: "06 · VERIFIED PAPER, CODE & RELEASE", copper: false, text: "Outputs a complete LaTeX paper, publication-grade 300 DPI figures, reproducible code, and a SHA-256 release manifest — or an honest negative-result report." },
-      zh: { label: "06 · 完整论文、代码与哈希发布包", copper: false, text: "最终产出完整 LaTeX 论文、300 DPI 科研图表、可复现代码与带哈希发布清单；若想法被证伪，则诚实输出负结果报告。" },
+      en: { label: "06 · VERIFIED PAPER, CODE & RELEASE", copper: false, text: "Outputs a complete LaTeX paper, publication-grade 300 DPI figures, reproducible code, and a structured release bundle — or an honest negative-result report." },
+      zh: { label: "06 · 完整论文、代码与发布目录", copper: false, text: "最终产出完整 LaTeX 论文、300 DPI 科研图表、可复现代码与结构化发布清单；若想法被证伪，则诚实输出负结果报告。" },
     },
   };
 
@@ -343,12 +343,12 @@
     { code: "SELECT", gate: "G1_literature", next: "SPECIFY, SCOUT, STOP", en: { title: "Rank, Prune & Focus", desc: "Scores candidate branches on early objective evidence, prunes weak or refuted lines, and locks the winning track or portfolio.", art: "decisions/DEC_*.json, checkpoints/CP_*.md · easyaris tracks" }, zh: { title: "客观评分、淘汰与聚焦", desc: "依据早期客观证据给候选分支打分，果断淘汰较弱或被证伪的方向，聚焦最有价值的主线。", art: "decisions/DEC_*.json, checkpoints/CP_*.md · easyaris tracks" } },
     { code: "SPECIFY", gate: "G2_specification", next: "RED_TEAM, SELECT, SCOUT, STOP", en: { title: "Formal Definitions & Falsification Plan", desc: "Locks exact mathematical definitions, quantifiers, assumptions, baselines, compute budget, and explicit criteria that would falsify the hypothesis.", art: "plans/PLAN-*.json, claims/ledger.jsonl, checkpoints/CP_*.md" }, zh: { title: "锁死定义、假设与证伪标准", desc: "写死精确定义、假设前提、基线方案与“什么结果会推翻本假设”的预承诺证伪标准。", art: "plans/PLAN-*.json, claims/ledger.jsonl, checkpoints/CP_*.md" } },
     { code: "RED_TEAM", gate: "G2_specification", next: "EXECUTE, SPECIFY, SCOUT, DECIDE, STOP", en: { title: "Blind Adversarial Critique", desc: "Builds a bias-stripped handoff packet and runs an isolated critic to try breaking definitions, novelty, or baseline fairness before heavy execution.", art: "reviews/REV-*.json · easyaris handoff build" }, zh: { title: "独立盲审挑刺预审", desc: "生成去除夸大词的脱敏盲审包，由独立视角提前找定义漏洞、新颖性硬伤与基线缺陷。", art: "reviews/REV-*.json · easyaris handoff build" } },
-    { code: "EXECUTE", gate: "G3_theory / G4_experiments", next: "VERIFY, DECIDE, STOP", en: { title: "Proofs, Code & Sealed Experiments", desc: "Develops full line-by-line proofs and reproducible experiments with decoupled plot_data/, sealing every run directory with SHA-256.", art: "proofs/*, src/*, runs/<id>/* · easyaris seal create" }, zh: { title: "推导证明、写代码与封存实验", desc: "完成逐行数学证明与可复现实验代码，将原始绘图数据与绘图脚本解耦，并用 SHA-256 封存每次实验目录。", art: "proofs/*, src/*, runs/<id>/* · easyaris seal create" } },
-    { code: "VERIFY", gate: "G5_verification", next: "DECIDE, EXECUTE, STOP", en: { title: "Independent Proof & Run Audit", desc: "Validates claim dependencies, propagates stale flags on upstream changes, verifies SHA-256 seals, and runs independent verification.", art: "reviews/REV-*.json · easyaris check & seal verify" }, zh: { title: "独立复核与一致性校验", desc: "核验结论依赖与假设变更后的过期标记、检查 SHA-256 实验指纹，并完成独立盲审复核。", art: "reviews/REV-*.json · easyaris check & seal verify" } },
+    { code: "EXECUTE", gate: "G3_theory / G4_experiments", next: "VERIFY, DECIDE, STOP", en: { title: "Proofs, Code & Recorded Experiments", desc: "Develops full line-by-line proofs and reproducible experiments with decoupled plot_data/, recording each run's command, seeds, and raw metrics.", art: "proofs/*, src/*, runs/<id>/* · easyaris run record" }, zh: { title: "推导证明、写代码与实验记录", desc: "完成逐行数学证明与可复现实验代码，将原始绘图数据与绘图脚本解耦，并记录每次运行的命令、种子与原始指标。", art: "proofs/*, src/*, runs/<id>/* · easyaris run record" } },
+    { code: "VERIFY", gate: "G5_verification", next: "DECIDE, EXECUTE, STOP", en: { title: "Independent Proof & Run Audit", desc: "Validates claim dependencies, propagates stale flags on upstream changes, checks recorded run manifests, and runs independent verification.", art: "reviews/REV-*.json · easyaris check & run check" }, zh: { title: "独立复核与一致性校验", desc: "核验结论依赖与假设变更后的过期标记、检查实验运行记录完整性，并完成独立盲审复核。", art: "reviews/REV-*.json · easyaris check & run check" } },
     { code: "DECIDE", gate: "G0–G6 Hard Gate", next: "WRITE_MODULAR, EXECUTE, SPECIFY, SCOUT, PACKAGE, STOP", en: { title: "Evidence-Based Go / Backtrack / Negative", desc: "Evaluates gates G0–G6 strictly: proceed to drafting, backtrack upstream to fix flaws, or honestly package a negative result.", art: "decisions/DEC_*.json · easyaris report" }, zh: { title: "基于证据拍板（成稿 / 打回 / 负结果）", desc: "严格对照 G0–G6 门禁：通过则进入写作，有硬伤则打回返工，被证伪则诚实转入负结果打包。", art: "decisions/DEC_*.json · easyaris report" } },
     { code: "WRITE_MODULAR", gate: "G6_claim_evidence", next: "POLISH_WHOLE, VERIFY, DECIDE, STOP", en: { title: "Proof-First Section Drafting & Figures", desc: "Drafts proofs first, then publication-grade TikZ/Matplotlib figures (300 DPI QA), then each LaTeX section grounded 1-to-1 in verified claims.", art: "manuscript/* · easyaris fig-render" }, zh: { title: "逐节起草论文与 300 DPI 科研配图", desc: "按“先证明、再图表、后正文”顺序逐节写完 LaTeX，配合 TikZ/Matplotlib 渲染与 300 DPI 视觉质检。", art: "manuscript/* · easyaris fig-render" } },
     { code: "POLISH_WHOLE", gate: "G7_deliverables", next: "PACKAGE, WRITE_MODULAR, DECIDE, STOP", en: { title: "Whole-Paper Audit & Review–Revision Loop", desc: "Runs LaTeX/PDF lint, page-budget fit, claim-evidence sync, and the 5-round independent Review–Revision Loop (internal or external model).", art: "reviews/PEER_REV-*.md, revisions/* · easyaris audit & review-loop" }, zh: { title: "通篇统稿审计与多轮审修循环", desc: "检查 LaTeX 排版、页数限制、表题与引用同步，并可执行默认 5 轮独立审稿与全项目修订循环。", art: "reviews/PEER_REV-*.md, revisions/* · easyaris audit & review-loop" } },
-    { code: "PACKAGE", gate: "G7_deliverables", next: "STOP", en: { title: "Hashed Release Bundle", desc: "Packages manifest.json, claim_evidence.md, limitations.md, disclosure.md, and reproduction.md with honest terminal outcome.", art: "release/* · easyaris release" }, zh: { title: "打包带哈希的完整发布目录", desc: "输出 manifest.json、证据对照表、局限性说明、AI 披露声明与一键复现指引，标明真实结局类型。", art: "release/* · easyaris release" } },
+    { code: "PACKAGE", gate: "G7_deliverables", next: "STOP", en: { title: "Structured Release Bundle", desc: "Packages manifest.json, claim_evidence.md, limitations.md, disclosure.md, and reproduction.md with honest terminal outcome.", art: "release/* · easyaris release" }, zh: { title: "打包结构化可复现发布目录", desc: "输出 manifest.json、证据对照表、局限性说明、AI 披露声明与一键复现指引，标明真实结局类型。", art: "release/* · easyaris release" } },
     { code: "STOP", gate: "Terminal State", next: "Reopenable via revise --apply-backtrack", en: { title: "Clean Terminal Handoff", desc: "Ends cleanly as verified_draft, negative_result, or incomplete_budget_stop. Can always be reopened for external peer-review revisions.", art: "checkpoints/CP_final.md · easyaris status" }, zh: { title: "安全收尾（支持外部审稿重启）", desc: "以完整初稿、负结果报告或预算暂停三种诚实结局之一干净收尾；收到外部审稿意见后可随时重启修订。", art: "checkpoints/CP_final.md · easyaris status" } },
   ];
 
@@ -393,7 +393,7 @@
         { id: "focused", title: "认准一条深挖", desc: "锁定单个研究方案（TRK-001）从规格定义一路深挖到最终成稿。", ex: "具体方案（idea-driven）默认策略" },
         { id: "multi-candidate", title: "多方案赛马", desc: "同时测试多个竞争思路，谁数据弱或被证伪就淘汰谁（软件支持并行子代理时可真正并行）。", ex: "具体课题（topic-driven）默认策略" },
         { id: "adaptive", title: "先探路再聚焦", desc: "前期花少量预算多试几条路，淘汰弱项后把剩余全部资源集中到最强方向上。", ex: "学科 / 方向起点默认策略" },
-        { id: "portfolio", title: "多课题并进", desc: "在 tracks/<id>/ 下同时维护多个独立子课题，各自拥有独立台账、实验封印与发布包。", ex: "适合并行推进多个小项目" },
+        { id: "portfolio", title: "多课题并进", desc: "在 tracks/<id>/ 下同时维护多个独立子课题，各自拥有独立台账、实验运行记录与发布包。", ex: "适合并行推进多个小项目" },
       ],
     },
   };
@@ -476,7 +476,7 @@ easyaris review-loop start --rounds 5
 easyaris review-loop status
 
 # After applying Round 1 project fixes, continue to Round 2 (emits Round 2 report)
-easyaris review-loop continue --summary "Closed Theorem 2 gap and added sealed run_003" --resolve-all
+easyaris review-loop continue --summary "Closed Theorem 2 gap and recorded run_003" --resolve-all
 
 # Or stop manually at any round (writes final loop summary report)
 easyaris review-loop stop --reason "All blockers and majors resolved"`,
@@ -489,7 +489,7 @@ easyaris review-loop start --rounds 5
 easyaris review-loop status
 
 # 完成第 1 轮全项目修改后，继续进入第 2 轮（自动生成第 2 轮审稿报告）
-easyaris review-loop continue --summary "补全定理 2 证明并封存新实验 run_003" --resolve-all
+easyaris review-loop continue --summary "补全定理 2 证明并记录新实验 run_003" --resolve-all
 
 # 任意一轮满意后手动停止（自动生成最终汇总报告）
 easyaris review-loop stop --reason "所有致命和主要问题均已解决"`,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decoupled Matplotlib scaling plot reading strictly from sealed plot_data/gap_scaling.json."""
+"""Decoupled Matplotlib scaling plot reading strictly from recorded plot_data/gap_scaling.json."""
 
 from __future__ import annotations
 

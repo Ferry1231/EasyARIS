@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `IEEE T-RO`).
 - [ ] Evidence balance matches `IEEE T-RO` standards (End-to-end reliability, explicit failure cases, uncertainty/noise robustness, and strong theoretical-experimental coherence.).
 - [ ] Manuscript respects `IEEE T-RO` length/structure conventions (16 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

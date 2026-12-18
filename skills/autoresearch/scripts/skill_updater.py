@@ -154,8 +154,8 @@ def _git_is_dirty(repo_root: Path) -> bool:
 
 
 def compute_skill_fingerprint(skill_dir: Path) -> str:
-    """Deterministic SHA-256 fingerprint across skill files (excluding caches & version marker)."""
-    h = hashlib.sha256()
+    """Deterministic content digest across skill files to detect local updates."""
+    h = hashlib.blake2b(digest_size=8)
     root = skill_dir.resolve()
     for fpath in sorted(root.rglob("*")):
         if not fpath.is_file():
@@ -171,7 +171,7 @@ def compute_skill_fingerprint(skill_dir: Path) -> str:
         h.update(b"\0")
         h.update(fpath.read_bytes())
         h.update(b"\0")
-    return h.hexdigest()[:16]
+    return h.hexdigest()
 
 
 def inspect_installed_skill(skill_dir: Path) -> dict[str, Any]:

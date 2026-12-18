@@ -14,7 +14,7 @@
    - 起步模板位于 `skills/autoresearch/assets/templates/tikz_teaser_starter.tex`。
 2. **定量实验数据图（数据与绘图解耦的 Matplotlib 脚本）：**
    - 严禁把模型训练或求解循环写进绘图脚本。
-   - 必须从经过哈希校验归档的 `runs/<run-id>/plot_data/` 读取数据文件，再独立绘制高分辨率矢量 PDF 与 PNG 图表。
+   - 必须从已记录归档的 `runs/<run-id>/plot_data/` 读取数据文件，再独立绘制高分辨率矢量 PDF 与 PNG 图表。
    - 起步模板位于 `skills/autoresearch/assets/templates/matplotlib_pub_starter.py`。
 
 ---

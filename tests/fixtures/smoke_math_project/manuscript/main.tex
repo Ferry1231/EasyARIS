@@ -20,7 +20,7 @@
 We present a self-contained, exact-rational verification study contrasting classical linear Bernstein-basis polynomial minimization against semidefinite sum-of-squares (SOS) certification for the canonical convex quadratic $f(x) = x^2$ on the compact interval $[-1, 1]$, whose true global minimum is $\fstar = 0$.
 Working strictly in exact rational arithmetic over $\Q$, we prove that for every integer relaxation degree $r \ge 2$, the degree-$r$ Bernstein coefficient lower bound exhibits a sharp parity-dependent saturation gap: $\gBern(r) - \fstar = -1/(r - 1)$ whenever $r \ge 2$ is even and $\gBern(r) - \fstar = -1/r$ whenever $r \ge 3$ is odd.
 In sharp contrast, the degree-2 SOS relaxation achieves exact zero gap $\gSOS(2) - \fstar = 0$ via an explicit rank-one positive semidefinite Gram matrix.
-All identities are independently replayed in zero-dependency rational arithmetic over degrees $r \in \{2, \dots, 50\}$ and sealed with SHA-256 archive verification.
+All identities are independently replayed in zero-dependency rational arithmetic over degrees $r \in \{2, \dots, 50\}$ with logged reproducible run outputs.
 \end{abstract}
 
 \section{Problem Formulation and Background}
@@ -50,13 +50,13 @@ At degree $r = 2$, the sum-of-squares relaxation with monomial basis $m(x) = (1,
 
 \section{Exact Rational Verification}
 We executed an independent zero-dependency exact rational replay script (\texttt{verify\_bernstein\_vs\_sos.py}) under isolated Python execution across every integer $r \in \{2, \dots, 50\}$.
-Table~\ref{tab:exact-gaps} summarizes representative exact rational bounds generated directly from the sealed archive.
+Table~\ref{tab:exact-gaps} summarizes representative exact rational bounds generated directly from the recorded run outputs.
 No floating-point tolerance is used in verifying either the polynomial basis identity in $\Q[t]$ or the Gram positive semidefiniteness check in $\Q[x]$.
 
 \input{tables/tab_exact_gaps.tex}
 
 \section{Limitations and Scope}
-This miniature smoke study intentionally analyzes a univariate quadratic target to validate every deterministic stage of the workflow (exact rational replay, SHA-256 sealing, isolated blind review, LaTeX linting, and hashed release packaging).
+This miniature smoke study intentionally analyzes a univariate quadratic target to validate every deterministic stage of the workflow (exact rational replay, reproducible run recording, isolated blind review, LaTeX linting, and release packaging).
 Multivariate non-convex extensions require external SDP solvers and rational rounding proofs beyond this self-contained benchmark.
 
 \bibliographystyle{plain}

@@ -24,7 +24,7 @@ budgets:
   cost_budget_usd: "unknown"
 guardrails:
   allow_auto_submit: false
-  require_sealed_runs: true
+  require_recorded_runs: true
   require_blind_review: true
   allow_unverified_citations: false
   venue_restricted_literature_search: false

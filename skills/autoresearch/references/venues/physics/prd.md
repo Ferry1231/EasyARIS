@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Solid, reproducible analytical or computational physics study with complete error budgets, systematic uncertainty quantification, and thorough comparison to prior models.
 - **Evidence & Verification Emphasis:** Full systematic error bars, discretization/cutoff extrapolation, parameter-space sensitivity, and careful physical interpretation.
-- **Artifact & Reproducibility Expectations:** Reproducible code + sealed parameter tables and convergence logs.
+- **Artifact & Reproducibility Expectations:** Reproducible code + recorded parameter tables and convergence logs.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** Structured APS article with detailed methodology, explicit numerical convergence plots, and balanced discussion of theoretical uncertainties.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `PRD`).
 - [ ] Evidence balance matches `PRD` standards (Full systematic error bars, discretization/cutoff extrapolation, parameter-space sensitivity, and careful physical interpretation.).
 - [ ] Manuscript respects `PRD` length/structure conventions (Flexible / Archival journal length) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

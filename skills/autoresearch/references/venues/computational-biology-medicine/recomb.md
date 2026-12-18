@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `RECOMB`).
 - [ ] Evidence balance matches `RECOMB` standards (Mathematical rigor (proofs of complexity, approximation, identifiability, or statistical consistency) paired with clean biological simulation/benchmark validation.).
 - [ ] Manuscript respects `RECOMB` length/structure conventions (15 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

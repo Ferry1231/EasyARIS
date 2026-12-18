@@ -15,7 +15,7 @@
 - `G7_deliverables`: `pass`
 
 ## Milestone Summary
-- Packaged verified_draft release bundle with SHA-256 manifest
+- Packaged verified_draft release bundle with structured release manifest
 
 ## Next Step
 - Terminate cleanly in STOP

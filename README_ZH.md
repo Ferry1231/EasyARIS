@@ -32,7 +32,7 @@
 
 - **低成本，有 AI 软件会员就能用：** 不需要再额外买昂贵的模型 API。只要你有 **WorkBuddy**、**Codex**、**Claude Code**、**Antigravity**、**Cursor / Grok Build**、**Qoder** 或各类命令行工具的会员（共支持 **20 款主流 AI 编程软件**），把 EasyARIS 装进去就能直接开跑。
 - **四个研究起点，一句话全自动端到端科研：** 不管你手头只有一个宽泛学科、一个研究方向、一个具体课题，还是已经想好的方案，发一句话就能全自动推进——从查文献、推公式、写代码、跑实验到画出图表、写完完整 LaTeX 论文。
-- **产出经得起检验 + 高质量循环审修（Review–Revision Loop）：** 本地纯标准库脚本（`skills/autoresearch/scripts/ar_cli.py`）自动核查引用、证明与实验文件指纹，并内置**默认 5 轮（可自定义）的独立审稿与全项目修订循环**（每轮给出审稿报告，支持引入外部模型审稿，随时手动停止或继续）。
+- **产出经得起检验 + 高质量循环审修（Review–Revision Loop）：** 本地纯标准库脚本（`skills/autoresearch/scripts/ar_cli.py`）自动核查引用、证明与可复现实验记录，并内置**默认 5 轮（可自定义）的独立审稿与全项目修订循环**（每轮给出审稿报告，支持引入外部模型审稿，随时手动停止或继续）。
 
 <details>
 <summary><strong>欢迎进群交流</strong> · 点击查看 EasyARIS 微信群二维码</summary>
@@ -169,7 +169,7 @@ easyaris review-loop start --rounds 5
 easyaris review-loop status
 
 # 完成第 1 轮修改后，继续进入第 2 轮（自动生成第 2 轮审稿报告）
-easyaris review-loop continue --summary "补全定理 2 证明并封存新实验 run_003" --resolve-all
+easyaris review-loop continue --summary "补全定理 2 证明并记录新实验 run_003" --resolve-all
 
 # 任意一轮满意后手动停止（自动生成最终汇总报告）
 easyaris review-loop stop --reason "所有致命和主要问题均已解决"
@@ -215,11 +215,11 @@ easyaris lit update-spec --trigger assumption_change --summary "放宽紧致性�
 <a id="examples"></a>
 ## 看看实际效果
 
-下图是本机直接运行 `ar_cli.py` 测试内置项目时的真实截图：依次演示了一句话自动匹配模式、拦截未证定理（即使混入虚构高分也不放行）、通过全工作区检查以及输出带指纹的发布目录：
+下图是本机直接运行 `ar_cli.py` 测试内置项目时的真实截图：依次演示了一句话自动匹配模式、拦截未证定理（即使混入虚构高分也不放行）、通过全工作区检查以及输出结构化可复现的发布目录：
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/walkthrough-zh-dark.png">
-  <img src="assets/readme/walkthrough-zh-light.png" alt="本地工具链四步实测演示：一句话模式推断、忽略虚构高分并拦截未证定理、工作区核验通过以及 SHA-256 发布清单输出" width="100%">
+  <img src="assets/readme/walkthrough-zh-light.png" alt="本地工具链四步实测演示：一句话模式推断、忽略虚构高分并拦截未证定理、工作区核验通过以及结构化发布清单输出" width="100%">
 </picture>
 
 ### 可以自己动手复现的离线测试项目
@@ -229,7 +229,7 @@ easyaris lit update-spec --trigger assumption_change --summary "放宽紧致性�
 | 测试项目 | 演示场景 | 实际效果 | 仓库位置 |
 | :--- | :--- | :--- | :--- |
 | **负结果拦截测试** | 发现反例时不硬写 | `CLM-002` 尚未证明且被反例 `f(x)=x^2` 推翻时，无视虚构的“录用高分”，直接拦住写作，直到如实改为负结果。 | [replay_negative_gate](tests/fixtures/replay_negative_gate/README.md) |
-| **数学推导烟测** | 精确数学核验 | 核对证明、参考文献（`lasserre2001global`、`lorentz1986bernstein`）和实验文件指纹，打包输出完整证据清单。 | [smoke_math_project](tests/fixtures/smoke_math_project/release/README.md) |
+| **数学推导烟测** | 精确数学核验 | 核对证明、参考文献（`lasserre2001global`、`lorentz1986bernstein`）和可复现实验运行记录，打包输出完整证据清单。 | [smoke_math_project](tests/fixtures/smoke_math_project/release/README.md) |
 | **假设改动追踪** | 防止改了假设前后矛盾 | 一旦修改上游假设，自动把依赖它的下游定理标成“已过期（`stale: true`）”，重新核对前不让动笔写论文。 | [replay_stale_claim](tests/fixtures/replay_stale_claim/README.md) |
 
 *（以上都是本地校验工具自身的真实复现测试，不冒充外部大模型完整投稿实跑记录。）*
@@ -251,7 +251,7 @@ EasyARIS 把一整套科研流程拆成 **12 个清晰阶段**（11 个工作阶
 - **发现问题自动打回：** 如果证明漏了边界、假设太强或实验打不过基线，不会硬着头皮写论文，而是直接打回 `SPECIFY`、`SCOUT` 或 `EXECUTE` 返工。
 - **循环审稿与全项目修订（默认 5 轮）：** 产出完成后，可调用 `easyaris peer-review` 自动按当前学科和目标期刊标准做论文级独立审稿，再通过 `easyaris revise` 对**整个项目**（问题设定、文献、证明、实验代码与论文图表）做系统修订——支持使用内部审稿、导出提示词交给外部大模型审稿，或直接粘贴外部审稿意见；也可运行 `easyaris review-loop start` 开启默认 5 轮（可自由修改轮数）自动审修循环，每轮结束给出审稿报告，由你决定继续还是停下。
 - **三种诚实结局：** 通过核验的完整初稿（`verified_draft`）、想法被证伪时的负结果报告（`negative_result`），或者到达时间/轮数上限时安全保存进度（`incomplete_budget_stop`）。
-- **明确分工：** 智能体负责查文献、推公式、写代码和写文章；本地脚本负责盯住流程状态、引用真伪、依赖一致性和文件指纹。是否能做到完全隔离的独立盲审，取决于你用的软件是否支持独立子代理或新开非交互命令行。
+- **明确分工：** 智能体负责查文献、推公式、写代码和写文章；本地脚本负责盯住流程状态、引用真伪、依赖一致性和实验运行记录。是否能做到完全隔离的独立盲审，取决于你用的软件是否支持独立子代理或新开非交互命令行。
 
 完整流程规则：[workflow-state-machine.md](skills/autoresearch/references/workflow-state-machine.md) · [review-revision-loop.md](skills/autoresearch/references/review-revision-loop.md)（英文）。
 
@@ -315,9 +315,9 @@ EasyARIS 把一整套科研流程拆成 **12 个清晰阶段**（11 个工作阶
 
 - **拒绝瞎编文献：** 论文里的每一条引用都会核对 `literature/ledger.jsonl`；没查证过的文献会被标红，涉及定理级对比的必须看过全文（`verified_full_text`）。
 - **把“证明了”和“实验跑通了”分开管：** `claims/ledger.jsonl` 把数学证明和代码实验的状态严格分开；一旦你改了某个前提假设，所有受影响的下游结论会自动标成“已过期（`stale: true`）”，防止前后打架。
-- **给实验结果打指纹防改动：** `ar_cli.py seal create/verify` 会给每次跑完的 `runs/<run-id>/` 目录生成 SHA-256 指纹，文件被误改或删掉马上能发现（注意：指纹只证明**文件没被篡改**，不代替科学正确性判断）。
+- **可复现实验运行记录：** `ar_cli.py run record/check` 会把每次跑完的实验命令、脚本、随机种子、退出码与原始指标清单记入 `runs/<run-id>/run_manifest.json`，缺少结果文件或指标损坏时马上能发现（注意：完整记录保障**可复现性**，不代替科学正确性判断）。
 - **去偏独立审稿 + 多轮全项目修订：** `handoff_builder.py` 与 `review_revision_engine.py` 在审稿前会自动删掉自夸措辞和虚构高分，并支持多轮审修循环（内部审稿或引入外部大模型）。AI 审稿可以帮你提前揪出硬伤，但不能替代真实同行评议。
-- **硬性检查不过关就不准成稿：** 只要还有没解决的致命问题（`blocker`）、过期的结论、没证完却硬写进正文的定理，或被改动的实验目录，`state_manager.py` 会直接拦截进入写作和打包阶段。
+- **硬性检查不过关就不准成稿：** 只要还有没解决的致命问题（`blocker`）、过期的结论、没证完却硬写进正文的定理，或残缺异常的实验记录，`state_manager.py` 会直接拦截进入写作和打包阶段。
 - **敢于诚实停下来：** 想法被证伪时输出负结果报告（`negative_result`），或者到达预算上限时保存进度停下（`incomplete_budget_stop`），都是受保护的正常结果。
 
 人类研究者始终对成果的新颖性、正确性与投稿合规负最终责任，EasyARIS 绝不自动投稿。详见 [科研诚信规范](docs/zh/research-integrity.md)。

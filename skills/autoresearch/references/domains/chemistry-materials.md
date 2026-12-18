@@ -13,7 +13,7 @@
   - Symmetry & physical conservation checks (E(3)/SE(3) equivariance, conservative forces F=-grad E)
   - Strict scaffold/composition/out-of-distribution generalization splits
   - Chemical-accuracy error tables (kcal/mol, meV/atom, meV/A) + MD stability logs
-  - Sealed benchmark & convergence plot_data
+  - Reproducible benchmark & convergence plot_data
 
 ## 2. Mandatory Domain Verification Gates (Non-Negotiable)
 1. Enforce exact physical symmetries (translational/rotational/permutational invariance or E(3) equivariance) and energy-force consistency (F = -nabla_R E) for potentials.

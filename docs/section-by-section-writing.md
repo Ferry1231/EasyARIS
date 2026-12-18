@@ -21,7 +21,7 @@ Instead, we strictly separate **Stage 1 (Dependency-Ordered Modular Drafting)** 
 
 1. **Unit 0 — Notation & Verified Claim Lock:** Freeze `macros.tex` (no overloaded symbols) and permitted manuscript claims from `claims/ledger.jsonl`.
 2. **Unit 1 — Appendix Proofs First:** Complete and line-audit every proof BEFORE drafting main-text theorems.
-3. **Unit 2 — Script-Generated Tables & 300 DPI Figures:** Generate `.tex` tables directly from checksum-locked `runs/*/plot_data/` (strictly `\caption` ABOVE `\begin{tabular}`, no raw code identifiers like `cheb_l1_robust`), and run every figure through >= 2 passes of `ar_cli.py fig-render`.
+3. **Unit 2 — Script-Generated Tables & 300 DPI Figures:** Generate `.tex` tables directly from recorded `runs/*/plot_data/` (strictly `\caption` ABOVE `\begin{tabular}`, no raw code identifiers like `cheb_l1_robust`), and run every figure through >= 2 passes of `ar_cli.py fig-render`.
 4. **Unit 3 — Main Sections One Pass at a Time:**
    - Pass 3.1: *Problem Formulation & Method*
    - Pass 3.2: *Main Theoretical Results* (exact match to Unit 1 proofs)

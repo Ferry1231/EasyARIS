@@ -16,4 +16,4 @@ outputs:
   run_dir: "runs/run_001_baseline_check"
   plot_data_dir: "runs/run_001_baseline_check/plot_data"
   metrics_file: "runs/run_001_baseline_check/metrics.json"
-seal_on_completion: true
+record_on_completion: true

@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Complete, enduring theoretical-algorithmic foundation (proofs of completeness/optimality/stability) paired with exhaustive multi-regime validation.
 - **Evidence & Verification Emphasis:** Full mathematical proofs, thorough sensitivity/robustness sweeps, detailed failure analysis, and complete reproducibility documentation.
-- **Artifact & Reproducibility Expectations:** Complete open-source benchmark suite & sealed experiment logs.
+- **Artifact & Reproducibility Expectations:** Complete open-source benchmark suite & recorded experiment logs.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** Archival journal format (~18–25 pages): deep background, full derivations/proofs, comprehensive benchmark suite, thorough limitations.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `IJRR`).
 - [ ] Evidence balance matches `IJRR` standards (Full mathematical proofs, thorough sensitivity/robustness sweeps, detailed failure analysis, and complete reproducibility documentation.).
 - [ ] Manuscript respects `IJRR` length/structure conventions (25 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `Nat. Methods`).
 - [ ] Evidence balance matches `Nat. Methods` standards (Comprehensive multi-axis benchmarking against SOTA tools, strict homology/donor splits, runtime/memory scalability on large omics datasets, and usability.).
 - [ ] Manuscript respects `Nat. Methods` length/structure conventions (10 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

@@ -32,7 +32,7 @@
 
 - **Low-cost — works with your existing AI subscription:** No extra inference API bill required. Install EasyARIS directly into **WorkBuddy**, **Codex**, **Claude Code**, **Antigravity**, **Cursor / Grok Build**, **Qoder**, or your favorite CLI tool (**20 AI software families** supported).
 - **One sentence, four starting points, full end-to-end output:** Start with just a broad discipline, a rough direction, a concrete topic, or your own specific idea. One sentence drives literature search, derivation/coding, experiments, figures, and a complete LaTeX paper.
-- **Verifiable outputs + multi-round Review–Revision Loop:** Local zero-dependency Python checks (`skills/autoresearch/scripts/ar_cli.py`) guard citations, proofs, and SHA-256-locked experiment runs — paired with a domain-routed independent review & whole-project revision loop (**default 5 rounds**, customizable, with a report after every round and external-model review support).
+- **Verifiable outputs + multi-round Review–Revision Loop:** Local zero-dependency Python checks (`skills/autoresearch/scripts/ar_cli.py`) guard citations, proofs, and reproducible experiment runs — paired with a domain-routed independent review & whole-project revision loop (**default 5 rounds**, customizable, with a report after every round and external-model review support).
 
 <details>
 <summary><strong>Join the EasyARIS community on WeChat</strong> · Show group QR codes</summary>
@@ -146,7 +146,7 @@ easyaris review "Narrow Theorem 1 assumptions." -a backtrack --to SPECIFY
 
 ### 2. Independent review, external peer-review, and whole-project revision
 
-Audit the complete project (scope, literature, proofs, code, sealed runs, and paper) using standards auto-routed to your discipline and target venue — or bring in a peer-review from any external model:
+Audit the complete project (scope, literature, proofs, code, experiment runs, and paper) using standards auto-routed to your discipline and target venue — or bring in a peer-review from any external model:
 
 ```bash
 # Run domain/venue-routed independent review on full deliverables
@@ -171,7 +171,7 @@ easyaris review-loop start --rounds 5
 easyaris review-loop status
 
 # After applying Round 1 fixes, continue to Round 2 (emits Round 2 Review Report)
-easyaris review-loop continue --summary "Closed Theorem 2 gap and added sealed run_003" --resolve-all
+easyaris review-loop continue --summary "Closed Theorem 2 gap and recorded run_003" --resolve-all
 
 # Or stop manually at any round (writes final loop summary report)
 easyaris review-loop stop --reason "All blockers and majors resolved"
@@ -217,11 +217,11 @@ Full command reference and flags: [EasyARIS CLI Guide](docs/cli-guide.md).
 <a id="examples"></a>
 ## See it in action
 
-Below is a **real local output capture** from running `ar_cli.py` on the repository's built-in test projects — showing automatic routing, blocking an unproved theorem even when a fake `"Strong Accept"` score is injected, passing workspace checks, and building a hashed release folder:
+Below is a **real local output capture** from running `ar_cli.py` on the repository's built-in test projects — showing automatic routing, blocking an unproved theorem even when a fake `"Strong Accept"` score is injected, passing workspace checks, and building a structured release folder:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/walkthrough-en-dark.png">
-  <img src="assets/readme/walkthrough-en-light.png" alt="Local toolkit walkthrough showing ar_cli.py infer, blocking an unproved theorem despite a fake Oral score, workspace checks passing, and SHA-256 release output" width="100%">
+  <img src="assets/readme/walkthrough-en-light.png" alt="Local toolkit walkthrough showing ar_cli.py infer, blocking an unproved theorem despite a fake Oral score, workspace checks passing, and structured release output" width="100%">
 </picture>
 
 ### Reproducible offline test projects
@@ -231,7 +231,7 @@ Run `pytest tests/test_e2e_replay_gates.py -v` locally to replay these checks yo
 | Test project | What it tests | What happens | Files |
 | :--- | :--- | :--- | :--- |
 | **Negative-Gate Replay** | Catching false claims | Stops drafting when `CLM-002` is disproved by `f(x)=x^2`, ignoring a fake `"Strong Accept / Oral (9/10)"` score until it is honestly downgraded to a negative result. | [replay_negative_gate](tests/fixtures/replay_negative_gate/README.md) |
-| **Bernstein vs. SOS Smoke** | Exact math checks | Verifies proofs, citations (`lasserre2001global`, `lorentz1986bernstein`), and SHA-256 run fingerprints, then packages the full release summary. | [smoke_math_project](tests/fixtures/smoke_math_project/release/README.md) |
+| **Bernstein vs. SOS Smoke** | Exact math checks | Verifies proofs, citations (`lasserre2001global`, `lorentz1986bernstein`), and recorded run logs, then packages the full release summary. | [smoke_math_project](tests/fixtures/smoke_math_project/release/README.md) |
 | **Stale-Claim Propagation** | Catching assumption drift | Automatically flags dependent theorems as outdated (`stale: true`) whenever an upstream assumption changes, blocking writing until re-checked. | [replay_stale_claim](tests/fixtures/replay_stale_claim/README.md) |
 
 *(These are local verification examples of the toolkit itself, not externally run end-to-end LLM paper submissions.)*
@@ -253,7 +253,7 @@ EasyARIS guides your agent through a **12-state workflow** (`11 working stages +
 - **Automatic backtracking:** If a proof breaks, an assumption is too strong, or a baseline beats our idea, the workflow routes back to `SPECIFY`, `SCOUT`, or `EXECUTE` instead of pushing through a flawed draft.
 - **Review–Revision Loop (default 5 rounds):** Once deliverables are ready, run `easyaris peer-review` (auto-routed to your discipline and target venue) and `easyaris revise` across the **whole project** (problem scope, literature, proofs, code/experiments, and manuscript) using internal review, an exported external-model prompt, or pasted external reviewer feedback — or run `easyaris review-loop start` for customizable multi-round cycles with a report and continue/stop pause after every round.
 - **Three honest endings:** a verified draft (`verified_draft`), an honest negative-result report (`negative_result`) when an idea is falsified, or a clean budget-limit pause (`incomplete_budget_stop`) with all progress saved.
-- **Clear division of labor:** your AI agent does the thinking, derivations, coding, and writing; local scripts verify citations, claim dependencies, SHA-256 run fingerprints, and blind-review stripping. True blind-review isolation depends on whether your AI software supports isolated subagents or fresh CLI sessions.
+- **Clear division of labor:** your AI agent does the thinking, derivations, coding, and writing; local scripts verify citations, claim dependencies, reproducible run logs, and blind-review stripping. True blind-review isolation depends on whether your AI software supports isolated subagents or fresh CLI sessions.
 
 Full state-machine rules: [workflow-state-machine.md](skills/autoresearch/references/workflow-state-machine.md) · [review-revision-loop.md](skills/autoresearch/references/review-revision-loop.md).
 
@@ -317,9 +317,9 @@ Browse all 24 × 97 guides or add your own in [docs/modes-and-domains.md](docs/m
 
 - **Real citations only:** Every citation in `manuscript/` is checked against `literature/ledger.jsonl`; unverified citations are flagged, and theorem-level comparisons require full-text verification (`verified_full_text`).
 - **Clear separation between proofs and experiments:** `claims/ledger.jsonl` tracks mathematical proof status separately from experimental runs, and automatically marks downstream conclusions `stale: true` if an upstream assumption changes.
-- **Tamper-evident experiment folders:** `ar_cli.py seal create/verify` records SHA-256 fingerprints for `runs/<run-id>/` so accidental edits or missing files are caught immediately. Fingerprints guarantee **file integrity**, not scientific truth.
+- **Reproducible experiment run logs:** `ar_cli.py run record/check` saves the exact command, script, random seeds, exit status, and raw output inventory in `runs/<run-id>/run_manifest.json`, catching missing or malformed metrics before drafting. Clean logs support **reproducibility**, not scientific truth on their own.
 - **Bias-stripped independent review & multi-round revision:** `handoff_builder.py` and `review_revision_engine.py` strip hype and fake scores (`"Strong Accept"`, `"Oral"`) before review and let you iterate through multi-round project-wide revisions (internal or external model). AI review still complements — never replaces — real human peer review.
-- **Hard safety gates:** `state_manager.py` blocks writing and final packaging whenever open blockers, outdated claims, unproved theorems, or modified run folders remain.
+- **Hard safety gates:** `state_manager.py` blocks writing and final packaging whenever open blockers, outdated claims, unproved theorems, or incomplete run records remain.
 - **Honest endings:** Reporting a negative result (`negative_result`) or stopping cleanly at a budget limit (`incomplete_budget_stop`) are both valid, documented outcomes.
 
 Human authors always hold final responsibility for correctness, novelty, and venue rules. EasyARIS never submits papers automatically. Full policy: [docs/research-integrity.md](docs/research-integrity.md).

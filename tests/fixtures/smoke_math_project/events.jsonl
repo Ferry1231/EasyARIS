@@ -6,15 +6,15 @@
 {"timestamp": "2026-12-15T17:02:49Z", "event_type": "state_transition", "payload": {"from_state": "SELECT", "to_state": "SPECIFY", "round": 1, "note": "Locked PLAN-001 and claims/ledger.jsonl", "outcome": null}}
 {"timestamp": "2026-12-15T17:02:49Z", "event_type": "checkpoint_written", "payload": {"checkpoint": "checkpoints/CP_r01_specify.md", "state": "SPECIFY"}}
 {"timestamp": "2026-12-15T17:02:50Z", "event_type": "state_transition", "payload": {"from_state": "SPECIFY", "to_state": "RED_TEAM", "round": 1, "note": "Entered blind red-team plan review", "outcome": null}}
-{"timestamp": "2026-12-15T17:02:50Z", "event_type": "handoff_built", "payload": {"role": "critical_reviewer", "round": 1, "blind_isolated": true, "packet_sha256": "e3818e763b4fde43fe23f5aceb26c8d442493c67926d02309af758673bd2b1cc", "md_path": "handoffs/r01_critical_reviewer.md", "stripping_audit": {"stripped_fields": 0, "stripped_phrases": 0}}}
+{"timestamp": "2026-12-15T17:02:50Z", "event_type": "handoff_built", "payload": {"role": "critical_reviewer", "round": 1, "blind_isolated": true, "md_path": "handoffs/r01_critical_reviewer.md", "stripping_audit": {"stripped_fields": 0, "stripped_phrases": 0}, "packet_id": "r01_critical_reviewer"}}
 {"timestamp": "2026-12-15T17:02:50Z", "event_type": "gate_updated", "payload": {"gate": "G2_specification", "value": "pass"}}
 {"timestamp": "2026-12-15T17:02:51Z", "event_type": "state_transition", "payload": {"from_state": "RED_TEAM", "to_state": "EXECUTE", "round": 2, "note": "Plan cleared red-team review; executing exact rational verifier", "outcome": null}}
-{"timestamp": "2026-12-15T17:02:54Z", "event_type": "run_sealed", "payload": {"run_id": "run_001_exact_rational", "file_count": 2, "bundle_sha256": "e6f14e3934e1e5b9dd9c7559cbca95a80f53a3db1ccaaf59087e3df7bd8db824"}}
+{"timestamp": "2026-12-15T17:02:54Z", "event_type": "run_recorded", "payload": {"run_id": "run_001_exact_rational", "file_count": 2, "status": "completed", "exit_code": 0}}
 {"timestamp": "2026-12-15T17:02:55Z", "event_type": "execution_recorded", "payload": {"runs_added": 1, "wall_seconds_added": 0.42}}
 {"timestamp": "2026-12-15T17:02:55Z", "event_type": "gate_updated", "payload": {"gate": "G3_theory", "value": "pass"}}
 {"timestamp": "2026-12-15T17:02:55Z", "event_type": "gate_updated", "payload": {"gate": "G4_experiments", "value": "pass"}}
-{"timestamp": "2026-12-15T17:02:56Z", "event_type": "state_transition", "payload": {"from_state": "EXECUTE", "to_state": "VERIFY", "round": 2, "note": "Exact rational run sealed; entering independent verification", "outcome": null}}
-{"timestamp": "2026-12-15T17:02:56Z", "event_type": "handoff_built", "payload": {"role": "independent_verifier", "round": 2, "blind_isolated": true, "packet_sha256": "f837f42bb11a60d0dbdf6b1f532a457af1d96107c45a7879e3fc0b80f9341a69", "md_path": "handoffs/r02_independent_verifier.md", "stripping_audit": {"stripped_fields": 0, "stripped_phrases": 0}}}
+{"timestamp": "2026-12-15T17:02:56Z", "event_type": "state_transition", "payload": {"from_state": "EXECUTE", "to_state": "VERIFY", "round": 2, "note": "Exact rational run recorded; entering independent verification", "outcome": null}}
+{"timestamp": "2026-12-15T17:02:56Z", "event_type": "handoff_built", "payload": {"role": "independent_verifier", "round": 2, "blind_isolated": true, "md_path": "handoffs/r02_independent_verifier.md", "stripping_audit": {"stripped_fields": 0, "stripped_phrases": 0}, "packet_id": "r02_independent_verifier"}}
 {"timestamp": "2026-12-15T17:03:22Z", "event_type": "gate_updated", "payload": {"gate": "G5_verification", "value": "pass"}}
 {"timestamp": "2026-12-15T17:03:22Z", "event_type": "checkpoint_written", "payload": {"checkpoint": "checkpoints/CP_r02_verify.md", "state": "VERIFY"}}
 {"timestamp": "2026-12-15T17:03:23Z", "event_type": "state_transition", "payload": {"from_state": "VERIFY", "to_state": "DECIDE", "round": 2, "note": "All verification gates passed with 0 blockers", "outcome": null}}
@@ -23,7 +23,7 @@
 {"timestamp": "2026-12-15T17:03:24Z", "event_type": "state_transition", "payload": {"from_state": "WRITE_MODULAR", "to_state": "POLISH_WHOLE", "round": 3, "note": "Modular units complete; running paper-audit", "outcome": null}}
 {"timestamp": "2026-12-15T17:03:25Z", "event_type": "gate_updated", "payload": {"gate": "G6_claim_evidence", "value": "pass"}}
 {"timestamp": "2026-12-15T17:03:26Z", "event_type": "state_transition", "payload": {"from_state": "POLISH_WHOLE", "to_state": "PACKAGE", "round": 3, "note": "Paper audit passed with 0 errors; packaging release bundle", "outcome": "verified_draft"}}
-{"timestamp": "2026-12-15T17:03:26Z", "event_type": "release_bundle_built", "payload": {"bundle_status": "verified_draft", "file_count": 6, "bundle_sha256": "43357e99c0e206ebf77dc8ae9a6d71c1409a043517df472668e8dc8f7a30b351"}}
+{"timestamp": "2026-12-15T17:03:26Z", "event_type": "release_bundle_built", "payload": {"bundle_status": "verified_draft", "file_count": 6}}
 {"timestamp": "2026-12-15T17:03:26Z", "event_type": "gate_updated", "payload": {"gate": "G7_deliverables", "value": "pass"}}
 {"timestamp": "2026-12-15T17:03:27Z", "event_type": "checkpoint_written", "payload": {"checkpoint": "checkpoints/CP_r03_package.md", "state": "PACKAGE"}}
 {"timestamp": "2026-12-15T17:03:27Z", "event_type": "state_transition", "payload": {"from_state": "PACKAGE", "to_state": "STOP", "round": 3, "note": "End-to-end verified smoke workflow completed cleanly", "outcome": null}}

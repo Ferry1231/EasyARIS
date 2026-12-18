@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Rigorous a priori/a posteriori convergence or stability proof with sharp rates, explicit constants/regularity, and clean numerical confirmation of theoretical orders.
 - **Evidence & Verification Emphasis:** Complete functional-analytic proofs (Sobolev/Banach spaces, discrete inf-sup, energy estimates) corroborated by exact mesh-refinement rate tables.
-- **Artifact & Reproducibility Expectations:** Deterministic float64 convergence scripts and sealed refinement tables.
+- **Artifact & Reproducibility Expectations:** Deterministic float64 convergence scripts and recorded refinement tables.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** Formal SIAM numerical analysis structure: Continuous Problem -> Discretization -> Stability & Error Analysis -> Order-Verification Numerics.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `SINUM`).
 - [ ] Evidence balance matches `SINUM` standards (Complete functional-analytic proofs (Sobolev/Banach spaces, discrete inf-sup, energy estimates) corroborated by exact mesh-refinement rate tables.).
 - [ ] Manuscript respects `SINUM` length/structure conventions (Flexible / Archival journal length) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

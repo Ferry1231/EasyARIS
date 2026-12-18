@@ -18,10 +18,10 @@ Python 3.10+ standard library only.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import sys
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -583,8 +583,8 @@ def _derive_slug_and_names(raw_label: str, *, prefix: str = "custom-domain") -> 
         if zh_key in clean:
             if len(clean) <= len(zh_key) + 2:
                 return g_slug, g_en, clean
-            # Compound phrase containing a known glossary root -> append short deterministic hash
-            h = hashlib.sha256(clean.encode("utf-8")).hexdigest()[:6]
+            # Compound phrase containing a known glossary root -> append short deterministic suffix
+            h = f"{zlib.crc32(clean.encode('utf-8')) & 0xFFFFFFFF:08x}"[:6]
             return f"{g_slug[:48]}-{h}", f"{g_en} ({clean})", clean
 
     ascii_part = re.sub(r"[^a-zA-Z0-9]+", "-", clean.lower()).strip("-")
@@ -595,11 +595,11 @@ def _derive_slug_and_names(raw_label: str, *, prefix: str = "custom-domain") -> 
         return slug, title_en, title_en
 
     if len(ascii_part) >= 3:
-        h = hashlib.sha256(clean.encode("utf-8")).hexdigest()[:6]
+        h = f"{zlib.crc32(clean.encode('utf-8')) & 0xFFFFFFFF:08x}"[:6]
         slug = slugify(f"{ascii_part[:48]}-{h}")
         return slug, clean, clean
 
-    digest = hashlib.sha256(clean.encode("utf-8")).hexdigest()[:8]
+    digest = f"{zlib.crc32(clean.encode('utf-8')) & 0xFFFFFFFF:08x}"
     slug = slugify(f"{prefix}-{digest}")
     return slug, f"Custom Field: {clean}", clean
 
@@ -619,13 +619,13 @@ def _infer_paradigm_bundle(prompt: str, name_en: str) -> dict[str, Any]:
             "primary_artifacts": [
                 "Exact formal definitions, hypotheses, and quantifier tables (plans/PLAN-*.json)",
                 "Line-by-line audited proofs (proofs/*) and deterministic verification scripts",
-                "Sealed verification archives (runs/*/seal_manifest.json) and claim-evidence table",
+                "Reproducible verification runs (runs/*/run_manifest.json) and claim-evidence table",
             ],
             "mandatory_gates": [
                 "Lock exact hypotheses, quantifiers, boundary cases, and notation before proving or coding.",
                 "Audit every deductive step line-by-line; never promote finite empirical checks to theorems.",
                 "Test degenerate/boundary cases and trivial analytical baselines in SCOUT and RED_TEAM.",
-                "Seal every computational verification artifact with SHA-256 manifests.",
+                "Record every computational verification run with reproducible commands, seeds, and raw metrics.",
             ],
             "baseline_and_falsification_rules": [
                 "Construct small-instance counterexample probes before investing in long proofs.",
@@ -633,7 +633,7 @@ def _infer_paradigm_bundle(prompt: str, name_en: str) -> dict[str, Any]:
             ],
             "writing_and_figure_norms": [
                 "Present crisp theorem-proof dependency structure with synchronized appendix proofs.",
-                "Use native TikZ diagrams for conceptual relationships and decoupled Matplotlib plots for sealed empirical scaling.",
+                "Use native TikZ diagrams for conceptual relationships and decoupled Matplotlib plots for recorded empirical scaling.",
             ],
             "scope_boundaries": (
                 f"Analytical, algorithmic, and reproducible computational research in {name_en} "
@@ -673,14 +673,14 @@ def _infer_paradigm_bundle(prompt: str, name_en: str) -> dict[str, Any]:
             ),
             "primary_artifacts": [
                 "Explicit research design, source/corpus provenance, and operational definitions (plans/PLAN-*.json)",
-                "Reproducible analysis scripts, robustness/sensitivity checks, and sealed runs/*/seal_manifest.json",
+                "Reproducible analysis scripts, robustness/sensitivity checks, and recorded runs/*/run_manifest.json",
                 "Claim-evidence audit table and transparent scope/bias disclosure",
             ],
             "mandatory_gates": [
                 "Document dataset/corpus provenance, sampling biases, and operational definitions before analysis.",
                 "Run robustness, subgroup, and null/simple baselines under matched evaluation splits.",
                 "Separate statistical correlation or corpus patterns strictly from causal or normative claims.",
-                "Seal all data-processing and statistical run outputs with SHA-256 manifests.",
+                "Record all data-processing and statistical run outputs with reproducible run manifests.",
             ],
             "baseline_and_falsification_rules": [
                 "Test simple frequency, linear, or domain-standard heuristic baselines before complex models.",
@@ -734,7 +734,7 @@ def _infer_paradigm_bundle(prompt: str, name_en: str) -> dict[str, Any]:
             ),
             "primary_artifacts": [
                 "Formal system/physical model with exact units, constraints, and operating envelopes (plans/PLAN-*.json)",
-                "Deterministic simulation/benchmark code and sealed runs/*/seal_manifest.json",
+                "Deterministic simulation/benchmark code and recorded runs/*/run_manifest.json",
                 "Ablation, sensitivity, and failure-mode analysis backed by claim_evidence.md",
             ],
             "mandatory_gates": [
@@ -762,11 +762,11 @@ def _infer_paradigm_bundle(prompt: str, name_en: str) -> dict[str, Any]:
         "paradigm_kind": kind,
         "research_paradigm": (
             f"Hypothesis-driven computational and quantitative investigation in {name_en}, "
-            "combining domain-calibrated modeling, uncertainty quantification, and reproducible sealed validation."
+            "combining domain-calibrated modeling, uncertainty quantification, and reproducible validation."
         ),
         "primary_artifacts": [
             "Explicit scientific hypotheses, physical/domain variables, units, and falsification plan (plans/PLAN-*.json)",
-            "Reproducible modeling/analysis code with deterministic seeds and sealed runs/*/seal_manifest.json",
+            "Reproducible modeling/analysis code with deterministic seeds and recorded runs/*/run_manifest.json",
             "Claim-evidence audit table and transparent negative-result documentation",
         ],
         "mandatory_gates": [
@@ -781,7 +781,7 @@ def _infer_paradigm_bundle(prompt: str, name_en: str) -> dict[str, Any]:
         ],
         "writing_and_figure_norms": [
             "Use clean TikZ schematic diagrams for mechanisms/pipelines and Matplotlib plots with exact physical units and error bars.",
-            "Follow two-tier modular drafting with audited tables generated programmatically from sealed run outputs.",
+            "Follow two-tier modular drafting with audited tables generated programmatically from recorded run outputs.",
         ],
         "scope_boundaries": (
             f"Theoretical, statistical, and reproducible computational research in {name_en} within verified local tools "

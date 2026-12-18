@@ -5,7 +5,7 @@
   "from_state": "DECIDE",
   "to_state": "WRITE_MODULAR",
   "decision_type": "proceed",
-  "rationale": "CLM-001 and CLM-002 proved analytically and formally verified in exact Q arithmetic with intact SHA-256 seal.",
+  "rationale": "CLM-001 and CLM-002 proved analytically and formally verified in exact Q arithmetic with complete reproducible run records.",
   "affected_claims": [
     "CLM-001",
     "CLM-002"
@@ -13,7 +13,7 @@
   "evidence_refs": [
     "reviews/REV-001.json",
     "reviews/VER-001.json",
-    "runs/run_001_exact_rational/seal_manifest.json"
+    "runs/run_001_exact_rational/run_manifest.json"
   ],
   "human_approval_required": false,
   "human_approved": null,

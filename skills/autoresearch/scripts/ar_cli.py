@@ -4,7 +4,7 @@
 Supports both concise daily commands (`easyaris start`, `infer`, `report`, `review`,
 `status`, `pause`, `resume`, `check`, `env`, `template`, `tracks`, `audit`, `release`)
 and the full low-level verification toolkit (`init`, `probe`, `catalog`, `track`,
-`state`, `validate`, `seal`, `handoff`, `fig-render`, `paper-audit`).
+`state`, `validate`, `run`, `handoff`, `fig-render`, `paper-audit`).
 """
 
 from __future__ import annotations
@@ -25,7 +25,6 @@ from _common import (  # noqa: E402
     append_event,
     resolve_workspace,
 )
-import archive_sealer  # noqa: E402
 import build_release_bundle  # noqa: E402
 import catalog_manager  # noqa: E402
 import env_probe  # noqa: E402
@@ -39,6 +38,7 @@ import mode_router  # noqa: E402
 import paper_auditor  # noqa: E402
 import progress_reporter  # noqa: E402
 import review_revision_engine  # noqa: E402
+import run_recorder  # noqa: E402
 import skill_updater  # noqa: E402
 import state_manager  # noqa: E402
 import template_manager  # noqa: E402
@@ -225,12 +225,12 @@ EVERYDAY_COMMANDS = {
     "status": ("Show concise workspace status & resume summary (auto-detects workspace)", _cmd_status),
     "pause": ("Pause workflow at the current stage for human review", _cmd_pause),
     "resume": ("Unpause workflow (if paused) and print resume summary", _cmd_resume),
-    "check": ("Validate ledgers, citations, seals & propagate stale claims", _cmd_check),
+    "check": ("Validate ledgers, citations, run manifests & propagate stale claims", _cmd_check),
     "env": ("Auto-setup workspace .venv Python packages & plan system installs", env_setup.main),
     "template": ("Bind local/URL (consent-gated) or venue LaTeX templates", template_manager.main),
     "tracks": ("List research candidate branches, scores, and pruned history", _cmd_tracks),
     "audit": ("Audit LaTeX manuscript sources, captions, citations & PDF", paper_auditor.main),
-    "release": ("Build final hashed release bundle with honest outcome status", build_release_bundle.main),
+    "release": ("Build final reproducible release bundle with honest outcome status", build_release_bundle.main),
     "update": ("Check for updates or safely update installed EasyARIS skill copies", skill_updater.main),
 }
 
@@ -245,8 +245,8 @@ ADVANCED_COMMANDS = {
     "catalog": ("Browse 24 domains & 97 venues, or register custom styles", catalog_manager.main),
     "track": ("Full branch lifecycle manager (add, score, prune, focus, init-subproject)", track_manager.main),
     "state": ("Full state-machine controller (transition, set-gate, decide, checkpoint)", state_manager.main),
-    "validate": ("Full ledger & seal validator with fine-grained flags", ledger_validator.main),
-    "seal": ("Create or verify immutable SHA-256 run archives", archive_sealer.main),
+    "validate": ("Full ledger & run validator with fine-grained flags", ledger_validator.main),
+    "run": ("Record or verify reproducible experiment run manifests", run_recorder.main),
     "handoff": ("Build stripped blind-review handoff packets", handoff_builder.main),
     "fig-render": ("Compile TikZ or execute Matplotlib script & run 300 DPI QA", figure_qa.main),
     "fig-qa": ("Alias for fig-render", figure_qa.main),

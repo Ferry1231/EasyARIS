@@ -1,6 +1,6 @@
 ---
 name: autoresearch
-description: Run an automated or semi-automated scientific research workflow from one sentence across 24 domains and 97 venues — auto-inferring entry, oversight, and progression modes, auto-customizing unlisted domains or venues, and enforcing proof auditing, sealed runs, blind review, TikZ/Matplotlib figures, and modular LaTeX writing.
+description: Run an automated or semi-automated scientific research workflow from one sentence across 24 domains and 97 venues — auto-inferring entry, oversight, and progression modes, auto-customizing unlisted domains or venues, and enforcing proof auditing, reproducible runs, blind review, TikZ/Matplotlib figures, and modular LaTeX writing.
 ---
 
 # AutoResearch: Subscription-Based Auditable Research Workflow
@@ -31,7 +31,7 @@ Run `ar_cli.py infer --prompt "..."` (or `ar_cli.py init --workspace <dir> --pro
    - `focused` *(default for `idea-driven`)*: Lock 1 research branch and investigate it in depth end-to-end.
    - `multi-candidate` *(default for `topic-driven`)*: Explore multiple branches (`ar_cli.py track ...`) and prune weaker/refuted ones by early objective evidence.
    - `adaptive` *(default for `domain-driven` / `direction-driven`)*: Explore multiple candidates early, score objectively, then concentrate budget onto the winner (`track focus`).
-   - `portfolio`: Maintain multiple independent projects under `tracks/<track-id>/` with isolated ledgers, seals, and release bundles (`track init-subproject`).
+   - `portfolio`: Maintain multiple independent projects under `tracks/<track-id>/` with isolated ledgers, run records, and release bundles (`track init-subproject`).
 
 ### Automatic Setup for Unlisted Domains & Venues
 
@@ -76,12 +76,12 @@ Advance strictly through valid transitions enforced by `scripts/state_manager.py
 | 3 | `SELECT` | Stage-1 pure scientific ranking; **Stage-2 loads quarantined `Venue Context`** (`Venue Analyst`) for alignment & pruning. | `ar_cli.py track score/prune/focus`, `decisions/DEC_*.json`, `checkpoints/CP_*.md` | `SPECIFY`, `SCOUT`, `STOP` |
 | 4 | `SPECIFY` | Lock exact definitions, quantifiers, assumptions, baselines, falsification plan; refresh lit if spec shifts. | `plans/PLAN-*.json`, `claims/ledger.jsonl`, `easyaris lit update-spec` | `RED_TEAM`, `SELECT`, `SCOUT`, `STOP` |
 | 5 | `RED_TEAM` | Run context-isolated blind critique on plan & definitions before heavy work. | `ar_cli.py handoff build`, `reviews/REV-*.json` | `EXECUTE`, `SPECIFY`, `SCOUT`, `DECIDE`, `STOP` |
-| 6 | `EXECUTE` | Develop proofs and run reproducible code experiments with decoupled `plot_data/`. | `proofs/*`, `src/*`, `runs/<run-id>/*`, `ar_cli.py seal create` | `VERIFY`, `DECIDE`, `STOP` |
-| 7 | `VERIFY` | Independent proof/code/checksum verification, 3-way citation check, blind review. | `ar_cli.py validate`, `ar_cli.py seal verify`, `reviews/REV-*.json` | `DECIDE`, `EXECUTE`, `STOP` |
+| 6 | `EXECUTE` | Develop proofs and run reproducible code experiments with decoupled `plot_data/`. | `proofs/*`, `src/*`, `runs/<run-id>/*`, `ar_cli.py run record` | `VERIFY`, `DECIDE`, `STOP` |
+| 7 | `VERIFY` | Independent proof/code/metric verification, 3-way citation check, blind review. | `ar_cli.py validate`, `ar_cli.py run check`, `reviews/REV-*.json` | `DECIDE`, `EXECUTE`, `STOP` |
 | 8 | `DECIDE` | Evaluate gates `G0`–`G6`; proceed, revise, narrow scope, pivot, or stop honestly. | `decisions/DEC_*.json`, `ar_cli.py state transition` | `WRITE_MODULAR`, `EXECUTE`, `SPECIFY`, `SCOUT`, `PACKAGE`, `STOP` |
 | 9 | `WRITE_MODULAR` | Draft & audit proofs first, tables/figures next, main sections one by one. | `manuscript/*`, `ar_cli.py fig-render`, 300 DPI inspection | `POLISH_WHOLE`, `VERIFY`, `DECIDE`, `STOP` |
 | 10 | `POLISH_WHOLE` | Whole-paper typography, venue page-budget fit, LaTeX lint, claim-evidence sync. | `ar_cli.py paper-audit`, `manuscript/claim_evidence.md` | `PACKAGE`, `WRITE_MODULAR`, `DECIDE`, `STOP` |
-| 11 | `PACKAGE` / `STOP` | Assemble hashed release bundle (`verified_draft`, `negative_result`, or `incomplete_budget_stop`). | `ar_cli.py release`, `release/manifest.json`, final checkpoint | Terminal (`STOP`) |
+| 11 | `PACKAGE` / `STOP` | Assemble reproducible release bundle (`verified_draft`, `negative_result`, or `incomplete_budget_stop`). | `ar_cli.py release`, `release/manifest.json`, final checkpoint | Terminal (`STOP`) |
 
 ### Strict Verification Gates Enforced in Code
 
@@ -89,7 +89,7 @@ Advance strictly through valid transitions enforced by `scripts/state_manager.py
 - Any review issue in `reviews/*.json` has `severity == "blocker"` and `status == "open"`.
 - Any claim in `claims/ledger.jsonl` is marked `stale: true` (or out of sync with upstream assumption versions).
 - Any claim promoted as `theorem`/`proposition`/`lemma`/`corollary` lacks verified `theory_status` (`argument_reviewed` or `formally_checked`) or lacks `proof_artifacts`.
-- Any checksum-locked run fails `seal verify` tamper inspection.
+- Any recorded experiment run fails `run check` completeness or JSON metric validation.
 
 ---
 
@@ -120,7 +120,7 @@ Starter templates live under `assets/templates/` and `assets/templates/literatur
 
 1. **Challenge every claim & separate novelty from venue.** Never invent citations, arXiv IDs, theorems, proofs, runs or timings. Cite verified `literature/ledger.jsonl` entries only (`verified_full_text` for theorem/quantitative comparisons). Answer *What has been done?* in a venue-blind context before Stage-2 venue alignment.
 2. **Try to falsify first.** Precommit failure criteria. Probe edge cases and test the strongest recent baselines under matched budgets. Simulated scores never count as evidence or override `G0`–`G7`.
-3. **Immutable Checksum-Locked Runs:** Lock completed runs via `ar_cli.py seal create` (SHA-256 + mtime). Never edit sealed `runs/<run-id>/` directories; verify via `ar_cli.py seal verify`.
+3. **Reproducible Experiment Run Logs:** Record every completed run via `ar_cli.py run record` (command, script, seeds, exit code, and raw `metrics.json` / `plot_data/`). Keep prior runs intact by creating new run IDs for follow-ups; verify completeness via `ar_cli.py run check`.
 4. **Blind-Review Isolation:** Before `RED_TEAM`, `VERIFY`, or adversarial novelty review, generate stripped briefs (`easyaris lit brief --role novelty_reviewer` / `ar_cli.py handoff build --role critical_reviewer`). Use L2/L3 isolated subagents or fresh CLI sessions when available; disclose L0 honestly as role simulation.
 5. **Report failures & propagate staleness honestly.** Preserve counterexamples, failed baselines, and pruned branches. When assumptions/methods change, run `ar_cli.py validate --propagate-stale` and `easyaris lit update-spec` to mark stale claims and novelty verdicts.
 6. **Explicit Human Authorization for External Actions:** Never auto-submit manuscripts, leak private data/credentials, or claim unverified third-party software tests.
@@ -144,9 +144,9 @@ easyaris report && easyaris peer-review
 easyaris revise --mode internal           # or external-prompt / external --file rev.md
 easyaris review-loop start --rounds 5     # per-round report; user can `continue` or `stop`
 
-# Validate ledgers/seals, check tracks, seal runs, QA figures, audit & release
+# Validate ledgers/runs, check tracks, record runs, QA figures, audit & release
 easyaris check && easyaris tracks
-easyaris seal create --run-dir ./runs/run_001
+easyaris run record --run-dir ./runs/run_001 --command "python3 src/eval.py --seed 42" --seed 42
 easyaris fig-render --input ./manuscript/figures/fig1.tex && easyaris audit && easyaris release
 ```
 

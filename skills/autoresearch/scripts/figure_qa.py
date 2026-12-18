@@ -17,7 +17,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from _common import atomic_write_json, sha256_file, utc_now  # noqa: E402
+from _common import atomic_write_json, utc_now  # noqa: E402
 
 ORAL_VISUAL_RUBRIC = [
     {"id": "R01", "check": "Zero cross-panel overloaded '/' legends"},
@@ -174,7 +174,7 @@ def run_figure_qa(
         "compile_ok": False,
         "tool_missing": [],
         "pdf_path": None,
-        "pdf_sha256": None,
+        "pdf_size_bytes": None,
         "pdf_info": None,
         "png_render": None,
         "errors": [],
@@ -272,7 +272,7 @@ def run_figure_qa(
 
     if pdf_path and pdf_path.exists():
         report["pdf_path"] = str(pdf_path)
-        report["pdf_sha256"] = sha256_file(pdf_path)
+        report["pdf_size_bytes"] = pdf_path.stat().st_size
         info = inspect_pdf_info(pdf_path)
         report["pdf_info"] = info
         if info.get("available") and info.get("pages") is not None and info["pages"] != 1:

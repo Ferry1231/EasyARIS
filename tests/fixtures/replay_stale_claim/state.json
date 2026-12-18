@@ -36,7 +36,6 @@
   "active_topic_id": "TOP-001",
   "active_plan_id": "PLAN-001",
   "checkpoints": [],
-  "sealed_runs": [],
   "history": [
     {
       "timestamp": "2026-01-11T00:00:00Z",
@@ -52,5 +51,6 @@
       "round": 3,
       "note": "ASM-001 narrowed from v1 to v2; awaiting stale propagation audit"
     }
-  ]
+  ],
+  "recorded_runs": []
 }

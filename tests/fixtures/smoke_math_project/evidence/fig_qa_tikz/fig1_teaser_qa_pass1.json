@@ -12,7 +12,6 @@
     "pdflatex"
   ],
   "pdf_path": null,
-  "pdf_sha256": null,
   "pdf_info": null,
   "png_render": null,
   "errors": [],
@@ -71,5 +70,6 @@
       "check": "Grayscale-safe contrast (distinct markers + linestyles)",
       "status": "pending_visual_inspection"
     }
-  ]
+  ],
+  "pdf_size_bytes": null
 }

@@ -14,7 +14,6 @@ Python 3.10+ standard library only.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import re
@@ -34,7 +33,6 @@ from _common import (  # noqa: E402
     load_yaml_file,
     read_jsonl,
     resolve_workspace,
-    sha256_text,
     utc_now,
     write_jsonl_atomic,
 )
@@ -859,7 +857,7 @@ def build_retrieval_brief(
             f"Context isolation violation in venue-blind brief for role={role!r}: {json.dumps(leakage_audit)}"
         )
 
-    brief_sha = sha256_text(md_text)
+    brief_id = out_stem or f"{role}_{budget_mode}_{rc.get('spec_version', 'v1')}"
     if out_stem:
         md_path = ws / "literature/search/briefs" / f"{out_stem}.md"
         json_path = ws / "literature/search/briefs" / f"{out_stem}.json"
@@ -872,6 +870,7 @@ def build_retrieval_brief(
 
     payload: dict[str, Any] = {
         "schema_version": "1.0",
+        "brief_id": brief_id,
         "role": role,
         "stage": stage,
         "budget_mode": budget_mode,
@@ -884,7 +883,6 @@ def build_retrieval_brief(
         "research_context": rc if allow_rc else None,
         "venue_context": vc if allow_venue else None,
         "leakage_audit": leakage_audit,
-        "brief_sha256": brief_sha,
         "md_path": md_path.relative_to(ws).as_posix(),
         "generated_at": utc_now(),
     }
@@ -895,17 +893,18 @@ def build_retrieval_brief(
         ws,
         "literature_brief_built",
         {
+            "brief_id": brief_id,
             "role": role,
             "budget_mode": budget_mode,
             "isolation_tier": iso["tier"],
             "venue_context_included": allow_venue,
-            "brief_sha256": brief_sha,
             "md_path": md_path.relative_to(ws).as_posix(),
         },
     )
 
     return {
         "ok": True,
+        "brief_id": brief_id,
         "role": role,
         "budget_mode": budget_mode,
         "isolation_tier": iso["tier"],
@@ -913,7 +912,6 @@ def build_retrieval_brief(
         "global_novelty_sufficient": not venue_scoped_only,
         "research_context": rc if allow_rc else None,
         "leakage_audit": leakage_audit,
-        "brief_sha256": brief_sha,
         "md_path": md_path.relative_to(ws).as_posix(),
         "json_path": json_path.relative_to(ws).as_posix(),
         "brief_markdown": md_text,

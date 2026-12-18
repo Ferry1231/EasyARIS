@@ -25,7 +25,7 @@ Conceptual / Overview / Pipeline / Proof Diagram --->  Native LaTeX TikZ (standa
 
 Quantitative / Empirical / Scaling Plot          --->  Publication Matplotlib (.py)
                                                         Helper: matplotlib_pub_style.py
-                                                        Reads ONLY checksum-locked runs/*/plot_data/*.json
+                                                        Reads ONLY recorded runs/*/plot_data/*.json
 ```
 
 ---

@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `JHEP`).
 - [ ] Evidence balance matches `JHEP` standards (Complete analytical expressions, Ward/gauge/crossing checks, UV/IR and soft/collinear limits, and exact comparison to known lower-loop/tree-level benchmarks.).
 - [ ] Manuscript respects `JHEP` length/structure conventions (Flexible / Archival journal length) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

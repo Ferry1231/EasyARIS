@@ -82,7 +82,7 @@ Different AI software tools provide different session-isolation mechanisms. Sele
 | :---: | :--- | :---: | :--- |
 | **L3** | Independent fresh agent/CLI session receiving ONLY `retrieval_brief.md` (or role brief) | High | Note same-model shared-prior caveat |
 | **L2** | Native subagent spawned with stripped brief only (no parent conversation history) | Moderately high | Note same-model shared-prior caveat |
-| **L1** | Context reset / fresh chat restored strictly from structured files | Medium | Record brief SHA-256 |
+| **L1** | Context reset / fresh chat restored strictly from structured files | Medium | Record brief ID & path |
 | **L0** | Sequential role execution inside a single conversation context | Low | **Must disclose as role simulation — never claim true independent review** |
 
 Prioritize **L2/L3** isolation for `cross_domain_scout`, `novelty_reviewer`, and `citation_verifier`. Remember that multiple sessions of the same underlying model still share training knowledge and blind spots; consensus never replaces verifiable citations and proofs.

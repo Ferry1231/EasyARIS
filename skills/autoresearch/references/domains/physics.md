@@ -12,7 +12,7 @@
 - **Expected Verification Artifacts:**
   - Locked conventions & unit-dimension audit (proofs/conventions.md)
   - Symbolic/exact-kinematics symmetry & limit checkers
-  - Sealed float64/Monte Carlo simulation data (runs/*/plot_data/)
+  - Reproducible float64/Monte Carlo simulation data (runs/*/plot_data/)
   - TikZ Feynman/RG/phase diagrams + decoupled Matplotlib scaling plots
 
 ## 2. Mandatory Domain Verification Gates (Non-Negotiable)

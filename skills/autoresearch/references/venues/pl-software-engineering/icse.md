@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `ICSE`).
 - [ ] Evidence balance matches `ICSE` standards (Real-world repository evaluation, leak-free temporal splits (for LLM4SE/defect prediction!), strong tool baselines, and manual qualitative inspection of outputs.).
 - [ ] Manuscript respects `ICSE` length/structure conventions (10 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

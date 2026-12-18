@@ -1,9 +1,9 @@
 # Claim-Evidence Audit Table
 
-Generated automatically from `claims/ledger.jsonl`, sealed runs, and verification artifacts.
+Generated automatically from `claims/ledger.jsonl`, recorded runs, and verification artifacts.
 Every theorem, proposition, table entry, and empirical claim in `manuscript/` MUST map to a row below.
 
-| Claim ID | Kind | Allowed in Manuscript As | Theory Status | Experimental Status | Stale | Proof / Verification Artifacts | Sealed Evidence Runs |
+| Claim ID | Kind | Allowed in Manuscript As | Theory Status | Experimental Status | Stale | Proof / Verification Artifacts | Experiment Runs |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
 | `CLM-001` | `theorem` | `conjecture` | `conjectured` | `untested` | `false` | _none_ | _none_ |
 

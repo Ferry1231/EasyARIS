@@ -25,7 +25,7 @@
         "Gaps in technical lemmas or reliance on unproved folklore",
         "Overclaiming generality beyond proved hypotheses"
       ],
-      "artifact_policy": "If computer-assisted, ship zero-dependency exact rational/formal verification scripts with deterministic SHA-256 certificate manifests.",
+      "artifact_policy": "If computer-assisted, ship zero-dependency exact rational/formal verification scripts with reproducible certificate verification logs.",
       "guide_path": "references/venues/mathematics/annals-of-mathematics.md",
       "source": "builtin",
       "domain_id": "mathematics"
@@ -132,7 +132,7 @@
         "Exceeds word/length budget or hides key assumptions",
         "Missing finite-size/convergence checks in Supplemental Material"
       ],
-      "artifact_policy": "Supplemental Material with full derivations plus sealed simulation/symbolic verification scripts.",
+      "artifact_policy": "Supplemental Material with full derivations plus reproducible simulation/symbolic verification scripts.",
       "guide_path": "references/venues/physics/prl.md",
       "source": "builtin",
       "domain_id": "physics"
@@ -185,7 +185,7 @@
         "Inconsistent unit conversions between model and observational bounds",
         "Insufficient comparison against baseline physical models"
       ],
-      "artifact_policy": "Reproducible code + sealed parameter tables and convergence logs.",
+      "artifact_policy": "Reproducible code + recorded parameter tables and convergence logs.",
       "guide_path": "references/venues/physics/prd.md",
       "source": "builtin",
       "domain_id": "physics"
@@ -212,7 +212,7 @@
         "Unfair timing comparison without matched accuracy or thread count",
         "Scheme violates conservation or exhibits undocumented instabilities"
       ],
-      "artifact_policy": "Deterministic float64 solver scripts with sealed benchmark plot_data and exact grid parameters.",
+      "artifact_policy": "Deterministic float64 solver scripts with recorded benchmark plot_data and exact grid parameters.",
       "guide_path": "references/venues/physics/jcp-physics.md",
       "source": "builtin",
       "domain_id": "physics"
@@ -288,7 +288,7 @@
         "Benchmark contamination or prompt leakage concerns",
         "Missing compute/latency breakdown alongside accuracy gains"
       ],
-      "artifact_policy": "Public-ready reproducibility statement, exact prompts/seeds, and sealed evaluation outputs.",
+      "artifact_policy": "Public-ready reproducibility statement, exact prompts/seeds, and recorded evaluation outputs.",
       "guide_path": "references/venues/artificial-intelligence/iclr.md",
       "source": "builtin",
       "domain_id": "artificial-intelligence"
@@ -316,7 +316,7 @@
         "Relying solely on uncalibrated LLM-as-a-judge without human/deterministic grounding",
         "Zero error analysis or dataset/linguistic generalization check"
       ],
-      "artifact_policy": "Prompt templates, split hashes, exact evaluation scripts, and clear data-licensing disclosure.",
+      "artifact_policy": "Prompt templates, exact split definitions, evaluation scripts, and clear data-licensing disclosure.",
       "guide_path": "references/venues/artificial-intelligence/acl.md",
       "source": "builtin",
       "domain_id": "artificial-intelligence"
@@ -682,7 +682,7 @@
         "Weak numerical calibration lacking sensitivity across demand/cost regimes",
         "Unproved regularity assumptions in dynamic programming / Bellman equations"
       ],
-      "artifact_policy": "INFORMS Data & Code Disclosure ready: deterministic scripts and sealed instance generators.",
+      "artifact_policy": "INFORMS Data & Code Disclosure ready: deterministic scripts and reproducible instance generators.",
       "guide_path": "references/venues/operations-research/operations-research.md",
       "source": "builtin",
       "domain_id": "operations-research"
@@ -708,7 +708,7 @@
         "Conflating predictive accuracy with causal decision lift",
         "Insufficient robustness to model misspecification"
       ],
-      "artifact_policy": "INFORMS reproducibility package with sealed synthetic/public validation data.",
+      "artifact_policy": "INFORMS reproducibility package with reproducible synthetic/public validation data.",
       "guide_path": "references/venues/operations-research/management-science.md",
       "source": "builtin",
       "domain_id": "operations-research"
@@ -762,7 +762,7 @@
         "Rates not matched against known lower complexity bounds",
         "Overly verbose exposition"
       ],
-      "artifact_policy": "Reproducible scripts generating sealed convergence curves.",
+      "artifact_policy": "Reproducible scripts generating recorded convergence curves.",
       "guide_path": "references/venues/operations-research/siam-jopt.md",
       "source": "builtin",
       "domain_id": "operations-research"
@@ -842,7 +842,7 @@
         "Unclear finite-sample tuning parameter selection",
         "Unverified uniform convergence claims"
       ],
-      "artifact_policy": "Reproducible code & sealed Monte Carlo summary tables.",
+      "artifact_policy": "Reproducible code & recorded Monte Carlo summary tables.",
       "guide_path": "references/venues/statistics-causal-inference/jrssb.md",
       "source": "builtin",
       "domain_id": "statistics-causal-inference"
@@ -894,7 +894,7 @@
         "Numerical tests do not verify the exact claimed convergence rate",
         "Incremental extension of known discretization without new analytical difficulty"
       ],
-      "artifact_policy": "Deterministic float64 convergence scripts and sealed refinement tables.",
+      "artifact_policy": "Deterministic float64 convergence scripts and recorded refinement tables.",
       "guide_path": "references/venues/numerical-analysis/siam-jnum.md",
       "source": "builtin",
       "domain_id": "numerical-analysis"
@@ -1026,7 +1026,7 @@
         "Theorem hypotheses ambiguous or hidden",
         "Insufficient novelty over prior ISIT/TIT results"
       ],
-      "artifact_policy": "Companion complete proofs in proofs/ + sealed numerical bound scripts.",
+      "artifact_policy": "Companion complete proofs in proofs/ + reproducible numerical bound scripts.",
       "guide_path": "references/venues/information-theory-communications/isit.md",
       "source": "builtin",
       "domain_id": "information-theory-communications"
@@ -1052,7 +1052,7 @@
         "Missing computational complexity comparison",
         "Weak baseline comparison"
       ],
-      "artifact_policy": "Deterministic channel simulation scripts and sealed SNR sweep plot_data.",
+      "artifact_policy": "Deterministic channel simulation scripts and recorded SNR sweep plot_data.",
       "guide_path": "references/venues/information-theory-communications/ieee-jsac.md",
       "source": "builtin",
       "domain_id": "information-theory-communications"
@@ -1685,7 +1685,7 @@
         "Missing standard errors or CPU timing parity",
         "Unchecked arbitrage violations in calibrated surfaces"
       ],
-      "artifact_policy": "Reproducible float64 scripts + sealed error/runtime tables.",
+      "artifact_policy": "Reproducible float64 scripts + recorded error/runtime tables.",
       "guide_path": "references/venues/computational-finance/siam-jfm.md",
       "source": "builtin",
       "domain_id": "computational-finance"
@@ -1870,7 +1870,7 @@
         "Missing comparison against standard analytical/statistical-mechanics limits",
         "Unclear physical insight behind empirical fit"
       ],
-      "artifact_policy": "Deterministic simulation scripts, seeds, and sealed convergence logs.",
+      "artifact_policy": "Deterministic simulation scripts, seeds, and recorded convergence logs.",
       "guide_path": "references/venues/chemistry-materials/jcp-chem.md",
       "source": "builtin",
       "domain_id": "chemistry-materials"
@@ -2312,7 +2312,7 @@
         "Incomplete stability/completeness proofs",
         "Narrow stress-testing"
       ],
-      "artifact_policy": "Complete open-source benchmark suite & sealed experiment logs.",
+      "artifact_policy": "Complete open-source benchmark suite & recorded experiment logs.",
       "guide_path": "references/venues/robotics-engineering/ijrr.md",
       "source": "builtin",
       "domain_id": "robotics-engineering"
@@ -2444,7 +2444,7 @@
         "Missing canonical verification benchmark tests",
         "Conservation or numerical stability undocumented"
       ],
-      "artifact_policy": "Mandatory GMD Code & Data Availability policy (exact scripts, configs, hashes).",
+      "artifact_policy": "Mandatory GMD Code & Data Availability policy (exact scripts, configs, and run records).",
       "guide_path": "references/venues/earth-space-sciences/gmd.md",
       "source": "builtin",
       "domain_id": "earth-space-sciences"

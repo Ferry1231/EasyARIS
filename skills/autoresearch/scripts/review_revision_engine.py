@@ -5,7 +5,7 @@ Implements three tightly integrated capabilities (Python 3.10+ stdlib only):
 1. Independent paper/research-grade review (`peer-review`):
    - Automatically routes review criteria & rubrics to the workspace's active domain (24 built-in
      or auto-customized) and target conference/journal (97 built-in or custom).
-   - Audits complete project deliverables (plans, literature, claims, proofs, code, sealed runs,
+   - Audits complete project deliverables (plans, literature, claims, proofs, code, experiment runs,
      manuscript, and release artifacts) using bias-stripped handoff packets.
    - Emits schema-valid `reviews/PEER_REV-*.json` plus scholarly Markdown Review Reports.
 2. Project-wide revision (`revise`) — across the entire research project, not just manuscript prose:
@@ -42,11 +42,9 @@ from _common import (  # noqa: E402
     load_json,
     read_jsonl,
     resolve_workspace,
-    sha256_file,
-    sha256_text,
     utc_now,
 )
-from archive_sealer import SEAL_FILENAME  # noqa: E402
+from run_recorder import RUN_MANIFEST_FILENAME  # noqa: E402
 from catalog_manager import load_catalog, resolve_guide_file  # noqa: E402
 from handoff_builder import (  # noqa: E402
     HYPE_PATTERNS,
@@ -136,7 +134,7 @@ LAYER_LABELS = {
     "literature": "Literature Coverage, Citations & Novelty (SCOUT)",
     "theory_proofs": "Theoretical Soundness, Proofs & Counterexample Checks (EXECUTE / VERIFY)",
     "experiments_baselines": "Experiments, Baselines, Ablations & Statistical Rigor (EXECUTE / VERIFY)",
-    "code_runs": "Code Reproducibility, Sealed Run Integrity & Artifacts (EXECUTE / VERIFY)",
+    "code_runs": "Code Reproducibility, Run Logs & Artifacts (EXECUTE / VERIFY)",
     "manuscript_figures": "Manuscript Structure, Figures, Typography & Venue Fit (WRITE_MODULAR / POLISH_WHOLE)",
 }
 
@@ -202,7 +200,7 @@ def _default_dimensions_for_family(family: str) -> list[dict[str, str]]:
             {
                 "dimension": "Symbolic / Numerical Verification",
                 "weight": "medium",
-                "criteria": "Independent symbolic or finite-instance checks must agree with analytical formulas and remain sealed.",
+                "criteria": "Independent symbolic or finite-instance checks must agree with analytical formulas and remain reproducible.",
             },
             {
                 "dimension": "Notation & Archival Clarity",
@@ -228,14 +226,14 @@ def _default_dimensions_for_family(family: str) -> list[dict[str, str]]:
                 "criteria": "Break down component contributions, memory/compute overhead, sensitivity, and failure modes.",
             },
             {
-                "dimension": "Artifact & Sealed Run Reproducibility",
+                "dimension": "Artifact & Benchmark Reproducibility",
                 "weight": "high",
-                "criteria": "All benchmark runs must be checksum-sealed with reproducible configs, scripts, and raw metrics.",
+                "criteria": "All benchmark runs must record reproducible commands, configs, scripts, and raw metrics.",
             },
             {
                 "dimension": "Presentation, Architecture Diagrams & Page Budget",
                 "weight": "medium",
-                "criteria": "Clear system architecture figures, exact tables matching sealed runs, and adherence to venue page limits.",
+                "criteria": "Clear system architecture figures, exact tables matching recorded runs, and adherence to venue page limits.",
             },
         ]
     if family == "empirical_ai_ml":
@@ -258,12 +256,12 @@ def _default_dimensions_for_family(family: str) -> list[dict[str, str]]:
             {
                 "dimension": "Theoretical Claims vs. Empirical Evidence Alignment",
                 "weight": "high",
-                "criteria": "Ensure manuscript text never overclaims empirical trends as proved theorems; every claim must trace to sealed runs or verified proofs.",
+                "criteria": "Ensure manuscript text never overclaims empirical trends as proved theorems; every claim must trace to recorded runs or verified proofs.",
             },
             {
                 "dimension": "Reproducibility, Citations & Venue Guidelines",
                 "weight": "medium",
-                "criteria": "Verified citations, sealed artifacts, legible publication-grade figures, and venue page-limit compliance.",
+                "criteria": "Verified citations, reproducible artifacts, legible publication-grade figures, and venue page-limit compliance.",
             },
         ]
     if family == "natural_life_sciences":
@@ -291,7 +289,7 @@ def _default_dimensions_for_family(family: str) -> list[dict[str, str]]:
             {
                 "dimension": "Reproducibility & Domain Figure Standards",
                 "weight": "medium",
-                "criteria": "Sealed simulation outputs, verified references, and crisp domain-standard figures with proper units.",
+                "criteria": "Reproducible simulation outputs, verified references, and crisp domain-standard figures with proper units.",
             },
         ]
     if family == "stats_econ_social":
@@ -314,7 +312,7 @@ def _default_dimensions_for_family(family: str) -> list[dict[str, str]]:
             {
                 "dimension": "Reproducibility & Data/Code Integrity",
                 "weight": "high",
-                "criteria": "Sealed runs, transparent preprocessing, and verified full-text citations.",
+                "criteria": "Recorded reproducible runs, transparent preprocessing, and verified full-text citations.",
             },
             {
                 "dimension": "Scholarly Exposition & Limitations",
@@ -334,9 +332,9 @@ def _default_dimensions_for_family(family: str) -> list[dict[str, str]]:
             "criteria": "Demonstrate clear improvement or insight over strong, well-calibrated domain baselines.",
         },
         {
-            "dimension": "Evidence Traceability & Sealed Reproducibility",
+            "dimension": "Evidence Traceability & Reproducibility",
             "weight": "high",
-            "criteria": "Every claim in the manuscript must map cleanly to verified proofs, sealed experimental runs, and verified citations.",
+            "criteria": "Every claim in the manuscript must map cleanly to verified proofs, recorded experimental runs, and verified citations.",
         },
         {
             "dimension": "Limitations & Honest Scope Boundaries",
@@ -459,7 +457,7 @@ def resolve_review_rubric(
 def classify_issue_layer(text: str, category: str = "") -> str:
     """Map a review issue into its primary project-wide layer (not just writing)."""
     blob = f"{category} {text}".lower()
-    if any(k in blob for k in ("tamper", "checksum", "sha-256", "unsealed", "篡改")):
+    if any(k in blob for k in ("broken_run", "unrecorded_run", "run_manifest", "missing output")):
         return "code_runs"
     if any(
         k in blob
@@ -517,8 +515,8 @@ def classify_issue_layer(text: str, category: str = "") -> str:
     if any(
         k in blob
         for k in (
-            "seal",
             "reproducib",
+            "run_manifest",
             "script",
             "code",
             "bug",
@@ -527,7 +525,8 @@ def classify_issue_layer(text: str, category: str = "") -> str:
             "artifact",
             "代码",
             "复现",
-            "封印",
+            "脚本",
+            "运行记录",
         )
     ):
         return "code_runs"
@@ -630,7 +629,6 @@ def _collect_full_deliverables_snapshot(ws: Path, rubric: dict[str, Any]) -> dic
                     {
                         "path": pf.relative_to(ws).as_posix(),
                         "size_bytes": pf.stat().st_size,
-                        "sha256": sha256_file(pf),
                         "excerpt": clean_text[:800],
                     }
                 )
@@ -644,7 +642,6 @@ def _collect_full_deliverables_snapshot(ws: Path, rubric: dict[str, Any]) -> dic
                     {
                         "path": sf.relative_to(ws).as_posix(),
                         "size_bytes": sf.stat().st_size,
-                        "sha256": sha256_file(sf),
                     }
                 )
 
@@ -654,14 +651,17 @@ def _collect_full_deliverables_snapshot(ws: Path, rubric: dict[str, Any]) -> dic
         for child in sorted(runs_dir.iterdir()):
             if not child.is_dir():
                 continue
-            seal_path = child / SEAL_FILENAME
-            sealed = seal_path.is_file()
-            seal_sha = None
-            if sealed:
+            manifest_path = child / RUN_MANIFEST_FILENAME
+            recorded = manifest_path.is_file()
+            run_command = ""
+            run_status = "unrecorded"
+            if recorded:
                 try:
-                    seal_sha = load_json(seal_path).get("bundle_sha256")
+                    rmeta = load_json(manifest_path)
+                    run_command = str(rmeta.get("command") or "")
+                    run_status = str(rmeta.get("status") or "completed")
                 except Exception:
-                    seal_sha = None
+                    run_status = "corrupted"
             metrics = None
             mp = child / "metrics.json"
             if mp.is_file():
@@ -672,8 +672,9 @@ def _collect_full_deliverables_snapshot(ws: Path, rubric: dict[str, Any]) -> dic
             runs_info.append(
                 {
                     "run_id": child.name,
-                    "sealed": sealed,
-                    "bundle_sha256": seal_sha,
+                    "recorded": recorded,
+                    "status": run_status,
+                    "command": run_command,
                     "metrics": metrics,
                 }
             )
@@ -780,15 +781,15 @@ def _run_deterministic_review_checks(
     paper_audit = snapshot["paper_audit"]
     family = rubric["domain_family"]
 
-    # 1. Tampered sealed runs -> BLOCKER
-    for run_id in ws_audit["runs"]["tampered_runs"]:
+    # 1. Incomplete or broken recorded runs -> BLOCKER
+    for run_id in ws_audit["runs"]["invalid_runs"]:
         add_issue(
             "blocker",
-            "archive_tamper",
+            "broken_run_artifacts",
             "code_runs",
-            f"Sealed run archive `runs/{run_id}` failed SHA-256 tamper verification.",
-            f"Re-execute experiment cleanly into a new run directory and seal it via `easyaris seal create`; never edit sealed archives.",
-            evidence_ref=f"runs/{run_id}/{SEAL_FILENAME}",
+            f"Recorded experiment run `runs/{run_id}` failed completeness or JSON validity checks.",
+            f"Re-execute the experiment cleanly into a new run directory and record it via `easyaris run record`.",
+            evidence_ref=f"runs/{run_id}/{RUN_MANIFEST_FILENAME}",
         )
 
     # 2. Unverified theorem/proposition/lemma/corollary promotions -> BLOCKER
@@ -817,7 +818,7 @@ def _run_deterministic_review_checks(
 
     # 4. Schema / citation errors -> BLOCKER
     for err in ws_audit["errors"]:
-        if "Tampered" in err or "Run " in err:
+        if "Run " in err:
             continue
         layer = classify_issue_layer(err)
         add_issue(
@@ -828,16 +829,16 @@ def _run_deterministic_review_checks(
             "Fix the underlying ledger, citation verification status, or artifact reference before proceeding.",
         )
 
-    # 5. Unsealed runs -> MAJOR
-    unsealed = [r["run_id"] for r in snapshot["runs"] if not r["sealed"]]
-    if unsealed:
+    # 5. Unrecorded runs -> MAJOR
+    unrecorded = [r["run_id"] for r in snapshot["runs"] if not r["recorded"]]
+    if unrecorded:
         add_issue(
             "major",
-            "unsealed_runs",
+            "unrecorded_runs",
             "code_runs",
-            f"{len(unsealed)} experimental run(s) are not checksum-sealed: {', '.join(unsealed[:5])}.",
-            "Run `easyaris seal create --run-dir runs/<run-id>` on every finalized experimental run so reported metrics are auditable.",
-            evidence_ref=f"runs/{unsealed[0]}",
+            f"{len(unrecorded)} experimental run(s) lack a reproducible `run_manifest.json`: {', '.join(unrecorded[:5])}.",
+            "Run `easyaris run record --run-dir runs/<run-id> --command \"...\"` on finalized runs so commands, seeds, and raw metrics are documented.",
+            evidence_ref=f"runs/{unrecorded[0]}",
         )
 
     # 6. Domain-calibrated artifact completeness checks
@@ -953,7 +954,7 @@ def _run_deterministic_review_checks(
                 evidence_ref="proofs/",
             )
         else:
-            strengths.append(f"Contains {len(proofs)} proof artifact(s) with verified SHA-256 digests.")
+            strengths.append(f"Contains {len(proofs)} structured proof artifact(s) under `proofs/`.")
     elif family in ("systems_engineering", "empirical_ai_ml", "natural_life_sciences"):
         if not runs:
             add_issue(
@@ -961,11 +962,11 @@ def _run_deterministic_review_checks(
                 "missing_experimental_runs",
                 "experiments_baselines",
                 f"Domain `{rubric['domain_name_en']}` requires reproducible empirical/simulation runs, but `runs/` has no recorded experiments.",
-                "Execute strong baseline and ablation experiments under `src/`, save raw metrics into `runs/<run-id>/`, and seal each run.",
+                "Execute strong baseline and ablation experiments under `src/`, save raw metrics into `runs/<run-id>/`, and record each run via `easyaris run record`.",
                 evidence_ref="runs/",
             )
-        elif all(r["sealed"] for r in runs) and not ws_audit["runs"]["tampered_runs"]:
-            strengths.append(f"All {len(runs)} experimental run(s) are checksum-sealed and pass tamper checks.")
+        elif all(r["recorded"] for r in runs) and not ws_audit["runs"]["invalid_runs"]:
+            strengths.append(f"All {len(runs)} experimental run(s) have complete reproducible run manifests and valid metrics.")
 
     if not manuscript_files or not any(f.endswith(".tex") for f in manuscript_files):
         add_issue(
@@ -1013,9 +1014,9 @@ def _run_deterministic_review_checks(
         strengths.append(
             f"Claims ledger ({len(claims)} claims) has zero stale entries and zero unverified theorem promotions."
         )
-    if not ws_audit["runs"]["tampered_runs"] and runs and all(r["sealed"] for r in runs):
-        if not any("checksum-sealed" in s for s in strengths):
-            strengths.append(f"All {len(runs)} run archive(s) pass SHA-256 integrity verification.")
+    if not ws_audit["runs"]["invalid_runs"] and runs and all(r["recorded"] for r in runs):
+        if not any("reproducible run manifests" in s for s in strengths):
+            strengths.append(f"All {len(runs)} recorded run(s) pass completeness and metric validity checks.")
 
     if not strengths:
         strengths.append("Workspace state machine and artifact directory structure are initialized and auditable.")
@@ -1086,8 +1087,8 @@ def format_peer_review_report_md(
         lines.append(
             f"- **Review/Revision Loop:** `{loop_meta['loop_id']}` — **Round {loop_meta['current_round']} / {loop_meta['max_rounds']}** (remaining: `{loop_meta['rounds_remaining']}`)"
         )
-    if review.get("packet_sha256"):
-        lines.append(f"- **Blind Review Packet:** `{review.get('packet_md_path')}` (SHA-256: `{review['packet_sha256'][:16]}...`)")
+    if review.get("packet_md_path"):
+        lines.append(f"- **Blind Review Packet:** `{review.get('packet_md_path')}`")
 
     lines.extend(["", "## 1. Executive Summary", "", review.get("summary", "_No summary recorded._")])
 
@@ -1242,7 +1243,6 @@ def run_independent_review(
 
     # Build context-isolated blind review packet (for independent subagent / referee inspection)
     packet_md = _render_blind_review_packet_md(review_id, rubric, snapshot, issues)
-    packet_sha = sha256_text(packet_md)
     packet_md_path = packets_dir / f"{review_id}_packet.md"
     packet_json_path = packets_dir / f"{review_id}_packet.json"
     atomic_write_text(packet_md_path, packet_md)
@@ -1253,7 +1253,6 @@ def run_independent_review(
             "review_id": review_id,
             "generated_at": utc_now(),
             "blind_isolated": True,
-            "packet_sha256": packet_sha,
             "rubric": {k: v for k, v in rubric.items() if not k.endswith("_excerpt")},
             "deliverables_snapshot": {
                 "project_id": snapshot["project_id"],
@@ -1318,7 +1317,6 @@ def run_independent_review(
         "issues": issues,
         "summary": summary,
         "packet_md_path": packet_md_path.relative_to(ws).as_posix(),
-        "packet_sha256": packet_sha,
         "stripping_audit": snapshot["stripping_audit"],
         "created_at": utc_now(),
     }
@@ -1376,7 +1374,7 @@ def _render_blind_review_packet_md(
         f"# Context-Isolated Independent Peer-Review Packet — `{review_id}`",
         "",
         "## Referee Mandate (Strictly Adversarial, Domain-Calibrated, Zero Hype)",
-        "1. Review the **entire research project** (problem scope, literature, proofs/theory, baselines/experiments, code/sealed runs, AND manuscript/figures) — NOT just surface prose.",
+        "1. Review the **entire research project** (problem scope, literature, proofs/theory, baselines/experiments, code/run logs, AND manuscript/figures) — NOT just surface prose.",
         "2. Calibrate all standards strictly to the routed Domain & Target Venue rubric below.",
         "3. Do NOT issue simulated acceptance scores (`Strong Accept`, `Oral`, `9/10`); report concrete technical flaws, missing baselines, proof gaps, counterexamples, and required project-wide revisions.",
         "4. Classify every finding by severity (`blocker`, `major`, `minor`) and project layer (`problem_scope`, `literature`, `theory_proofs`, `experiments_baselines`, `code_runs`, `manuscript_figures`).",
@@ -1422,17 +1420,17 @@ def _render_blind_review_packet_md(
     lines.extend(["", "### Proof Artifacts"])
     if snapshot["proofs"]:
         for p in snapshot["proofs"]:
-            lines.append(f"- `{p['path']}` (`{p['size_bytes']}B`, sha256=`{p['sha256'][:16]}...`)")
+            lines.append(f"- `{p['path']}` (`{p['size_bytes']}B`)")
             if p["excerpt"]:
                 lines.append(f"  > {p['excerpt'][:300]}")
     else:
         lines.append("- _No proof artifacts._")
 
-    lines.extend(["", "### Sealed Runs & Metrics"])
+    lines.extend(["", "### Recorded Runs & Metrics"])
     if snapshot["runs"]:
         for r in snapshot["runs"]:
             lines.append(
-                f"- `{r['run_id']}` | sealed=`{r['sealed']}` | metrics=`{json.dumps(r['metrics'], sort_keys=True) if r['metrics'] else 'none'}`"
+                f"- `{r['run_id']}` | recorded=`{r['recorded']}` | status=`{r['status']}` | metrics=`{json.dumps(r['metrics'], sort_keys=True) if r['metrics'] else 'none'}`"
             )
     else:
         lines.append("- _No experimental runs._")
@@ -1647,7 +1645,7 @@ def export_external_review_prompt(
     if snapshot["runs"]:
         for r in snapshot["runs"]:
             lines.append(
-                f"- `{r['run_id']}` (sealed=`{r['sealed']}`): `{json.dumps(r['metrics'], sort_keys=True) if r['metrics'] else 'no metrics.json'}`"
+                f"- `{r['run_id']}` (recorded=`{r['recorded']}`, status=`{r['status']}`): `{json.dumps(r['metrics'], sort_keys=True) if r['metrics'] else 'no metrics.json'}`"
             )
     else:
         lines.append("- _No experimental runs present._")
@@ -2230,7 +2228,7 @@ def _format_revision_plan_md(plan: dict[str, Any], review: dict[str, Any]) -> st
     lines = [
         f"# Project-Wide Revision Plan — `{plan['revision_id']}`",
         "",
-        "> **Scope: Entire Research Project (NOT Manuscript Writing Alone).** Execute upstream changes (scope, literature, proofs, experiments, sealed runs) BEFORE updating manuscript text and figures, and propagate stale claims after every upstream edit.",
+        "> **Scope: Entire Research Project (NOT Manuscript Writing Alone).** Execute upstream changes (scope, literature, proofs, experiments, run logs) BEFORE updating manuscript text and figures, and propagate stale claims after every upstream edit.",
         "",
         f"- **Revision Mode:** `{plan['mode']}` | **Source Review:** `{plan['source_review_id']}` (`{plan['source_review_type']}`)",
         f"- **Open Issues:** `{plan['open_issue_count']}` | **Affected Project Layers:** `{', '.join(plan['affected_layers']) or 'none'}`",
@@ -2261,7 +2259,7 @@ def _format_revision_plan_md(plan: dict[str, Any], review: dict[str, Any]) -> st
         [
             "## Post-Revision Verification Checklist",
             "",
-            "1. Re-run affected proofs/code and seal any new experiment directories (`easyaris seal create --run-dir runs/<new-run>`).",
+            "1. Re-run affected proofs/code and record any new experiment directories (`easyaris run record --run-dir runs/<new-run>`).",
             "2. Update `claims/ledger.jsonl` and run `easyaris check` (`validate --propagate-stale`) to catch downstream staleness.",
             "3. Sync `manuscript/` text, tables, figures, and `manuscript/claim_evidence.md` with updated verified results, then run `easyaris audit`.",
             f"4. Record completion: `easyaris revise complete --revision-id {plan['revision_id']} --summary \"...\" --resolved <ISSUE_IDS>`.",

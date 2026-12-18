@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Crisp mathematical analysis (convergence rates, optimality conditions, duality, stability) with transparent assumptions and clean numerical verification.
 - **Evidence & Verification Emphasis:** Exact stationarity/subdifferential definitions, explicit Lipschitz/KL/metric-regularity constants, and clean separation of deterministic vs. stochastic rates.
-- **Artifact & Reproducibility Expectations:** Reproducible scripts generating sealed convergence curves.
+- **Artifact & Reproducibility Expectations:** Reproducible scripts generating recorded convergence curves.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** Concise SIAM style: tight preliminaries, well-modularized lemmas, explicit theorem constants, clean work-precision numerical illustrations.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `SIOPT`).
 - [ ] Evidence balance matches `SIOPT` standards (Exact stationarity/subdifferential definitions, explicit Lipschitz/KL/metric-regularity constants, and clean separation of deterministic vs. stochastic rates.).
 - [ ] Manuscript respects `SIOPT` length/structure conventions (Flexible / Archival journal length) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

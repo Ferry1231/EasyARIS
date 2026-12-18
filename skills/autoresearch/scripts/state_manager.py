@@ -134,9 +134,9 @@ def evaluate_hard_gates(
     audit = validate_workspace(ws, propagate_stale=False)
     blockers: list[str] = []
 
-    # Tampered runs ALWAYS block regardless of outcome
-    for run_id in audit["runs"]["tampered_runs"]:
-        blockers.append(f"Tampered sealed archive detected: runs/{run_id}")
+    # Incomplete or broken experiment runs ALWAYS block regardless of outcome
+    for run_id in audit["runs"]["invalid_runs"]:
+        blockers.append(f"Incomplete or broken experiment run detected: runs/{run_id}")
 
     # Schema or citation integrity errors block verified writing/packaging
     for err in audit["errors"]:
@@ -149,7 +149,7 @@ def evaluate_hard_gates(
 
     # Non-verified wrap-up outcomes (honest negative_result or incomplete_budget_stop)
     # are permitted to enter PACKAGE so negative/partial work can be released transparently,
-    # PROVIDED no unverified theorem is still promoted and no archive is tampered.
+    # PROVIDED no unverified theorem is still promoted and no recorded run is broken.
     is_honest_early_package = (
         target_state == "PACKAGE"
         and outcome in ("negative_result", "incomplete_budget_stop")
@@ -382,10 +382,10 @@ def get_resume_summary(workspace: str | Path) -> dict[str, Any]:
         recommendation = (
             "Budget exhausted. Record a stop_budget decision, run `release`, and transition to STOP."
         )
-    elif audit["runs"]["tampered_runs"]:
+    elif audit["runs"]["invalid_runs"]:
         recommendation = (
-            f"Tampered sealed archive(s) detected: {audit['runs']['tampered_runs']}. "
-            "Investigate before continuing."
+            f"Incomplete or broken experiment run(s) detected: {audit['runs']['invalid_runs']}. "
+            "Check run outputs and manifests before continuing."
         )
     elif audit["claims"]["stale_claims"]:
         recommendation = (
@@ -434,7 +434,7 @@ def get_resume_summary(workspace: str | Path) -> dict[str, Any]:
         "tracks": tracks_summary,
         "open_blockers_count": len(audit["reviews"]["open_blockers"]),
         "stale_claims": audit["claims"]["stale_claims"],
-        "tampered_runs": audit["runs"]["tampered_runs"],
+        "invalid_runs": audit["runs"]["invalid_runs"],
         "allowed_next_states": sorted(ALLOWED_TRANSITIONS[cur]),
         "recommended_next_action": recommendation,
     }

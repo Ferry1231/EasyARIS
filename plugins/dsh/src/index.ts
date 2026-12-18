@@ -1,7 +1,7 @@
 /**
  * Thin DeepSeek Harness (dsh) Cordis bridge for autoresearch-skill.
  *
- * Delegates all deterministic verification, state transitions, archive sealing,
+ * Delegates all deterministic verification, state transitions, run recording,
  * blind-review packet generation, figure QA, and LaTeX auditing directly to
  * `skills/autoresearch/scripts/ar_cli.py` — zero duplicated business logic.
  */
@@ -31,7 +31,7 @@ export interface ArCliToolInput {
     | "track"
     | "state"
     | "validate"
-    | "seal"
+    | "run"
     | "handoff"
     | "fig-render"
     | "paper-audit"
@@ -56,7 +56,7 @@ export function apply(ctx: any, config: DshBridgeConfig = {}): void {
   const autoresearchCliTool = defineTool({
     name: "autoresearch_cli",
     description:
-      "Run deterministic autoresearch-skill CLI subcommands (probe, infer, catalog, init, track, state, validate, seal, handoff, fig-render, paper-audit, release).",
+      "Run deterministic autoresearch-skill CLI subcommands (probe, infer, catalog, init, track, state, validate, run, handoff, fig-render, paper-audit, release).",
     inputSchema: {
       type: "object",
       properties: {
@@ -70,7 +70,7 @@ export function apply(ctx: any, config: DshBridgeConfig = {}): void {
             "track",
             "state",
             "validate",
-            "seal",
+            "run",
             "handoff",
             "fig-render",
             "paper-audit",

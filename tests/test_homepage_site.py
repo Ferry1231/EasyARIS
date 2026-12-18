@@ -77,6 +77,27 @@ class TestHomepageSite(unittest.TestCase):
         for ref in re.findall(r'(?:src|href)="(assets/[^"]+)"', html_txt):
             self.assertTrue((SITE_DIR / ref).is_file(), f"Broken site asset ref: {ref}")
 
+    def test_no_sha256_archive_sealing_theater_across_site_readme_docs_and_scripts(self) -> None:
+        forbidden_re = re.compile(r"(sha-?256|archive_sealer|seal_manifest|tampered_runs|bundle_sha256)", re.IGNORECASE)
+        targets: list[Path] = [
+            REPO_ROOT / "README.md",
+            REPO_ROOT / "README_ZH.md",
+            SITE_DIR / "index.html",
+            SITE_DIR / "app.js",
+            SITE_DIR / "data.js",
+        ]
+        targets.extend(sorted((REPO_ROOT / "docs").rglob("*.md")))
+        targets.extend(sorted((REPO_ROOT / "skills" / "autoresearch" / "scripts").glob("*.py")))
+        for path in targets:
+            txt = path.read_text(encoding="utf-8")
+            m = forbidden_re.search(txt)
+            self.assertIsNone(
+                m,
+                f"Unexpected SHA-256 / archive sealing token {m.group(0)!r} in {path.relative_to(REPO_ROOT)}"
+                if m
+                else "",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

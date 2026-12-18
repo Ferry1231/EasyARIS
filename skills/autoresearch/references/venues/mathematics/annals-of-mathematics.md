@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Resolves a major open conjecture or introduces a fundamental new structural framework with complete, self-contained, airtight proofs.
 - **Evidence & Verification Emphasis:** Depth and structural generality over incremental constant shaving; exhaustive checking of every foundational dependency and edge case.
-- **Artifact & Reproducibility Expectations:** If computer-assisted, ship zero-dependency exact rational/formal verification scripts with deterministic SHA-256 certificate manifests.
+- **Artifact & Reproducibility Expectations:** If computer-assisted, ship zero-dependency exact rational/formal verification scripts with reproducible certificate verification logs.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** Extended introduction framing historical context, exact statement of main theorems in Section 1, clear proof roadmap/architecture diagram before technical lemmas, immaculate prose.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `Annals`).
 - [ ] Evidence balance matches `Annals` standards (Depth and structural generality over incremental constant shaving; exhaustive checking of every foundational dependency and edge case.).
 - [ ] Manuscript respects `Annals` length/structure conventions (Flexible / Archival journal length) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

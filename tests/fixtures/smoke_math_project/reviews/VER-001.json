@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "review_id": "VER-001",
   "round": 2,
-  "target_artifact": "runs/run_001_exact_rational/seal_manifest.json",
+  "target_artifact": "runs/run_001_exact_rational/run_manifest.json",
   "reviewer_role": "independent_verifier",
   "isolation_mode": "adversarial_reset",
   "packet_path": "handoffs/r02_independent_verifier.md",
-  "packet_sha256": "f837f42bb11a60d0dbdf6b1f532a457af1d96107c45a7879e3fc0b80f9341a69",
   "simulated_score_disallowed": true,
   "verdict": "pass",
   "issues": [],
-  "summary": "Independently confirmed python3 -S exact rational replay over r=2..50 (49 degrees, zero polynomial reconstruction error), exact SOS Q=diag(0,1) PSD check, intact SHA-256 run seal, and line-by-line proof consistency.",
-  "created_at": "2026-12-15T17:03:10Z"
+  "summary": "Independently confirmed python3 -S exact rational replay over r=2..50 (49 degrees, zero polynomial reconstruction error), exact SOS Q=diag(0,1) PSD check, complete run manifest and metrics, and line-by-line proof consistency.",
+  "created_at": "2026-12-15T17:03:10Z",
+  "packet_id": "r02_independent_verifier"
 }

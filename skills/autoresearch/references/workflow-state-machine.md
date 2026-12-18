@@ -106,15 +106,15 @@ Every state transition is validated and persisted atomically by `scripts/state_m
   1. Draft structured proofs in `proofs/` and update `proof_artifacts` in `claims/ledger.jsonl` (`theory_status: "draft_proof"`).
   2. Execute reproducible experiments via `experiments/*.yaml` tasks enforcing `float64`, single-threaded BLAS (`OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`), fixed seeds, and explicit timeouts.
   3. Save raw numeric outputs to `runs/<run-id>/plot_data/` decoupled from plotting scripts.
-  4. Immediately seal completed runs: `ar_cli.py seal create --run-dir <ws>/runs/<run-id>`.
+  4. Immediately record completed runs: `ar_cli.py run record --run-dir <ws>/runs/<run-id> --command "..."`.
   5. Log execution telemetry into `experiments/execution_report_*.json` and increment `execution_runs_used` in `state.json`.
-- **Exit:** Proof drafts and/or sealed experiment runs exist; advance to `VERIFY` (or `DECIDE` if execution hits an irrefutable counterexample early).
+- **Exit:** Proof drafts and/or recorded experiment runs exist; advance to `VERIFY` (or `DECIDE` if execution hits an irrefutable counterexample early).
 
 ### State 7: `VERIFY`
 - **Entry:** Execution round produced artifacts.
 - **Roles:** `Independent Verifier` and `Critical Reviewer` (isolated).
 - **Actions:**
-  1. Verify every sealed run hash: `ar_cli.py seal verify --run-dir <ws>/runs/<run-id>`.
+  1. Verify every recorded run manifest and JSON output: `ar_cli.py run check --run-dir <ws>/runs/<run-id>`.
   2. Re-run deterministic proof/certificate checks (e.g., exact `Fraction` replay, SymPy checks, or multi-seed reproduction) from a clean context.
   3. Build an isolated verification/review packet (`ar_cli.py handoff build --role independent_verifier` / `critical_reviewer`).
   4. Update `claims/ledger.jsonl` statuses strictly separating `theory_status` and `experimental_status`.
@@ -134,7 +134,7 @@ Every state transition is validated and persisted atomically by `scripts/state_m
      - `revise` -> return to `EXECUTE` to close proof gaps or run missing ablations
      - `narrow_scope` -> return to `SPECIFY`, narrow assumptions, propagate staleness
      - `pivot_topic` -> return to `SCOUT` (pauses for approval in `guided` mode)
-     - `stop_negative_result` -> prefer `PACKAGE` with `--outcome negative_result` over a weak positive paper when a checked counterexample or valid sealed test meets the precommitted failure criterion. Preserve the failed hypothesis, scope and denominator. Use `WRITE_MODULAR` for a negative-result note only when its own claims pass verification.
+     - `stop_negative_result` -> prefer `PACKAGE` with `--outcome negative_result` over a weak positive paper when a checked counterexample or valid recorded experiment meets the precommitted failure criterion. Preserve the failed hypothesis, scope and denominator. Use `WRITE_MODULAR` for a negative-result note only when its own claims pass verification.
      - `stop_budget` -> advance to `PACKAGE` with `--outcome incomplete_budget_stop` and then `STOP`. An unfinished proof, unavailable comparator or inconclusive interval alone cannot establish refutation.
 - **Exit:** Transition executed via `ar_cli.py state transition`.
 
@@ -150,7 +150,7 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 - **Actions:**
   1. Follow [paper-pipeline.md](paper-pipeline.md) Unit 4 (micro-typography, page-budget fit without margin/font hacks, float hygiene).
   2. Run `ar_cli.py paper-audit --workspace <ws>`.
-  3. Cross-check `manuscript/claim_evidence.md` for every abstract and introduction result, theorem, figure and table entry against current ledger IDs and verified proofs or sealed runs.
+  3. Cross-check `manuscript/claim_evidence.md` for every abstract and introduction result, theorem, figure and table entry against current ledger IDs and verified proofs or recorded runs.
   4. Return purely editorial errors to `WRITE_MODULAR`. Route scientific discrepancies from either writing state through `DECIDE` to the affected upstream step. Never repair missing evidence with softer adjectives.
 - **Exit:** Zero audit blockers; `G6_claim_evidence = pass`.
 
@@ -159,7 +159,7 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 - **Actions:**
   1. In `guided` mode, pause before final packaging for human sign-off.
   2. Run `ar_cli.py release --workspace <ws>` to assemble `release/` (`README.md`, `limitations.md`, `disclosure.md`, `reproduction.md`, `claim_evidence.md`, `manifest.json`).
-  3. Check the assembled files, evidence links, manifest hashes and actual bundle classification against the decision. Mark `G7_deliverables = pass` only for an accurate, complete record of that outcome. A negative or incomplete bundle must disclose unresolved issues and cannot certify stale claims. On a mismatch, fail the gate and withhold delivery.
+  3. Check the assembled files, evidence links, `manifest.json` inventory and actual bundle classification against the decision. Mark `G7_deliverables = pass` only for an accurate, complete record of that outcome. A negative or incomplete bundle must disclose unresolved issues and cannot certify stale claims. On a mismatch, fail the gate and withhold delivery.
   4. Write final checkpoint `checkpoints/CP_final.md` with the gate outcome and transition to `STOP`.
 
 ---
@@ -178,7 +178,7 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 Every `checkpoints/CP_<round>.md` MUST be <= 40 lines and include:
 1. Current state, round number, and budget consumption (`rounds_used / max_rounds`, `wall_seconds_used`, `execution_runs_used`, `tokens_used: unknown` if unavailable).
 2. Gate summary (`G0`–`G7`).
-3. Key verified findings, newly sealed runs, and any negative results or downgraded claims.
+3. Key verified findings, newly recorded runs, and any negative results or downgraded claims.
 4. Exact next step (or decision requested if paused).
 
 ---
@@ -188,8 +188,8 @@ Every `checkpoints/CP_<round>.md` MUST be <= 40 lines and include:
 Because subscription CLIs and IDE sessions can time out or close mid-run, never rely on conversation history to reconstruct project state:
 1. Run `ar_cli.py state resume --workspace <ws>`.
 2. Inspect the returned JSON/summary: `current_state`, `paused`, `open_blockers`, `stale_claims`, `budget_remaining`, and `recommended_next_action`.
-3. Verify all previously sealed runs with `ar_cli.py seal verify` before launching new work.
-4. Resume cleanly from the recorded state without re-running completed sealed runs.
+3. Verify previously recorded runs with `ar_cli.py run check` before launching new work.
+4. Resume cleanly from the recorded state without re-running completed runs.
 
 ---
 
@@ -197,6 +197,6 @@ Because subscription CLIs and IDE sessions can time out or close mid-run, never 
 
 When `rounds_used >= max_rounds`, `wall_seconds_used >= max_wall_seconds`, or `execution_runs_used >= max_execution_runs`:
 1. Do **not** fabricate remaining experiments or rush unverified theorems into a manuscript.
-2. Record `decision_type: "stop_budget"`. Follow the allowed transitions through `DECIDE` where available and enter `PACKAGE` with `--outcome incomplete_budget_stop` when permitted. Never bypass validation, tampered seals or unverified theorem promotions. If no legal packaging route remains, checkpoint the blocker and transition to `STOP`.
+2. Record `decision_type: "stop_budget"`. Follow the allowed transitions through `DECIDE` where available and enter `PACKAGE` with `--outcome incomplete_budget_stop` when permitted. Never bypass validation, broken run artifacts or unverified theorem promotions. If no legal packaging route remains, checkpoint the blocker and transition to `STOP`.
 3. In `PACKAGE`, run `ar_cli.py release --workspace <ws>`. Verify the `incomplete_budget_stop` classification and check `release/limitations.md` against the unresolved work. Record the next decisive test in the final checkpoint.
 4. Transition to `STOP`.

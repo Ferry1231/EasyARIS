@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Provable or empirically verified stability, conservation, and order-of-accuracy convergence outperforming strong numerical baselines in accuracy-vs-cost.
 - **Evidence & Verification Emphasis:** Order-of-accuracy refinement tables, conservation drift (energy/mass/momentum/div-free), CFL/stability bounds, and fair single-threaded/fixed-accuracy CPU timing.
-- **Artifact & Reproducibility Expectations:** Deterministic float64 solver scripts with sealed benchmark plot_data and exact grid parameters.
+- **Artifact & Reproducibility Expectations:** Deterministic float64 solver scripts with recorded benchmark plot_data and exact grid parameters.
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** Mathematical discretization -> stability/conservation analysis -> canonical benchmark suite (1D/2D/3D) with log-log convergence slopes and work-precision plots.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `JCP`).
 - [ ] Evidence balance matches `JCP` standards (Order-of-accuracy refinement tables, conservation drift (energy/mass/momentum/div-free), CFL/stability bounds, and fair single-threaded/fixed-accuracy CPU timing.).
 - [ ] Manuscript respects `JCP` length/structure conventions (Flexible / Archival journal length) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

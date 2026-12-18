@@ -21,7 +21,7 @@
 ## 2. Research Design & Acceptance Bar
 - **What Wins Acceptance:** Complete, transparent mathematical + algorithmic model specification backed by canonical verification tests, convergence/conservation diagnostics, and mandatory versioned code.
 - **Evidence & Verification Emphasis:** Exact reproducibility, versioned code/data archive, canonical idealized test cases (Held-Suarez, baroclinic wave, Williamson tests), and clear computational cost profiling.
-- **Artifact & Reproducibility Expectations:** Mandatory GMD Code & Data Availability policy (exact scripts, configs, hashes).
+- **Artifact & Reproducibility Expectations:** Mandatory GMD Code & Data Availability policy (exact scripts, configs, and run records).
 
 ## 3. Writing & Presentation Playbook (`WRITE_MODULAR` -> `POLISH_WHOLE`)
 - **Manuscript Structure & Pacing:** EGU GMD format with mandatory Model Version in title/body and dedicated Code & Data Availability section.
@@ -37,5 +37,5 @@
 - [ ] Literature search and `literature/ledger.jsonl` are venue-agnostic (cover all relevant conferences, journals, and preprints — not restricted to `GMD`).
 - [ ] Evidence balance matches `GMD` standards (Exact reproducibility, versioned code/data archive, canonical idealized test cases (Held-Suarez, baroclinic wave, Williamson tests), and clear computational cost profiling.).
 - [ ] Manuscript respects `GMD` length/structure conventions (25 main-body pages) without layout hacks.
-- [ ] Every number, table, and plot traces to a sealed `runs/<run-id>/seal_manifest.json` or audited proof in `proofs/`.
+- [ ] Every number, table, and plot traces to a recorded `runs/<run-id>/run_manifest.json` or audited proof in `proofs/`.
 - [ ] Negative findings, scope boundaries, and AI assistance disclosure are preserved in `release/limitations.md` and `release/disclosure.md`.

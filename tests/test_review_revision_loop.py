@@ -198,7 +198,7 @@ This is a Strong Accept / Oral (9/10) paper overall, except for two critical gap
       "severity": "major",
       "project_layer": "experiments_baselines",
       "summary": "Missing comparison against tuned baseline solver on large benchmarks.",
-      "recommendation": "Run baseline benchmark in src/ and seal outputs in runs/."
+      "recommendation": "Run baseline benchmark in src/ and record outputs in runs/."
     }
   ]
 }
@@ -219,7 +219,7 @@ This is a Strong Accept / Oral (9/10) paper overall, except for two critical gap
             zh_ext_text = """## 严重问题
 - [致命] 相关工作遗漏了 2025 年最新文献对比，请补充完整全文核验。
 ## 主要不足
-- 消融实验缺少多种子统计误差棒，需要在代码中补跑并重新封印实验目录。
+- 消融实验缺少多种子统计误差棒，需要在代码中补跑并重新记录实验目录。
 ## 次要建议
 - 图 2 坐标轴字号偏小，请在论文排版阶段调整。
 """

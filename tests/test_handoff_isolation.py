@@ -14,9 +14,9 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from _common import atomic_write_json, write_jsonl_atomic  # noqa: E402
-from archive_sealer import seal_run  # noqa: E402
 from handoff_builder import build_handoff_packet  # noqa: E402
 from init_project import init_workspace  # noqa: E402
+from run_recorder import record_run  # noqa: E402
 
 
 class TestHandoffIsolation(unittest.TestCase):
@@ -37,7 +37,7 @@ class TestHandoffIsolation(unittest.TestCase):
         run_dir = self.ws / "runs" / "run_001"
         run_dir.mkdir(parents=True)
         atomic_write_json(run_dir / "metrics.json", {"sos_gap": 0.0, "bernstein_gap": -0.5})
-        seal_run(run_dir, workspace=self.ws)
+        record_run(run_dir, workspace=self.ws, command="python3 src/eval.py")
 
         # Deliberately embed author self-praise, venue-tier hype, and simulated scores
         atomic_write_json(
@@ -78,10 +78,11 @@ class TestHandoffIsolation(unittest.TestCase):
     def tearDown(self) -> None:
         self._tmp.cleanup()
 
-    def test_blind_reviewer_packet_strips_hype_and_preserves_artifact_hashes(self) -> None:
+    def test_blind_reviewer_packet_strips_hype_and_lists_referenced_artifacts(self) -> None:
         res = build_handoff_packet(self.ws, role="critical_reviewer", round_num=1)
         self.assertTrue(res["ok"])
         self.assertTrue(res["blind_isolated"])
+        self.assertEqual(res["packet_id"], "r01_critical_reviewer")
         self.assertGreater(res["stripping_audit"]["stripped_fields"], 0)
         self.assertGreater(res["stripping_audit"]["stripped_phrases"], 0)
 
@@ -99,18 +100,19 @@ class TestHandoffIsolation(unittest.TestCase):
             "self_assessment",
             "simulated_score",
             "author_confidence",
+            "sha256",
         ):
-            self.assertNotIn(forbidden, combined, f"Leaked forbidden bias token: {forbidden}")
+            self.assertNotIn(forbidden, combined.lower() if forbidden == "sha256" else combined, f"Leaked forbidden token: {forbidden}")
 
-        # Verify real scientific content and artifact SHA-256 digests are preserved
+        # Verify real scientific content and referenced artifacts are preserved
         self.assertIn("SOS degree-2 certificate attains exact gap 0 on x^2", md_text)
         self.assertIn("run_001", md_text)
         self.assertIn("proofs/clm_001.md", md_text)
-        artifact_paths = {a["path"]: a for a in json_pkt["artifact_hashes"]}
+        artifact_paths = {a["path"]: a for a in json_pkt["referenced_artifacts"]}
         self.assertIn("proofs/clm_001.md", artifact_paths)
         self.assertTrue(artifact_paths["proofs/clm_001.md"]["exists"])
-        self.assertEqual(len(artifact_paths["proofs/clm_001.md"]["sha256"]), 64)
-        self.assertIn("runs/run_001/seal_manifest.json", artifact_paths)
+        self.assertGreater(artifact_paths["proofs/clm_001.md"]["size_bytes"], 0)
+        self.assertIn("runs/run_001/run_manifest.json", artifact_paths)
 
 
 if __name__ == "__main__":

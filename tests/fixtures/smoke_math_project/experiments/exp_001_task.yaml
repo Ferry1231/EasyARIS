@@ -17,4 +17,4 @@ outputs:
   run_dir: "runs/run_001_exact_rational"
   plot_data_dir: "runs/run_001_exact_rational/plot_data"
   metrics_file: "runs/run_001_exact_rational/metrics.json"
-seal_on_completion: true
+record_on_completion: true

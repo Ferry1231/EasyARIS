@@ -22,7 +22,7 @@ from _common import (  # noqa: E402
     utc_now,
     write_jsonl_atomic,
 )
-from archive_sealer import SEAL_FILENAME, verify_seal  # noqa: E402
+from run_recorder import RUN_MANIFEST_FILENAME, verify_run  # noqa: E402
 
 VALID_CLAIM_KINDS = {
     "assumption",
@@ -764,36 +764,44 @@ def validate_runs(workspace: Path) -> dict[str, Any]:
     runs_dir = workspace / "runs"
     errors: list[str] = []
     warnings: list[str] = []
-    sealed_count = 0
-    tampered_runs: list[str] = []
+    recorded_count = 0
+    invalid_runs: list[str] = []
+    unrecorded_runs: list[str] = []
 
     if runs_dir.exists():
         for child in sorted(runs_dir.iterdir()):
             if not child.is_dir():
                 continue
-            seal_path = child / SEAL_FILENAME
-            manifest_path = child / "manifest.json"
-            if seal_path.exists():
-                sealed_count += 1
-                res = verify_seal(child)
+            manifest_path = child / RUN_MANIFEST_FILENAME
+            legacy_manifest = child / "manifest.json"
+            if manifest_path.exists():
+                recorded_count += 1
+                res = verify_run(child)
                 if not res["ok"]:
-                    tampered_runs.append(child.name)
+                    invalid_runs.append(child.name)
                     for err in res["errors"]:
                         errors.append(f"Run {child.name}: {err}")
-            elif manifest_path.exists():
+                for w in res.get("warnings", []):
+                    warnings.append(f"Run {child.name}: {w}")
+            elif legacy_manifest.exists():
                 try:
-                    m = load_json(manifest_path)
+                    m = load_json(legacy_manifest)
                     if not isinstance(m, dict) or "run_id" not in m:
                         errors.append(f"runs/{child.name}/manifest.json: missing run_id")
                 except Exception as exc:
                     errors.append(f"runs/{child.name}/manifest.json: invalid JSON ({exc})")
-                warnings.append(f"Run {child.name} has manifest.json but is not sealed with {SEAL_FILENAME}")
+                unrecorded_runs.append(child.name)
+                warnings.append(
+                    f"Run {child.name} has legacy manifest.json; record with `easyaris run record` ({RUN_MANIFEST_FILENAME})"
+                )
             else:
-                warnings.append(f"Run {child.name} is not sealed yet")
+                unrecorded_runs.append(child.name)
+                warnings.append(f"Run {child.name} has no {RUN_MANIFEST_FILENAME} yet")
 
     return {
-        "sealed_count": sealed_count,
-        "tampered_runs": tampered_runs,
+        "recorded_count": recorded_count,
+        "invalid_runs": invalid_runs,
+        "unrecorded_runs": unrecorded_runs,
         "errors": errors,
         "warnings": warnings,
     }
@@ -881,7 +889,7 @@ def main(argv: list[str] | None = None) -> int:
     from _common import resolve_workspace
 
     parser = argparse.ArgumentParser(
-        description="Validate autoresearch workspace ledgers, schemas, seals, and stale claim DAG."
+        description="Validate autoresearch workspace ledgers, schemas, run manifests, and stale claim DAG."
     )
     parser.add_argument("workspace_pos", nargs="?", default=None, help="Optional workspace path (auto-detected if omitted)")
     parser.add_argument("-w", "--workspace", dest="workspace_opt", default=None, help="Target workspace path")

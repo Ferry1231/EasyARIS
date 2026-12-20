@@ -310,6 +310,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
 
         expected_sections = [
             "hero",
+            "news",
             "quickstart",
             "commands",
             "examples",

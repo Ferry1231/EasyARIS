@@ -23,6 +23,7 @@
 
 <p align="center">
   <a href="https://ferry1231.github.io/EasyARIS/"><strong>Project Homepage</strong></a> ·
+  <a href="#news">News</a> ·
   <a href="#quickstart">Get started</a> ·
   <a href="#commands">Common commands</a> ·
   <a href="#examples">See it in action</a> ·
@@ -44,6 +45,14 @@ Scan any of the three codes in WeChat to ask questions, share research workflows
 | [![QR code for EasyARIS WeChat group 1](assets/readme/wechat-group-1.png)](assets/readme/wechat-group-1.png) | [![QR code for EasyARIS WeChat group 2](assets/readme/wechat-group-2.png)](assets/readme/wechat-group-2.png) | [![QR code for EasyARIS WeChat group 3](assets/readme/wechat-group-3.png)](assets/readme/wechat-group-3.png) |
 
 </details>
+
+---
+
+<!-- section:news -->
+<a id="news"></a>
+## News
+
+- **[2026-12-20]** Standardized workspace directory layout (**Layout v2.0**: 6 clean top-level folders + hidden `.autoresearch/`) and added one-click workspace organization & deliverables packaging (`easyaris tidy` / `easyaris pack`, with safe migration for legacy workspaces). See [Workspace Organization & Packaging](docs/workspace-organization.md).
 
 ---
 

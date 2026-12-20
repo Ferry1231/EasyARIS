@@ -23,6 +23,7 @@
 
 <p align="center">
   <a href="https://ferry1231.github.io/EasyARIS/?lang=zh"><strong>项目主页</strong></a> ·
+  <a href="#news">最新动态</a> ·
   <a href="#quickstart">快速开始</a> ·
   <a href="#commands">常用功能</a> ·
   <a href="#examples">看看实际效果</a> ·
@@ -44,6 +45,14 @@
 | [![EasyARIS 微信交流 1 群二维码](assets/readme/wechat-group-1.png)](assets/readme/wechat-group-1.png) | [![EasyARIS 微信交流 2 群二维码](assets/readme/wechat-group-2.png)](assets/readme/wechat-group-2.png) | [![EasyARIS 微信交流 3 群二维码](assets/readme/wechat-group-3.png)](assets/readme/wechat-group-3.png) |
 
 </details>
+
+---
+
+<!-- section:news -->
+<a id="news"></a>
+## 最新动态
+
+- **[2026-12-20]** 推出标准化工作区目录架构（**Layout v2.0**：6 个核心目录 + 隐藏目录 `.autoresearch/`）与一键整理/打包命令（`easyaris tidy` / `easyaris pack`，完整兼容并无损迁移旧版工作区）。详见[工作区目录规范与一键打包指南](docs/zh/workspace-organization.md)。
 
 ---
 

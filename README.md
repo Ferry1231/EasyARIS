@@ -37,11 +37,11 @@
 - **Verifiable outputs + multi-round Review–Revision Loop:** Local zero-dependency Python checks (`skills/autoresearch/scripts/ar_cli.py`) guard citations, proofs, and reproducible experiment runs — paired with a domain-routed independent review & whole-project revision loop (**default 5 rounds**, customizable, with a report after every round and external-model review support).
 
 <details>
-<summary><strong>Join the EasyARIS community on WeChat</strong> · Show group QR codes</summary>
+<summary><strong>Join the EasyARIS community on WeChat</strong> · Show group QR codes (Group 1 is full — please join Group 2 or 3)</summary>
 
-Scan any of the three codes in WeChat to ask questions, share research workflows, or give feedback. Click a code to enlarge it. These invitations expire on December 23, 2026.
+**Note:** Group 1 is full — please scan the QR code for **Group 2** or **Group 3** in WeChat to ask questions, share research workflows, or give feedback. Click a code to enlarge it. These invitations expire on December 23, 2026.
 
-| Group 1 | Group 2 | Group 3 |
+| Group 1 (Full) | Group 2 | Group 3 |
 | :---: | :---: | :---: |
 | [![QR code for EasyARIS WeChat group 1](assets/readme/wechat-group-1.png)](assets/readme/wechat-group-1.png) | [![QR code for EasyARIS WeChat group 2](assets/readme/wechat-group-2.png)](assets/readme/wechat-group-2.png) | [![QR code for EasyARIS WeChat group 3](assets/readme/wechat-group-3.png)](assets/readme/wechat-group-3.png) |
 
@@ -430,13 +430,13 @@ Full 7-method hub & compatibility breakdown: [docs/install/README.md](docs/insta
 <a id="community"></a>
 ## Community
 
-Welcome to join our WeChat discussion groups to share research workflows, feedback, and tips (if one group is full, please scan another):
+Welcome to join our WeChat discussion groups to share research workflows, feedback, and tips (**Group 1 is full — please join Group 2 or Group 3**):
 
 <table>
   <tr>
     <td align="center">
       <img src="assets/community/wechat-group-1.jpg" alt="EasyARIS WeChat Group 1 QR Code" width="220"><br>
-      <strong>EasyARIS Group 1</strong>
+      <strong>EasyARIS Group 1 (Full)</strong>
     </td>
     <td align="center">
       <img src="assets/community/wechat-group-2.jpg" alt="EasyARIS WeChat Group 2 QR Code" width="220"><br>

@@ -37,11 +37,11 @@
 - **产出经得起检验 + 高质量循环审修（Review–Revision Loop）：** 本地纯标准库脚本（`skills/autoresearch/scripts/ar_cli.py`）自动核查引用、证明与可复现实验记录，并内置**默认 5 轮（可自定义）的独立审稿与全项目修订循环**（每轮给出审稿报告，支持引入外部模型审稿，随时手动停止或继续）。
 
 <details>
-<summary><strong>欢迎进群交流</strong> · 点击查看 EasyARIS 微信群二维码</summary>
+<summary><strong>欢迎进群交流</strong> · 点击查看 EasyARIS 微信群二维码（1 群已满，请加 2、3 群）</summary>
 
-用微信扫描下方任一二维码即可入群，欢迎提问、分享科研经验或反馈使用问题。点击二维码可放大查看。群码在 2026 年 12 月 23 日前有效。
+**提示：交流 1 群已满，请扫描下方 2 群或 3 群二维码入群。** 欢迎提问、分享科研经验或反馈使用问题，点击二维码可放大查看。群码在 2026 年 12 月 23 日前有效。
 
-| 交流 1 群 | 交流 2 群 | 交流 3 群 |
+| 交流 1 群（已满） | 交流 2 群 | 交流 3 群 |
 | :---: | :---: | :---: |
 | [![EasyARIS 微信交流 1 群二维码](assets/readme/wechat-group-1.png)](assets/readme/wechat-group-1.png) | [![EasyARIS 微信交流 2 群二维码](assets/readme/wechat-group-2.png)](assets/readme/wechat-group-2.png) | [![EasyARIS 微信交流 3 群二维码](assets/readme/wechat-group-3.png)](assets/readme/wechat-group-3.png) |
 
@@ -428,13 +428,13 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope user
 <a id="community"></a>
 ## 微信交流群
 
-欢迎扫码加入 EasyARIS 微信交流群，一起分享自动科研实践、反馈问题与探讨改进（若某个群已满，请扫描其他群二维码）：
+欢迎扫码加入 EasyARIS 微信交流群，一起分享自动科研实践、反馈问题与探讨改进（**1 群已满，请加 2、3 群**）：
 
 <table>
   <tr>
     <td align="center">
       <img src="assets/community/wechat-group-1.jpg" alt="EasyARIS 微信交流 1 群二维码" width="220"><br>
-      <strong>EasyARIS 交流 1 群</strong>
+      <strong>EasyARIS 交流 1 群（已满）</strong>
     </td>
     <td align="center">
       <img src="assets/community/wechat-group-2.jpg" alt="EasyARIS 微信交流 2 群二维码" width="220"><br>

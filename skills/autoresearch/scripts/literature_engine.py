@@ -35,6 +35,7 @@ from _common import (  # noqa: E402
     resolve_workspace,
     utc_now,
     write_jsonl_atomic,
+    ws_path,
 )
 from handoff_builder import HYPE_PATTERNS, strip_bias_from_text  # noqa: E402
 
@@ -400,16 +401,17 @@ def scan_venue_and_bias_leakage(text: str, venue_tokens: list[str]) -> dict[str,
 # ---------------------------------------------------------------------------
 
 def ensure_literature_dirs(ws: Path) -> None:
-    for rel in (
-        "literature/context",
-        "literature/search",
-        "literature/search/briefs",
-        "literature/library",
-        "literature/library/reading_notes",
-        "literature/assessment",
-        "literature/verification",
+    lit_root = ws_path(ws, "literature")
+    for sub in (
+        "context",
+        "search",
+        "search/briefs",
+        "library",
+        "library/reading_notes",
+        "assessment",
+        "verification",
     ):
-        (ws / rel).mkdir(parents=True, exist_ok=True)
+        (lit_root / sub).mkdir(parents=True, exist_ok=True)
 
 
 def build_split_contexts(
@@ -428,11 +430,12 @@ def build_split_contexts(
     ws = Path(workspace).resolve()
     ensure_literature_dirs(ws)
 
-    state = load_json(ws / "state.json") if (ws / "state.json").is_file() else {}
+    state_p = ws_path(ws, "state")
+    state = load_json(state_p) if state_p.is_file() else {}
     cfg = load_yaml_file(ws / "research.yaml") if (ws / "research.yaml").is_file() else {}
     env_caps = (
-        load_json(ws / "environment_capabilities.json")
-        if (ws / "environment_capabilities.json").is_file()
+        load_json(ws_path(ws, "environment"))
+        if ws_path(ws, "environment").is_file()
         else {}
     )
 
@@ -445,7 +448,7 @@ def build_split_contexts(
         effective_venue_id = venue_id or target_venue
     venue_tokens = _collect_venue_tokens(effective_venue_id, ven_meta)
 
-    rc_path = ws / "literature/context/research_context.json"
+    rc_path = ws_path(ws, "literature") / "context/research_context.json"
     prev_rc = load_json(rc_path) if (preserve_existing_fields and rc_path.is_file()) else {}
 
     raw_request = str(cfg.get("research_request") or state.get("research_request") or "")
@@ -522,7 +525,7 @@ def build_split_contexts(
         "updated_at": now,
     }
 
-    vc_path = ws / "literature/context/venue_context.json"
+    vc_path = ws_path(ws, "literature") / "context/venue_context.json"
     prev_vc = load_json(vc_path) if vc_path.is_file() else {}
     venue_context: dict[str, Any] = {
         "schema_version": "1.0",
@@ -555,8 +558,8 @@ def build_split_contexts(
 
 
 def _load_or_build_contexts(ws: Path) -> tuple[dict[str, Any], dict[str, Any]]:
-    rc_path = ws / "literature/context/research_context.json"
-    vc_path = ws / "literature/context/venue_context.json"
+    rc_path = ws_path(ws, "literature") / "context/research_context.json"
+    vc_path = ws_path(ws, "literature") / "context/venue_context.json"
     if not rc_path.is_file() or not vc_path.is_file():
         res = build_split_contexts(ws)
         return res["research_context"], res["venue_context"]
@@ -580,7 +583,7 @@ def detect_isolation_tier(workspace: Path, explicit_tier: str | None = None) -> 
 
     # Check if software/environment recorded subagent capability in environment_capabilities.json or state.json
     tier = "L1"
-    env_path = workspace / "environment_capabilities.json"
+    env_path = ws_path(workspace, "environment")
     if env_path.is_file():
         try:
             env = load_json(env_path)
@@ -705,13 +708,13 @@ def build_retrieval_brief(
     venue_tokens = list(vc.get("venue_tokens_for_audit") or [])
 
     # Collect existing research_space & verified literature summaries (stripped for blind roles)
-    space_path = ws / "literature/search/research_space.json"
+    space_path = ws_path(ws, "literature") / "search/research_space.json"
     space = load_json(space_path) if space_path.is_file() else None
-    ledger_entries = read_jsonl(ws / "literature/ledger.jsonl") if (ws / "literature/ledger.jsonl").is_file() else []
+    ledger_entries = read_jsonl(ws_path(ws, "literature") / "ledger.jsonl") if (ws_path(ws, "literature") / "ledger.jsonl").is_file() else []
     pending_tasks = [
-        t for t in read_jsonl(ws / "literature/search/search_tasks.jsonl")
+        t for t in read_jsonl(ws_path(ws, "literature") / "search/search_tasks.jsonl")
         if t.get("status") in ("pending", "stale")
-    ] if (ws / "literature/search/search_tasks.jsonl").is_file() else []
+    ] if (ws_path(ws, "literature") / "search/search_tasks.jsonl").is_file() else []
 
     md_lines = [
         f"# Literature Sub-Unit Brief: {role_spec['title']}",
@@ -859,14 +862,14 @@ def build_retrieval_brief(
 
     brief_id = out_stem or f"{role}_{budget_mode}_{rc.get('spec_version', 'v1')}"
     if out_stem:
-        md_path = ws / "literature/search/briefs" / f"{out_stem}.md"
-        json_path = ws / "literature/search/briefs" / f"{out_stem}.json"
+        md_path = ws_path(ws, "literature") / "search/briefs" / f"{out_stem}.md"
+        json_path = ws_path(ws, "literature") / "search/briefs" / f"{out_stem}.json"
     elif role == "standalone_retrieval":
-        md_path = ws / "literature/search/retrieval_brief.md"
-        json_path = ws / "literature/search/retrieval_brief.json"
+        md_path = ws_path(ws, "literature") / "search/retrieval_brief.md"
+        json_path = ws_path(ws, "literature") / "search/retrieval_brief.json"
     else:
-        md_path = ws / "literature/search/briefs" / f"{role}_brief.md"
-        json_path = ws / "literature/search/briefs" / f"{role}_brief.json"
+        md_path = ws_path(ws, "literature") / "search/briefs" / f"{role}_brief.md"
+        json_path = ws_path(ws, "literature") / "search/briefs" / f"{role}_brief.json"
 
     payload: dict[str, Any] = {
         "schema_version": "1.0",
@@ -932,7 +935,7 @@ def init_or_update_research_space(
     ws = Path(workspace).resolve()
     ensure_literature_dirs(ws)
     rc, _ = _load_or_build_contexts(ws)
-    space_path = ws / "literature/search/research_space.json"
+    space_path = ws_path(ws, "literature") / "search/research_space.json"
     existing = load_json(space_path) if space_path.is_file() else {}
 
     dim_map: dict[str, Any] = dict(existing.get("dimensions") or {})
@@ -1111,7 +1114,7 @@ def upsert_paper(
     """Upsert a paper into `literature/ledger.jsonl` with DOI/arXiv/title deduplication and version linking."""
     ws = Path(workspace).resolve()
     ensure_literature_dirs(ws)
-    ledger_path = ws / "literature/ledger.jsonl"
+    ledger_path = ws_path(ws, "literature") / "ledger.jsonl"
     entries = read_jsonl(ledger_path) if ledger_path.is_file() else []
 
     entry = dict(paper)
@@ -1162,7 +1165,7 @@ def upsert_paper(
 
     note_rel = None
     if reading_note and canonical_key:
-        note_path = ws / "literature/library/reading_notes" / f"{re.sub(r'[^a-zA-Z0-9_-]+', '_', str(canonical_key))}.json"
+        note_path = ws_path(ws, "literature") / "library/reading_notes" / f"{re.sub(r'[^a-zA-Z0-9_-]+', '_', str(canonical_key))}.json"
         note_data = dict(reading_note)
         note_data.setdefault("paper_id", canonical_key)
         note_data.setdefault("updated_at", utc_now())
@@ -1182,7 +1185,7 @@ def upsert_paper(
 def deduplicate_literature_ledger(workspace: str | Path) -> dict[str, Any]:
     """Deduplicate an entire `literature/ledger.jsonl` in place by DOI, arXiv ID, and normalized title."""
     ws = Path(workspace).resolve()
-    ledger_path = ws / "literature/ledger.jsonl"
+    ledger_path = ws_path(ws, "literature") / "ledger.jsonl"
     if not ledger_path.is_file():
         return {"ok": True, "before": 0, "after": 0, "merged_count": 0}
     raw = read_jsonl(ledger_path)
@@ -1215,7 +1218,7 @@ def log_search_query(
     """Append a deduplicated search query entry into `literature/search/search_history.jsonl`."""
     ws = Path(workspace).resolve()
     ensure_literature_dirs(ws)
-    hist_path = ws / "literature/search/search_history.jsonl"
+    hist_path = ws_path(ws, "literature") / "search/search_history.jsonl"
     existing = read_jsonl(hist_path) if hist_path.is_file() else []
     q_norm = re.sub(r"\s+", " ", query.strip()).lower()
     for row in existing:
@@ -1258,12 +1261,12 @@ def audit_literature_coverage_and_bias(
     ensure_literature_dirs(ws)
     rc, vc = _load_or_build_contexts(ws)
 
-    papers = read_jsonl(ws / "literature/ledger.jsonl") if (ws / "literature/ledger.jsonl").is_file() else []
-    candidates = read_jsonl(ws / "literature/library/candidates.jsonl") if (ws / "literature/library/candidates.jsonl").is_file() else []
-    queries = read_jsonl(ws / "literature/search/search_history.jsonl") if (ws / "literature/search/search_history.jsonl").is_file() else []
-    tasks = read_jsonl(ws / "literature/search/search_tasks.jsonl") if (ws / "literature/search/search_tasks.jsonl").is_file() else []
-    novelty_rows = read_jsonl(ws / "literature/assessment/novelty_assessments.jsonl") if (ws / "literature/assessment/novelty_assessments.jsonl").is_file() else []
-    space = load_json(ws / "literature/search/research_space.json") if (ws / "literature/search/research_space.json").is_file() else {}
+    papers = read_jsonl(ws_path(ws, "literature") / "ledger.jsonl") if (ws_path(ws, "literature") / "ledger.jsonl").is_file() else []
+    candidates = read_jsonl(ws_path(ws, "literature") / "library/candidates.jsonl") if (ws_path(ws, "literature") / "library/candidates.jsonl").is_file() else []
+    queries = read_jsonl(ws_path(ws, "literature") / "search/search_history.jsonl") if (ws_path(ws, "literature") / "search/search_history.jsonl").is_file() else []
+    tasks = read_jsonl(ws_path(ws, "literature") / "search/search_tasks.jsonl") if (ws_path(ws, "literature") / "search/search_tasks.jsonl").is_file() else []
+    novelty_rows = read_jsonl(ws_path(ws, "literature") / "assessment/novelty_assessments.jsonl") if (ws_path(ws, "literature") / "assessment/novelty_assessments.jsonl").is_file() else []
+    space = load_json(ws_path(ws, "literature") / "search/research_space.json") if (ws_path(ws, "literature") / "search/research_space.json").is_file() else {}
 
     target_venue_id = vc.get("venue_id")
     target_venue_label = vc.get("target_venue") or target_venue_id
@@ -1521,8 +1524,8 @@ def audit_literature_coverage_and_bias(
         ),
     }
 
-    cov_path = ws / "literature/search/coverage_report.json"
-    bias_path = ws / "literature/verification/venue_bias_report.json"
+    cov_path = ws_path(ws, "literature") / "search/coverage_report.json"
+    bias_path = ws_path(ws, "literature") / "verification/venue_bias_report.json"
     atomic_write_json(cov_path, coverage_report)
     atomic_write_json(bias_path, venue_bias_report)
 
@@ -1565,7 +1568,7 @@ def record_novelty_assessment(
     rc, _ = _load_or_build_contexts(ws)
     iso = detect_isolation_tier(ws, explicit_tier=isolation_tier)
 
-    path = ws / "literature/assessment/novelty_assessments.jsonl"
+    path = ws_path(ws, "literature") / "assessment/novelty_assessments.jsonl"
     rows = read_jsonl(path) if path.is_file() else []
     rows = [r for r in rows if r.get("contribution_id") != contribution_id]
 
@@ -1630,10 +1633,10 @@ def bump_research_spec(
                     cur.append(c_item)
             rc[field] = cur
     rc["updated_at"] = utc_now()
-    atomic_write_json(ws / "literature/context/research_context.json", rc)
+    atomic_write_json(ws_path(ws, "literature") / "context/research_context.json", rc)
 
     # Selectively mark impacted novelty judgments stale while preserving unaffected ones
-    nov_path = ws / "literature/assessment/novelty_assessments.jsonl"
+    nov_path = ws_path(ws, "literature") / "assessment/novelty_assessments.jsonl"
     nov_rows = read_jsonl(nov_path) if nov_path.is_file() else []
     affected_set = set(affected_contributions or [])
     changed_asm_set = {a.strip().lower() for a in (changed_assumptions or []) if a.strip()}
@@ -1662,7 +1665,7 @@ def bump_research_spec(
         write_jsonl_atomic(nov_path, nov_rows)
 
     # Enqueue targeted incremental refresh task
-    tasks_path = ws / "literature/search/search_tasks.jsonl"
+    tasks_path = ws_path(ws, "literature") / "search/search_tasks.jsonl"
     tasks = read_jsonl(tasks_path) if tasks_path.is_file() else []
     task_id = f"ST-{len(tasks) + 1:03d}"
     clean_summary, _ = strip_venue_and_bias_from_text(change_summary, venue_tokens)
@@ -1727,7 +1730,7 @@ def record_citation_audit(
         raise ValueError(f"Invalid claim_support {claim_support!r}; choose from {sorted(VALID_CLAIM_SUPPORT_STATUSES)}")
     ws = Path(workspace).resolve()
     ensure_literature_dirs(ws)
-    audit_path = ws / "literature/verification/citation_audit.json"
+    audit_path = ws_path(ws, "literature") / "verification/citation_audit.json"
     existing = load_json(audit_path) if audit_path.is_file() else {"schema_version": "1.0", "records": []}
     records: list[dict[str, Any]] = [
         r for r in (existing.get("records") or [])

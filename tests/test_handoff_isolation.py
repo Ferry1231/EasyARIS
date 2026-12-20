@@ -34,14 +34,14 @@ class TestHandoffIsolation(unittest.TestCase):
         (self.ws / "proofs" / "clm_001.md").write_text(
             "Proof: exact algebraic identity holds for all r >= 2.\n", encoding="utf-8"
         )
-        run_dir = self.ws / "runs" / "run_001"
+        run_dir = self.ws / "experiments" / "runs" / "run_001"
         run_dir.mkdir(parents=True)
         atomic_write_json(run_dir / "metrics.json", {"sos_gap": 0.0, "bernstein_gap": -0.5})
         record_run(run_dir, workspace=self.ws, command="python3 src/eval.py")
 
         # Deliberately embed author self-praise, venue-tier hype, and simulated scores
         atomic_write_json(
-            self.ws / "plans" / "PLAN-001.json",
+            self.ws / "process" / "planning" / "plans" / "PLAN-001.json",
             {
                 "plan_id": "PLAN-001",
                 "problem_statement": "Compare SOS gap vs Bernstein gap on [-1,1]. This is a groundbreaking result worthy of Strong Accept and Oral presentation.",
@@ -51,7 +51,7 @@ class TestHandoffIsolation(unittest.TestCase):
             },
         )
         write_jsonl_atomic(
-            self.ws / "claims" / "ledger.jsonl",
+            self.ws / "process" / "verification" / "claims" / "ledger.jsonl",
             [
                 {
                     "schema_version": "1.0",
@@ -112,7 +112,7 @@ class TestHandoffIsolation(unittest.TestCase):
         self.assertIn("proofs/clm_001.md", artifact_paths)
         self.assertTrue(artifact_paths["proofs/clm_001.md"]["exists"])
         self.assertGreater(artifact_paths["proofs/clm_001.md"]["size_bytes"], 0)
-        self.assertIn("runs/run_001/run_manifest.json", artifact_paths)
+        self.assertIn("experiments/runs/run_001/run_manifest.json", artifact_paths)
 
 
 if __name__ == "__main__":

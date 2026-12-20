@@ -27,7 +27,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from _common import append_event, atomic_write_json, load_json, utc_now  # noqa: E402
+from _common import append_event, atomic_write_json, has_workspace_state, load_json, utc_now, ws_path  # noqa: E402
 from env_probe import probe_environment  # noqa: E402
 
 # Map pip distribution name -> Python import module name
@@ -219,7 +219,8 @@ def plan_environment_setup(
 ) -> dict[str, Any]:
     """Build a deterministic two-tier environment bootstrap plan without mutating the system."""
     ws = Path(workspace).resolve()
-    state = load_json(ws / "state.json") if (ws / "state.json").exists() else {}
+    state_p = ws_path(ws, "state")
+    state = load_json(state_p) if state_p.exists() else {}
     resolved_domain = domain_id or state.get("domain_id")
     report = probe_report if probe_report is not None else probe_environment(workspace=ws)
 
@@ -333,7 +334,7 @@ def setup_workspace_environment(
 
     # Step 3: Re-probe environment including workspace .venv and persist report
     updated_probe = probe_environment(workspace=ws)
-    atomic_write_json(ws / "environment_capabilities.json", updated_probe)
+    atomic_write_json(ws_path(ws, "environment"), updated_probe)
     updated_plan = plan_environment_setup(
         ws,
         domain_id=plan["domain_id"],
@@ -341,7 +342,7 @@ def setup_workspace_environment(
         probe_report=updated_probe,
     )
 
-    if (ws / "state.json").exists():
+    if has_workspace_state(ws):
         append_event(
             ws,
             "workspace_env_setup",

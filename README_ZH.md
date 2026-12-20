@@ -133,7 +133,7 @@ npx skills add Ferry1231/EasyARIS --skill autoresearch
 ```bash
 # 生成当前阶段的进度与产出报告（进度条、门禁状态、已有文件、卡点）
 easyaris report
-easyaris report --save                          # 保存一份快照到 checkpoints/REPORT_latest.md
+easyaris report --save                          # 保存一份快照到 process/checkpoints/REPORT_latest.md
 
 # 中间人工审阅：提出修改意见、批准通过、暂停等待或打回前面阶段
 easyaris review "定稿前请补充一个更强的真实数据基线。" -a revise --severity blocker
@@ -147,7 +147,7 @@ easyaris review "把定理 1 的适用条件收窄到 Lipschitz 核函数。" -a
 对完整科研产出（问题定义、文献、证明、代码、实验结果和论文）按当前学科与目标期刊标准做独立审稿，或直接引入其他大模型的审稿意见对整个项目做系统修订：
 
 ```bash
-# 按当前学科与会议/期刊标准自动执行独立审稿（输出 reviews/PEER_REV-*.md）
+# 按当前学科与会议/期刊标准自动执行独立审稿（输出 process/review/reviews/PEER_REV-*.md）
 easyaris peer-review
 easyaris peer-review rubric                     # 查看当前命中的学科与期刊审稿标准
 
@@ -192,7 +192,7 @@ easyaris config --mode guided --progression adaptive --venue neurips --page-limi
 
 ### 5. 与目标会议隔离的独立文献检索与创新性核查（`easyaris lit`）
 
-把“全球是否已有人做过”与“适合投哪个会议”彻底解耦——自动拆分无会议偏置的研究上下文与隔离的会议上下文，生成可交由独立会话/子代理执行的独立检索提示文件（`literature/search/retrieval_brief.md`），定量检测会议集中度偏置（`R_target`、`R_largest`、`H_venue` 与检索式泄露），并在研究假设变化时增量刷新创新性判断：
+把“全球是否已有人做过”与“适合投哪个会议”彻底解耦——自动拆分无会议偏置的研究上下文与隔离的会议上下文，生成可交由独立会话/子代理执行的独立检索提示文件（`process/literature/search/retrieval_brief.md`），定量检测会议集中度偏置（`R_target`、`R_largest`、`H_venue` 与检索式泄露），并在研究假设变化时增量刷新创新性判断：
 
 ```bash
 # 生成剥离了目标会议与主观偏置的独立检索提示文件（支持 8 个逻辑角色）
@@ -207,7 +207,24 @@ easyaris lit audit
 easyaris lit update-spec --trigger assumption_change --summary "放宽紧致性前提条件"
 ```
 
-更多完整命令与参数说明见 [命令行、独立审稿与多轮修订指南](docs/zh/cli-guide.md)。
+### 6. 工作区规范整理与一键结果打包（`easyaris tidy` / `easyaris pack`）
+
+告别根目录散落十几个过程文件夹和临时缓存的杂乱局面——新项目默认启用 **Layout v2.0**（根目录仅保留 6 个清晰核心目录 `manuscript/`、`src/`、`experiments/`、`proofs/`、`process/`、`release/`，引擎状态与临时草稿统一收纳至隐藏目录 `.autoresearch/`），老项目也能一条命令无损迁移，并一键生成纯净分类结果包和便携压缩包：
+
+```bash
+# 体检目录整洁度，或先预览待整理/迁移项（不改动文件）
+easyaris tidy --check --strict
+easyaris tidy --dry-run
+
+# 自动归类整理杂乱目录、迁移旧版 v1 -> v2、收纳 tmp/ 与 plot_data/ 并清理编译残留
+easyaris tidy --clean-build
+
+# 一键清理 + 组装分类结果包 release/{paper,code,proofs,results,reports} + 导出便携 ZIP
+easyaris pack --tidy
+easyaris pack --tidy --include-process          # 同时把完整过程档案 process/ 打包进压缩包
+```
+
+更多完整命令与目录规范见 [命令行、独立审稿与多轮修订指南](docs/zh/cli-guide.md) · [工作区目录规范与一键打包指南](docs/zh/workspace-organization.md)。
 
 ---
 
@@ -385,6 +402,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope user
 ## 文档索引
 
 - **[命令行、独立审稿与多轮修订指南](docs/zh/cli-guide.md)** — `easyaris` 简洁命令、阶段进度面板、论文级审稿与默认 5 轮审修循环
+- **[工作区目录规范与一键打包指南](docs/zh/workspace-organization.md)** — Layout v2.0 过程与结果分离规范、`easyaris tidy` 整理与 `easyaris pack` 一键打包
 - **[中文安装中心](docs/zh/install/README.md)** — 20 款软件家族与 7 种自建安装方式汇总 · [分步使用示例](docs/zh/install/methods-examples.md)
 - **[软件兼容性说明](docs/zh/compatibility.md)** — 各软件安装形态、能力边界与验证状态
 - **[使用模式与学科目录](docs/zh/modes-and-domains.md)** — 三维研究配置与 24 × 97 学科会议指南

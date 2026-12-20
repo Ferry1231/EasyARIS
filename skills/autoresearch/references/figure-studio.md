@@ -22,7 +22,7 @@ Choose the right rendering engine for each figure type — never force one tool 
 
 ### B. Quantitative & Empirical Plots -> Decoupled Publication Matplotlib
 - Use [assets/templates/matplotlib_pub_style.py](../assets/templates/matplotlib_pub_style.py) (`apply_pub_style()`, `PALETTE`, `SERIES_STYLES`, `load_plot_data()`, `save_pub_fig()`).
-- **Strict Decoupling:** Plotting scripts MUST read exclusively from recorded `runs/<run-id>/plot_data/*.json` or `.csv` files. Never embed solver execution inside plotting scripts and never hardcode numeric arrays in plot code.
+- **Strict Decoupling:** Plotting scripts MUST read exclusively from recorded `experiments/runs/<run-id>/plot_data/*.json` or `.csv` files (or shared `experiments/plot_data/`). Never embed solver execution inside plotting scripts, never place `plot_data/` at the workspace root, and never hardcode numeric arrays in plot code.
 - Enforce vector-safe fonts (`pdf.fonttype = 42`, `ps.fonttype = 42`), colorblind-safe Okabe–Ito / editorial palette, and **distinct markers + linestyles** on every series so curves remain unambiguous in grayscale print.
 
 ---
@@ -50,9 +50,9 @@ Never declare a figure "done" after a single script run or LaTeX compile. Execut
 
 ```bash
 # Pass 1: Compile TikZ (.tex) or execute Matplotlib (.py), check PDF size, render 300 DPI PNG
+# On Layout v2.0 workspaces, omitting --out-dir automatically keeps QA passes inside .autoresearch/scratch/figure_qa/
 python3 <skill_dir>/scripts/ar_cli.py fig-render \
   --input ./research_workspace/manuscript/figures/fig1_teaser.tex \
-  --out-dir ./research_workspace/manuscript/figures/qa_pass1 \
   --pass-index 1
 ```
 
@@ -61,4 +61,4 @@ For each pass:
 2. Visually inspect the rendered **300 DPI PNG** (using multimodal image viewing if available, or systematic geometric/bounding-box audit if headless) against all 10 items of Rule 2.
 3. Record concrete visual fixes (e.g., *"shifted legend 6pt down, widened panel gap from 0.35cm to 0.45cm, thinned log minor ticks"*), edit the `.tex` or `.py` source, and run Pass 2 (`--pass-index 2`).
 4. At final print width and without zooming, read every label and identify the result of each panel in grayscale. Recompute each caption number from the cited source and check that bars, bands and axes agree. Approve ONLY when Pass >= 2 clears the scientific question, caption and all 10 visual checks. Simplify, split or omit a figure that still fails.
-5. Keep final vector PDFs (`*.pdf`) in `manuscript/figures/` and clean temporary inspection artifacts before final packaging.
+5. Copy final approved vector PDFs (`*.pdf`) into `manuscript/figures/` and keep temporary QA passes inside `.autoresearch/scratch/figure_qa/` (never leave `qa_pass*` clutter inside `manuscript/figures/` or `release/paper/`).

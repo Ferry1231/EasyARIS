@@ -95,9 +95,9 @@ class TestTrackProgression(unittest.TestCase):
         self.assertEqual(resume["tracks"]["primary_track_id"], "TRK-001")
         self.assertEqual(resume["tracks"]["pruned"], 1)
 
-        # Release bundle transparently documents pruned/parked tracks in limitations.md
+        # Release bundle transparently documents pruned/parked tracks in reports/limitations.md
         build_release_bundle(ws)
-        lim_text = (ws / "release" / "limitations.md").read_text(encoding="utf-8")
+        lim_text = (ws / "release" / "reports" / "limitations.md").read_text(encoding="utf-8")
         self.assertIn("TRK-002", lim_text)
         self.assertIn("TRK-003", lim_text)
 
@@ -122,18 +122,18 @@ class TestTrackProgression(unittest.TestCase):
         self.assertTrue(p1["ok"])
         self.assertTrue(p2["ok"])
 
-        sub1 = ws / "tracks" / "TRK-001"
-        sub2 = ws / "tracks" / "TRK-002"
-        self.assertTrue((sub1 / "state.json").is_file())
-        self.assertTrue((sub2 / "state.json").is_file())
-        self.assertTrue((sub1 / "claims" / "ledger.jsonl").is_file())
-        self.assertTrue((sub2 / "claims" / "ledger.jsonl").is_file())
+        sub1 = ws / "process" / "planning" / "tracks" / "TRK-001"
+        sub2 = ws / "process" / "planning" / "tracks" / "TRK-002"
+        self.assertTrue((sub1 / ".autoresearch" / "state.json").is_file())
+        self.assertTrue((sub2 / ".autoresearch" / "state.json").is_file())
+        self.assertTrue((sub1 / "process" / "verification" / "claims" / "ledger.jsonl").is_file())
+        self.assertTrue((sub2 / "process" / "verification" / "claims" / "ledger.jsonl").is_file())
 
         st = track_manager.get_track_status(ws)
         self.assertEqual(st["active_or_promoted"], 2)
         sub_paths = {t["track_id"]: t["subproject_path"] for t in st["tracks"]}
-        self.assertEqual(sub_paths["TRK-001"], "tracks/TRK-001")
-        self.assertEqual(sub_paths["TRK-002"], "tracks/TRK-002")
+        self.assertEqual(sub_paths["TRK-001"], "process/planning/tracks/TRK-001")
+        self.assertEqual(sub_paths["TRK-002"], "process/planning/tracks/TRK-002")
 
 
 if __name__ == "__main__":

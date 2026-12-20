@@ -71,10 +71,10 @@ class TestE2EReplayGates(unittest.TestCase):
         transition_state(ws, "POLISH_WHOLE")
         transition_state(ws, "PACKAGE")
 
-        # Step 4: Release bundle preserves the negative finding transparently in limitations.md
+        # Step 4: Release bundle preserves the negative finding transparently in reports/limitations.md
         manifest = build_release_bundle(ws)
         self.assertEqual(manifest["bundle_status"], "verified_draft")
-        limitations_md = (ws / "release" / "limitations.md").read_text(encoding="utf-8")
+        limitations_md = (ws / "release" / "reports" / "limitations.md").read_text(encoding="utf-8")
         self.assertIn("CLM-002", limitations_md)
         self.assertIn("negative_result", limitations_md)
 
@@ -131,10 +131,12 @@ class TestE2EReplayGates(unittest.TestCase):
 
         val = validate_workspace(smoke_ws, propagate_stale=False)
         self.assertTrue(val["ok"], f"Smoke project validation errors: {val['errors']}")
+        self.assertEqual(val["layout_version"], "2.0")
+        self.assertTrue(val["hygiene"]["clean"], f"Smoke project hygiene warnings: {val['hygiene']['warnings']}")
         self.assertEqual(val["claims"]["stale_claims"], [])
         self.assertEqual(val["reviews"]["open_blockers"], [])
 
-        run_chk = verify_run(smoke_ws / "runs" / "run_001_exact_rational")
+        run_chk = verify_run(smoke_ws / "experiments" / "runs" / "run_001_exact_rational")
         self.assertTrue(run_chk["ok"], f"Smoke run check errors: {run_chk['errors']}")
 
         paper = audit_paper(workspace=smoke_ws)
@@ -142,6 +144,7 @@ class TestE2EReplayGates(unittest.TestCase):
 
         manifest = load_json(smoke_ws / "release" / "manifest.json")
         self.assertEqual(manifest["bundle_status"], "verified_draft")
+        self.assertEqual(manifest["layout_version"], "2.0")
 
         # Independently replay zero-dependency exact rational script under python3 -S
         out_dir = self.tmp_root / "replay_exact"
@@ -161,7 +164,7 @@ class TestE2EReplayGates(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         replayed = load_json(out_dir / "metrics.json")
-        recorded_metrics = load_json(smoke_ws / "runs" / "run_001_exact_rational" / "metrics.json")
+        recorded_metrics = load_json(smoke_ws / "experiments" / "runs" / "run_001_exact_rational" / "metrics.json")
         self.assertEqual(replayed, recorded_metrics)
 
 

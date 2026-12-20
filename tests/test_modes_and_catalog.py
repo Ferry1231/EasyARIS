@@ -168,7 +168,7 @@ class TestModesAndCatalog(unittest.TestCase):
         self.assertEqual(summary["page_limit"], 12)
         self.assertIn("references/domains/computer-systems.md", summary["mode_guides"])
         self.assertIn("references/venues/computer-systems/osdi.md", summary["mode_guides"])
-        self.assertTrue((ws / "tracks" / "tracks.json").is_file())
+        self.assertTrue((ws / "process" / "planning" / "tracks" / "tracks.json").is_file())
 
     def test_custom_domain_and_venue_registration_with_auto_guides_and_inference(self) -> None:
         custom_dir = self.tmp_root / "custom_registry"
@@ -367,8 +367,8 @@ class TestModesAndCatalog(unittest.TestCase):
         self.assertEqual(sub["subproject"]["venue_id"], "computers-and-electronics-in-agriculture")
 
         rel = build_release_bundle(ws)
-        self.assertTrue((ws / "release/disclosure.md").is_file())
-        disc = (ws / "release/disclosure.md").read_text(encoding="utf-8")
+        self.assertTrue((ws / "release/reports/disclosure.md").is_file())
+        disc = (ws / "release/reports/disclosure.md").read_text(encoding="utf-8")
         self.assertIn("auto-customized domain", disc)
         self.assertIn("auto-customized venue", disc)
         self.assertEqual(rel["bundle_status"], "incomplete_budget_stop")

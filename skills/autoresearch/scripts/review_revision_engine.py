@@ -43,6 +43,8 @@ from _common import (  # noqa: E402
     read_jsonl,
     resolve_workspace,
     utc_now,
+    ws_path,
+    ws_rel,
 )
 from run_recorder import RUN_MANIFEST_FILENAME  # noqa: E402
 from catalog_manager import load_catalog, resolve_guide_file  # noqa: E402
@@ -605,11 +607,11 @@ def _collect_full_deliverables_snapshot(ws: Path, rubric: dict[str, Any]) -> dic
     state = load_state(ws)
     strip_counter = {"stripped_fields": 0, "stripped_phrases": 0}
 
-    claims = sanitize_structure(read_jsonl(ws / "claims" / "ledger.jsonl"), strip_counter)
-    literature = sanitize_structure(read_jsonl(ws / "literature" / "ledger.jsonl"), strip_counter)
+    claims = sanitize_structure(read_jsonl(ws_path(ws, "claims") / "ledger.jsonl"), strip_counter)
+    literature = sanitize_structure(read_jsonl(ws_path(ws, "literature") / "ledger.jsonl"), strip_counter)
 
     plans: list[dict[str, Any]] = []
-    plans_dir = ws / "plans"
+    plans_dir = ws_path(ws, "plans")
     if plans_dir.exists():
         for pf in sorted(plans_dir.glob("*.json")):
             try:
@@ -646,7 +648,7 @@ def _collect_full_deliverables_snapshot(ws: Path, rubric: dict[str, Any]) -> dic
                 )
 
     runs_info: list[dict[str, Any]] = []
-    runs_dir = ws / "runs"
+    runs_dir = ws_path(ws, "runs")
     if runs_dir.exists():
         for child in sorted(runs_dir.iterdir()):
             if not child.is_dir():
@@ -1237,7 +1239,7 @@ def run_independent_review(
             )
             next_idx += 1
 
-    reviews_dir = ws / "reviews"
+    reviews_dir = ws_path(ws, "reviews")
     packets_dir = reviews_dir / "packets"
     review_id = _next_seq_id(reviews_dir, "PEER_REV")
 
@@ -1467,7 +1469,7 @@ def record_referee_findings(
 ) -> dict[str, Any]:
     """Merge independent referee agent findings into an existing PEER_REV-*.json and regenerate report."""
     ws = Path(workspace).resolve()
-    rev_path = ws / "reviews" / f"{review_id}.json"
+    rev_path = ws_path(ws, "reviews") / f"{review_id}.json"
     if not rev_path.is_file():
         raise FileNotFoundError(f"Review file not found: {rev_path}")
     review = load_json(rev_path)
@@ -1528,7 +1530,7 @@ def record_referee_findings(
     atomic_write_json(rev_path, review)
 
     report_md = format_peer_review_report_md(review)
-    report_path = atomic_write_text(ws / "reviews" / f"{review_id}_report.md", report_md)
+    report_path = atomic_write_text(ws_path(ws, "reviews") / f"{review_id}_report.md", report_md)
     append_event(
         ws,
         "independent_referee_findings_recorded",
@@ -1573,7 +1575,7 @@ def export_external_review_prompt(
     snapshot = _collect_full_deliverables_snapshot(ws, rubric)
     det_issues, _ = _run_deterministic_review_checks(snapshot, rubric)
 
-    ext_dir = ws / "reviews" / "external_prompts"
+    ext_dir = ws_path(ws, "reviews") / "external_prompts"
     prompt_id = _next_seq_id(ext_dir, "EXT_PROMPT", suffix=".md")
 
     lines = [
@@ -1916,7 +1918,7 @@ def import_external_review(
     rubric = resolve_review_rubric(ws, domain_override=domain_override, venue_override=venue_override)
     parsed = parse_external_review_text(raw_text)
 
-    reviews_dir = ws / "reviews"
+    reviews_dir = ws_path(ws, "reviews")
     raw_dir = reviews_dir / "external_raw"
     review_id = _next_seq_id(reviews_dir, "EXT_REV")
 
@@ -1983,7 +1985,7 @@ def import_external_review(
 # ---------------------------------------------------------------------------
 
 def _find_latest_review(ws: Path, prefix: str) -> Path | None:
-    reviews_dir = ws / "reviews"
+    reviews_dir = ws_path(ws, "reviews")
     if not reviews_dir.exists():
         return None
     matches = sorted(reviews_dir.glob(f"{prefix}-*.json"))
@@ -2041,7 +2043,10 @@ def _route_state_for_project_revision(
         decision_type=dec_type,
         rationale=rationale,
         to_state=target_state,
-        evidence_refs=[f"reviews/{review_id}.json", f"revisions/{revision_id}.json"],
+        evidence_refs=[
+            f"{ws_rel(ws, 'reviews')}/{review_id}.json",
+            f"{ws_rel(ws, 'revisions')}/{revision_id}.json",
+        ],
     )
 
     # Walk legally through DECIDE if direct edge is unavailable
@@ -2095,7 +2100,7 @@ def create_project_revision(
     # Resolve source review JSON
     if mode == "internal":
         if review_id:
-            rev_path = ws / "reviews" / f"{review_id}.json"
+            rev_path = ws_path(ws, "reviews") / f"{review_id}.json"
             if not rev_path.is_file():
                 raise FileNotFoundError(f"Internal review not found: {rev_path}")
             review = load_json(rev_path)
@@ -2118,7 +2123,7 @@ def create_project_revision(
             )
             review = imp["review"]
         elif review_id:
-            rev_path = ws / "reviews" / f"{review_id}.json"
+            rev_path = ws_path(ws, "reviews") / f"{review_id}.json"
             if not rev_path.is_file():
                 raise FileNotFoundError(f"External review not found: {rev_path}")
             review = load_json(rev_path)
@@ -2130,7 +2135,7 @@ def create_project_revision(
                 )
             review = load_json(latest)
 
-    revisions_dir = ws / "revisions"
+    revisions_dir = ws_path(ws, "revisions")
     revision_id = _next_seq_id(revisions_dir, "REVISION")
 
     open_issues = [i for i in (review.get("issues") or []) if i.get("status") == "open"]
@@ -2299,13 +2304,13 @@ def complete_project_revision(
 ) -> dict[str, Any]:
     """Record completion of a project-wide revision, update source review issue statuses, and validate workspace."""
     ws = Path(workspace).resolve()
-    rev_plan_path = ws / "revisions" / f"{revision_id}.json"
+    rev_plan_path = ws_path(ws, "revisions") / f"{revision_id}.json"
     if not rev_plan_path.is_file():
         raise FileNotFoundError(f"Revision plan not found: {rev_plan_path}")
     plan = load_json(rev_plan_path)
 
     src_rev_id = plan["source_review_id"]
-    src_rev_path = ws / "reviews" / f"{src_rev_id}.json"
+    src_rev_path = ws_path(ws, "reviews") / f"{src_rev_id}.json"
     resolved_set = set(resolved_issue_ids or [])
 
     updated_resolved: list[str] = list(plan.get("resolved_issue_ids") or [])
@@ -2322,7 +2327,7 @@ def complete_project_revision(
         src_rev["recommended_backtrack_state"] = _deepest_backtrack_state(src_rev.get("issues") or [])
         src_rev["updated_at"] = utc_now()
         atomic_write_json(src_rev_path, src_rev)
-        atomic_write_text(ws / "reviews" / f"{src_rev_id}_report.md", format_peer_review_report_md(src_rev))
+        atomic_write_text(ws_path(ws, "reviews") / f"{src_rev_id}_report.md", format_peer_review_report_md(src_rev))
 
     for layer_issues in (plan.get("workstreams") or {}).values():
         for iss in layer_issues:
@@ -2341,7 +2346,7 @@ def complete_project_revision(
     )
     plan["status"] = "completed" if remaining_open == 0 else "partially_completed"
     atomic_write_json(rev_plan_path, plan)
-    atomic_write_text(ws / "revisions" / f"{revision_id}_response.md", _format_revision_response_template_md(plan))
+    atomic_write_text(ws_path(ws, "revisions") / f"{revision_id}_response.md", _format_revision_response_template_md(plan))
 
     audit = validate_workspace(ws, propagate_stale=True)
     append_event(
@@ -2374,7 +2379,7 @@ def complete_project_revision(
 # ---------------------------------------------------------------------------
 
 def _loop_state_path(ws: Path) -> Path:
-    return ws / "revisions" / "loop_state.json"
+    return ws_path(ws, "revisions") / "loop_state.json"
 
 
 def get_default_review_rounds(workspace: str | Path) -> int:
@@ -2432,7 +2437,7 @@ def _write_loop_final_summary(ws: Path, loop: dict[str, Any]) -> Path:
             f"{r['open_blockers']} | {r['open_majors']} | {r['open_minors']} | `{r.get('revision_id') or '-'}` | `{r.get('user_decision') or '-'}` |"
         )
     lines.append("")
-    summary_path = ws / "reviews" / f"{loop['loop_id']}_FINAL_SUMMARY.md"
+    summary_path = ws_path(ws, "reviews") / f"{loop['loop_id']}_FINAL_SUMMARY.md"
     return atomic_write_text(summary_path, "\n".join(lines))
 
 
@@ -2459,9 +2464,9 @@ def start_review_loop(
     if max_rounds < 1 or max_rounds > 50:
         raise ValueError("rounds must be between 1 and 50.")
 
-    revisions_dir = ws / "revisions"
+    revisions_dir = ws_path(ws, "revisions")
     revisions_dir.mkdir(parents=True, exist_ok=True)
-    existing_summaries = sorted((ws / "reviews").glob("LOOP-*_FINAL_SUMMARY.md")) if (ws / "reviews").exists() else []
+    existing_summaries = sorted((ws_path(ws, "reviews")).glob("LOOP-*_FINAL_SUMMARY.md")) if (ws_path(ws, "reviews")).exists() else []
     loop_seq = len(existing_summaries) + 1
     if _loop_state_path(ws).exists():
         prev_loop = load_json(_loop_state_path(ws))
@@ -2508,7 +2513,7 @@ def _execute_loop_round(
     prev_review = None
     if loop["rounds_history"]:
         prev_id = loop["rounds_history"][-1]["review_id"]
-        prev_path = ws / "reviews" / f"{prev_id}.json"
+        prev_path = ws_path(ws, "reviews") / f"{prev_id}.json"
         if prev_path.is_file():
             prev_review = load_json(prev_path)
 
@@ -2534,7 +2539,7 @@ def _execute_loop_round(
         review_source = "external"
         review_obj = rev_res["review"]
         report_md = format_peer_review_report_md(review_obj, loop_meta=provisional_meta)
-        report_path = atomic_write_text(ws / "reviews" / report_filename, report_md)
+        report_path = atomic_write_text(ws_path(ws, "reviews") / report_filename, report_md)
         report_rel = report_path.relative_to(ws).as_posix()
     else:
         rev_res = run_independent_review(

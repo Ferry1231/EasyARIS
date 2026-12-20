@@ -1,41 +1,122 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
+  "layout_version": "2.0",
+  "workspace_layout": "2.0",
   "project_id": "smoke-bernstein-vs-sos",
   "bundle_status": "verified_draft",
   "status_reasons": [
     "All hard verification gates passed with zero open blockers and zero stale claims"
   ],
-  "generated_at": "2026-12-18T08:33:49Z",
-  "file_count": 6,
+  "generated_at": "2026-12-20T09:43:50Z",
+  "sections": {
+    "paper": 6,
+    "code": 1,
+    "proofs": 2,
+    "results": 3,
+    "reports": 4
+  },
+  "file_count": 17,
   "files": [
     {
       "path": "README.md",
-      "size_bytes": 718,
+      "section": "root",
+      "size_bytes": 908,
+      "modified_at": "2026-12-20T09:43:50Z"
+    },
+    {
+      "path": "code/verify_bernstein_vs_sos.py",
+      "section": "code",
+      "size_bytes": 7265,
+      "modified_at": "2026-12-15T17:01:57Z"
+    },
+    {
+      "path": "paper/figures/fig1_teaser.tex",
+      "section": "paper",
+      "size_bytes": 2732,
+      "modified_at": "2026-12-15T17:02:20Z"
+    },
+    {
+      "path": "paper/figures/plot_gap_scaling.py",
+      "section": "paper",
+      "size_bytes": 2324,
       "modified_at": "2026-12-18T08:33:49Z"
     },
     {
-      "path": "claim_evidence.md",
-      "size_bytes": 893,
-      "modified_at": "2026-12-18T08:33:49Z"
+      "path": "paper/macros.tex",
+      "section": "paper",
+      "size_bytes": 229,
+      "modified_at": "2026-12-15T17:02:09Z"
     },
     {
-      "path": "disclosure.md",
-      "size_bytes": 1033,
-      "modified_at": "2026-12-18T08:33:49Z"
-    },
-    {
-      "path": "limitations.md",
-      "size_bytes": 569,
-      "modified_at": "2026-12-18T08:33:49Z"
-    },
-    {
-      "path": "main.tex",
+      "path": "paper/main.tex",
+      "section": "paper",
       "size_bytes": 3943,
       "modified_at": "2026-12-18T08:33:49Z"
     },
     {
-      "path": "reproduction.md",
-      "size_bytes": 597,
+      "path": "paper/references.bib",
+      "section": "paper",
+      "size_bytes": 363,
+      "modified_at": "2026-12-15T17:02:16Z"
+    },
+    {
+      "path": "paper/tables/tab_exact_gaps.tex",
+      "section": "paper",
+      "size_bytes": 600,
+      "modified_at": "2026-12-15T17:02:53Z"
+    },
+    {
+      "path": "proofs/clm_001_bernstein_gap.md",
+      "section": "proofs",
+      "size_bytes": 3060,
+      "modified_at": "2026-12-15T17:01:41Z"
+    },
+    {
+      "path": "proofs/clm_002_sos_exact.md",
+      "section": "proofs",
+      "size_bytes": 1886,
+      "modified_at": "2026-12-15T17:01:43Z"
+    },
+    {
+      "path": "reports/claim_evidence.md",
+      "section": "reports",
+      "size_bytes": 929,
+      "modified_at": "2026-12-20T09:43:50Z"
+    },
+    {
+      "path": "reports/disclosure.md",
+      "section": "reports",
+      "size_bytes": 1061,
+      "modified_at": "2026-12-20T09:43:50Z"
+    },
+    {
+      "path": "reports/limitations.md",
+      "section": "reports",
+      "size_bytes": 590,
+      "modified_at": "2026-12-20T09:43:50Z"
+    },
+    {
+      "path": "reports/reproduction.md",
+      "section": "reports",
+      "size_bytes": 551,
+      "modified_at": "2026-12-20T09:43:50Z"
+    },
+    {
+      "path": "results/run_001_exact_rational/metrics.json",
+      "section": "results",
+      "size_bytes": 346,
+      "modified_at": "2026-12-15T17:02:53Z"
+    },
+    {
+      "path": "results/run_001_exact_rational/plot_data/gap_scaling.json",
+      "section": "results",
+      "size_bytes": 14254,
+      "modified_at": "2026-12-15T17:02:53Z"
+    },
+    {
+      "path": "results/run_001_exact_rational/run_manifest.json",
+      "section": "results",
+      "size_bytes": 758,
       "modified_at": "2026-12-18T08:33:49Z"
     }
   ]

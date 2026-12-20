@@ -1,6 +1,6 @@
 # Claim-Evidence Audit Table
 
-Auto-generated from `claims/ledger.jsonl`, `reviews/`, and recorded experiment runs.
+Auto-generated from `process/verification/claims/ledger.jsonl`, `process/review/reviews/`, and recorded experiment runs.
 
 | Claim ID | Kind | Allowed As | Theory Status | Experimental Status | Stale | Proof Artifacts | Experiment Runs |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |

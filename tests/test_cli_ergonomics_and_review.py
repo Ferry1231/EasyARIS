@@ -69,7 +69,8 @@ class TestCliErgonomicsAndReview(unittest.TestCase):
             self.assertEqual(p3.returncode, 0, p3.stderr)
             self.assertIn("Workspace ready:", p3.stdout)
             self.assertIn("Template:", p3.stdout)
-            self.assertTrue((ws / "state.json").is_file())
+            self.assertTrue((ws / ".autoresearch" / "state.json").is_file())
+            self.assertTrue((ws / "README.md").is_file())
             self.assertTrue((ws / "manuscript" / "main.tex").is_file())
 
     def test_auto_workspace_discovery_report_and_human_review_lifecycle(self) -> None:
@@ -90,7 +91,7 @@ class TestCliErgonomicsAndReview(unittest.TestCase):
             self.assertEqual(p_rep.returncode, 0, p_rep.stderr)
             self.assertIn("# EasyARIS Progress & Deliverables Report", p_rep.stdout)
             self.assertIn("[*] DECIDE", p_rep.stdout)
-            self.assertTrue((ws / "checkpoints" / "REPORT_latest.md").is_file())
+            self.assertTrue((ws / "process" / "checkpoints" / "REPORT_latest.md").is_file())
 
             # JSON report via EASYARIS_WORKSPACE env var
             p_rep_json = self._run_easyaris(
@@ -117,7 +118,7 @@ class TestCliErgonomicsAndReview(unittest.TestCase):
             p_app = self._run_easyaris(["review", "Proof outline verified", "-a", "approve"], cwd=ws)
             self.assertEqual(p_app.returncode, 0, p_app.stderr)
             self.assertFalse(load_state(ws)["paused"])
-            self.assertTrue((ws / "reviews" / "HUMAN_REV-001.json").is_file())
+            self.assertTrue((ws / "process" / "review" / "reviews" / "HUMAN_REV-001.json").is_file())
 
             # Human blocker review must block transition into WRITE_MODULAR!
             p_blk = self._run_easyaris(
@@ -137,7 +138,7 @@ class TestCliErgonomicsAndReview(unittest.TestCase):
             bt_data = json.loads(p_bt.stdout)
             self.assertEqual(bt_data["transitioned_to"], "SPECIFY")
             self.assertEqual(load_state(ws)["current_state"], "SPECIFY")
-            self.assertTrue((ws / "decisions" / f"{bt_data['decision_id']}.json").is_file())
+            self.assertTrue((ws / "process" / "verification" / "decisions" / f"{bt_data['decision_id']}.json").is_file())
 
     def test_config_command_updates_parameters_and_syncs_state_yaml_tracks_and_loop(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -225,14 +226,14 @@ class TestCliErgonomicsAndReview(unittest.TestCase):
             self.assertEqual(new_cfg["active_review_loop"]["rounds_remaining"], 2)
 
             # Verify tracks.json, research.yaml, and events.jsonl all stayed in sync
-            tracks_data = json.loads((ws / "tracks" / "tracks.json").read_text(encoding="utf-8"))
+            tracks_data = json.loads((ws / "process" / "planning" / "tracks" / "tracks.json").read_text(encoding="utf-8"))
             self.assertEqual(tracks_data["progression_mode"], "adaptive")
             yaml_text = (ws / "research.yaml").read_text(encoding="utf-8")
             self.assertIn("max_rounds: 16", yaml_text)
             self.assertIn("max_execution_runs: 35", yaml_text)
             self.assertIn("mode: guided", yaml_text)
             self.assertIn("venue_id: neurips", yaml_text)
-            events_text = (ws / "events.jsonl").read_text(encoding="utf-8")
+            events_text = (ws / ".autoresearch" / "events.jsonl").read_text(encoding="utf-8")
             self.assertIn("workspace_config_updated", events_text)
 
             # 4. Reject invalid parameter values cleanly

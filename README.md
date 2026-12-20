@@ -135,7 +135,7 @@ Check where the project stands at any moment, or record review notes, approvals,
 ```bash
 # Generate a live Markdown progress report (stage, deliverables, gates, blockers)
 easyaris report
-easyaris report --save                          # save snapshot to checkpoints/REPORT_latest.md
+easyaris report --save                          # save snapshot to process/checkpoints/REPORT_latest.md
 
 # Mid-stage human review: request revision, approve, pause, or backtrack
 easyaris review "Add a stronger real-trace baseline before drafting." -a revise --severity blocker
@@ -194,7 +194,7 @@ easyaris config --mode guided --progression adaptive --venue neurips --page-limi
 
 ### 5. Venue-blind literature retrieval and novelty audit (`easyaris lit`)
 
-Keep global prior-art discovery strictly isolated from your target conference or journal — generate a clean, venue-stripped standalone retrieval brief (`literature/search/retrieval_brief.md`), run cross-domain & adversarial novelty checks, audit venue concentration (`R_target`, `R_largest`, `H_venue`), and refresh stale novelty verdicts whenever assumptions change:
+Keep global prior-art discovery strictly isolated from your target conference or journal — generate a clean, venue-stripped standalone retrieval brief (`process/literature/search/retrieval_brief.md`), run cross-domain & adversarial novelty checks, audit venue concentration (`R_target`, `R_largest`, `H_venue`), and refresh stale novelty verdicts whenever assumptions change:
 
 ```bash
 # Generate standalone venue-blind retrieval brief (zero target-venue leakage)
@@ -209,7 +209,24 @@ easyaris lit audit
 easyaris lit update-spec --trigger assumption_change --summary "Relaxed compactness assumption"
 ```
 
-Full command reference and flags: [EasyARIS CLI Guide](docs/cli-guide.md).
+### 6. Standardized workspace organization and one-click packaging (`easyaris tidy` / `easyaris pack`)
+
+Keep research deliverables cleanly separated from workflow bookkeeping (**Layout v2.0**: 6 visible folders — `manuscript/`, `src/`, `experiments/`, `proofs/`, `process/`, `release/` — plus hidden `.autoresearch/`), migrate older flat workspaces safely, clean build clutter, and package publication-ready results into a clean folder + portable ZIP in one command:
+
+```bash
+# Audit workspace cleanliness or preview cleanup / v1 -> v2 migration
+easyaris tidy --check --strict
+easyaris tidy --dry-run
+
+# Auto-organize messy folders, relocate stray tmp/ & plot_data/, clean LaTeX/Python build junk
+easyaris tidy --clean-build
+
+# One-click clean + categorized release/{paper,code,proofs,results,reports} + portable ZIP
+easyaris pack --tidy
+easyaris pack --tidy --include-process          # also archive process/ inside the ZIP
+```
+
+Full command reference and layout rules: [EasyARIS CLI Guide](docs/cli-guide.md) · [Workspace Organization & Packaging](docs/workspace-organization.md).
 
 ---
 
@@ -387,6 +404,7 @@ Full 7-method hub & compatibility breakdown: [docs/install/README.md](docs/insta
 ## Documentation
 
 - **CLI Usage, Review & Multi-Round Revision Guide:** [docs/cli-guide.md](docs/cli-guide.md)
+- **Workspace Organization & One-Click Packaging (Layout v2.0):** [docs/workspace-organization.md](docs/workspace-organization.md)
 - **Installation Hub (20 Software Tools · 7 Methods):** [docs/install/README.md](docs/install/README.md) · [Step-by-Step Examples](docs/install/methods-examples.md)
 - **Compatibility & Verification Matrix:** [docs/compatibility.md](docs/compatibility.md)
 - **Usage Modes & 24 × 97 Discipline Catalog:** [docs/modes-and-domains.md](docs/modes-and-domains.md)

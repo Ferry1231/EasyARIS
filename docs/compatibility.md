@@ -12,7 +12,7 @@ Every component below was executed and verified end-to-end on Linux (`Ubuntu 24.
 
 | Component | Verification Status | Evidence |
 | :--- | :---: | :--- |
-| **Core Local Python Toolkit** (`20` stdlib modules under `skills/autoresearch/scripts/`) | **Verified Locally** | Full unit & integration test suite (`pytest -v` and `python3 -m unittest discover -s tests -v`), AST stdlib-only import check |
+| **Core Local Python Toolkit** (`21` stdlib modules under `skills/autoresearch/scripts/`) | **Verified Locally** | Full unit & integration test suite (`pytest -v` and `python3 -m unittest discover -s tests -v`), AST stdlib-only import check |
 | **Unlisted Domain & Venue Detection + Auto-Customization** (`mode_router.py`, `init_project.py`, `catalog_manager.py`) | **Verified Locally** | End-to-end tests creating workspace-local custom domains, custom venues, generated `.md` style guides, `state resume`, and `release` bundles |
 | **24 Built-In Domains × 97 Built-In Venues & Style Guides** | **Verified Locally** | Automated catalog and guide presence checks (`tests/test_modes_and_catalog.py`) |
 | **Scientific Integrity Verification Gates** (`state_manager.py`, `ledger_validator.py`, `run_recorder.py`, `handoff_builder.py`) | **Verified Locally** | Regression tests covering open blockers, simulated score rejection, transitive stale claim propagation, reproducible run record checks, and blind-review stripping |

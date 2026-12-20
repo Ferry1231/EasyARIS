@@ -123,7 +123,7 @@ In the appendix mapping, internal_script_name maps to Method A.
 
     def test_clean_manuscript_passes_audit(self) -> None:
         write_jsonl_atomic(
-            self.ws / "literature" / "ledger.jsonl",
+            self.ws / "process" / "literature" / "ledger.jsonl",
             [
                 {
                     "cite_key": "lorentz1986",

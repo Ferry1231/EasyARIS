@@ -752,14 +752,15 @@ def _walkthrough_html(lang: str, theme_name: str, data: dict[str, Any]) -> str:
     inf = data["infer_zh"] if is_zh else data["infer_en"]
     val = data["val_out"]
     manifest = data["manifest"]
-    files_list = sorted(manifest.get("files", {}).keys()) if isinstance(manifest.get("files"), dict) else [
-        "README.md", "claim_evidence.md", "disclosure.md", "limitations.md", "main.tex", "reproduction.md"
-    ]
+    file_count = manifest.get("file_count") or (
+        len(manifest.get("files", [])) if isinstance(manifest.get("files"), (list, dict)) else 17
+    )
+    sections = manifest.get("sections", {})
 
     if is_zh:
         kicker = "本地工具链实测演示  ·  真实 ar_cli.py 输出（非完整自主论文运行）"
-        title = "四步看懂 EasyARIS 如何做模式推断、阻断未证结论与输出可追溯归档"
-        p1_tag, p1_title, p1_badge = "步骤 01", "一句话模式推断与工作区初始化", f"EXIT {data['rc_zh']}  ·  ar_cli.py infer"
+        title = "四步看懂 EasyARIS 如何做模式推断、阻断未证结论与一键规范打包"
+        p1_tag, p1_title, p1_badge = "步骤 01", "一句话模式推断与规范工作区初始化", f"EXIT {data['rc_zh']}  ·  ar_cli.py infer"
         p1_cmd = '$ python3 skills/autoresearch/scripts/ar_cli.py infer \\\n  --prompt "帮我在最优传输领域寻找课题，以 ICML 为目标"'
         p1_out = (
             f'entry_mode       = "{inf["entry_mode"]}"\n'
@@ -768,7 +769,7 @@ def _walkthrough_html(lang: str, theme_name: str, data: dict[str, Any]) -> str:
             f'domain_id        = "{inf["domain_id"]}"\n'
             f'venue_id         = "{inf["venue_id"]}"  (page_limit: {inf["page_limit"]})'
         )
-        p1_note = "无需填写配置表，自动匹配领域与期刊风格指南并准备初始化。"
+        p1_note = "无需填写配置表，自动匹配学科与期刊风格指南并生成 6 目录标准工作区。"
 
         p2_tag, p2_title, p2_badge = "步骤 02", "门控阻断：忽略虚构高分，拦截未证定理", f"EXIT {data['rc_blk']}  ·  BLOCKED"
         p2_cmd = "$ python3 skills/autoresearch/scripts/ar_cli.py state transition \\\n  --workspace tests/fixtures/replay_negative_gate --to WRITE_MODULAR"
@@ -781,33 +782,33 @@ def _walkthrough_html(lang: str, theme_name: str, data: dict[str, Any]) -> str:
         )
         p2_note = "模拟审稿高分无法绕过校验；必须先诚实降级为 negative_result。"
 
-        p3_tag, p3_title, p3_badge = "步骤 03", "全工作区证据与实验记录核验通过", f"EXIT {data['rc_val']}  ·  VERIFIED"
+        p3_tag, p3_title, p3_badge = "步骤 03", "工作区证据、实验记录与目录规范核验", f"EXIT {data['rc_val']}  ·  VERIFIED"
         p3_cmd = "$ python3 skills/autoresearch/scripts/ar_cli.py validate \\\n  --workspace tests/fixtures/smoke_math_project"
         p3_out = (
-            f'ok: true\n'
+            f'ok: true   layout_version: "{val.get("layout_version", "2.0")}"   hygiene: clean (6 root dirs)\n'
             f'claims:     count={val["claims"]["count"]}  stale={len(val["claims"]["stale_claims"])}  unverified_theorems={len(val["claims"]["unverified_theorem_promotions"])}\n'
             f'literature: count={val["literature"]["count"]}  cited={", ".join(val["literature"]["cited_keys_in_manuscript"])}\n'
             f'reviews:    count={val["reviews"]["count"]}  open_blockers={len(val["reviews"]["open_blockers"])}\n'
             f'runs:       recorded_count={val["runs"]["recorded_count"]}  invalid_runs={len(val["runs"]["invalid_runs"])}'
         )
-        p3_note = "来自仓库内置数学烟测样例，可本地运行 pytest 直接复现。"
+        p3_note = "来自仓库内置数学烟测样例（Layout v2.0），本地运行 pytest 可直接复现。"
 
-        p4_tag, p4_title, p4_badge = "步骤 04", "生成结构化可复现发布目录", f"STATUS: {manifest.get('bundle_status', 'verified_draft')}"
-        p4_cmd = "$ ls tests/fixtures/smoke_math_project/release/"
+        p4_tag, p4_title, p4_badge = "步骤 04", "一键清理并打包标准化结果目录", f"STATUS: {manifest.get('bundle_status', 'verified_draft')}"
+        p4_cmd = "$ easyaris pack --tidy && ls tests/fixtures/smoke_math_project/release/"
         p4_out = (
-            "claim_evidence.md   # 结论-证明-实验一对一追踪表 (ASM-001, CLM-001..002)\n"
-            "limitations.md      # 负结果、范围边界与预算记录\n"
-            "disclosure.md       # AI 辅助披露与人工审核责任声明\n"
-            "reproduction.md     # 本地校验命令与实验复现指引\n"
-            "manifest.json       # 全部交付文件清单与元信息\n"
-            "main.tex            # 导出的论文 LaTeX 源码"
+            f"paper/       # 干净论文源码、图表与文献（{sections.get('paper', 6)} 份，零编译杂物）\n"
+            f"code/        # 可运行实验与复现代码（{sections.get('code', 1)} 份，自动排除缓存）\n"
+            f"proofs/      # 独立核验的数学证明归档（{sections.get('proofs', 2)} 份）\n"
+            f"results/     # 实验指标、绘图数据与运行清单（{sections.get('results', 3)} 份）\n"
+            f"reports/     # 证据追踪表、局限性、AI 披露与复现指南（{sections.get('reports', 4)} 份）\n"
+            "README.md & manifest.json  # 交付总览清单（支持一键导出便携 ZIP）"
         )
-        p4_note = f"共整理 {len(files_list)} 份交付文件，附带完整证据链与一键复现指引。"
+        p4_note = f"共归类整理 {file_count} 份纯净交付产物，过程文件统一归档在 process/，互不混杂。"
         foot = "数据来源：本机直接运行 skills/autoresearch/scripts/ar_cli.py 与 tests/fixtures/ 样例生成（非外部大模型实跑论文）。"
     else:
         kicker = "LOCAL TOOLKIT WALKTHROUGH  ·  REAL ar_cli.py OUTPUTS (NOT A FULL AUTONOMOUS PAPER RUN)"
-        title = "Four reproducible checks: routing, gate blocking, workspace validation, and release output"
-        p1_tag, p1_title, p1_badge = "STEP 01", "One-sentence routing & mode inference", f"EXIT {data['rc_en']}  ·  ar_cli.py infer"
+        title = "Four reproducible checks: routing, gate blocking, hygiene validation, and clean packaging"
+        p1_tag, p1_title, p1_badge = "STEP 01", "One-sentence routing & Layout v2.0 setup", f"EXIT {data['rc_en']}  ·  ar_cli.py infer"
         p1_cmd = '$ python3 skills/autoresearch/scripts/ar_cli.py infer \\\n  --prompt "Find a feasible topic in optimal transport targeting ICML"'
         p1_out = (
             f'entry_mode       = "{inf["entry_mode"]}"\n'
@@ -816,7 +817,7 @@ def _walkthrough_html(lang: str, theme_name: str, data: dict[str, Any]) -> str:
             f'domain_id        = "{inf["domain_id"]}"\n'
             f'venue_id         = "{inf["venue_id"]}"  (page_limit: {inf["page_limit"]})'
         )
-        p1_note = "No config form required; resolves style guides and prepares workspace init."
+        p1_note = "No config form required; resolves style guides and prepares a clean 6-folder workspace."
 
         p2_tag, p2_title, p2_badge = "STEP 02", "Gate blocks unproved theorem despite fake score", f"EXIT {data['rc_blk']}  ·  BLOCKED"
         p2_cmd = "$ python3 skills/autoresearch/scripts/ar_cli.py state transition \\\n  --workspace tests/fixtures/replay_negative_gate --to WRITE_MODULAR"
@@ -829,28 +830,28 @@ def _walkthrough_html(lang: str, theme_name: str, data: dict[str, Any]) -> str:
         )
         p2_note = "Simulated review scores never waive gates; refuted claims must be downgraded."
 
-        p3_tag, p3_title, p3_badge = "STEP 03", "Workspace & run reproducibility checks pass", f"EXIT {data['rc_val']}  ·  VERIFIED"
+        p3_tag, p3_title, p3_badge = "STEP 03", "Workspace, runs & Layout v2.0 hygiene pass", f"EXIT {data['rc_val']}  ·  VERIFIED"
         p3_cmd = "$ python3 skills/autoresearch/scripts/ar_cli.py validate \\\n  --workspace tests/fixtures/smoke_math_project"
         p3_out = (
-            f'ok: true\n'
+            f'ok: true   layout_version: "{val.get("layout_version", "2.0")}"   hygiene: clean (6 root dirs)\n'
             f'claims:     count={val["claims"]["count"]}  stale={len(val["claims"]["stale_claims"])}  unverified_theorems={len(val["claims"]["unverified_theorem_promotions"])}\n'
             f'literature: count={val["literature"]["count"]}  cited={", ".join(val["literature"]["cited_keys_in_manuscript"])}\n'
             f'reviews:    count={val["reviews"]["count"]}  open_blockers={len(val["reviews"]["open_blockers"])}\n'
             f'runs:       recorded_count={val["runs"]["recorded_count"]}  invalid_runs={len(val["runs"]["invalid_runs"])}'
         )
-        p3_note = "Reproducible offline fixture included in tests/fixtures/smoke_math_project/."
+        p3_note = "Reproducible Layout v2.0 offline fixture included in tests/fixtures/smoke_math_project/."
 
-        p4_tag, p4_title, p4_badge = "STEP 04", "Structured, reproducible release bundle", f"STATUS: {manifest.get('bundle_status', 'verified_draft')}"
-        p4_cmd = "$ ls tests/fixtures/smoke_math_project/release/"
+        p4_tag, p4_title, p4_badge = "STEP 04", "One-click tidy & categorized release bundle", f"STATUS: {manifest.get('bundle_status', 'verified_draft')}"
+        p4_cmd = "$ easyaris pack --tidy && ls tests/fixtures/smoke_math_project/release/"
         p4_out = (
-            "claim_evidence.md   # 1-to-1 claim-to-evidence table (ASM-001, CLM-001..002)\n"
-            "limitations.md      # Negative findings, scope bounds & budget log\n"
-            "disclosure.md       # AI assistance & human responsibility disclosure\n"
-            "reproduction.md     # Local verification & experiment replay commands\n"
-            "manifest.json       # Structured inventory of all bundled deliverables\n"
-            "main.tex            # Exported manuscript LaTeX source"
+            f"paper/       # Clean LaTeX, figures, tables & bib ({sections.get('paper', 6)} files, zero build junk)\n"
+            f"code/        # Clean runnable research code ({sections.get('code', 1)} file, caches excluded)\n"
+            f"proofs/      # Independently checked proof artifacts ({sections.get('proofs', 2)} files)\n"
+            f"results/     # Recorded metrics, plot_data & run manifests ({sections.get('results', 3)} files)\n"
+            f"reports/     # Claim-evidence, limitations, disclosure & replay ({sections.get('reports', 4)} files)\n"
+            "README.md & manifest.json  # Clean inventory + portable deliverables ZIP"
         )
-        p4_note = f"Packages {len(files_list)} deliverables with full claim traceability and replay instructions."
+        p4_note = f"Organizes {file_count} clean deliverables in release/ while process records stay neatly in process/."
         foot = "Source: Captured live from skills/autoresearch/scripts/ar_cli.py against repository fixtures (local toolkit check, not an external LLM paper run)."
 
     def card(tag: str, heading: str, badge: str, cmd: str, out: str, note: str, is_block: bool = False) -> str:

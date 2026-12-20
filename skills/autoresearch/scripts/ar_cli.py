@@ -43,6 +43,7 @@ import skill_updater  # noqa: E402
 import state_manager  # noqa: E402
 import template_manager  # noqa: E402
 import track_manager  # noqa: E402
+import workspace_manager  # noqa: E402
 
 
 def _cmd_review(argv: list[str]) -> int:
@@ -73,6 +74,7 @@ def _cmd_start(argv: list[str]) -> int:
     parser.add_argument("--review-rounds", type=int, default=5, help="Default Review–Revision Loop rounds (1-50, default: 5)")
     parser.add_argument("--template", dest="template_source", default=None, help="Optional local/.zip/named/URL LaTeX template")
     parser.add_argument("--allow-template-network", action="store_true", help="Approve downloading a remote template URL")
+    parser.add_argument("--layout", default="standard", choices=("standard", "legacy"), help="Workspace layout: standard (v2.0, default) or legacy (v1.0)")
     parser.add_argument("--no-venv", action="store_true", help="Skip automatic <workspace>/.venv creation/install")
     parser.add_argument("--skip-probe", action="store_true", help="Skip local environment probing")
     parser.add_argument("--force", action="store_true", help="Overwrite an existing workspace")
@@ -105,6 +107,7 @@ def _cmd_start(argv: list[str]) -> int:
         default_review_rounds=args.review_rounds,
         template_source=args.template_source,
         allow_template_network=args.allow_template_network,
+        layout=args.layout,
         auto_setup_venv=not args.no_venv,
         skip_probe=args.skip_probe,
         force=args.force,
@@ -113,7 +116,7 @@ def _cmd_start(argv: list[str]) -> int:
         print(json.dumps(summary, indent=2, ensure_ascii=False))
         return 0
 
-    print(f"Workspace ready: {summary['workspace']}")
+    print(f"Workspace ready: {summary['workspace']} (layout v{summary.get('layout_version', '2.0')})")
     if summary.get("inferred_summary"):
         print(summary["inferred_summary"])
     if summary.get("retrieval_brief"):
@@ -133,7 +136,7 @@ def _cmd_start(argv: list[str]) -> int:
         )
     if t2:
         print(f"Optional system installs (ask-once): {len(t2)} item(s) — run `easyaris env --plan` to inspect.")
-    print("Next: inspect `easyaris lit brief` for venue-blind scouting, tune parameters with `easyaris config`, view progress with `easyaris report`, or run `easyaris peer-review`.")
+    print("Next: inspect `easyaris lit brief`, view progress with `easyaris report`, keep files tidy with `easyaris tidy`, or package results with `easyaris pack`.")
     return 0
 
 
@@ -226,15 +229,19 @@ EVERYDAY_COMMANDS = {
     "pause": ("Pause workflow at the current stage for human review", _cmd_pause),
     "resume": ("Unpause workflow (if paused) and print resume summary", _cmd_resume),
     "check": ("Validate ledgers, citations, run manifests & propagate stale claims", _cmd_check),
+    "tidy": ("Audit & organize process/result folders into Layout v2.0 (migrates v1, cleans clutter)", workspace_manager.main_tidy),
+    "pack": ("One-click build structured release/ deliverables and export clean portable ZIP", workspace_manager.main_pack),
     "env": ("Auto-setup workspace .venv Python packages & plan system installs", env_setup.main),
     "template": ("Bind local/URL (consent-gated) or venue LaTeX templates", template_manager.main),
     "tracks": ("List research candidate branches, scores, and pruned history", _cmd_tracks),
     "audit": ("Audit LaTeX manuscript sources, captions, citations & PDF", paper_auditor.main),
-    "release": ("Build final reproducible release bundle with honest outcome status", build_release_bundle.main),
+    "release": ("Build final standardized release/ deliverable tree (--zip for portable archive)", build_release_bundle.main),
     "update": ("Check for updates or safely update installed EasyARIS skill copies", skill_updater.main),
 }
 
 ADVANCED_COMMANDS = {
+    "organize": ("Alias for tidy (audit/organize workspace & migrate legacy v1 -> Layout v2.0)", workspace_manager.main_tidy),
+    "package": ("Alias for pack (one-click structured release/ bundle + portable ZIP)", workspace_manager.main_pack),
     "literature": ("Alias for lit (venue-blind literature retrieval & bias auditing)", literature_engine.main),
     "set": ("Short alias for config (view or update workspace parameters)", state_manager.main_config),
     "loop": ("Short alias for review-loop (multi-round internal review & revision)", review_revision_engine.main_review_loop),

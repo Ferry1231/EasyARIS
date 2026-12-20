@@ -23,8 +23,10 @@ if str(SCRIPT_DIR) not in sys.path:
 from _common import (  # noqa: E402
     append_event,
     atomic_write_json,
+    has_workspace_state,
     load_json,
     utc_now,
+    ws_path,
 )
 
 RUN_MANIFEST_FILENAME = "run_manifest.json"
@@ -91,7 +93,7 @@ def record_run(
     if manifest_path.exists() and not overwrite:
         raise FileExistsError(
             f"Run directory already has a recorded manifest ({manifest_path}). "
-            "Create a new run ID (e.g. runs/run_002) for follow-up runs, or pass --overwrite explicitly."
+            "Create a new run ID (e.g. experiments/runs/run_002) for follow-up runs, or pass --overwrite explicitly."
         )
 
     # Validate metrics.json if present before recording
@@ -142,10 +144,11 @@ def record_run(
     }
     atomic_write_json(manifest_path, manifest)
 
-    ws_path = Path(workspace).resolve() if workspace else _infer_workspace(rdir)
-    if ws_path and (ws_path / "state.json").exists():
-        state = load_json(ws_path / "state.json")
-        rel_run = _safe_rel(rdir, ws_path)
+    ws_dir = Path(workspace).resolve() if workspace else _infer_workspace(rdir)
+    if ws_dir and has_workspace_state(ws_dir):
+        state_file = ws_path(ws_dir, "state")
+        state = load_json(state_file)
+        rel_run = _safe_rel(rdir, ws_dir)
         recorded_runs = state.setdefault("recorded_runs", [])
         recorded_runs = [item for item in recorded_runs if item.get("run_id") != rdir.name]
         recorded_runs.append(
@@ -160,9 +163,9 @@ def record_run(
         )
         state["recorded_runs"] = recorded_runs
         state["updated_at"] = utc_now()
-        atomic_write_json(ws_path / "state.json", state)
+        atomic_write_json(state_file, state)
         append_event(
-            ws_path,
+            ws_dir,
             "run_recorded",
             {
                 "run_id": rdir.name,
@@ -259,8 +262,13 @@ def verify_run(run_dir: str | Path) -> dict[str, Any]:
 
 
 def _infer_workspace(run_dir: Path) -> Path | None:
-    if run_dir.parent.name == "runs" and (run_dir.parent.parent / "state.json").exists():
-        return run_dir.parent.parent
+    cur = run_dir.resolve().parent
+    for _ in range(4):
+        if has_workspace_state(cur):
+            return cur
+        if cur.parent == cur:
+            break
+        cur = cur.parent
     return None
 
 

@@ -16,13 +16,16 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from _common import (  # noqa: E402
     append_event,
+    detect_workspace_layout,
     load_json,
     load_yaml_file,
     read_jsonl,
     utc_now,
     write_jsonl_atomic,
+    ws_path,
 )
 from run_recorder import RUN_MANIFEST_FILENAME, verify_run  # noqa: E402
+from workspace_manager import audit_workspace_hygiene  # noqa: E402
 
 VALID_CLAIM_KINDS = {
     "assumption",
@@ -208,7 +211,7 @@ def validate_claims(
     propagate_stale: bool = False,
 ) -> dict[str, Any]:
     """Validate claims/ledger.jsonl schema, DAG, promotion rules, and stale propagation."""
-    ledger_path = workspace / "claims" / "ledger.jsonl"
+    ledger_path = ws_path(workspace, "claims") / "ledger.jsonl"
     errors: list[str] = []
     warnings: list[str] = []
     newly_stale: list[dict[str, str]] = []
@@ -426,7 +429,7 @@ def _audit_literature_venue_diversity(
     target_venue_label: str | None = None
     custom_dir: Path | None = None
 
-    state_path = workspace / "state.json"
+    state_path = ws_path(workspace, "state")
     if state_path.is_file():
         try:
             st = load_json(state_path)
@@ -506,9 +509,10 @@ def _audit_literature_venue_diversity(
     h_venue = round(sum((c / known_source_total) ** 2 for c in venue_counts.values()), 4) if (venue_counts and known_source_total > 0) else 0.0
 
     # Audit logged search queries for target-venue query bias
+    lit_root = ws_path(workspace, "literature")
     query_venue_leak_count = 0
     query_total = 0
-    sh_path = workspace / "literature" / "search" / "search_history.jsonl"
+    sh_path = lit_root / "search" / "search_history.jsonl"
     if sh_path.is_file() and target_patterns:
         try:
             q_rows = read_jsonl(sh_path)
@@ -523,7 +527,7 @@ def _audit_literature_venue_diversity(
 
     # Check if an evidence-backed concentration_justification was recorded
     has_justification = False
-    vbr_path = workspace / "literature" / "verification" / "venue_bias_report.json"
+    vbr_path = lit_root / "verification" / "venue_bias_report.json"
     if vbr_path.is_file():
         try:
             vbr = load_json(vbr_path)
@@ -533,7 +537,7 @@ def _audit_literature_venue_diversity(
 
     # Check stale novelty assessments
     stale_novelty_ids: list[str] = []
-    nov_path = workspace / "literature" / "assessment" / "novelty_assessments.jsonl"
+    nov_path = lit_root / "assessment" / "novelty_assessments.jsonl"
     if nov_path.is_file():
         try:
             for nr in read_jsonl(nov_path):
@@ -609,7 +613,7 @@ def _audit_literature_venue_diversity(
 
 def validate_literature(workspace: Path) -> dict[str, Any]:
     """Validate literature/ledger.jsonl, venue diversity, and cross-check citations used in manuscript/."""
-    lit_path = workspace / "literature" / "ledger.jsonl"
+    lit_path = ws_path(workspace, "literature") / "ledger.jsonl"
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -640,7 +644,7 @@ def validate_literature(workspace: Path) -> dict[str, Any]:
     warnings.extend(diversity_warnings)
 
     # Cross-check citations in manuscript/*.tex
-    manuscript_dir = workspace / "manuscript"
+    manuscript_dir = ws_path(workspace, "manuscript")
     cited_keys: set[str] = set()
     if manuscript_dir.exists():
         for tex_file in sorted(manuscript_dir.rglob("*.tex")):
@@ -687,7 +691,7 @@ def validate_literature(workspace: Path) -> dict[str, Any]:
 
 def validate_reviews(workspace: Path) -> dict[str, Any]:
     """Validate reviews/*.json and collect open blocker issues."""
-    reviews_dir = workspace / "reviews"
+    reviews_dir = ws_path(workspace, "reviews")
     errors: list[str] = []
     warnings: list[str] = []
     open_blockers: list[dict[str, Any]] = []
@@ -741,7 +745,7 @@ def validate_reviews(workspace: Path) -> dict[str, Any]:
 
 
 def validate_decisions(workspace: Path) -> dict[str, Any]:
-    decisions_dir = workspace / "decisions"
+    decisions_dir = ws_path(workspace, "decisions")
     errors: list[str] = []
     count = 0
     if decisions_dir.exists():
@@ -761,7 +765,7 @@ def validate_decisions(workspace: Path) -> dict[str, Any]:
 
 
 def validate_runs(workspace: Path) -> dict[str, Any]:
-    runs_dir = workspace / "runs"
+    runs_dir = ws_path(workspace, "runs")
     errors: list[str] = []
     warnings: list[str] = []
     recorded_count = 0
@@ -787,9 +791,9 @@ def validate_runs(workspace: Path) -> dict[str, Any]:
                 try:
                     m = load_json(legacy_manifest)
                     if not isinstance(m, dict) or "run_id" not in m:
-                        errors.append(f"runs/{child.name}/manifest.json: missing run_id")
+                        errors.append(f"{child.name}/manifest.json: missing run_id")
                 except Exception as exc:
-                    errors.append(f"runs/{child.name}/manifest.json: invalid JSON ({exc})")
+                    errors.append(f"{child.name}/manifest.json: invalid JSON ({exc})")
                 unrecorded_runs.append(child.name)
                 warnings.append(
                     f"Run {child.name} has legacy manifest.json; record with `easyaris run record` ({RUN_MANIFEST_FILENAME})"
@@ -827,7 +831,7 @@ def validate_workspace(
             config_errors.append(f"research.yaml: parse error ({exc})")
 
     config_warnings: list[str] = []
-    state_json = ws / "state.json"
+    state_json = ws_path(ws, "state")
     if state_json.exists():
         try:
             st = load_json(state_json)
@@ -854,6 +858,7 @@ def validate_workspace(
     rev_res = validate_reviews(ws)
     dec_res = validate_decisions(ws)
     runs_res = validate_runs(ws)
+    hygiene_res = audit_workspace_hygiene(ws)
 
     all_errors = (
         config_errors
@@ -875,11 +880,13 @@ def validate_workspace(
     return {
         "ok": len(all_errors) == 0,
         "workspace": str(ws),
+        "layout_version": detect_workspace_layout(ws),
         "claims": claims_res,
         "literature": lit_res,
         "reviews": rev_res,
         "decisions": dec_res,
         "runs": runs_res,
+        "hygiene": hygiene_res,
         "errors": all_errors,
         "warnings": all_warnings,
     }

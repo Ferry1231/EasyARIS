@@ -1,13 +1,16 @@
 # Release Bundle: Exact Bernstein Saturation Gap vs. Degree-2 Sum-of-Squares Certificate on [-1, 1]
 
 - **Bundle Status:** `verified_draft`
-- **Generated At:** `2026-12-18T08:33:49Z`
+- **Generated At:** `2026-12-20T09:43:50Z`
 - **Domain / Venue:** `ml-theory-ot` / `generic-preprint` | **Mode:** `review-on-demand`
 
-## Included Files
-- `claim_evidence.md` — 1-to-1 claim-to-evidence ledger audit table
-- `limitations.md` — negative findings, scope boundaries, and budget telemetry
-- `disclosure.md` — AI assistance and scientific-integrity disclosure
-- `reproduction.md` — reproducible experiment commands and verification checks
-- `manifest.json` — structured deliverable inventory for the release bundle
-- `main.tex` — exported manuscript artifact
+## Deliverable Structure
+
+| Folder / File | Contents | Files |
+| :--- | :--- | :---: |
+| `paper/` | Compiled PDF and clean LaTeX source (`main.tex`, `figures/`, `tables/`, `references.bib`) | `6` |
+| `code/` | Clean runnable source code (stripped of caches and `.venv`) | `1` |
+| `proofs/` | Verified mathematical proofs and formal derivations | `2` |
+| `results/` | Recorded experiment runs (`run_manifest.json`, `metrics.json`, `plot_data/`) | `3` |
+| `reports/` | `claim_evidence.md`, `limitations.md`, `disclosure.md`, `reproduction.md` | `4` |
+| `manifest.json` | Complete structured inventory of every bundled deliverable | `1` |

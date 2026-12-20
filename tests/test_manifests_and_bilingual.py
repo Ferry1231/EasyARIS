@@ -237,6 +237,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
 
         for doc in (
             "cli-guide.md",
+            "workspace-organization.md",
             "compatibility.md",
             "modes-and-domains.md",
             "figure-aesthetics-guide.md",
@@ -405,6 +406,8 @@ class TestManifestsAndBilingual(unittest.TestCase):
                 "easyaris revise --mode external",
                 "easyaris review-loop start",
                 "easyaris config --review-rounds",
+                "easyaris tidy --clean-build",
+                "easyaris pack --tidy",
                 "easyaris update --check",
                 "./install.sh --update",
             ):

@@ -21,9 +21,11 @@ from _common import (  # noqa: E402
     append_event,
     atomic_write_json,
     atomic_write_text,
+    detect_workspace_layout,
     load_json,
     resolve_workspace,
     utc_now,
+    ws_path,
 )
 from catalog_manager import load_catalog  # noqa: E402
 from ledger_validator import VALID_DECISION_TYPES, validate_workspace  # noqa: E402
@@ -75,16 +77,16 @@ class BudgetExhaustedError(RuntimeError):
 
 def load_state(workspace: str | Path) -> dict[str, Any]:
     ws = Path(workspace).resolve()
-    state_path = ws / "state.json"
+    state_path = ws_path(ws, "state")
     if not state_path.exists():
-        raise FileNotFoundError(f"Workspace state.json not found in {ws}")
+        raise FileNotFoundError(f"Workspace state file not found in {ws} (checked .autoresearch/state.json and state.json)")
     return load_json(state_path)
 
 
 def save_state(workspace: str | Path, state: dict[str, Any]) -> Path:
     ws = Path(workspace).resolve()
     state["updated_at"] = utc_now()
-    return atomic_write_json(ws / "state.json", state)
+    return atomic_write_json(ws_path(ws, "state"), state)
 
 
 def check_budget_status(state: dict[str, Any]) -> dict[str, Any]:
@@ -301,7 +303,7 @@ def record_decision(
         "human_approved": human_approved,
         "created_at": utc_now(),
     }
-    out_path = ws / "decisions" / f"{decision_id}.json"
+    out_path = ws_path(ws, "decisions") / f"{decision_id}.json"
     atomic_write_json(out_path, record)
     append_event(ws, "decision_recorded", {"decision_id": decision_id, "decision_type": decision_type})
     return record
@@ -312,12 +314,12 @@ def write_checkpoint(
     summary_lines: list[str],
     next_action: str,
 ) -> Path:
-    """Write a concise human-readable checkpoint markdown file under checkpoints/."""
+    """Write a concise human-readable checkpoint markdown file under process/checkpoints/ (or v1 checkpoints/)."""
     ws = Path(workspace).resolve()
     state = load_state(ws)
     rnd = state["round"]
     cp_name = f"CP_r{rnd:02d}_{state['current_state'].lower()}.md"
-    cp_path = ws / "checkpoints" / cp_name
+    cp_path = ws_path(ws, "checkpoints") / cp_name
     budget = state["budget"]
     gates = state["gates"]
 
@@ -357,7 +359,7 @@ def get_resume_summary(workspace: str | Path) -> dict[str, Any]:
     budget_info = check_budget_status(state)
 
     tracks_summary = None
-    tracks_file = ws / "tracks" / "tracks.json"
+    tracks_file = ws_path(ws, "tracks") / "tracks.json"
     if tracks_file.exists():
         treg = load_json(tracks_file)
         tracks_summary = {
@@ -654,7 +656,7 @@ def get_workspace_config(workspace: str | Path) -> dict[str, Any]:
             page_limit = int(m.group(1))
 
     active_loop = None
-    loop_file = ws / "revisions" / "loop_state.json"
+    loop_file = ws_path(ws, "revisions") / "loop_state.json"
     if loop_file.is_file():
         try:
             loop = load_json(loop_file)
@@ -671,6 +673,7 @@ def get_workspace_config(workspace: str | Path) -> dict[str, Any]:
 
     return {
         "workspace": str(ws),
+        "layout_version": detect_workspace_layout(ws),
         "project_id": state.get("project_id"),
         "current_state": state.get("current_state"),
         "entry_mode": state.get("entry_mode"),
@@ -731,7 +734,7 @@ def update_workspace_config(
         changed["review_rounds"] = {"from": old_val, "to": int(review_rounds)}
 
         # Also sync an active review/revision loop when the new cap is >= current round
-        loop_file = ws / "revisions" / "loop_state.json"
+        loop_file = ws_path(ws, "revisions") / "loop_state.json"
         if loop_file.is_file():
             loop = load_json(loop_file)
             if loop.get("status") in ("running", "awaiting_user_decision"):
@@ -801,7 +804,7 @@ def update_workspace_config(
         state["progression_mode"] = progression_mode
         changed["progression_mode"] = {"from": old_val, "to": progression_mode}
         yaml_updates["progression_mode"] = progression_mode
-        tracks_file = ws / "tracks" / "tracks.json"
+        tracks_file = ws_path(ws, "tracks") / "tracks.json"
         if tracks_file.is_file():
             treg = load_json(tracks_file)
             treg["progression_mode"] = progression_mode

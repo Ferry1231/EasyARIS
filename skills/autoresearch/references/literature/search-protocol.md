@@ -14,14 +14,14 @@
 
 Telling an LLM *"do not restrict search to ICML"* while `ICML`, `"targeting ICML"`, and `references/venues/.../icml.md` sit inside its active prompt still creates severe **Venue Bias**. EasyARIS eliminates this leak structurally at `INIT`:
 
-| Context File | Stored Location | Contents | Who May Read It |
+| Context File | Stored Location (Layout v2.0) | Contents | Who May Read It |
 | :--- | :--- | :--- | :--- |
-| **Research Context** *(venue-free)* | `literature/context/research_context.json` | `spec_version`, `domain_id`, `direction`, `topic`, `idea`, venue-stripped `research_problem_statement`, `research_questions`, `mathematical_definitions`, `assumptions`, `proposed_methods`, `expected_contributions`, `resource_constraints` | All retrieval, reading, novelty, and strategy roles |
-| **Venue Context** *(quarantined)* | `literature/context/venue_context.json` | `venue_id`, `target_venue`, `venue_guide_path`, `page_limit`, `review_criteria`, `writing_guidelines`, `historical_papers` | **FORBIDDEN** during `INIT -> SCOUT` general retrieval & novelty review. Loaded ONLY in Stage-2 (`Research Strategist` Stage 2, `Venue Analyst`, `Paper Writer`, `Venue Reviewer`) |
+| **Research Context** *(venue-free)* | `process/literature/context/research_context.json` | `spec_version`, `domain_id`, `direction`, `topic`, `idea`, venue-stripped `research_problem_statement`, `research_questions`, `mathematical_definitions`, `assumptions`, `proposed_methods`, `expected_contributions`, `resource_constraints` | All retrieval, reading, novelty, and strategy roles |
+| **Venue Context** *(quarantined)* | `process/literature/context/venue_context.json` | `venue_id`, `target_venue`, `venue_guide_path`, `page_limit`, `review_criteria`, `writing_guidelines`, `historical_papers` | **FORBIDDEN** during `INIT -> SCOUT` general retrieval & novelty review. Loaded ONLY in Stage-2 (`Research Strategist` Stage 2, `Venue Analyst`, `Paper Writer`, `Venue Reviewer`) |
 
 ### Mandatory Timing Rule
-- **During `INIT` and `SCOUT`:** NEVER load `references/venues/<domain>/<venue>.md` or `literature/context/venue_context.json`.
-- **Before searching:** Generate and inspect the standalone venue-blind retrieval brief (`literature/search/retrieval_brief.md` via `easyaris lit brief`) and run retrieval from that brief inside the highest available isolated context (see Section 4).
+- **During `INIT` and `SCOUT`:** NEVER load `references/venues/<domain>/<venue>.md` or `process/literature/context/venue_context.json`.
+- **Before searching:** Generate and inspect the standalone venue-blind retrieval brief (`process/literature/search/retrieval_brief.md` via `easyaris lit brief`) and run retrieval from that brief inside the highest available isolated context (see Section 4).
 - **Explicit Venue-Scoped Exception:** Only if the user explicitly asks *"survey only past ICML papers"* may you run `easyaris lit brief --venue-scoped-only`. That mode stamps `global_novelty_sufficient: false` and cannot establish global novelty.
 
 ### Concrete Example: Breaking Venue Tunnel Vision
@@ -33,7 +33,7 @@ Suppose the user asks: *"Complete a study on Markov process estimation under Was
 
 ## 2. Dynamic 12-Dimension Research Space Mapping
 
-The 24 built-in disciplines are a **starting compass, never a retrieval whitelist**. Before broad querying, map the problem into `literature/search/research_space.json` (`easyaris lit space`) across all applicable independent dimensions (never recycle one keyword string with reordered words):
+The 24 built-in disciplines are a **starting compass, never a retrieval whitelist**. Before broad querying, map the problem into `process/literature/search/research_space.json` (`easyaris lit space`) across all applicable independent dimensions (never recycle one keyword string with reordered words):
 
 | Dimension | What to Search |
 | :--- | :--- |
@@ -91,7 +91,7 @@ Prioritize **L2/L3** isolation for `cross_domain_scout`, `novelty_reviewer`, and
 
 ## 5. Quantitative Coverage, Venue Bias Detection & Saturation States
 
-Never end retrieval with an unsupported claim like *"literature search is sufficient"*. Run `easyaris lit audit` to generate `literature/search/coverage_report.json` and `literature/verification/venue_bias_report.json`.
+Never end retrieval with an unsupported claim like *"literature search is sufficient"*. Run `easyaris lit audit` to generate `process/literature/search/coverage_report.json` and `process/literature/verification/venue_bias_report.json`.
 
 ### Quantitative Venue Bias Diagnostics (Post-Hoc Only)
 Only inside `easyaris lit audit` is `venue_context.json` inspected to measure:

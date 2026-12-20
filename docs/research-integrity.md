@@ -22,15 +22,15 @@ Automated research tools are useful only if they **raise** rather than lower sci
 | Mode | Human Checkpoints | Best For |
 | :--- | :--- | :--- |
 | `guided` | Pauses for human approval after `SELECT`, before major pivots, and before `PACKAGE`. | High-stakes theory or papers where the researcher actively steers direction. |
-| `review-on-demand` *(default)* | Runs autonomously while writing concise `checkpoints/CP_*.md` summaries after `SELECT`, `SPECIFY`, `VERIFY`, and `PACKAGE`. | Everyday research: inspect or intervene at any milestone without constant manual input. |
+| `review-on-demand` *(default)* | Runs autonomously while writing concise `process/checkpoints/CP_*.md` summaries after `SELECT`, `SPECIFY`, `VERIFY`, and `PACKAGE`. | Everyday research: inspect or intervene at any milestone without constant manual input. |
 | `autonomous` | Runs end-to-end inside strict `max_rounds`, `max_wall_seconds`, and `max_execution_runs` budgets; stops cleanly on exhaustion or blockers. | Overnight exploration (e.g., Antigravity `/goal`) bounded by automated verification checks. |
 
 ---
 
 ## 3. Mandatory AI Disclosure File
 
-Every `ar_cli.py release` run automatically generates `release/disclosure.md` documenting:
+Every `easyaris pack` / `ar_cli.py release` run automatically generates `release/reports/disclosure.md` documenting:
 - AI software and model used, plus the active oversight mode;
-- Automated safeguards enforced (citation/claim verification, reproducible run records, blind review isolation);
-- Full claim-to-evidence traceability (`release/claim_evidence.md`);
+- Automated safeguards enforced (citation/claim verification, reproducible run records, blind review isolation, workspace hygiene);
+- Full claim-to-evidence traceability (`release/reports/claim_evidence.md`);
 - Explicit confirmation that human authors bear final scientific responsibility before any external publication.

@@ -26,10 +26,13 @@ from _common import (  # noqa: E402
     append_event,
     atomic_write_json,
     atomic_write_text,
+    detect_workspace_layout,
     load_json,
     read_jsonl,
     resolve_workspace,
     utc_now,
+    ws_path,
+    ws_rel,
 )
 from ledger_validator import validate_workspace  # noqa: E402
 from state_manager import (  # noqa: E402
@@ -61,6 +64,7 @@ def _list_rel_files(base: Path, subdir: str, limit: int = 20) -> list[str]:
 def build_progress_report(workspace: str | Path) -> dict[str, Any]:
     """Assemble a unified, deterministic progress and deliverables report for a workspace."""
     ws = Path(workspace).resolve()
+    layout = detect_workspace_layout(ws)
     state = load_state(ws)
     resume = get_resume_summary(ws)
     audit = validate_workspace(ws, propagate_stale=False)
@@ -71,14 +75,14 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
     progress_pct = round(((stage_idx + 1) / total_stages) * 100)
 
     # Literature summary
-    lit_entries = read_jsonl(ws / "literature" / "ledger.jsonl")
+    lit_entries = read_jsonl(ws_path(ws, "literature", layout=layout) / "ledger.jsonl")
     lit_by_status: dict[str, int] = {}
     for item in lit_entries:
         st = str(item.get("verification_status", "unknown"))
         lit_by_status[st] = lit_by_status.get(st, 0) + 1
 
     # Claims summary
-    claims = read_jsonl(ws / "claims" / "ledger.jsonl")
+    claims = read_jsonl(ws_path(ws, "claims", layout=layout) / "ledger.jsonl")
     claims_summary: list[dict[str, Any]] = []
     for c in claims:
         claims_summary.append(
@@ -95,7 +99,7 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
 
     # Tracks detail
     tracks_detail: list[dict[str, Any]] = []
-    tracks_file = ws / "tracks" / "tracks.json"
+    tracks_file = ws_path(ws, "tracks", layout=layout) / "tracks.json"
     if tracks_file.exists():
         treg = load_json(tracks_file)
         for trk in treg.get("tracks", []):
@@ -111,7 +115,7 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
 
     # Reviews & human feedback
     reviews_summary: list[dict[str, Any]] = []
-    reviews_dir = ws / "reviews"
+    reviews_dir = ws_path(ws, "reviews", layout=layout)
     if reviews_dir.exists():
         for rf in sorted(reviews_dir.glob("*.json")):
             try:
@@ -134,7 +138,7 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
 
     # Runs inventory
     runs_summary: list[dict[str, Any]] = []
-    runs_dir = ws / "runs"
+    runs_dir = ws_path(ws, "runs", layout=layout)
     invalid_set = set(audit["runs"]["invalid_runs"])
     if runs_dir.exists():
         for child in sorted(runs_dir.iterdir()):
@@ -148,15 +152,18 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
                     }
                 )
 
-    env_cap = load_json(ws / "environment_capabilities.json") if (ws / "environment_capabilities.json").exists() else {}
-    loop_file = ws / "revisions" / "loop_state.json"
+    env_p = ws_path(ws, "environment", layout=layout)
+    env_cap = load_json(env_p) if env_p.exists() else {}
+    loop_file = ws_path(ws, "revisions", layout=layout) / "loop_state.json"
     loop_info = load_json(loop_file) if loop_file.is_file() else None
     rr_cfg = state.get("review_revision_config") or {"default_rounds": 5, "review_mode": "internal"}
+    hygiene = audit.get("hygiene") or {"layout_version": layout, "clean": True, "warnings": []}
 
     return {
         "schema_version": "1.0",
         "generated_at": utc_now(),
         "workspace": str(ws),
+        "layout_version": layout,
         "project_id": state["project_id"],
         "title": state.get("title", state["project_id"]),
         "stage": {
@@ -205,14 +212,20 @@ def build_progress_report(workspace: str | Path) -> dict[str, Any]:
             "literature_by_status": lit_by_status,
             "claims_count": len(claims),
             "claims": claims_summary,
-            "proofs": _list_rel_files(ws, "proofs"),
+            "proofs": _list_rel_files(ws, ws_rel(ws, "proofs", layout=layout)),
             "runs": runs_summary,
             "reviews": reviews_summary,
-            "revisions": _list_rel_files(ws, "revisions"),
-            "decisions": _list_rel_files(ws, "decisions"),
-            "checkpoints": _list_rel_files(ws, "checkpoints"),
-            "manuscript": _list_rel_files(ws, "manuscript"),
-            "release": _list_rel_files(ws, "release"),
+            "revisions": _list_rel_files(ws, ws_rel(ws, "revisions", layout=layout)),
+            "decisions": _list_rel_files(ws, ws_rel(ws, "decisions", layout=layout)),
+            "checkpoints": _list_rel_files(ws, ws_rel(ws, "checkpoints", layout=layout)),
+            "manuscript": _list_rel_files(ws, ws_rel(ws, "manuscript", layout=layout)),
+            "release": _list_rel_files(ws, ws_rel(ws, "release", layout=layout)),
+        },
+        "hygiene": {
+            "layout_version": hygiene.get("layout_version", layout),
+            "clean": bool(hygiene.get("clean", True)),
+            "visible_root_dir_count": hygiene.get("visible_root_dir_count"),
+            "warnings": hygiene.get("warnings", []),
         },
         "health": {
             "audit_ok": bool(audit["ok"]),
@@ -234,6 +247,7 @@ def format_progress_markdown(report: dict[str, Any]) -> str:
     bud = report["budget"]
     deliv = report["deliverables"]
     health = report["health"]
+    hyg = report.get("hygiene") or {}
 
     cur = st["current"]
     cur_idx = st["index"] - 1
@@ -249,7 +263,7 @@ def format_progress_markdown(report: dict[str, Any]) -> str:
     lines: list[str] = [
         f"# EasyARIS Progress & Deliverables Report — {report['title']}",
         "",
-        f"- **Workspace:** `{report['workspace']}`",
+        f"- **Workspace:** `{report['workspace']}` (layout `v{report.get('layout_version', '2.0')}` | hygiene=`{'clean' if hyg.get('clean', True) else 'needs tidy'}`)",
         f"- **Project ID:** `{report['project_id']}` | **Generated:** `{report['generated_at']}`",
         f"- **Stage:** `{cur}` ({st['index']}/{st['total']}, {st['progress_percent']}%) | **Round:** `{st['round']}` | **Paused:** `{st['paused']}`",
     ]
@@ -366,7 +380,7 @@ def record_human_review(
     ws = Path(workspace).resolve()
     state = load_state(ws)
     cur_state = state["current_state"]
-    reviews_dir = ws / "reviews"
+    reviews_dir = ws_path(ws, "reviews")
     review_id = _next_human_review_id(reviews_dir)
 
     if action == "approve":
@@ -529,7 +543,7 @@ def main_report(argv: list[str] | None = None) -> int:
     md = format_progress_markdown(report)
 
     if args.save:
-        atomic_write_text(ws / "checkpoints" / "REPORT_latest.md", md)
+        atomic_write_text(ws_path(ws, "checkpoints") / "REPORT_latest.md", md)
     if args.out is not None:
         if args.as_json:
             atomic_write_json(args.out, report)

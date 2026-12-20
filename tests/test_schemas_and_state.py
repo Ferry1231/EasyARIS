@@ -63,7 +63,7 @@ class TestSchemasAndState(unittest.TestCase):
         self.assertIn("SPECIFY", resume["allowed_next_states"])
         self.assertEqual(resume["budget"]["tokens_used"], "unknown")
 
-        events = read_jsonl(self.ws / "events.jsonl")
+        events = read_jsonl(self.ws / ".autoresearch" / "events.jsonl")
         event_types = [e["event_type"] for e in events]
         self.assertIn("project_initialized", event_types)
         self.assertIn("state_transition", event_types)
@@ -94,7 +94,7 @@ class TestSchemasAndState(unittest.TestCase):
 
         # Register an unverified theorem supported only by empirical_status
         write_jsonl_atomic(
-            self.ws / "claims" / "ledger.jsonl",
+            self.ws / "process" / "verification" / "claims" / "ledger.jsonl",
             [
                 {
                     "schema_version": "1.0",
@@ -118,12 +118,12 @@ class TestSchemasAndState(unittest.TestCase):
         )
         # Add review with bogus Strong Accept / Oral self-score AND an open blocker
         atomic_write_json(
-            self.ws / "reviews" / "REV-001.json",
+            self.ws / "process" / "review" / "reviews" / "REV-001.json",
             {
                 "schema_version": "1.0",
                 "review_id": "REV-001",
                 "round": 1,
-                "target_artifact": "claims/ledger.jsonl",
+                "target_artifact": "process/verification/claims/ledger.jsonl",
                 "reviewer_role": "critical_reviewer",
                 "isolation_mode": "subagent",
                 "simulated_score_disallowed": True,

@@ -17,7 +17,14 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from _common import atomic_write_json, utc_now  # noqa: E402
+from _common import (  # noqa: E402
+    LAYOUT_VERSION_STANDARD,
+    atomic_write_json,
+    detect_workspace_layout,
+    has_workspace_state,
+    utc_now,
+    ws_path,
+)
 
 ORAL_VISUAL_RUBRIC = [
     {"id": "R01", "check": "Zero cross-panel overloaded '/' legends"},
@@ -144,6 +151,17 @@ def render_pdf_to_pngs(
     return _render_pdf_via_pypdfium2(pdf_path, out_dir, dpi, py)
 
 
+def _infer_workspace(start_path: Path) -> Path | None:
+    cur = start_path.resolve().parent
+    for _ in range(6):
+        if has_workspace_state(cur):
+            return cur
+        if cur.parent == cur:
+            break
+        cur = cur.parent
+    return None
+
+
 def run_figure_qa(
     input_path: str | Path,
     out_dir: str | Path | None = None,
@@ -156,7 +174,14 @@ def run_figure_qa(
     if not src.exists():
         raise FileNotFoundError(f"Figure source not found: {src}")
 
-    target_dir = Path(out_dir).resolve() if out_dir else (src.parent / f"qa_pass{pass_index}")
+    if out_dir:
+        target_dir = Path(out_dir).resolve()
+    else:
+        ws = _infer_workspace(src)
+        if ws and detect_workspace_layout(ws) == LAYOUT_VERSION_STANDARD:
+            target_dir = ws_path(ws, "scratch") / "figure_qa" / f"{src.stem}_pass{pass_index}"
+        else:
+            target_dir = src.parent / f"qa_pass{pass_index}"
     target_dir.mkdir(parents=True, exist_ok=True)
     python_exe = _discover_workspace_python(src)
 

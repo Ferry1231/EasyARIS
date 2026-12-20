@@ -117,15 +117,142 @@ def append_jsonl(path: str | Path, record: dict[str, Any]) -> Path:
     return target
 
 
+LAYOUT_VERSION_STANDARD = "2.0"
+LAYOUT_VERSION_LEGACY = "1.0"
+
+LAYOUT_PATHS_V2: dict[str, str] = {
+    "state": ".autoresearch/state.json",
+    "events": ".autoresearch/events.jsonl",
+    "environment": ".autoresearch/environment.json",
+    "custom_registry": ".autoresearch/custom_registry",
+    "scratch": ".autoresearch/scratch",
+    "config": "research.yaml",
+    "readme": "README.md",
+    "manuscript": "manuscript",
+    "manuscript_figures": "manuscript/figures",
+    "manuscript_tables": "manuscript/tables",
+    "src": "src",
+    "proofs": "proofs",
+    "experiments": "experiments",
+    "experiment_specs": "experiments/specs",
+    "runs": "experiments/runs",
+    "process": "process",
+    "literature": "process/literature",
+    "topics": "process/planning/topics",
+    "tracks": "process/planning/tracks",
+    "plans": "process/planning/plans",
+    "claims": "process/verification/claims",
+    "decisions": "process/verification/decisions",
+    "evidence": "process/verification/evidence",
+    "reviews": "process/review/reviews",
+    "revisions": "process/review/revisions",
+    "handoffs": "process/review/handoffs",
+    "checkpoints": "process/checkpoints",
+    "release": "release",
+}
+
+LAYOUT_PATHS_V1: dict[str, str] = {
+    "state": "state.json",
+    "events": "events.jsonl",
+    "environment": "environment_capabilities.json",
+    "custom_registry": ".autoresearch/custom_registry",
+    "scratch": ".ar_tmp",
+    "config": "research.yaml",
+    "readme": "README.md",
+    "manuscript": "manuscript",
+    "manuscript_figures": "manuscript/figures",
+    "manuscript_tables": "manuscript/tables",
+    "src": "src",
+    "proofs": "proofs",
+    "experiments": "experiments",
+    "experiment_specs": "experiments",
+    "runs": "runs",
+    "process": ".",
+    "literature": "literature",
+    "topics": "topics",
+    "tracks": "tracks",
+    "plans": "plans",
+    "claims": "claims",
+    "decisions": "decisions",
+    "evidence": "evidence",
+    "reviews": "reviews",
+    "revisions": "revisions",
+    "handoffs": "handoffs",
+    "checkpoints": "checkpoints",
+    "release": "release",
+}
+
+STANDARD_ROOT_DIRS = frozenset(
+    {
+        "manuscript",
+        "src",
+        "experiments",
+        "proofs",
+        "process",
+        "release",
+        ".autoresearch",
+        ".venv",
+        ".git",
+    }
+)
+
+STANDARD_ROOT_FILES = frozenset(
+    {
+        "README.md",
+        "research.yaml",
+        ".gitignore",
+        "LICENSE",
+        "requirements.txt",
+        "pyproject.toml",
+    }
+)
+
+
+def detect_workspace_layout(workspace: str | Path) -> str:
+    """Detect whether a workspace uses standardized layout v2.0 or legacy flat layout v1.0."""
+    ws = Path(workspace)
+    if (ws / ".autoresearch" / "state.json").is_file():
+        return LAYOUT_VERSION_STANDARD
+    if (ws / "state.json").is_file():
+        return LAYOUT_VERSION_LEGACY
+    if (ws / "process").is_dir():
+        return LAYOUT_VERSION_STANDARD
+    if (ws / "claims").is_dir() or (ws / "reviews").is_dir() or (ws / "literature").is_dir():
+        return LAYOUT_VERSION_LEGACY
+    return LAYOUT_VERSION_STANDARD
+
+
+def ws_rel(workspace: str | Path, key: str, *, layout: str | None = None) -> str:
+    """Return the workspace-relative POSIX path for a logical artifact key."""
+    ver = layout or detect_workspace_layout(workspace)
+    table = LAYOUT_PATHS_V2 if ver == LAYOUT_VERSION_STANDARD else LAYOUT_PATHS_V1
+    if key not in table:
+        raise KeyError(f"Unknown workspace path key: {key!r}")
+    return table[key]
+
+
+def ws_path(workspace: str | Path, key: str, *, layout: str | None = None) -> Path:
+    """Resolve the absolute Path for a logical workspace key (supports both v2.0 and legacy v1.0)."""
+    ws = Path(workspace)
+    rel = ws_rel(ws, key, layout=layout)
+    return ws if rel == "." else (ws / rel)
+
+
+def has_workspace_state(directory: str | Path) -> bool:
+    """Return True if directory is an initialized v2.0 or legacy v1.0 EasyARIS workspace."""
+    d = Path(directory)
+    return (d / ".autoresearch" / "state.json").is_file() or (d / "state.json").is_file()
+
+
 def append_event(workspace: str | Path, event_type: str, payload: dict[str, Any]) -> dict[str, Any]:
-    """Append a structured audit event to <workspace>/events.jsonl."""
+    """Append a structured audit event to the workspace event log (v2 .autoresearch/events.jsonl or v1 events.jsonl)."""
     ws = Path(workspace)
     record = {
         "timestamp": utc_now(),
         "event_type": event_type,
         "payload": payload,
     }
-    append_jsonl(ws / "events.jsonl", record)
+    append_jsonl(ws_path(ws, "events"), record)
     return record
 
 
@@ -143,8 +270,8 @@ def resolve_workspace(
         return Path(env_ws).expanduser().resolve()
 
     cur = Path.cwd().resolve()
-    for _ in range(8):
-        if (cur / "state.json").is_file():
+    for _ in range(10):
+        if has_workspace_state(cur):
             return cur
         if cur.parent == cur:
             break
@@ -152,7 +279,7 @@ def resolve_workspace(
 
     if require_existing:
         raise FileNotFoundError(
-            "No EasyARIS workspace (state.json) found in the current or parent directory. "
+            "No EasyARIS workspace (.autoresearch/state.json or state.json) found in the current or parent directory. "
             "Pass -w <workspace> or set EASYARIS_WORKSPACE."
         )
     return Path.cwd().resolve()

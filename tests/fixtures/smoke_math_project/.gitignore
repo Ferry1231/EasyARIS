@@ -1,6 +1,10 @@
-# Autoresearch workspace scratch artifacts
+# EasyARIS standardized workspace ignore rules
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+Thumbs.db
 *.aux
 *.bbl
 *.blg
@@ -9,5 +13,7 @@ __pycache__/
 *.log
 *.out
 *.synctex.gz
+*.toc
+.autoresearch/scratch/
 .ar_tmp/
 manuscript/figures/qa_pass*/

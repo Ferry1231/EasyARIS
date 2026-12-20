@@ -32,6 +32,8 @@ export interface ArCliToolInput {
     | "state"
     | "validate"
     | "run"
+    | "tidy"
+    | "pack"
     | "handoff"
     | "fig-render"
     | "paper-audit"
@@ -56,7 +58,7 @@ export function apply(ctx: any, config: DshBridgeConfig = {}): void {
   const autoresearchCliTool = defineTool({
     name: "autoresearch_cli",
     description:
-      "Run deterministic autoresearch-skill CLI subcommands (probe, infer, catalog, init, track, state, validate, run, handoff, fig-render, paper-audit, release).",
+      "Run deterministic autoresearch-skill CLI subcommands (probe, infer, catalog, init, track, state, validate, run, tidy, pack, handoff, fig-render, paper-audit, release).",
     inputSchema: {
       type: "object",
       properties: {
@@ -71,6 +73,8 @@ export function apply(ctx: any, config: DshBridgeConfig = {}): void {
             "state",
             "validate",
             "run",
+            "tidy",
+            "pack",
             "handoff",
             "fig-render",
             "paper-audit",

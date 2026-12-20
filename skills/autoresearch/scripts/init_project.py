@@ -25,6 +25,8 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from _common import (  # noqa: E402
+    LAYOUT_VERSION_LEGACY,
+    LAYOUT_VERSION_STANDARD,
     VALID_ENTRY_MODES,
     VALID_MODES,
     VALID_PROGRESSION_MODES,
@@ -32,15 +34,41 @@ from _common import (  # noqa: E402
     atomic_write_json,
     atomic_write_text,
     dump_simple_yaml,
+    has_workspace_state,
     utc_now,
+    ws_path,
 )
 from catalog_manager import load_catalog  # noqa: E402
 from env_probe import probe_environment  # noqa: E402
 from env_setup import plan_environment_setup, setup_workspace_environment  # noqa: E402
 from mode_router import infer_research_config  # noqa: E402
 from template_manager import apply_template  # noqa: E402
+from workspace_manager import WORKSPACE_GITIGNORE_V2, render_workspace_readme  # noqa: E402
 
-WORKSPACE_DIRS = (
+WORKSPACE_DIRS_V2 = (
+    ".autoresearch/scratch",
+    "manuscript",
+    "manuscript/figures",
+    "manuscript/tables",
+    "src",
+    "experiments/specs",
+    "experiments/runs",
+    "proofs",
+    "process/literature",
+    "process/planning/topics",
+    "process/planning/tracks",
+    "process/planning/plans",
+    "process/verification/claims",
+    "process/verification/decisions",
+    "process/verification/evidence",
+    "process/review/reviews",
+    "process/review/revisions",
+    "process/review/handoffs",
+    "process/checkpoints",
+    "release",
+)
+
+WORKSPACE_DIRS_V1 = (
     "topics",
     "tracks",
     "literature",
@@ -62,21 +90,8 @@ WORKSPACE_DIRS = (
     "release",
 )
 
-WORKSPACE_GITIGNORE = """# Autoresearch workspace scratch artifacts
-__pycache__/
-*.py[cod]
-.venv/
-*.aux
-*.bbl
-*.blg
-*.fdb_latexmk
-*.fls
-*.log
-*.out
-*.synctex.gz
-.ar_tmp/
-manuscript/figures/qa_pass*/
-"""
+WORKSPACE_DIRS = WORKSPACE_DIRS_V2
+WORKSPACE_GITIGNORE = WORKSPACE_GITIGNORE_V2
 
 
 def _auto_project_id(prompt: str, domain_id: str, venue_id: str | None) -> str:
@@ -118,15 +133,19 @@ def init_workspace(
     default_review_rounds: int = 5,
     custom_dir: Path | None = None,
     auto_customize: bool = True,
+    layout: str = "standard",
     skip_probe: bool = False,
     force: bool = False,
 ) -> dict[str, Any]:
     """Scaffold a clean autoresearch workspace with 3-axis modes, 24-domain/venue style guides, template binding, and state."""
     ws = Path(workspace).resolve()
-    if (ws / "state.json").exists() and not force:
+    if has_workspace_state(ws) and not force:
         raise FileExistsError(
             f"Workspace already initialized at {ws} (pass --force to reinitialize)"
         )
+    if layout not in ("standard", "legacy", LAYOUT_VERSION_STANDARD, LAYOUT_VERSION_LEGACY):
+        raise ValueError("layout must be 'standard' (2.0) or 'legacy' (1.0)")
+    resolved_layout = LAYOUT_VERSION_LEGACY if layout in ("legacy", LAYOUT_VERSION_LEGACY) else LAYOUT_VERSION_STANDARD
     if default_review_rounds < 1 or default_review_rounds > 50:
         raise ValueError("default_review_rounds must be between 1 and 50")
     if max_rounds < 1:
@@ -304,7 +323,8 @@ def init_workspace(
     )
 
     ws.mkdir(parents=True, exist_ok=True)
-    for rel in WORKSPACE_DIRS:
+    dirs_to_create = WORKSPACE_DIRS_V1 if resolved_layout == LAYOUT_VERSION_LEGACY else WORKSPACE_DIRS_V2
+    for rel in dirs_to_create:
         (ws / rel).mkdir(parents=True, exist_ok=True)
 
     custom_registry_rel: str | None = None
@@ -319,6 +339,7 @@ def init_workspace(
     now = utc_now()
     config: dict[str, Any] = {
         "schema_version": "1.0",
+        "layout_version": resolved_layout,
         "project_id": resolved_project_id,
         "title": resolved_title,
         "research_request": resolved_request,
@@ -357,13 +378,13 @@ def init_workspace(
     atomic_write_text(ws / "research.yaml", dump_simple_yaml(config))
     atomic_write_text(ws / ".gitignore", WORKSPACE_GITIGNORE)
 
-    for ledger_rel in ("claims/ledger.jsonl", "literature/ledger.jsonl"):
-        ledger_path = ws / ledger_rel
+    for ledger_key in ("claims", "literature"):
+        ledger_path = ws_path(ws, ledger_key, layout=resolved_layout) / "ledger.jsonl"
         if not ledger_path.exists() or force:
             atomic_write_text(ledger_path, "")
 
     atomic_write_json(
-        ws / "tracks" / "tracks.json",
+        ws_path(ws, "tracks", layout=resolved_layout) / "tracks.json",
         {
             "schema_version": "1.0",
             "progression_mode": resolved_progression,
@@ -376,10 +397,11 @@ def init_workspace(
     probe_report = None
     if not skip_probe:
         probe_report = probe_environment(workspace=ws)
-        atomic_write_json(ws / "environment_capabilities.json", probe_report)
+        atomic_write_json(ws_path(ws, "environment", layout=resolved_layout), probe_report)
 
     state: dict[str, Any] = {
         "schema_version": "1.0",
+        "layout_version": resolved_layout,
         "project_id": resolved_project_id,
         "title": resolved_title,
         "current_state": "INIT",
@@ -446,14 +468,16 @@ def init_workspace(
             }
         ],
     }
-    atomic_write_json(ws / "state.json", state)
-    if force and (ws / "events.jsonl").exists():
-        atomic_write_text(ws / "events.jsonl", "")
+    atomic_write_json(ws_path(ws, "state", layout=resolved_layout), state)
+    events_p = ws_path(ws, "events", layout=resolved_layout)
+    if force and events_p.exists():
+        atomic_write_text(events_p, "")
     append_event(
         ws,
         "project_initialized",
         {
             "project_id": resolved_project_id,
+            "layout_version": resolved_layout,
             "entry_mode": resolved_entry,
             "mode": resolved_mode,
             "progression_mode": resolved_progression,
@@ -531,8 +555,12 @@ def init_workspace(
     brief_mode = "screen" if resolved_entry == "idea-driven" else "scout"
     lit_brief = build_retrieval_brief(ws, role="standalone_retrieval", budget_mode=brief_mode)
 
+    if resolved_layout == LAYOUT_VERSION_STANDARD:
+        atomic_write_text(ws / "README.md", render_workspace_readme(ws))
+
     return {
         "workspace": str(ws),
+        "layout_version": resolved_layout,
         "project_id": resolved_project_id,
         "entry_mode": resolved_entry,
         "mode": resolved_mode,
@@ -606,6 +634,12 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Disable automatic custom domain/venue guide creation for out-of-catalog prompts",
     )
+    parser.add_argument(
+        "--layout",
+        default="standard",
+        choices=("standard", "legacy"),
+        help="Workspace directory layout: 'standard' (Layout v2.0, default) or 'legacy' (v1.0 flat)",
+    )
     parser.add_argument("--skip-probe", action="store_true")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
@@ -632,6 +666,7 @@ def main(argv: list[str] | None = None) -> int:
         default_review_rounds=args.review_rounds,
         custom_dir=args.custom_dir,
         auto_customize=not args.no_auto_customize,
+        layout=args.layout,
         skip_probe=args.skip_probe,
         force=args.force,
     )

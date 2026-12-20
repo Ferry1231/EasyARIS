@@ -1,0 +1,56 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}{\usepackage{newtxtext,newtxmath}}{\usepackage{lmodern}}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{muted}{HTML}{475569}
+\definecolor{panelbg}{HTML}{F8FAFC}
+\definecolor{panelborder}{HTML}{CBD5E1}
+\definecolor{accentA}{HTML}{0072B2}
+\definecolor{accentB}{HTML}{D55E00}
+\definecolor{accentC}{HTML}{009E73}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  panel/.style={draw=panelborder,fill=panelbg,rounded corners=3pt,line width=0.65pt},
+  titlelabel/.style={anchor=west,font=\footnotesize\bfseries,text=ink}
+]
+\def\pw{4.8}
+\def\ph{3.4}
+\def\gap{0.45}
+
+\begin{scope}[shift={(0,0)}]
+  \draw[panel] (0,0) rectangle (\pw,\ph);
+  \node[titlelabel] at (0.18,\ph-0.28) {(a) Target $f(x)=x^2$ on $[-1,1]$};
+  \draw[->,ink,line width=0.55pt] (0.55,1.15) -- (4.35,1.15) node[right,font=\scriptsize] {$x$};
+  \draw[->,ink,line width=0.55pt] (2.45,0.45) -- (2.45,2.75) node[above,font=\scriptsize] {$y$};
+  \draw[accentA,line width=1.15pt,domain=0.95:3.95,samples=40] plot (\x,{1.15 + 0.60*(\x-2.45)*(\x-2.45)});
+  \draw[accentB,densely dashed,line width=0.95pt] (0.95,0.65) -- (3.95,0.65);
+  \node[fill=panelbg,inner sep=1.5pt,font=\scriptsize,text=accentB] at (3.35,0.88) {$\gamma_{\mathrm{Bern}}(r) < 0$};
+\end{scope}
+
+\begin{scope}[shift={(\pw+\gap,0)}]
+  \draw[panel] (0,0) rectangle (\pw,\ph);
+  \node[titlelabel] at (0.18,\ph-0.28) {(b) Degree-2 SOS Certificate};
+  \node[draw=accentC,fill=accentC!10,rounded corners=2pt,inner xsep=5pt,inner ysep=4pt,font=\scriptsize,text=ink,align=center]
+    at (2.4,1.85) {$x^2 - 0 = \begin{pmatrix}1 & x\end{pmatrix}\begin{pmatrix}0 & 0\\ 0 & 1\end{pmatrix}\begin{pmatrix}1\\ x\end{pmatrix}$};
+  \node[font=\scriptsize,text=muted] at (2.4,0.75) {$Q \succeq 0$, exact gap $= 0$ at $r = 2$};
+\end{scope}
+
+\begin{scope}[shift={(2*\pw+2*\gap,0)}]
+  \draw[panel] (0,0) rectangle (\pw,\ph);
+  \node[titlelabel] at (0.18,\ph-0.28) {(c) Exact Rational Gap Decay};
+  \draw[->,ink,line width=0.55pt] (0.60,0.65) -- (4.45,0.65) node[right,font=\scriptsize] {$r$};
+  \draw[->,ink,line width=0.55pt] (0.60,0.65) -- (0.60,2.75) node[above,font=\scriptsize] {$|\gamma - f^*|$};
+  \draw[accentB,densely dashed,line width=1.05pt] (0.95,2.45) -- (1.75,1.55) -- (2.55,1.55) -- (3.35,1.15) -- (4.15,0.92);
+  \node[anchor=west,font=\scriptsize,text=accentB] at (2.05,2.15) {Bernstein: $\Theta(r^{-1})$};
+  \draw[accentC,line width=1.15pt] (0.95,0.75) -- (4.15,0.75);
+  \node[anchor=west,font=\scriptsize,text=accentC] at (2.05,0.98) {SOS ($r \ge 2$): $0$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

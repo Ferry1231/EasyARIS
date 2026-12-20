@@ -133,7 +133,7 @@ class TestReviewRevisionLoop(unittest.TestCase):
 
             # Add an unverified theorem claim to trigger upstream theory_proofs blocker
             write_jsonl_atomic(
-                ws / "claims" / "ledger.jsonl",
+                ws / "process" / "verification" / "claims" / "ledger.jsonl",
                 [
                     {
                         "schema_version": "1.0",
@@ -380,7 +380,7 @@ This is a Strong Accept / Oral (9/10) paper overall, except for two critical gap
                     "verification_status": "verified_full_text",
                 },
             ]
-            write_jsonl_atomic(ws / "literature" / "ledger.jsonl", icml_only_entries)
+            write_jsonl_atomic(ws / "process" / "literature" / "ledger.jsonl", icml_only_entries)
 
             # 1. Validator detects single-venue tunnel vision across ICML-only references
             audit1 = validate_workspace(ws)
@@ -432,7 +432,7 @@ This is a Strong Accept / Oral (9/10) paper overall, except for two critical gap
                     "verification_status": "verified_full_text",
                 }
             ]
-            write_jsonl_atomic(ws / "literature" / "ledger.jsonl", with_preprint)
+            write_jsonl_atomic(ws / "process" / "literature" / "ledger.jsonl", with_preprint)
             audit2 = validate_workspace(ws)
             self.assertFalse(audit2["literature"]["single_venue_tunnel_vision"])
             self.assertEqual(audit2["literature"]["preprint_count"], 1)
@@ -457,7 +457,7 @@ This is a Strong Accept / Oral (9/10) paper overall, except for two critical gap
                     "verification_status": "verified_full_text",
                 }
             ]
-            write_jsonl_atomic(ws / "literature" / "ledger.jsonl", with_other_venue)
+            write_jsonl_atomic(ws / "process" / "literature" / "ledger.jsonl", with_other_venue)
             audit3 = validate_workspace(ws)
             self.assertFalse(audit3["literature"]["single_venue_tunnel_vision"])
             self.assertEqual(audit3["literature"]["other_venue_count"], 1)

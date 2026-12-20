@@ -16,12 +16,12 @@ The EasyARIS local CLI is a **Python 3.10+ standard-library-only** toolkit that 
 
 ### Automatic Workspace Discovery (No Need to Repeat `-w`)
 
-All everyday workspace commands (`lit`, `config`, `report`, `peer-review`, `revise`, `review-loop`, `review`, `status`, `pause`, `resume`, `check`, `validate`, `env`, `template`, `tracks`, `audit`, `release`) resolve the target workspace automatically in this order (advanced low-level controllers `state`, `track`, and `handoff` take explicit `--workspace <dir>`):
+All everyday workspace commands (`lit`, `config`, `report`, `peer-review`, `revise`, `review-loop`, `review`, `status`, `pause`, `resume`, `check`, `validate`, `env`, `template`, `tracks`, `audit`, `tidy`, `pack`, `release`) resolve the target workspace automatically in this order (advanced low-level controllers `state`, `track`, and `handoff` take explicit `--workspace <dir>`):
 1. Explicit positional path or `-w <dir>` / `--workspace <dir>`
 2. Environment variable `EASYARIS_WORKSPACE`
-3. Current working directory `.` or the nearest parent directory containing `state.json`
+3. Current working directory `.` or the nearest parent directory containing `.autoresearch/state.json` (or legacy `state.json`)
 
-Once you `cd ./research_workspace`, commands shorten to `easyaris lit brief`, `easyaris config`, `easyaris report`, `easyaris peer-review`, `easyaris check`, `easyaris pause`, and `easyaris review "..."`.
+Once you `cd ./research_workspace`, commands shorten to `easyaris lit brief`, `easyaris config`, `easyaris report`, `easyaris peer-review`, `easyaris check`, `easyaris tidy --check`, `easyaris pack --tidy`, `easyaris pause`, and `easyaris review "..."`.
 
 ---
 
@@ -30,22 +30,24 @@ Once you `cd ./research_workspace`, commands shorten to `easyaris lit brief`, `e
 | Goal | Concise Command | What It Does |
 | :--- | :--- | :--- |
 | **Preview routing** | `easyaris infer "Find a topic in optimal transport targeting ICML."` | Auto-infers research starting point, oversight mode, progression strategy, domain, venue, and template (add `--brief` for a 1-line summary). |
-| **Start in one line** | `easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"` | Initializes `./research_workspace` (or `-w <dir>`), splits venue-free `Research Context` from quarantined `Venue Context`, generates `literature/search/retrieval_brief.md`, binds the template, and sets up `<ws>/.venv`. |
+| **Start in one line** | `easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"` | Initializes `./research_workspace` (or `-w <dir>`) in clean **Layout v2.0** (6 visible top-level folders + `.autoresearch/`), splits venue-free `Research Context` from quarantined `Venue Context`, generates `process/literature/search/retrieval_brief.md`, binds the template, and sets up `<ws>/.venv`. |
 | **Venue-blind literature retrieval** | `easyaris lit brief` / `easyaris lit audit` | Generates a standalone, target-venue-stripped retrieval prompt (`retrieval_brief.md` or 8 role briefs: `search_planner`, `literature_scout`, `cross_domain_scout`, `paper_reader`, `novelty_reviewer`, `citation_verifier`, `research_strategist`, `venue_analyst`), deduplicates papers (`lit add-paper`/`lit dedup`), audits venue bias (`R_target`, `R_largest`, `H_venue`, query bias) & saturation, and refreshes stale novelty verdicts (`lit update-spec`). |
-| **View / set parameters** | `easyaris config --review-rounds 3 --max-rounds 15 --mode guided` | Views or updates workspace parameters (`--review-rounds`, `--max-rounds`, `--max-runs`, `--max-hours` / `--max-wall-seconds`, `--mode`, `--entry-mode`, `--progression`, `--domain`, `--venue`, `--page-limit`) and syncs `state.json`, `tracks.json`, `loop_state.json`, and `research.yaml`. |
-| **Inspect progress & outputs** | `easyaris report` | Prints a human-readable Markdown dashboard of stage progress, budgets, gates `G0`–`G7`, branches, literature, claims, proofs, runs, reviews, revisions, active review loop, and blockers (add `--save` or `--json`). |
-| **Independent paper review** | `easyaris peer-review` | Auto-routes to your domain & target venue rubric, audits full project deliverables, builds a blind packet, and writes a scholarly Review Report (`reviews/PEER_REV-*.md`). |
+| **View / set parameters** | `easyaris config --review-rounds 3 --max-rounds 15 --mode guided` | Views or updates workspace parameters (`--review-rounds`, `--max-rounds`, `--max-runs`, `--max-hours` / `--max-wall-seconds`, `--mode`, `--entry-mode`, `--progression`, `--domain`, `--venue`, `--page-limit`) and syncs `.autoresearch/state.json`, `tracks.json`, `loop_state.json`, and `research.yaml`. |
+| **Inspect progress & outputs** | `easyaris report` | Prints a human-readable Markdown dashboard of stage progress, Layout v2.0 hygiene status, budgets, gates `G0`–`G7`, branches, literature, claims, proofs, runs, reviews, revisions, active review loop, and blockers (add `--save` or `--json`). |
+| **Independent paper review** | `easyaris peer-review` | Auto-routes to your domain & target venue rubric, audits full project deliverables, builds a blind packet, and writes a scholarly Review Report (`process/review/reviews/PEER_REV-*.md`). |
 | **Project-wide revision (3 modes)** | `easyaris revise --mode internal` | Revises the **entire project** (scope, literature, proofs, baselines/experiments, code/runs, manuscript): `(a) internal`, `(b) external-prompt`, `(c) external --file <rev.md>`. |
 | **Multi-round review/revision loop** | `easyaris review-loop start` | Runs configurable internal review/revision rounds (**default 5**, customizable via `easyaris config --review-rounds <N>` or `review-loop config --default-rounds <N>`), emitting a Review Report each round so you can `continue` or `stop`. |
-| **Record human review** | `easyaris review "Tighten Theorem 2 assumptions" -a revise` | Persists structured human feedback in `reviews/HUMAN_REV-*.json` and a checkpoint; supports `-a note`, `approve`, `revise`, `pause`, or `backtrack --to <STATE>`. |
+| **Record human review** | `easyaris review "Tighten Theorem 2 assumptions" -a revise` | Persists structured human feedback in `process/review/reviews/HUMAN_REV-*.json` and a checkpoint; supports `-a note`, `approve`, `revise`, `pause`, or `backtrack --to <STATE>`. |
 | **Check quick status** | `easyaris status` | Prints concise JSON resume summary (`current_state`, budget, blockers, `allowed_next_states`). |
 | **Pause / resume** | `easyaris pause "Reviewing proofs"` / `easyaris resume` | Suspends or resumes workflow execution cleanly on disk. |
-| **Validate & propagate stale** | `easyaris check` | Runs `validate --propagate-stale` across claims, literature, reviews, decisions, and recorded experiment runs. |
+| **Validate & propagate stale** | `easyaris check` | Runs `validate --propagate-stale` across claims, literature, reviews, decisions, recorded experiment runs, and workspace hygiene. |
 | **Auto-setup workspace `.venv`** | `easyaris env` | Creates `<ws>/.venv` and installs missing Tier-1 Python packages; use `easyaris env --plan` to inspect without changing disk. |
 | **Bind / inspect LaTeX template** | `easyaris template apply ./icml.zip` / `easyaris template inspect` | Applies a local `.zip`/folder/`.tex` or venue layout starter into `manuscript/`; remote URLs require `--allow-network`. |
 | **View candidate branches** | `easyaris tracks` | Lists active, promoted, and pruned research branches and objective scores. |
 | **Audit LaTeX manuscript** | `easyaris audit` | Checks table captions above tabulars, code-identifier leaks, citations, logs, dangling tail lines, and PDF page limits. |
-| **Build release bundle** | `easyaris release` | Generates `release/` (`manifest.json`, `claim_evidence.md`, `limitations.md`, `disclosure.md`, `reproduction.md`). |
+| **Organize & clean workspace** | `easyaris tidy --check` / `easyaris tidy --clean-build` | Audits workspace cleanliness (`--strict`), previews (`--dry-run`) or executes safe v1 -> v2 migration, relocates stray `tmp/` & `plot_data/`, cleans build junk, and refreshes workspace `README.md` (alias: `organize`). |
+| **One-click package deliverables** | `easyaris pack --tidy` | Cleans clutter, assembles categorized `release/{paper,code,proofs,results,reports,README.md,manifest.json}`, and exports a portable `release/<project_id>_deliverables.zip` (add `--include-process` to bundle `process/`; alias: `package`). |
+| **Build release folder only** | `easyaris release` | Rebuilds categorized `release/` (`paper/`, `code/`, `proofs/`, `results/`, `reports/`, `README.md`, `manifest.json`) without creating a ZIP archive (pass `--zip` to also zip). |
 | **Check & update skill** | `easyaris update --check` / `easyaris update --all-installed` | Compares local skill version/commit against GitHub (`main` or `--ref`), atomically refreshes installed skill copies across all 20 software paths (or from offline `--source`), and optionally builds a fresh `--export-zip` archive. |
 
 ---

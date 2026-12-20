@@ -71,8 +71,8 @@ class TestLiteratureSubsystem(unittest.TestCase):
                 self.assertTrue((ws / summary["venue_context"]).is_file())
                 self.assertTrue((ws / summary["retrieval_brief"]).is_file())
 
-                rc = json.loads((ws / "literature/context/research_context.json").read_text(encoding="utf-8"))
-                vc = json.loads((ws / "literature/context/venue_context.json").read_text(encoding="utf-8"))
+                rc = json.loads((ws / "process/literature/context/research_context.json").read_text(encoding="utf-8"))
+                vc = json.loads((ws / "process/literature/context/venue_context.json").read_text(encoding="utf-8"))
                 stripped_statements.add(rc["research_problem_statement"])
                 venue_analyst_targets.add(vc["target_venue"])
 
@@ -176,7 +176,7 @@ class TestLiteratureSubsystem(unittest.TestCase):
             self.assertEqual(r3["match_reason"], "doi")
             self.assertEqual(r3["total_papers"], 1)
 
-            ledger = [json.loads(line) for line in (ws / "literature/ledger.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+            ledger = [json.loads(line) for line in (ws / "process/literature/ledger.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
             self.assertEqual(len(ledger), 1)
             self.assertEqual(ledger[0]["venue"], "Annals of Applied Probability")
             self.assertEqual(ledger[0]["verification_status"], "verified_full_text")
@@ -202,7 +202,7 @@ class TestLiteratureSubsystem(unittest.TestCase):
                     "verification_status": "verified_full_text",
                 },
             )
-            papers_now = [json.loads(line) for line in (ws / "literature/ledger.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+            papers_now = [json.loads(line) for line in (ws / "process/literature/ledger.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
             score = eval_mod.score_cross_domain_recall(papers_now, eval_mod.CROSS_DOMAIN_BENCHMARKS[0])
             self.assertEqual(score["direct_recall"], 0.5)
             self.assertAlmostEqual(score["cross_domain_recall"], 1 / 3, places=3)

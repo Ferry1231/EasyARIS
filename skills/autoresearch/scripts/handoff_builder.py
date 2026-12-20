@@ -21,6 +21,8 @@ from _common import (  # noqa: E402
     load_json,
     read_jsonl,
     utc_now,
+    ws_path,
+    ws_rel,
 )
 from run_recorder import RUN_MANIFEST_FILENAME  # noqa: E402
 
@@ -142,23 +144,24 @@ def build_handoff_packet(
         raise ValueError(f"Unsupported role {role!r}; choose from {sorted(VALID_ROLES)}")
 
     ws = Path(workspace).resolve()
-    state = load_json(ws / "state.json")
+    state = load_json(ws_path(ws, "state"))
     rnd = round_num if round_num is not None else int(state.get("round", 0))
     is_blind = role in BLIND_ROLES
     strip_counter = {"stripped_fields": 0, "stripped_phrases": 0}
 
     # Load claims, literature, plans, proofs, recorded runs
-    claims = read_jsonl(ws / "claims" / "ledger.jsonl")
-    literature = read_jsonl(ws / "literature" / "ledger.jsonl")
+    claims = read_jsonl(ws_path(ws, "claims") / "ledger.jsonl")
+    literature = read_jsonl(ws_path(ws, "literature") / "ledger.jsonl")
 
     plans: list[dict[str, Any]] = []
-    plans_dir = ws / "plans"
+    plans_dir = ws_path(ws, "plans")
     if plans_dir.exists():
         for pf in sorted(plans_dir.glob("*.json")):
             plans.append(load_json(pf))
 
     recorded_runs: list[dict[str, Any]] = []
-    runs_dir = ws / "runs"
+    runs_dir = ws_path(ws, "runs")
+    runs_prefix = ws_rel(ws, "runs")
     if runs_dir.exists():
         for rdir in sorted(runs_dir.iterdir()):
             if not rdir.is_dir():
@@ -172,7 +175,7 @@ def build_handoff_packet(
             recorded_runs.append(
                 {
                     "run_id": rdir.name,
-                    "run_manifest": f"runs/{rdir.name}/{RUN_MANIFEST_FILENAME}",
+                    "run_manifest": f"{runs_prefix}/{rdir.name}/{RUN_MANIFEST_FILENAME}",
                     "status": run_meta.get("status", "completed"),
                     "command": run_meta.get("command", ""),
                     "file_count": run_meta.get("file_count"),
@@ -310,7 +313,7 @@ def build_handoff_packet(
     md_lines.append("")
     md_text = "\n".join(md_lines)
 
-    handoffs_dir = ws / "handoffs"
+    handoffs_dir = ws_path(ws, "handoffs")
     handoffs_dir.mkdir(parents=True, exist_ok=True)
     md_path = handoffs_dir / f"{stem}.md"
     json_path = handoffs_dir / f"{stem}.json"

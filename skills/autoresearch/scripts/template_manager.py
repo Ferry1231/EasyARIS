@@ -38,8 +38,10 @@ from _common import (  # noqa: E402
     append_event,
     atomic_write_json,
     atomic_write_text,
+    has_workspace_state,
     load_json,
     utc_now,
+    ws_path,
 )
 from catalog_manager import load_catalog  # noqa: E402
 
@@ -346,7 +348,7 @@ def _scan_manuscript_template(manuscript_dir: Path) -> dict[str, Any]:
 
 
 def _update_workspace_template_metadata(ws: Path, manifest: dict[str, Any]) -> None:
-    state_path = ws / "state.json"
+    state_path = ws_path(ws, "state")
     if state_path.exists():
         state = load_json(state_path)
         state["template"] = {
@@ -361,7 +363,7 @@ def _update_workspace_template_metadata(ws: Path, manifest: dict[str, Any]) -> N
         state["updated_at"] = utc_now()
         atomic_write_json(state_path, state)
 
-    if (ws / "events.jsonl").exists() or state_path.exists():
+    if ws_path(ws, "events").exists() or state_path.exists():
         append_event(
             ws,
             "template_configured",
@@ -415,7 +417,8 @@ def apply_template(
     (manuscript_dir / "figures").mkdir(parents=True, exist_ok=True)
     (manuscript_dir / "tables").mkdir(parents=True, exist_ok=True)
 
-    state = load_json(ws / "state.json") if (ws / "state.json").exists() else {}
+    state_p = ws_path(ws, "state")
+    state = load_json(state_p) if state_p.exists() else {}
     resolved_venue = venue_id or state.get("venue_id")
     resolved_title = title or state.get("title") or "Untitled Research Manuscript"
     resolved_page_limit = page_limit

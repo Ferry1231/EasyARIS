@@ -8,8 +8,8 @@
 - **Bundle Status:** `verified_draft`
 
 ## Safeguards Enforced
-1. Zero fabricated citations, proofs, or solver outputs; bibliography audited against `literature/ledger.jsonl`.
+1. Zero fabricated citations, proofs, or solver outputs; bibliography audited against `process/literature/ledger.jsonl`.
 2. No simulated reviewer scores were allowed to waive hard verification gates `G0`–`G7`.
-3. Experimental runs were logged with reproducible run manifests (`runs/*/run_manifest.json`) capturing commands, seeds, and raw metrics.
-4. Negative results, narrowed assumptions, and unresolved conjectures are explicitly documented in `limitations.md`.
+3. Experimental runs were logged with reproducible run manifests (`experiments/runs/*/run_manifest.json`) capturing commands, seeds, and raw metrics.
+4. Negative results, narrowed assumptions, and unresolved conjectures are explicitly documented in `reports/limitations.md`.
 5. No automated submission to conferences, journals, or arXiv was performed.

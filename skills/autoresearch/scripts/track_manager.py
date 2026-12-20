@@ -20,20 +20,25 @@ from _common import (  # noqa: E402
     VALID_PROGRESSION_MODES,
     append_event,
     atomic_write_json,
+    detect_workspace_layout,
     load_json,
     utc_now,
+    ws_path,
 )
 
-TRACKS_REL = Path("tracks") / "tracks.json"
 VALID_TRACK_STATUSES = {"active", "promoted", "parked", "pruned", "completed", "failed"}
 VALID_FALSIFICATION_STATUSES = {"untested", "passed", "warning", "refuted"}
 
 
+def _tracks_file(workspace: Path) -> Path:
+    return ws_path(workspace, "tracks") / "tracks.json"
+
+
 def _load_tracks(workspace: Path) -> dict[str, Any]:
-    path = workspace / TRACKS_REL
+    path = _tracks_file(workspace)
     if path.exists():
         return load_json(path)
-    state_path = workspace / "state.json"
+    state_path = ws_path(workspace, "state")
     prog = "focused"
     if state_path.exists():
         st = load_json(state_path)
@@ -49,14 +54,14 @@ def _load_tracks(workspace: Path) -> dict[str, Any]:
 
 def _save_tracks(workspace: Path, registry: dict[str, Any]) -> Path:
     registry["updated_at"] = utc_now()
-    return atomic_write_json(workspace / TRACKS_REL, registry)
+    return atomic_write_json(_tracks_file(workspace), registry)
 
 
 def _find_track(registry: dict[str, Any], track_id: str) -> dict[str, Any]:
     for t in registry["tracks"]:
         if t["track_id"] == track_id:
             return t
-    raise KeyError(f"Track {track_id!r} not found in tracks/tracks.json")
+    raise KeyError(f"Track {track_id!r} not found in tracks.json")
 
 
 def add_track(
@@ -253,9 +258,10 @@ def init_portfolio_subproject(
             f"init-subproject requires progression_mode='portfolio', got {reg.get('progression_mode')!r}"
         )
     track = _find_track(reg, track_id)
-    parent_state = load_json(ws / "state.json")
+    parent_layout = detect_workspace_layout(ws)
+    parent_state = load_json(ws_path(ws, "state", layout=parent_layout))
 
-    sub_ws = ws / "tracks" / track_id
+    sub_ws = ws_path(ws, "tracks", layout=parent_layout) / track_id
     raw_custom_dir = parent_state.get("custom_registry_dir")
     parent_custom_dir: Path | None = None
     if raw_custom_dir:
@@ -274,6 +280,7 @@ def init_portfolio_subproject(
         progression_mode="focused",
         max_rounds=max(2, int(parent_state["budget"]["max_rounds"] // max(1, len(reg["tracks"])))),
         custom_dir=parent_custom_dir,
+        layout=parent_layout,
         skip_probe=skip_probe,
         force=False,
     )

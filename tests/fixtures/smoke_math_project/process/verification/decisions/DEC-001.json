@@ -11,9 +11,9 @@
     "CLM-002"
   ],
   "evidence_refs": [
-    "reviews/REV-001.json",
-    "reviews/VER-001.json",
-    "runs/run_001_exact_rational/run_manifest.json"
+    "process/review/reviews/REV-001.json",
+    "process/review/reviews/VER-001.json",
+    "experiments/runs/run_001_exact_rational/run_manifest.json"
   ],
   "human_approval_required": false,
   "human_approved": null,

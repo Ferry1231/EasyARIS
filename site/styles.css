@@ -360,6 +360,25 @@ code, pre {
   opacity: 0.88;
 }
 
+.nav-zhihu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 34px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-sm);
+  background: #0066ff;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.nav-zhihu:hover {
+  color: #ffffff;
+  opacity: 0.88;
+}
+
 .mobile-menu-btn {
   display: none;
 }
@@ -1719,13 +1738,15 @@ code, pre {
     height: 26px;
   }
 
-  .nav-github {
+  .nav-github,
+  .nav-zhihu {
     width: 34px;
     padding: 0;
     justify-content: center;
   }
 
-  .nav-github span {
+  .nav-github span,
+  .nav-zhihu span {
     display: none;
   }
 
@@ -1793,7 +1814,8 @@ code, pre {
 }
 
 @media (max-width: 420px) {
-  .nav-github {
+  .nav-github,
+  .nav-zhihu {
     display: none;
   }
 }

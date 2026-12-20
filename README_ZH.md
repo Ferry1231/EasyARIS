@@ -19,6 +19,7 @@
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-2B6CB0?style=flat-square" alt="Python 3.10 及以上"></a>
   <a href="skills/autoresearch/SKILL.md"><img src="https://img.shields.io/badge/spec-Agent_Skills-6B46C1?style=flat-square" alt="开放技能规范"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/version-0.3.0-B85D3B?style=flat-square" alt="版本 0.3.0"></a>
+  <a href="https://www.zhihu.com/project/detail/30993"><img src="https://img.shields.io/badge/zhihu-AI_Works-0066FF?style=flat-square&logo=zhihu&logoColor=white" alt="知乎 AI Works"></a>
 </p>
 
 <p align="center">

@@ -26,6 +26,9 @@
       nav_catalog: "Modes & 24×97",
       nav_install: "Install",
       nav_commands: "CLI",
+      nav_zhihu: "Zhihu",
+      nav_zhihu_link: "Zhihu AI Works →",
+      ft_zhihu: "Zhihu AI Works",
       meta_sub: "Subscription-Only",
       hero_expansion: "Easy Auto-Research In Sleep",
       hero_desc:
@@ -165,6 +168,9 @@
       nav_catalog: "模式与 24×97",
       nav_install: "安装与更新",
       nav_commands: "常用命令",
+      nav_zhihu: "知乎",
+      nav_zhihu_link: "知乎 AI Works →",
+      ft_zhihu: "知乎 AI Works",
       meta_sub: "仅需 AI 软件会员",
       hero_expansion: "Easy Auto-Research In Sleep",
       hero_desc:

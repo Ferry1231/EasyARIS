@@ -45,24 +45,24 @@
   <text x="72.0" y="90.00" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11.5" fill="#8B96A5">60</text>
 
   <!-- X ticks -->
-  <line x1="190.43" y1="86.0" x2="190.43" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="190.43" y1="412.0" x2="190.43" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
-  <text x="190.43" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 17 00:00</text>
-  <line x1="305.08" y1="86.0" x2="305.08" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="305.08" y1="412.0" x2="305.08" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
-  <text x="305.08" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 17 12:00</text>
-  <line x1="419.74" y1="86.0" x2="419.74" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="419.74" y1="412.0" x2="419.74" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
-  <text x="419.74" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 18 00:00</text>
-  <line x1="534.40" y1="86.0" x2="534.40" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="534.40" y1="412.0" x2="534.40" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
-  <text x="534.40" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 18 12:00</text>
-  <line x1="649.05" y1="86.0" x2="649.05" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="649.05" y1="412.0" x2="649.05" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
-  <text x="649.05" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 19 00:00</text>
-  <line x1="763.71" y1="86.0" x2="763.71" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
-  <line x1="763.71" y1="412.0" x2="763.71" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
-  <text x="763.71" y="434.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 19 12:00</text>
+  <line x1="84.00" y1="86.0" x2="84.00" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="84.00" y1="412.0" x2="84.00" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
+  <text x="84.00" y="434.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 16</text>
+  <line x1="226.00" y1="86.0" x2="226.00" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="226.00" y1="412.0" x2="226.00" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
+  <text x="226.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 17</text>
+  <line x1="368.00" y1="86.0" x2="368.00" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="368.00" y1="412.0" x2="368.00" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
+  <text x="368.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 17</text>
+  <line x1="510.00" y1="86.0" x2="510.00" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="510.00" y1="412.0" x2="510.00" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
+  <text x="510.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 18</text>
+  <line x1="652.00" y1="86.0" x2="652.00" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="652.00" y1="412.0" x2="652.00" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
+  <text x="652.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 19</text>
+  <line x1="794.00" y1="86.0" x2="794.00" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="794.00" y1="412.0" x2="794.00" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
+  <text x="794.00" y="434.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 20</text>
 
   <!-- Axes -->
   <line x1="84.0" y1="86.0" x2="84.0" y2="412.0" stroke="#6E7B8B" stroke-width="1.5"/>
@@ -70,8 +70,8 @@
 
   <!-- Area fill and star curve -->
   <g clip-path="url(#plotClip_dark)">
-    <path d="M 84.00 412.00 L 84.00 412.00 L 88.78 406.57 L 88.80 401.13 L 90.57 395.70 L 99.60 390.27 L 109.73 384.83 L 110.07 379.40 L 110.43 373.97 L 111.53 368.53 L 111.64 363.10 L 111.71 357.67 L 112.53 352.23 L 112.85 346.80 L 113.01 341.37 L 113.53 335.93 L 116.54 330.50 L 119.06 325.07 L 129.23 319.63 L 208.86 314.20 L 212.28 308.77 L 215.53 303.33 L 216.15 297.90 L 218.88 292.47 L 221.74 287.03 L 226.63 281.60 L 241.90 276.17 L 243.52 270.73 L 268.34 265.30 L 278.84 259.87 L 280.62 254.43 L 281.39 249.00 L 284.50 243.57 L 287.15 238.13 L 294.70 232.70 L 294.85 227.27 L 301.65 221.83 L 304.68 216.40 L 314.23 210.97 L 318.35 205.53 L 435.18 200.10 L 437.64 194.67 L 460.01 189.23 L 548.13 183.80 L 548.37 178.37 L 551.19 172.93 L 793.96 167.50 L 794.00 167.50 L 794.00 412.00 Z" fill="url(#areaGrad_dark)"/>
-    <path d="M 84.00 412.00 L 88.78 406.57 L 88.80 401.13 L 90.57 395.70 L 99.60 390.27 L 109.73 384.83 L 110.07 379.40 L 110.43 373.97 L 111.53 368.53 L 111.64 363.10 L 111.71 357.67 L 112.53 352.23 L 112.85 346.80 L 113.01 341.37 L 113.53 335.93 L 116.54 330.50 L 119.06 325.07 L 129.23 319.63 L 208.86 314.20 L 212.28 308.77 L 215.53 303.33 L 216.15 297.90 L 218.88 292.47 L 221.74 287.03 L 226.63 281.60 L 241.90 276.17 L 243.52 270.73 L 268.34 265.30 L 278.84 259.87 L 280.62 254.43 L 281.39 249.00 L 284.50 243.57 L 287.15 238.13 L 294.70 232.70 L 294.85 227.27 L 301.65 221.83 L 304.68 216.40 L 314.23 210.97 L 318.35 205.53 L 435.18 200.10 L 437.64 194.67 L 460.01 189.23 L 548.13 183.80 L 548.37 178.37 L 551.19 172.93 L 793.96 167.50 L 794.00 167.50" fill="none" stroke="#E27D57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 84.00 412.00 L 84.00 412.00 L 88.06 406.57 L 88.08 401.13 L 89.59 395.70 L 97.26 390.27 L 105.87 384.83 L 106.16 379.40 L 106.47 373.97 L 107.40 368.53 L 107.49 363.10 L 107.55 357.67 L 108.25 352.23 L 108.52 346.80 L 108.66 341.37 L 109.10 335.93 L 111.66 330.50 L 113.80 325.07 L 122.45 319.63 L 190.13 314.20 L 193.04 308.77 L 195.80 303.33 L 196.33 297.90 L 198.65 292.47 L 201.08 287.03 L 205.24 281.60 L 218.22 276.17 L 219.59 270.73 L 240.70 265.30 L 249.62 259.87 L 251.13 254.43 L 251.78 249.00 L 254.43 243.57 L 256.68 238.13 L 263.10 232.70 L 263.22 227.27 L 269.00 221.83 L 271.58 216.40 L 279.70 210.97 L 283.20 205.53 L 382.51 200.10 L 384.60 194.67 L 403.61 189.23 L 478.52 183.80 L 478.72 178.37 L 481.12 172.93 L 687.48 167.50 L 794.00 167.50 L 794.00 412.00 Z" fill="url(#areaGrad_dark)"/>
+    <path d="M 84.00 412.00 L 88.06 406.57 L 88.08 401.13 L 89.59 395.70 L 97.26 390.27 L 105.87 384.83 L 106.16 379.40 L 106.47 373.97 L 107.40 368.53 L 107.49 363.10 L 107.55 357.67 L 108.25 352.23 L 108.52 346.80 L 108.66 341.37 L 109.10 335.93 L 111.66 330.50 L 113.80 325.07 L 122.45 319.63 L 190.13 314.20 L 193.04 308.77 L 195.80 303.33 L 196.33 297.90 L 198.65 292.47 L 201.08 287.03 L 205.24 281.60 L 218.22 276.17 L 219.59 270.73 L 240.70 265.30 L 249.62 259.87 L 251.13 254.43 L 251.78 249.00 L 254.43 243.57 L 256.68 238.13 L 263.10 232.70 L 263.22 227.27 L 269.00 221.83 L 271.58 216.40 L 279.70 210.97 L 283.20 205.53 L 382.51 200.10 L 384.60 194.67 L 403.61 189.23 L 478.52 183.80 L 478.72 178.37 L 481.12 172.93 L 687.48 167.50 L 794.00 167.50" fill="none" stroke="#E27D57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <!-- Live endpoint marker & callout -->
@@ -90,5 +90,5 @@
   <!-- Axis labels & footer -->
   <text x="26" y="249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#C2CBD6" transform="rotate(-90 26 249.0)">GitHub Stars</text>
   <text x="439.0" y="460" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#C2CBD6">Date (UTC)</text>
-  <text x="794.0" y="472" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#8B96A5">Auto-updated via GitHub Actions · 2026-12-19 UTC</text>
+  <text x="794.0" y="472" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#8B96A5">Auto-updated via GitHub Actions · 2026-12-20 UTC</text>
 </svg>

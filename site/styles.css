@@ -366,17 +366,31 @@ code, pre {
   gap: 0.42rem;
   height: 34px;
   padding: 0 0.85rem;
+  border: 1px solid #0066ff;
   border-radius: var(--radius-sm);
-  background: #0066ff;
-  color: #ffffff;
+  background: var(--surface);
+  color: #0066ff;
   font-size: 0.82rem;
   font-weight: 500;
-  transition: opacity var(--transition), transform var(--transition);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .nav-zhihu:hover {
+  background: #0066ff;
+  border-color: #0066ff;
   color: #ffffff;
-  opacity: 0.88;
+}
+
+[data-theme="dark"] .nav-zhihu {
+  border-color: #4d94ff;
+  background: rgba(0, 102, 255, 0.14);
+  color: #7ab3ff;
+}
+
+[data-theme="dark"] .nav-zhihu:hover {
+  background: #0066ff;
+  border-color: #0066ff;
+  color: #ffffff;
 }
 
 .mobile-menu-btn {

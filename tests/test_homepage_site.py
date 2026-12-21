@@ -54,9 +54,12 @@ class TestHomepageSite(unittest.TestCase):
         self.assertEqual(site_data["version"], ver_m.group(1))
         self.assertEqual(site_data["domain_count"], len(domains["domains"]))
         self.assertEqual(site_data["venue_count"], len(venues["venues"]))
-        self.assertEqual(site_data["software_count"], 20)
+        self.assertEqual(site_data["software_count"], 22)
         self.assertEqual(len(site_data["domains"]), 24)
-        self.assertEqual(len(site_data["software"]), 20)
+        self.assertEqual(len(site_data["software"]), 22)
+        sw_slugs = {s["slug"] for s in site_data["software"]}
+        self.assertIn("zcode", sw_slugs)
+        self.assertIn("minimax-code", sw_slugs)
 
     def test_html_seo_single_h1_and_terminology_integrity(self) -> None:
         html_txt = (SITE_DIR / "index.html").read_text(encoding="utf-8")

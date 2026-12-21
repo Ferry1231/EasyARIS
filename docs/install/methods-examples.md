@@ -112,11 +112,31 @@ qodercn plugins install autoresearch@easyaris-marketplace
 qodercn plugins list
 ```
 
+### Step-by-Step Example D — ZCode (`zcode`) & MiniMax Code (`mcode`)
+
+```bash
+# ZCode CLI (reads .claude-plugin/marketplace.json + .zcode-plugin/plugin.json)
+zcode plugins marketplace add Ferry1231/EasyARIS
+zcode plugins install autoresearch@easyaris-marketplace --scope user
+zcode plugins enable autoresearch@easyaris-marketplace
+zcode plugins list --json
+
+# MiniMax Code CLI (stages clean MiniMax V1 plugin under ~/.minimax/plugins/autoresearch)
+git clone https://github.com/Ferry1231/EasyARIS.git && cd EasyARIS
+./install.sh --software minimax-code --scope global --install-plugin
+mcode plugin list --available --marketplace local
+mcode plugin enable autoresearch@local
+```
+
+In **ZCode Desktop**, open **Plugin Marketplace -> Add -> Add plugin marketplace** and enter `Ferry1231/EasyARIS`. In **MiniMax Code Desktop**, open **Plugins -> Add marketplace** and enter `Ferry1231/EasyARIS` (or use the staged local plugin under `~/.minimax/plugins/autoresearch`).
+
 ### Updating or Uninstalling (Custom Marketplace)
 
 ```bash
 # Update to the latest EasyARIS commit
 claude plugin update autoresearch@easyaris-marketplace
+# or for ZCode CLI:
+zcode plugins marketplace update easyaris-marketplace && zcode plugins update autoresearch@easyaris-marketplace
 # or for Grok Build CLI:
 grok plugin update autoresearch@easyaris-marketplace
 # or for Qoder / Qoder CN:
@@ -366,7 +386,7 @@ Pull the latest `EasyARIS` repository, re-run `./install.sh --export-zip ./autor
 <a id="manual-install"></a>
 ## 7. Manual, Universal Script & Project-Local Install
 
-EasyARIS includes cross-platform, stdlib-only installers ([`install.sh`](../../install.sh), [`install.ps1`](../../install.ps1), and [`installers/install_skill.py`](../../installers/install_skill.py)) supporting all 20 software families, dry-run previews, symlinks, and clean uninstall.
+EasyARIS includes cross-platform, stdlib-only installers ([`install.sh`](../../install.sh), [`install.ps1`](../../install.ps1), and [`installers/install_skill.py`](../../installers/install_skill.py)) supporting all 22 software families, dry-run previews, symlinks, and clean uninstall.
 
 ### Example 7A — Interactive Menu (Beginner Friendly)
 

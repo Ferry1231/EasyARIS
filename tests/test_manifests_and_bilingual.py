@@ -1,4 +1,4 @@
-"""Tests for root self-hosted plugin/marketplace manifests, 20-software docs, stdlib-only AST, and bilingual purity."""
+"""Tests for root self-hosted plugin/marketplace manifests, 22-software docs, stdlib-only AST, and bilingual purity."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-ALL_20_HOST_SLUGS = (
+ALL_22_HOST_SLUGS = (
     "claude-code",
     "antigravity",
     "codex",
@@ -33,6 +33,8 @@ ALL_20_HOST_SLUGS = (
     "workbuddy",
     "qoder",
     "qoder-cn",
+    "zcode",
+    "minimax-code",
 )
 
 COMMON_ENGLISH_PROSE_WORDS = {
@@ -81,16 +83,18 @@ class TestManifestsAndBilingual(unittest.TestCase):
             ".grok-plugin/marketplace.json",
             ".grok-plugin/plugin-index.json",
             ".kimi-plugin/plugin.json",
+            ".minimax-plugin/plugin.json",
             ".muse-plugin/plugin.json",
             ".codebuddy-plugin/plugin.json",
             ".codebuddy-plugin/marketplace.json",
             ".qoder-plugin/plugin.json",
             ".qoder-plugin/marketplace.json",
+            ".zcode-plugin/plugin.json",
             "gemini-extension.json",
             "qwen-extension.json",
             "package.json",
         ]
-        self.assertEqual(len(json_manifests), 22)
+        self.assertEqual(len(json_manifests), 24)
         for rel in json_manifests:
             p = REPO_ROOT / rel
             self.assertTrue(p.is_file(), f"Missing manifest: {rel}")
@@ -129,6 +133,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
             ".grok-plugin/plugin.json",
             ".codebuddy-plugin/plugin.json",
             ".qoder-plugin/plugin.json",
+            ".zcode-plugin/plugin.json",
             "qwen-extension.json",
         ):
             pl = json.loads((REPO_ROOT / pl_rel).read_text(encoding="utf-8"))
@@ -137,6 +142,62 @@ class TestManifestsAndBilingual(unittest.TestCase):
                 (REPO_ROOT / skills_rel).is_dir(),
                 f"Missing skills dir {skills_rel!r} referenced in {pl_rel}",
             )
+
+        # Verify ZCode native plugin manifest i18n & naming rules
+        zcode_pl = json.loads((REPO_ROOT / ".zcode-plugin/plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(zcode_pl["name"], "autoresearch")
+        self.assertRegex(zcode_pl["name"], r"^[a-z0-9][a-z0-9._-]{0,127}$")
+        self.assertIn("en", zcode_pl.get("description_i18n", {}))
+        self.assertIn("zh-CN", zcode_pl.get("description_i18n", {}))
+
+        # Verify MiniMax Code Plugin V1 strict schema compliance (plugin-v1.schema.json)
+        mm_pl = json.loads((REPO_ROOT / ".minimax-plugin/plugin.json").read_text(encoding="utf-8"))
+        allowed_mm_keys = {
+            "$schema",
+            "schemaVersion",
+            "name",
+            "version",
+            "displayName",
+            "description",
+            "author",
+            "icon",
+            "category",
+            "exampleQueries",
+            "apps",
+            "mcpServers",
+            "skills",
+            "hostBindings",
+            "hooks",
+        }
+        self.assertTrue(set(mm_pl.keys()).issubset(allowed_mm_keys), f"Unexpected MiniMax keys: {set(mm_pl) - allowed_mm_keys}")
+        self.assertNotIn("darkIcon", mm_pl)
+        self.assertEqual(mm_pl["schemaVersion"], 1)
+        self.assertEqual(mm_pl["name"], "autoresearch")
+        self.assertIsInstance(mm_pl["author"], str)
+        self.assertIn(
+            mm_pl["category"],
+            {
+                "Office",
+                "Studio",
+                "Design & Sites",
+                "Code",
+                "Business",
+                "Sales",
+                "Productivity",
+                "Science & Healthcare",
+                "Education",
+                "Other",
+            },
+        )
+        self.assertLessEqual(len(mm_pl["exampleQueries"]), 3)
+        self.assertTrue(all(isinstance(q, str) and q.strip() for q in mm_pl["exampleQueries"]))
+        mm_icon = REPO_ROOT / mm_pl["icon"]
+        self.assertTrue(mm_icon.is_file(), f"Missing MiniMax icon: {mm_pl['icon']}")
+        self.assertTrue(mm_icon.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), "MiniMax icon must be a valid PNG")
+        self.assertEqual(mm_pl["skills"], ["skills/autoresearch/SKILL.md"])
+        for sk_rel in mm_pl["skills"]:
+            self.assertRegex(sk_rel, r"^skills/[A-Za-z0-9._-]+/SKILL\.md$")
+            self.assertTrue((REPO_ROOT / sk_rel).is_file(), f"Missing MiniMax skill path: {sk_rel}")
 
         claude_pl = json.loads((REPO_ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         for ag in claude_pl.get("agents", []):
@@ -196,7 +257,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
         self.assertIsNone(hook(is_first_turn=True, platform="subagent"))
         self.assertIsNone(hook(is_first_turn=False, platform="cli"))
 
-    def test_all_20_hosts_have_bilingual_install_guides_and_core_docs(self) -> None:
+    def test_all_22_hosts_have_bilingual_install_guides_and_core_docs(self) -> None:
         self.assertTrue((REPO_ROOT / "docs/install/README.md").is_file())
         self.assertTrue((REPO_ROOT / "docs/zh/install/README.md").is_file())
 
@@ -218,7 +279,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
 
         valid_anchor_set = set(expected_method_anchors)
         ex_anchor_ref_re = re.compile(r"methods-examples\.md#([a-z0-9_-]+)")
-        for slug in ALL_20_HOST_SLUGS:
+        for slug in ALL_22_HOST_SLUGS:
             en_path = REPO_ROOT / f"docs/install/{slug}.md"
             zh_path = REPO_ROOT / f"docs/zh/install/{slug}.md"
             self.assertTrue(en_path.is_file(), f"Missing EN guide: {slug}")
@@ -416,7 +477,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
             for token in (
                 str(domain_count),
                 str(venue_count),
-                str(len(ALL_20_HOST_SLUGS)),
+                str(len(ALL_22_HOST_SLUGS)),
                 str(state_count),
                 version_str,
                 "22.20",

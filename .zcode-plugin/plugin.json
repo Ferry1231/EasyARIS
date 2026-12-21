@@ -1,0 +1,30 @@
+{
+  "name": "autoresearch",
+  "version": "0.3.0",
+  "displayName": "EasyARIS AutoResearch",
+  "displayName_i18n": {
+    "en": "EasyARIS AutoResearch",
+    "zh-CN": "EasyARIS 自动科研"
+  },
+  "description": "Subscription-first scientific research workflow across 24 domains and 97 venues with automatic custom-domain setup, proof auditing, reproducible experiments, blind review, and modular LaTeX writing.",
+  "description_i18n": {
+    "en": "Subscription-first scientific research workflow across 24 domains and 97 venues with automatic custom-domain setup, proof auditing, reproducible experiments, blind review, and modular LaTeX writing.",
+    "zh-CN": "仅需已有 AI 软件会员即可运行的端到端自主科研技能：覆盖 24 个一级学科与 97 个顶会顶刊，支持未收录领域自动定制、公式与引用审计、可复现实验、独立盲审与多轮审修循环。"
+  },
+  "author": {
+    "name": "EasyARIS Contributors",
+    "url": "https://github.com/Ferry1231/EasyARIS"
+  },
+  "homepage": "https://ferry1231.github.io/EasyARIS/",
+  "repository": "https://github.com/Ferry1231/EasyARIS",
+  "license": "MIT",
+  "keywords": [
+    "autoresearch",
+    "scientific-research",
+    "agent-skills",
+    "reproducible-research",
+    "blind-review",
+    "latex"
+  ],
+  "skills": "./skills"
+}

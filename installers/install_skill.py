@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Cross-platform universal installer for EasyARIS AutoResearch Skill across 20 AI coding tools.
+"""Cross-platform universal installer for EasyARIS AutoResearch Skill across 22 AI coding tools.
 
 Python 3.10+ standard library only. Supports:
   - Software: claude-code, antigravity, codex, cursor, devin, factory-droid, gemini-cli,
               github-copilot, grok-build, kimi-code, opencode, pi, qwen-code, hermes,
-              muse, trae, dsh, workbuddy, codebuddy, qoder, qoder-cn, agents, all
+              muse, trae, dsh, workbuddy, codebuddy, qoder, qoder-cn, zcode, minimax-code,
+              agents, all
   - Scopes: global, workspace
   - Modes: copy (default; safest on Windows/sandboxes), symlink (optional on Unix)
-  - Extras: --legacy-codex, --install-plugin (Claude Code), --target-dir (dsh/custom)
+  - Extras: --legacy-codex, --install-plugin (Claude Code & MiniMax Code), --target-dir (dsh/custom)
   - Utilities: --export-zip <path>, --dry-run, --uninstall
 """
 
@@ -26,6 +27,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILL_SOURCE = REPO_ROOT / "skills" / "autoresearch"
 CLAUDE_PLUGIN_SOURCE = REPO_ROOT / "plugins" / "claude-code"
+MINIMAX_MANIFEST_SOURCE = REPO_ROOT / ".minimax-plugin" / "plugin.json"
+MINIMAX_ICON_REL = Path("assets") / "readme" / "logo.png"
 
 SUPPORTED_HOSTS = (
     "claude-code",
@@ -49,6 +52,8 @@ SUPPORTED_HOSTS = (
     "codebuddy",
     "qoder",
     "qoder-cn",
+    "zcode",
+    "minimax-code",
     "agents",
 )
 SUPPORTED_SOFTWARE = SUPPORTED_HOSTS
@@ -69,6 +74,10 @@ HOST_ALIASES: dict[str, str] = {
     "qodercli": "qoder",
     "qodercn": "qoder-cn",
     "qoderclicn": "qoder-cn",
+    "zcode-cli": "zcode",
+    "z-code": "zcode",
+    "minimax": "minimax-code",
+    "mcode": "minimax-code",
 }
 
 HOST_NATIVE_TIPS: dict[str, str] = {
@@ -164,6 +173,16 @@ HOST_NATIVE_TIPS: dict[str, str] = {
         "Qoder CN (China Edition, qoder.cn, formerly Lingma) shares `.qoder-plugin/` manifests and uses `~/.qoder-cn/skills/`: "
         "`qodercn plugins marketplace add https://github.com/Ferry1231/EasyARIS.git && "
         "qodercn plugins install autoresearch@easyaris-marketplace` (or `qoderclicn` on earlier releases / local clone `./EasyARIS`)."
+    ),
+    "zcode": (
+        "ZCode (Desktop & `zcode` CLI) reads `.zcode-plugin/plugin.json` and `.claude-plugin/marketplace.json`: "
+        "run `zcode plugins marketplace add Ferry1231/EasyARIS && zcode plugins install autoresearch@easyaris-marketplace --scope user "
+        "&& zcode plugins enable autoresearch@easyaris-marketplace`, or in ZCode Desktop open Plugin Marketplace -> Add -> Add plugin marketplace -> `Ferry1231/EasyARIS`."
+    ),
+    "minimax-code": (
+        "MiniMax Code (Desktop & `mcode` CLI) reads `.minimax-plugin/plugin.json` (Plugin V1) and `.claude-plugin/marketplace.json`: "
+        "in MiniMax Code Desktop open Plugins -> Add marketplace -> `Ferry1231/EasyARIS`; for `mcode` CLI local plugins, "
+        "run with `--install-plugin` to stage `~/.minimax/plugins/autoresearch` and verify via `mcode plugin list --available --marketplace local` or `/plugins` (Ctrl+R)."
     ),
 }
 
@@ -337,6 +356,22 @@ def resolve_target_paths(
         )
         targets.append({"host": "qoder-cn", "kind": "skill", "path": dest})
 
+    elif host == "zcode":
+        dest = (
+            (ws / ".zcode" / "skills" / "autoresearch")
+            if ws
+            else (home_dir / ".zcode" / "skills" / "autoresearch")
+        )
+        targets.append({"host": "zcode", "kind": "skill", "path": dest})
+
+    elif host == "minimax-code":
+        dest = (
+            (ws / ".minimax" / "skills" / "autoresearch")
+            if ws
+            else (home_dir / ".agents" / "skills" / "autoresearch")
+        )
+        targets.append({"host": "minimax-code", "kind": "skill", "path": dest})
+
     elif host == "dsh":
         if target_dir is not None:
             dest = target_dir.expanduser().resolve()
@@ -428,6 +463,50 @@ def _install_claude_plugin(
         "host": "claude-code-plugin",
         "action": "copy_plugin_with_synced_skill",
         "source": str(CLAUDE_PLUGIN_SOURCE),
+        "destination": str(dest),
+        "ok": True,
+    }
+
+
+def _resolve_minimax_data_dir(home_dir: Path, home_override: Path | None) -> Path:
+    if home_override is None:
+        env_dir = os.environ.get("MINIMAX_DATA_DIR") or os.environ.get("MAVIS_DATA_DIR")
+        if env_dir:
+            return Path(env_dir).expanduser().resolve()
+    return home_dir / ".minimax"
+
+
+def _install_minimax_plugin(
+    home_dir: Path,
+    home_override: Path | None,
+    dry_run: bool,
+) -> dict[str, Any]:
+    """Stage a self-contained MiniMax Plugin V1 package under ~/.minimax/plugins/autoresearch."""
+    dest = _resolve_minimax_data_dir(home_dir, home_override) / "plugins" / "autoresearch"
+    if dry_run:
+        return {
+            "host": "minimax-code-plugin",
+            "action": "dry_run_copy_minimax_plugin",
+            "source": str(MINIMAX_MANIFEST_SOURCE),
+            "destination": str(dest),
+            "ok": True,
+        }
+    if dest.exists() or dest.is_symlink():
+        _remove_path(dest)
+    (dest / ".minimax-plugin").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(MINIMAX_MANIFEST_SOURCE, dest / ".minimax-plugin" / "plugin.json")
+    icon_src = REPO_ROOT / MINIMAX_ICON_REL
+    if icon_src.is_file():
+        icon_dest = dest / MINIMAX_ICON_REL
+        icon_dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(icon_src, icon_dest)
+    synced_skill = dest / "skills" / "autoresearch"
+    synced_skill.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(SKILL_SOURCE, synced_skill, ignore=IGNORE_PATTERNS)
+    return {
+        "host": "minimax-code-plugin",
+        "action": "copy_minimax_plugin_v1",
+        "source": str(MINIMAX_MANIFEST_SOURCE),
         "destination": str(dest),
         "ok": True,
     }
@@ -574,6 +653,23 @@ def run_installer(
             else:
                 operations.append(_install_claude_plugin(scope, home_dir, workspace, dry_run=dry_run))
 
+        if host == "minimax-code" and install_plugin:
+            if uninstall:
+                m_dest = _resolve_minimax_data_dir(home_dir, home) / "plugins" / "autoresearch"
+                existed = m_dest.exists() or m_dest.is_symlink()
+                if not dry_run and existed:
+                    _remove_path(m_dest)
+                operations.append(
+                    {
+                        "host": "minimax-code-plugin",
+                        "action": "dry_run_uninstall" if dry_run else ("removed" if existed else "not_present"),
+                        "destination": str(m_dest),
+                        "ok": True,
+                    }
+                )
+            else:
+                operations.append(_install_minimax_plugin(home_dir, home, dry_run=dry_run))
+
     return {
         "ok": True,
         "skill_source": str(SKILL_SOURCE),
@@ -691,8 +787,18 @@ def run_updater(
         else (home_dir / ".claude")
     )
     claude_plugin_dest = claude_base / "plugins" / "autoresearch"
-    if install_plugin or claude_plugin_dest.exists():
+    if claude_plugin_dest.exists() or (
+        install_plugin and (not explicit or "claude-code" in candidate_hosts or "all" in candidate_hosts)
+    ):
         operations.append(_install_claude_plugin(scope, home_dir, workspace, dry_run=dry_run))
+        refreshed += 1
+
+    # Also refresh local MiniMax Code V1 plugin copy if present (or explicitly requested)
+    minimax_plugin_dest = _resolve_minimax_data_dir(home_dir, home) / "plugins" / "autoresearch"
+    if minimax_plugin_dest.exists() or (
+        install_plugin and (not explicit or "minimax-code" in candidate_hosts or "all" in candidate_hosts)
+    ):
+        operations.append(_install_minimax_plugin(home_dir, home, dry_run=dry_run))
         refreshed += 1
 
     if export_zip is not None:
@@ -721,7 +827,7 @@ def run_updater(
 def main(argv: list[str] | None = None) -> int:
     valid_choices = sorted(set(SUPPORTED_HOSTS) | set(HOST_ALIASES.keys()) | {"all"})
     parser = argparse.ArgumentParser(
-        description="Install, update, uninstall, or package EasyARIS AutoResearch Skill across 20 AI coding tools."
+        description="Install, update, uninstall, or package EasyARIS AutoResearch Skill across 22 AI coding tools."
     )
     parser.add_argument(
         "--software",
@@ -748,7 +854,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--install-plugin",
         action="store_true",
-        help="Also install native Claude Code plugin + isolated reviewer/verifier subagents",
+        help="Also install native local plugin package for Claude Code (~/.claude/plugins) or MiniMax Code (~/.minimax/plugins)",
     )
     parser.add_argument(
         "--target-dir",

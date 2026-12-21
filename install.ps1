@@ -1,8 +1,10 @@
 <#
 .SYNOPSIS
-  Universal Windows PowerShell installer for EasyARIS AutoResearch Skill (20 AI coding tools).
+  Universal Windows PowerShell installer for EasyARIS AutoResearch Skill (22 AI coding tools).
 .EXAMPLE
   .\install.ps1 -Software claude-code -Scope global -InstallPlugin
+  .\install.ps1 -Software zcode -Scope global
+  .\install.ps1 -Software minimax-code -Scope global -InstallPlugin
   .\install.ps1 -Software qoder -Scope global
   .\install.ps1 -Software qoder-cn -Scope global
   .\install.ps1 -Software all -DryRun
@@ -14,10 +16,10 @@ param(
     "claude-code", "antigravity", "codex", "cursor", "devin", "factory-droid",
     "gemini-cli", "github-copilot", "grok-build", "kimi-code", "opencode",
     "pi", "qwen-code", "hermes", "muse", "trae", "dsh", "workbuddy", "codebuddy",
-    "qoder", "qoder-cn", "agents", "all",
+    "qoder", "qoder-cn", "zcode", "minimax-code", "agents", "all",
     "claude", "agy", "cursor-agent", "droid", "gemini", "copilot",
     "grok", "kimi", "qwen", "trae-cli", "traecli", "workbuddy-cli",
-    "qodercli", "qodercn", "qoderclicn"
+    "qodercli", "qodercn", "qoderclicn", "zcode-cli", "z-code", "minimax", "mcode"
   )]
   [string]$Software = "",
   [ValidateSet("global", "workspace")]
@@ -74,10 +76,12 @@ if (-not $Software -and -not $ExportZip -and -not $Update) {
   Write-Host "  20) CodeBuddy Code CLI / WorkBuddy CLI"
   Write-Host "  21) Qoder International (~/.qoder/skills)"
   Write-Host "  22) Qoder CN / China Edition (~/.qoder-cn/skills)"
-  Write-Host "  23) All supported software"
-  Write-Host "  24) Export clean .zip bundle"
-  Write-Host "  25) Update EasyARIS (git pull + refresh installed skills)"
-  $Choice = Read-Host "Choice [1-25] (default 1)"
+  Write-Host "  23) ZCode (~/.zcode/skills)"
+  Write-Host "  24) MiniMax Code (+ Local V1 Plugin ~/.minimax/plugins)"
+  Write-Host "  25) All supported software"
+  Write-Host "  26) Export clean .zip bundle"
+  Write-Host "  27) Update EasyARIS (git pull + refresh installed skills)"
+  $Choice = Read-Host "Choice [1-27] (default 1)"
   if (-not $Choice) { $Choice = "1" }
   switch ($Choice) {
     "1"  { $Software = "agents" }
@@ -102,9 +106,11 @@ if (-not $Software -and -not $ExportZip -and -not $Update) {
     "20" { $Software = "codebuddy" }
     "21" { $Software = "qoder" }
     "22" { $Software = "qoder-cn" }
-    "23" { $Software = "all"; $InstallPlugin = $true }
-    "24" { $ExportZip = ".\autoresearch-skill.zip" }
-    "25" { $Update = $true }
+    "23" { $Software = "zcode" }
+    "24" { $Software = "minimax-code"; $InstallPlugin = $true }
+    "25" { $Software = "all"; $InstallPlugin = $true }
+    "26" { $ExportZip = ".\autoresearch-skill.zip" }
+    "27" { $Update = $true }
     default { Write-Error "Invalid choice: $Choice"; exit 1 }
   }
 }

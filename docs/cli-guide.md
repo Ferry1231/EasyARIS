@@ -48,7 +48,7 @@ Once you `cd ./research_workspace`, commands shorten to `easyaris lit brief`, `e
 | **Organize & clean workspace** | `easyaris tidy --check` / `easyaris tidy --clean-build` | Audits workspace cleanliness (`--strict`), previews (`--dry-run`) or executes safe v1 -> v2 migration, relocates stray `tmp/` & `plot_data/`, cleans build junk, and refreshes workspace `README.md` (alias: `organize`). |
 | **One-click package deliverables** | `easyaris pack --tidy` | Cleans clutter, assembles categorized `release/{paper,code,proofs,results,reports,README.md,manifest.json}`, and exports a portable `release/<project_id>_deliverables.zip` (add `--include-process` to bundle `process/`; alias: `package`). |
 | **Build release folder only** | `easyaris release` | Rebuilds categorized `release/` (`paper/`, `code/`, `proofs/`, `results/`, `reports/`, `README.md`, `manifest.json`) without creating a ZIP archive (pass `--zip` to also zip). |
-| **Check & update skill** | `easyaris update --check` / `easyaris update --all-installed` | Compares local skill version/commit against GitHub (`main` or `--ref`), atomically refreshes installed skill copies across all 20 software paths (or from offline `--source`), and optionally builds a fresh `--export-zip` archive. |
+| **Check & update skill** | `easyaris update --check` / `easyaris update --all-installed` | Compares local skill version/commit against GitHub (`main` or `--ref`), atomically refreshes installed skill copies across all 22 software paths (or from offline `--source`), and optionally builds a fresh `--export-zip` archive. |
 
 ---
 
@@ -202,7 +202,7 @@ All legacy and low-level commands remain 100% supported (whether invoked via `ea
 ## 7. Related Guides
 
 - [Usage Modes & 24 × 97 Discipline Catalog](modes-and-domains.md)
-- [Installation Hub (20 Software Families · 7 Methods)](install/README.md)
+- [Installation Hub (22 Software Families · 7 Methods)](install/README.md)
 - [How to Use Each Installation Method (Step-by-Step Examples)](install/methods-examples.md)
 - [Research Integrity & AI Disclosure Policy](research-integrity.md)
 - [Publication-Grade Figure Guide](figure-aesthetics-guide.md)

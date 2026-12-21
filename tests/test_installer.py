@@ -123,7 +123,7 @@ class TestInstaller(unittest.TestCase):
             self.assertIn("autoresearch/assets/templates/tikz_teaser_starter.tex", names)
             self.assertFalse(any("__pycache__" in n or n.endswith(".pyc") for n in names))
 
-    def test_all_hosts_including_codebuddy_qoder_and_cli_aliases_install_cleanly(self) -> None:
+    def test_all_hosts_including_codebuddy_qoder_zcode_minimax_and_cli_aliases_install_cleanly(self) -> None:
         expected_new_hosts = {
             "cursor": self.fake_home / ".cursor" / "skills" / "autoresearch",
             "devin": self.fake_home / ".config" / "devin" / "skills" / "autoresearch",
@@ -140,25 +140,46 @@ class TestInstaller(unittest.TestCase):
             "codebuddy": self.fake_home / ".codebuddy" / "skills" / "autoresearch",
             "qoder": self.fake_home / ".qoder" / "skills" / "autoresearch",
             "qoder-cn": self.fake_home / ".qoder-cn" / "skills" / "autoresearch",
+            "zcode": self.fake_home / ".zcode" / "skills" / "autoresearch",
+            "minimax-code": self.fake_home / ".agents" / "skills" / "autoresearch",
         }
-        self.assertEqual(len(install_skill.SUPPORTED_HOSTS), 22)  # 21 software targets (incl. codebuddy, qoder, qoder-cn) + agents
+        self.assertEqual(len(install_skill.SUPPORTED_HOSTS), 24)  # 23 software targets (incl. codebuddy, qoder, qoder-cn, zcode, minimax-code) + agents
 
         for host, expected_dir in expected_new_hosts.items():
-            res = install_skill.run_installer(hosts=[host], scope="global", home=self.fake_home)
+            res = install_skill.run_installer(
+                hosts=[host],
+                scope="global",
+                home=self.fake_home,
+                install_plugin=(host == "minimax-code"),
+            )
             self.assertTrue(res["ok"])
             self.assertTrue((expected_dir / "SKILL.md").is_file(), f"Missing SKILL.md for {host}")
 
+            if host == "minimax-code":
+                mm_plugin_dir = self.fake_home / ".minimax" / "plugins" / "autoresearch"
+                self.assertTrue((mm_plugin_dir / ".minimax-plugin" / "plugin.json").is_file())
+                self.assertTrue((mm_plugin_dir / "assets" / "readme" / "logo.png").is_file())
+                self.assertTrue((mm_plugin_dir / "skills" / "autoresearch" / "SKILL.md").is_file())
+
             unres = install_skill.run_installer(
-                hosts=[host], scope="global", home=self.fake_home, uninstall=True
+                hosts=[host],
+                scope="global",
+                home=self.fake_home,
+                install_plugin=(host == "minimax-code"),
+                uninstall=True,
             )
             self.assertTrue(unres["ok"])
             self.assertFalse(expected_dir.exists(), f"Failed to uninstall {host}")
+            if host == "minimax-code":
+                self.assertFalse((self.fake_home / ".minimax" / "plugins" / "autoresearch").exists())
 
-        # Verify workspace install/uninstall for CodeBuddy Code CLI and Qoder / Qoder CN
+        # Verify workspace install/uninstall for CodeBuddy Code CLI, Qoder / Qoder CN, ZCode, and MiniMax Code
         for ws_host, ws_rel in (
             ("codebuddy", ".codebuddy"),
             ("qoder", ".qoder"),
             ("qoder-cn", ".qoder"),
+            ("zcode", ".zcode"),
+            ("minimax-code", ".minimax"),
         ):
             ws_res = install_skill.run_installer(
                 hosts=[ws_host], scope="workspace", workspace=self.fake_ws
@@ -185,6 +206,10 @@ class TestInstaller(unittest.TestCase):
                 "qodercli",
                 "qodercn",
                 "qoderclicn",
+                "zcode-cli",
+                "z-code",
+                "minimax",
+                "mcode",
             ],
             scope="workspace",
             workspace=self.fake_ws,
@@ -199,27 +224,39 @@ class TestInstaller(unittest.TestCase):
         self.assertTrue(any(".trae/skills/autoresearch" in d for d in dests))
         self.assertTrue(any(".codebuddy/skills/autoresearch" in d for d in dests))
         self.assertTrue(any(".qoder/skills/autoresearch" in d for d in dests))
+        self.assertTrue(any(".zcode/skills/autoresearch" in d for d in dests))
+        self.assertTrue(any(".minimax/skills/autoresearch" in d for d in dests))
         self.assertTrue(any("marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any("traecli plugin marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any("codebuddy plugin marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any("qoder plugins marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any("qodercn plugins marketplace add" in n for n in res_alias["notes"]))
+        self.assertTrue(any("zcode plugins marketplace add" in n for n in res_alias["notes"]))
+        self.assertTrue(any(".minimax-plugin/plugin.json" in n for n in res_alias["notes"]))
         self.assertTrue(any("--trust" in n for n in res_alias["notes"]))
 
     def test_cli_accepts_both_software_and_legacy_host_flags(self) -> None:
         rc_sw = install_skill.main(
             ["--software", "qoder-cn", "--scope", "global", "--home", str(self.fake_home), "--dry-run"]
         )
+        rc_zcode = install_skill.main(
+            ["--software", "zcode", "--scope", "global", "--home", str(self.fake_home), "--dry-run"]
+        )
+        rc_mcode = install_skill.main(
+            ["--software", "mcode", "--scope", "global", "--home", str(self.fake_home), "--install-plugin", "--dry-run"]
+        )
         rc_legacy = install_skill.main(
             ["--host", "claude-code", "--scope", "global", "--home", str(self.fake_home), "--dry-run"]
         )
         self.assertEqual(rc_sw, 0)
+        self.assertEqual(rc_zcode, 0)
+        self.assertEqual(rc_mcode, 0)
         self.assertEqual(rc_legacy, 0)
 
     def test_installer_update_refreshes_installed_copies_and_skips_uninstalled(self) -> None:
-        # Install into Claude Code (+ plugin) and Qoder, plus a symlink in TRAE
+        # Install into Claude Code (+ plugin), Qoder, ZCode, MiniMax Code (+ V1 plugin), plus a symlink in TRAE
         install_skill.run_installer(
-            hosts=["claude-code", "qoder"],
+            hosts=["claude-code", "qoder", "zcode", "minimax-code"],
             scope="global",
             home=self.fake_home,
             install_plugin=True,
@@ -230,9 +267,13 @@ class TestInstaller(unittest.TestCase):
             home=self.fake_home,
             mode="symlink",
         )
-        # Simulate an older copied version by inserting a stale marker file in Qoder copy
+        # Simulate older copied versions by inserting stale marker files in Qoder, ZCode, and MiniMax plugin copies
         stale_file = self.fake_home / ".qoder" / "skills" / "autoresearch" / "STALE_OLD_VERSION.txt"
         stale_file.write_text("old", encoding="utf-8")
+        stale_zcode = self.fake_home / ".zcode" / "skills" / "autoresearch" / "STALE_ZCODE.txt"
+        stale_zcode.write_text("old", encoding="utf-8")
+        stale_mm = self.fake_home / ".minimax" / "plugins" / "autoresearch" / "skills" / "autoresearch" / "STALE_MM.txt"
+        stale_mm.write_text("old", encoding="utf-8")
 
         upd = install_skill.run_updater(
             scope="global",
@@ -241,9 +282,13 @@ class TestInstaller(unittest.TestCase):
         )
         self.assertTrue(upd["ok"])
         self.assertTrue(upd["update"])
-        self.assertGreaterEqual(upd["refreshed_count"], 4)  # claude-code, qoder, trae symlink, claude plugin
+        self.assertGreaterEqual(upd["refreshed_count"], 7)  # claude, qoder, zcode, agents/minimax, trae symlink, claude plugin, minimax plugin
         self.assertFalse(stale_file.exists(), "Stale file should be cleaned during skill update")
+        self.assertFalse(stale_zcode.exists(), "Stale ZCode file should be cleaned during skill update")
+        self.assertFalse(stale_mm.exists(), "Stale MiniMax V1 plugin file should be cleaned during update")
         self.assertTrue((self.fake_home / ".qoder" / "skills" / "autoresearch" / "SKILL.md").is_file())
+        self.assertTrue((self.fake_home / ".zcode" / "skills" / "autoresearch" / "SKILL.md").is_file())
+        self.assertTrue((self.fake_home / ".minimax" / "plugins" / "autoresearch" / ".minimax-plugin" / "plugin.json").is_file())
         self.assertTrue((self.fake_home / ".trae" / "skills" / "autoresearch").is_symlink())
         # Uninstalled tools (e.g., cursor) must NOT be created by --update
         self.assertFalse((self.fake_home / ".cursor" / "skills" / "autoresearch").exists())

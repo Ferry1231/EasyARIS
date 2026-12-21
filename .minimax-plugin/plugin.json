@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "autoresearch",
+  "displayName": "EasyARIS AutoResearch",
+  "version": "0.3.0",
+  "description": "End-to-end automated scientific research workflow across 24 academic domains and 97 target venues with automatic custom-domain setup, literature bias auditing, reproducible experiments, independent review, and modular LaTeX writing.",
+  "author": "EasyARIS Contributors",
+  "icon": "assets/readme/logo.png",
+  "category": "Science & Healthcare",
+  "exampleQueries": [
+    "Help me conduct research in optimal transport targeting ICML using review-on-demand mode.",
+    "Help me study KV cache scheduling in LLM inference systems targeting OSDI.",
+    "Run an independent review and 5-round revision loop on my current research workspace."
+  ],
+  "apps": [],
+  "mcpServers": [],
+  "skills": [
+    "skills/autoresearch/SKILL.md"
+  ]
+}

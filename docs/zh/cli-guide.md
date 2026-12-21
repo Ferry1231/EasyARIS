@@ -48,7 +48,7 @@ EasyARIS 本地命令行工具仅依赖 **Python 3.10 及以上版本标准库**
 | **整理与体检目录规范** | `easyaris tidy --check` / `easyaris tidy --clean-build` | 体检工作区目录整洁度（`--strict`）、预览（`--dry-run`）或执行旧版 v1 -> v2 无损迁移、收纳散落 `tmp/` 与 `plot_data/`、清理编译残留并刷新工作区 `README.md`（别名：`organize`）。 |
 | **一键整理并打包成果** | `easyaris pack --tidy` | 自动清理杂物、组装标准化分类结果目录 `release/{paper,code,proofs,results,reports,README.md,manifest.json}` 并导出便携 `release/<项目ID>_deliverables.zip`（加 `--include-process` 可一并归档 `process/`；别名：`package`）。 |
 | **仅生成分类发布目录** | `easyaris release` | 刷新分类结果目录 `release/`（`paper/`、`code/`、`proofs/`、`results/`、`reports/`、`README.md`、`manifest.json`），默认不打包压缩包（加 `--zip` 可同步导出压缩包）。 |
-| **检查与更新技能版本** | `easyaris update --check` / `easyaris update --all-installed` | 对比本地已安装版本与 GitHub 最新提交（支持 `--ref` 或离线 `--source`），原子刷新全部 20 款软件的技能副本，并可加 `--export-zip` 生成最新图形上传压缩包。 |
+| **检查与更新技能版本** | `easyaris update --check` / `easyaris update --all-installed` | 对比本地已安装版本与 GitHub 最新提交（支持 `--ref` 或离线 `--source`），原子刷新全部 22 款软件的技能副本，并可加 `--export-zip` 生成最新图形上传压缩包。 |
 
 ---
 
@@ -202,7 +202,7 @@ easyaris env --plan
 ## 七、相关文档
 
 - [使用模式与 24 × 97 学科目录](modes-and-domains.md)
-- [中文安装中心（20 款软件 · 7 种方式）](install/README.md)
+- [中文安装中心（22 款软件 · 7 种方式）](install/README.md)
 - [各安装方式分步使用示例（提示词 / 命令行 / 压缩包上传 / 手动）](install/methods-examples.md)
 - [科研诚信与 AI 辅助披露规范](research-integrity.md)
 - [出版级科研配图美学指南](figure-aesthetics-guide.md)

@@ -164,6 +164,8 @@ def probe_environment(workspace: str | Path | None = None) -> dict[str, Any]:
         "dsh": _probe_binary("dsh"),
         "trae": _probe_binary("trae"),
         "workbuddy": _probe_binary("workbuddy"),
+        "zcode": _probe_binary("zcode"),
+        "mcode": _probe_binary("mcode"),
     }
     tracked_pkgs = ("numpy", "scipy", "matplotlib", "sympy", "pytest", "cvxpy", "z3", "pandas", "pypdfium2")
     python_packages = {pkg: _probe_python_package(pkg) for pkg in tracked_pkgs}

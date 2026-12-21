@@ -269,6 +269,28 @@ SOFTWARE_CATALOG: list[dict[str, Any]] = [
         "skill_dir": "~/.dsh/skills/autoresearch",
         "featured": False,
     },
+    {
+        "slug": "zcode",
+        "name": "ZCode (Desktop / CLI)",
+        "cli": "zcode",
+        "channel_en": "Self-hosted Marketplace (UI & CLI)",
+        "channel_zh": "自建插件市场（桌面端 / 命令行）",
+        "install_cmd": "zcode plugins marketplace add Ferry1231/EasyARIS\nzcode plugins install autoresearch@easyaris-marketplace --scope user\nzcode plugins enable autoresearch@easyaris-marketplace",
+        "update_cmd": "zcode plugins marketplace update easyaris-marketplace\nzcode plugins update autoresearch@easyaris-marketplace",
+        "skill_dir": "~/.zcode/skills/autoresearch",
+        "featured": True,
+    },
+    {
+        "slug": "minimax-code",
+        "name": "MiniMax Code (Desktop / mcode)",
+        "cli": "mcode",
+        "channel_en": "Plugin V1 (Desktop Market / Local CLI)",
+        "channel_zh": "原生 Plugin V1（桌面市场 / 本地 CLI）",
+        "install_cmd": "git clone https://github.com/Ferry1231/EasyARIS.git && cd EasyARIS\n./install.sh --software minimax-code --scope global --install-plugin\nmcode plugin enable autoresearch@local",
+        "update_cmd": "./install.sh --update --software minimax-code --install-plugin",
+        "skill_dir": "~/.agents/skills/autoresearch",
+        "featured": True,
+    },
 ]
 
 

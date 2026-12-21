@@ -112,11 +112,31 @@ qodercn plugins install autoresearch@easyaris-marketplace
 qodercn plugins list
 ```
 
+### 示例 2D：ZCode（`zcode`）与 MiniMax Code（`mcode`）
+
+```bash
+# ZCode 命令行（自动读取 .claude-plugin/marketplace.json 与 .zcode-plugin/plugin.json）
+zcode plugins marketplace add Ferry1231/EasyARIS
+zcode plugins install autoresearch@easyaris-marketplace --scope user
+zcode plugins enable autoresearch@easyaris-marketplace
+zcode plugins list --json
+
+# MiniMax Code 命令行（自动生成纯净 V1 插件包至 ~/.minimax/plugins/autoresearch）
+git clone https://github.com/Ferry1231/EasyARIS.git && cd EasyARIS
+./install.sh --software minimax-code --scope global --install-plugin
+mcode plugin list --available --marketplace local
+mcode plugin enable autoresearch@local
+```
+
+在 **ZCode 桌面端** 中，点击**插件市场 -> 添加 -> 添加插件市场**并输入 `Ferry1231/EasyARIS`；在 **MiniMax Code 桌面端** 中，打开**插件 -> 添加市场**并输入 `Ferry1231/EasyARIS`（或直接复用 `~/.minimax/plugins/autoresearch` 本地 V1 插件包）。
+
 ### 更新与卸载（自建市场方式）
 
 ```bash
 # 更新到 EasyARIS 最新提交
 claude plugin update autoresearch@easyaris-marketplace
+# ZCode 命令行更新：
+zcode plugins marketplace update easyaris-marketplace && zcode plugins update autoresearch@easyaris-marketplace
 # Grok Build CLI 更新：
 grok plugin update autoresearch@easyaris-marketplace
 # Qoder / Qoder CN 更新：
@@ -366,7 +386,7 @@ python3 ~/.claude/skills/autoresearch/scripts/ar_cli.py infer \
 <a id="manual-install"></a>
 ## 七、通用脚本、软链接与项目内置手动部署
 
-仓库自带纯标准库实现的跨平台安装脚本（[`install.sh`](../../../install.sh)、[`install.ps1`](../../../install.ps1) 与 [`installers/install_skill.py`](../../../installers/install_skill.py)），完整覆盖 20 款软件，支持试运行预览、软链接同步与一键卸载。
+仓库自带纯标准库实现的跨平台安装脚本（[`install.sh`](../../../install.sh)、[`install.ps1`](../../../install.ps1) 与 [`installers/install_skill.py`](../../../installers/install_skill.py)），完整覆盖 22 款软件，支持试运行预览、软链接同步与一键卸载。
 
 ### 示例 7A：交互式编号菜单（新手友好）
 

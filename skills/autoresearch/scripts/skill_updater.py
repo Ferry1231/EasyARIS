@@ -48,7 +48,7 @@ IGNORE_PATTERNS = shutil.ignore_patterns(
     "*.tmp",
 )
 
-# Canonical global skill paths across all 20 supported AI coding software families
+# Canonical global skill paths across all 22 supported AI coding software families
 GLOBAL_SKILL_RELATIVE_PATHS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("agents", (".agents", "skills", "autoresearch")),
     ("claude-code", (".claude", "skills", "autoresearch")),
@@ -71,6 +71,7 @@ GLOBAL_SKILL_RELATIVE_PATHS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("codebuddy", (".codebuddy", "skills", "autoresearch")),
     ("qoder", (".qoder", "skills", "autoresearch")),
     ("qoder-cn", (".qoder-cn", "skills", "autoresearch")),
+    ("zcode", (".zcode", "skills", "autoresearch")),
 )
 
 WORKSPACE_SKILL_RELATIVE_PATHS: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -91,6 +92,8 @@ WORKSPACE_SKILL_RELATIVE_PATHS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("workbuddy", (".workbuddy", "skills", "autoresearch")),
     ("codebuddy", (".codebuddy", "skills", "autoresearch")),
     ("qoder", (".qoder", "skills", "autoresearch")),
+    ("zcode", (".zcode", "skills", "autoresearch")),
+    ("minimax-code", (".minimax", "skills", "autoresearch")),
 )
 
 
@@ -217,7 +220,7 @@ def discover_installed_skills(
     workspace: Path | None = None,
     include_active: bool = True,
 ) -> list[dict[str, Any]]:
-    """Find installed EasyARIS autoresearch skill copies across all 20 software paths."""
+    """Find installed EasyARIS autoresearch skill copies across all 22 software paths."""
     home_dir = _resolve_home(home)
     found: list[dict[str, Any]] = []
     seen_raw: set[Path] = set()
@@ -242,9 +245,11 @@ def discover_installed_skills(
     for label, rel_parts in GLOBAL_SKILL_RELATIVE_PATHS:
         _consider(label, home_dir.joinpath(*rel_parts))
 
-    # Also detect manual Claude Code plugin copy if present
+    # Also detect manual Claude Code and local MiniMax Code plugin copies if present
     claude_plugin_skill = home_dir / ".claude" / "plugins" / "autoresearch" / "skills" / "autoresearch"
     _consider("claude-code-plugin", claude_plugin_skill)
+    minimax_plugin_skill = home_dir / ".minimax" / "plugins" / "autoresearch" / "skills" / "autoresearch"
+    _consider("minimax-code-plugin", minimax_plugin_skill)
 
     if workspace is not None:
         ws = workspace.expanduser().resolve()
@@ -813,7 +818,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo", default=DEFAULT_REPO, help="GitHub owner/repo (default: Ferry1231/EasyARIS)")
     parser.add_argument("--source", type=Path, default=None, help="Local EasyARIS repo dir, skill dir, or .zip archive (offline update)")
     parser.add_argument("--target", dest="targets", action="append", type=Path, default=None, help="Explicit installed skill path to update (repeatable)")
-    parser.add_argument("--all-installed", action="store_true", help="Auto-detect and update all installed EasyARIS skill copies across all 20 software paths")
+    parser.add_argument("--all-installed", action="store_true", help="Auto-detect and update all installed EasyARIS skill copies across all 22 software paths")
     parser.add_argument("--export-zip", type=Path, default=None, help="Also export a fresh autoresearch-skill.zip for GUI Upload Skill tools")
     parser.add_argument("--home", type=Path, default=None, help="Override home directory (useful for testing)")
     parser.add_argument("-w", "--workspace", type=Path, default=None, help="Optional project directory to also scan for project-local skill installs")

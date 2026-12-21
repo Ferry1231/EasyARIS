@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Universal macOS/Linux installer for EasyARIS AutoResearch Skill (22 AI coding tools)
+# Universal macOS/Linux installer for EasyARIS AutoResearch Skill (23 AI coding tools)
 # Usage (non-interactive):
 #   ./install.sh --software claude-code --scope global --install-plugin
+#   ./install.sh --software tokenworks --scope global
 #   ./install.sh --software zcode --scope global
 #   ./install.sh --software minimax-code --scope global --install-plugin
 #   ./install.sh --software qoder --scope global
@@ -57,10 +58,11 @@ echo "  21) Qoder International (~/.qoder/skills/autoresearch)"
 echo "  22) Qoder CN / China Edition (~/.qoder-cn/skills/autoresearch)"
 echo "  23) ZCode (~/.zcode/skills/autoresearch)"
 echo "  24) MiniMax Code (Skill + Local V1 Plugin ~/.minimax/plugins/autoresearch)"
-echo "  25) All supported software"
-echo "  26) Export clean .zip bundle (for GUI Upload Skill)"
-echo "  27) Update EasyARIS (git pull + refresh all installed skills)"
-read -rp "Choice [1-27] (default 1): " choice
+echo "  25) USTC TokenWorks (tokenworks-desktop-harness/skills/autoresearch)"
+echo "  26) All supported software"
+echo "  27) Export clean .zip bundle (for GUI Upload Skill)"
+echo "  28) Update EasyARIS (git pull + refresh all installed skills)"
+read -rp "Choice [1-28] (default 1): " choice
 choice="${choice:-1}"
 
 case "${choice}" in
@@ -88,13 +90,14 @@ case "${choice}" in
   22) exec python3 "${INSTALLER_PY}" --software qoder-cn --scope global ;;
   23) exec python3 "${INSTALLER_PY}" --software zcode --scope global ;;
   24) exec python3 "${INSTALLER_PY}" --software minimax-code --scope global --install-plugin ;;
-  25) exec python3 "${INSTALLER_PY}" --software all --scope global --install-plugin ;;
-  26)
+  25) exec python3 "${INSTALLER_PY}" --software tokenworks --scope global ;;
+  26) exec python3 "${INSTALLER_PY}" --software all --scope global --install-plugin ;;
+  27)
     read -rp "Output zip path (default ./autoresearch-skill.zip): " zpath
     zpath="${zpath:-./autoresearch-skill.zip}"
     exec python3 "${INSTALLER_PY}" --export-zip "${zpath}"
     ;;
-  27) exec python3 "${INSTALLER_PY}" --update ;;
+  28) exec python3 "${INSTALLER_PY}" --update ;;
   *)
     echo "Invalid selection: ${choice}" >&2
     exit 1

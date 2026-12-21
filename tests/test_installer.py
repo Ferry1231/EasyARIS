@@ -142,8 +142,11 @@ class TestInstaller(unittest.TestCase):
             "qoder-cn": self.fake_home / ".qoder-cn" / "skills" / "autoresearch",
             "zcode": self.fake_home / ".zcode" / "skills" / "autoresearch",
             "minimax-code": self.fake_home / ".agents" / "skills" / "autoresearch",
+            "tokenworks": install_skill._resolve_tokenworks_data_dir(self.fake_home, self.fake_home)
+            / "skills"
+            / "autoresearch",
         }
-        self.assertEqual(len(install_skill.SUPPORTED_HOSTS), 24)  # 23 software targets (incl. codebuddy, qoder, qoder-cn, zcode, minimax-code) + agents
+        self.assertEqual(len(install_skill.SUPPORTED_HOSTS), 25)  # 24 software targets (incl. tokenworks) + agents
 
         for host, expected_dir in expected_new_hosts.items():
             res = install_skill.run_installer(
@@ -173,13 +176,14 @@ class TestInstaller(unittest.TestCase):
             if host == "minimax-code":
                 self.assertFalse((self.fake_home / ".minimax" / "plugins" / "autoresearch").exists())
 
-        # Verify workspace install/uninstall for CodeBuddy Code CLI, Qoder / Qoder CN, ZCode, and MiniMax Code
+        # Verify workspace install/uninstall for CodeBuddy Code CLI, Qoder / Qoder CN, ZCode, MiniMax Code, and USTC TokenWorks
         for ws_host, ws_rel in (
             ("codebuddy", ".codebuddy"),
             ("qoder", ".qoder"),
             ("qoder-cn", ".qoder"),
             ("zcode", ".zcode"),
             ("minimax-code", ".minimax"),
+            ("tokenworks", ".dsh"),
         ):
             ws_res = install_skill.run_installer(
                 hosts=[ws_host], scope="workspace", workspace=self.fake_ws
@@ -210,6 +214,9 @@ class TestInstaller(unittest.TestCase):
                 "z-code",
                 "minimax",
                 "mcode",
+                "ustc-tokenworks",
+                "token-works",
+                "ciyuangongfang",
             ],
             scope="workspace",
             workspace=self.fake_ws,
@@ -226,6 +233,7 @@ class TestInstaller(unittest.TestCase):
         self.assertTrue(any(".qoder/skills/autoresearch" in d for d in dests))
         self.assertTrue(any(".zcode/skills/autoresearch" in d for d in dests))
         self.assertTrue(any(".minimax/skills/autoresearch" in d for d in dests))
+        self.assertTrue(any(".dsh/skills/autoresearch" in d for d in dests))
         self.assertTrue(any("marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any("traecli plugin marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any("codebuddy plugin marketplace add" in n for n in res_alias["notes"]))
@@ -233,6 +241,7 @@ class TestInstaller(unittest.TestCase):
         self.assertTrue(any("qodercn plugins marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any("zcode plugins marketplace add" in n for n in res_alias["notes"]))
         self.assertTrue(any(".minimax-plugin/plugin.json" in n for n in res_alias["notes"]))
+        self.assertTrue(any("USTC TokenWorks" in n for n in res_alias["notes"]))
         self.assertTrue(any("--trust" in n for n in res_alias["notes"]))
 
     def test_cli_accepts_both_software_and_legacy_host_flags(self) -> None:
@@ -245,18 +254,22 @@ class TestInstaller(unittest.TestCase):
         rc_mcode = install_skill.main(
             ["--software", "mcode", "--scope", "global", "--home", str(self.fake_home), "--install-plugin", "--dry-run"]
         )
+        rc_tw = install_skill.main(
+            ["--software", "tokenworks", "--scope", "global", "--home", str(self.fake_home), "--dry-run"]
+        )
         rc_legacy = install_skill.main(
             ["--host", "claude-code", "--scope", "global", "--home", str(self.fake_home), "--dry-run"]
         )
         self.assertEqual(rc_sw, 0)
         self.assertEqual(rc_zcode, 0)
         self.assertEqual(rc_mcode, 0)
+        self.assertEqual(rc_tw, 0)
         self.assertEqual(rc_legacy, 0)
 
     def test_installer_update_refreshes_installed_copies_and_skips_uninstalled(self) -> None:
-        # Install into Claude Code (+ plugin), Qoder, ZCode, MiniMax Code (+ V1 plugin), plus a symlink in TRAE
+        # Install into Claude Code (+ plugin), Qoder, ZCode, MiniMax Code (+ V1 plugin), TokenWorks, plus a symlink in TRAE
         install_skill.run_installer(
-            hosts=["claude-code", "qoder", "zcode", "minimax-code"],
+            hosts=["claude-code", "qoder", "zcode", "minimax-code", "tokenworks"],
             scope="global",
             home=self.fake_home,
             install_plugin=True,
@@ -267,13 +280,16 @@ class TestInstaller(unittest.TestCase):
             home=self.fake_home,
             mode="symlink",
         )
-        # Simulate older copied versions by inserting stale marker files in Qoder, ZCode, and MiniMax plugin copies
+        # Simulate older copied versions by inserting stale marker files
+        tw_dir = install_skill._resolve_tokenworks_data_dir(self.fake_home, self.fake_home) / "skills" / "autoresearch"
         stale_file = self.fake_home / ".qoder" / "skills" / "autoresearch" / "STALE_OLD_VERSION.txt"
         stale_file.write_text("old", encoding="utf-8")
         stale_zcode = self.fake_home / ".zcode" / "skills" / "autoresearch" / "STALE_ZCODE.txt"
         stale_zcode.write_text("old", encoding="utf-8")
         stale_mm = self.fake_home / ".minimax" / "plugins" / "autoresearch" / "skills" / "autoresearch" / "STALE_MM.txt"
         stale_mm.write_text("old", encoding="utf-8")
+        stale_tw = tw_dir / "STALE_TW.txt"
+        stale_tw.write_text("old", encoding="utf-8")
 
         upd = install_skill.run_updater(
             scope="global",
@@ -282,13 +298,15 @@ class TestInstaller(unittest.TestCase):
         )
         self.assertTrue(upd["ok"])
         self.assertTrue(upd["update"])
-        self.assertGreaterEqual(upd["refreshed_count"], 7)  # claude, qoder, zcode, agents/minimax, trae symlink, claude plugin, minimax plugin
+        self.assertGreaterEqual(upd["refreshed_count"], 8)  # claude, qoder, zcode, agents/minimax, tokenworks, trae symlink, claude plugin, minimax plugin
         self.assertFalse(stale_file.exists(), "Stale file should be cleaned during skill update")
         self.assertFalse(stale_zcode.exists(), "Stale ZCode file should be cleaned during skill update")
         self.assertFalse(stale_mm.exists(), "Stale MiniMax V1 plugin file should be cleaned during update")
+        self.assertFalse(stale_tw.exists(), "Stale USTC TokenWorks file should be cleaned during update")
         self.assertTrue((self.fake_home / ".qoder" / "skills" / "autoresearch" / "SKILL.md").is_file())
         self.assertTrue((self.fake_home / ".zcode" / "skills" / "autoresearch" / "SKILL.md").is_file())
         self.assertTrue((self.fake_home / ".minimax" / "plugins" / "autoresearch" / ".minimax-plugin" / "plugin.json").is_file())
+        self.assertTrue((tw_dir / "SKILL.md").is_file())
         self.assertTrue((self.fake_home / ".trae" / "skills" / "autoresearch").is_symlink())
         # Uninstalled tools (e.g., cursor) must NOT be created by --update
         self.assertFalse((self.fake_home / ".cursor" / "skills" / "autoresearch").exists())
@@ -297,16 +315,19 @@ class TestInstaller(unittest.TestCase):
         import json
         import subprocess
 
-        # 1. Create an installed standalone copy in fake_home (Claude Code + WorkBuddy)
+        # 1. Create installed standalone copies in fake_home (Claude Code + WorkBuddy + USTC TokenWorks)
         install_skill.run_installer(
-            hosts=["claude-code", "workbuddy"],
+            hosts=["claude-code", "workbuddy", "tokenworks"],
             scope="global",
             home=self.fake_home,
         )
         wb_skill = self.fake_home / ".workbuddy" / "skills" / "autoresearch"
         cl_skill = self.fake_home / ".claude" / "skills" / "autoresearch"
+        tw_skill = install_skill._resolve_tokenworks_data_dir(self.fake_home, self.fake_home) / "skills" / "autoresearch"
         stale_wb = wb_skill / "OLD_ARTIFACT.txt"
         stale_wb.write_text("stale", encoding="utf-8")
+        stale_tw = tw_skill / "OLD_TW_ARTIFACT.txt"
+        stale_tw.write_text("stale", encoding="utf-8")
 
         # 2. Build a fresh upstream zip package from current skill source
         upstream_zip = self.tmp_root / "upstream_easyaris.zip"
@@ -333,7 +354,8 @@ class TestInstaller(unittest.TestCase):
         self.assertEqual(p_chk.returncode, 0, p_chk.stderr)
         chk_data = json.loads(p_chk.stdout)
         self.assertTrue(chk_data["ok"])
-        self.assertGreaterEqual(len(chk_data["installed_locations"]), 2)
+        self.assertGreaterEqual(len(chk_data["installed_locations"]), 3)
+        self.assertTrue(any(loc["software"] == "tokenworks" for loc in chk_data["installed_locations"]))
 
         # 4. Run `easyaris update --source <zip> --all-installed --export-zip <out>`
         out_zip = self.tmp_root / "fresh_upload.zip"
@@ -360,8 +382,10 @@ class TestInstaller(unittest.TestCase):
         upd_data = json.loads(p_upd.stdout)
         self.assertTrue(upd_data["ok"])
         self.assertFalse(stale_wb.exists(), "Atomic replace must remove stale files from old copy")
+        self.assertFalse(stale_tw.exists(), "Atomic replace must remove stale files from TokenWorks copy")
         self.assertTrue((wb_skill / ".easyaris_version.json").is_file())
         self.assertTrue((cl_skill / ".easyaris_version.json").is_file())
+        self.assertTrue((tw_skill / ".easyaris_version.json").is_file())
         self.assertFalse(
             (REPO_ROOT / "skills" / "autoresearch" / ".easyaris_version.json").exists(),
             "Local git clone must remain protected from zip overwrite",

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "EasyARIS AutoResearch",
+    "description": "End-to-end autonomous scientific research skill across 24 academic domains with venue-independent literature discovery, reproducible experiments, review loops, and paper writing.",
+    "detail": "docs/install/tokenworks.md"
+  }
+}

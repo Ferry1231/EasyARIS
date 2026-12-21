@@ -1,4 +1,4 @@
-"""Tests for root self-hosted plugin/marketplace manifests, 22-software docs, stdlib-only AST, and bilingual purity."""
+"""Tests for root self-hosted plugin/marketplace manifests, 23-software docs, stdlib-only AST, and bilingual purity."""
 
 from __future__ import annotations
 
@@ -6,13 +6,14 @@ import ast
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-ALL_22_HOST_SLUGS = (
+ALL_23_HOST_SLUGS = (
     "claude-code",
     "antigravity",
     "codex",
@@ -30,6 +31,7 @@ ALL_22_HOST_SLUGS = (
     "muse",
     "trae",
     "dsh",
+    "tokenworks",
     "workbuddy",
     "qoder",
     "qoder-cn",
@@ -221,6 +223,98 @@ class TestManifestsAndBilingual(unittest.TestCase):
             self.assertTrue((REPO_ROOT / sk_dir).is_dir())
         self.assertTrue((REPO_ROOT / ".opencode/INSTALL.md").is_file())
 
+        # Verify USTC TokenWorks & DeepSeek Harness (dsh) zero-build Cordis bundle manifest
+        self.assertIn("dsh-plugin", pkg["keywords"])
+        self.assertIn("tokenworks", pkg["keywords"])
+        dsh_patch_rel = pkg["dsh"]["bundle"]["patch"]
+        dsh_patch = REPO_ROOT / dsh_patch_rel
+        self.assertTrue(dsh_patch.is_file(), f"Missing DSH bundle patch: {dsh_patch_rel}")
+        self.assertIn("name: autoresearch/dsh", dsh_patch.read_text(encoding="utf-8"))
+        self.assertIn("dsh", pkg.get("engines", {}))
+        self.assertNotIn("scripts", pkg, "Root package.json must avoid build scripts so pnpm git install needs no allowBuilds")
+        pkg_icon = REPO_ROOT / pkg["icon"]
+        self.assertTrue(pkg_icon.is_file(), f"Missing package icon: {pkg['icon']}")
+        self.assertLessEqual(pkg_icon.stat().st_size, 256 * 1024)
+        self.assertTrue((REPO_ROOT / pkg["exports"]["./dsh"]).is_file())
+        for loc_rel in ("locale/en.json", "locale/zh.json"):
+            loc_path = REPO_ROOT / loc_rel
+            self.assertTrue(loc_path.is_file(), f"Missing locale metadata: {loc_rel}")
+            loc_data = json.loads(loc_path.read_text(encoding="utf-8"))
+            meta = loc_data.get("meta", {})
+            self.assertTrue(bool(meta.get("title")))
+            self.assertTrue(bool(meta.get("description")))
+            detail_rel = meta.get("detail")
+            self.assertTrue(isinstance(detail_rel, str) and "/" in detail_rel and detail_rel.endswith(".md"))
+            self.assertTrue((REPO_ROOT / detail_rel).is_file(), f"Missing meta.detail target: {detail_rel}")
+
+    def test_tokenworks_dsh_cordis_plugin_registers_bundled_skill_via_node(self) -> None:
+        node_script = r"""
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import * as dshPlugin from './plugins/dsh/index.js';
+import openCodePlugin from './.opencode/plugins/autoresearch.js';
+
+assert.equal(dshPlugin.name, 'easyaris-autoresearch');
+assert.deepEqual(dshPlugin.inject, ['skills']);
+
+// 1. Test DSH / USTC TokenWorks SkillProvider registration
+let registeredProvider = null;
+const ctxProvider = {
+  skills: {
+    registerProvider(factory) {
+      registeredProvider = factory({ signal: new AbortController().signal, invalidate() {} });
+      return () => {};
+    },
+  },
+};
+dshPlugin.apply(ctxProvider);
+assert.ok(registeredProvider, 'Expected registerProvider to be called');
+assert.equal(registeredProvider.name, 'easyaris-autoresearch');
+
+const candidates = await registeredProvider.list({});
+assert.equal(candidates.length, 1);
+const cand = candidates[0];
+assert.equal(cand.name, 'autoresearch');
+assert.equal(cand.rank, 600);
+assert.equal(cand.source, 'bundled');
+assert.deepEqual(cand.invocation, { modelInvocable: true, userInvocable: true });
+assert.equal(cand.resourceBase.kind, 'directory');
+assert.ok(fs.existsSync(path.join(cand.resourceBase.path, 'SKILL.md')));
+assert.ok(fs.existsSync(path.join(cand.resourceBase.path, 'scripts', 'ar_cli.py')));
+
+const def = await registeredProvider.get(cand, {});
+assert.equal(def.name, 'autoresearch');
+assert.ok(def.content.includes('# AutoResearch'));
+assert.ok(!def.content.startsWith('---'), 'YAML frontmatter should be stripped from body');
+
+// 2. Test fallback ctx.skills.register() path
+let fallbackSkill = null;
+dshPlugin.apply({
+  skills: {
+    register(skill) {
+      fallbackSkill = skill;
+    },
+  },
+});
+assert.ok(fallbackSkill);
+assert.equal(fallbackSkill.name, 'autoresearch');
+assert.equal(fallbackSkill.source, 'bundled');
+
+// 3. Ensure OpenCode root entrypoint remains unaffected
+assert.equal(openCodePlugin.id, 'autoresearch');
+assert.equal(typeof openCodePlugin.server, 'function');
+assert.equal(typeof openCodePlugin.setup, 'function');
+"""
+        proc = subprocess.run(
+            ["node", "--input-type=module", "-e", node_script],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, f"Node Cordis plugin test failed:\n{proc.stderr}\n{proc.stdout}")
+
     def test_hermes_plugin_registers_skill_with_pathlib_path(self) -> None:
         yaml_path = REPO_ROOT / ".hermes-plugin/plugin.yaml"
         init_path = REPO_ROOT / ".hermes-plugin/__init__.py"
@@ -257,7 +351,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
         self.assertIsNone(hook(is_first_turn=True, platform="subagent"))
         self.assertIsNone(hook(is_first_turn=False, platform="cli"))
 
-    def test_all_22_hosts_have_bilingual_install_guides_and_core_docs(self) -> None:
+    def test_all_23_hosts_have_bilingual_install_guides_and_core_docs(self) -> None:
         self.assertTrue((REPO_ROOT / "docs/install/README.md").is_file())
         self.assertTrue((REPO_ROOT / "docs/zh/install/README.md").is_file())
 
@@ -279,7 +373,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
 
         valid_anchor_set = set(expected_method_anchors)
         ex_anchor_ref_re = re.compile(r"methods-examples\.md#([a-z0-9_-]+)")
-        for slug in ALL_22_HOST_SLUGS:
+        for slug in ALL_23_HOST_SLUGS:
             en_path = REPO_ROOT / f"docs/install/{slug}.md"
             zh_path = REPO_ROOT / f"docs/zh/install/{slug}.md"
             self.assertTrue(en_path.is_file(), f"Missing EN guide: {slug}")
@@ -477,7 +571,7 @@ class TestManifestsAndBilingual(unittest.TestCase):
             for token in (
                 str(domain_count),
                 str(venue_count),
-                str(len(ALL_22_HOST_SLUGS)),
+                str(len(ALL_23_HOST_SLUGS)),
                 str(state_count),
                 version_str,
                 "22.20",

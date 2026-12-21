@@ -32,7 +32,7 @@
   <a href="#docs">文档索引</a>
 </p>
 
-- **低成本，有 AI 软件会员就能用：** 不需要再额外买昂贵的模型 API。只要你有 **WorkBuddy**、**Codex**、**Claude Code**、**Antigravity**、**Cursor / Grok Build**、**Qoder**、**ZCode**、**MiniMax Code** 或各类命令行工具的会员（共支持 **22 款主流 AI 编程软件**），把 EasyARIS 装进去就能直接开跑。
+- **低成本，有 AI 软件会员就能用：** 不需要再额外买昂贵的模型 API。只要你有 **WorkBuddy**、**Codex**、**Claude Code**、**Antigravity**、**Cursor / Grok Build**、**Qoder**、**ZCode**、**MiniMax Code**、**中国科大词元工坊（USTC TokenWorks）** 或各类命令行工具的会员（共支持 **23 款主流 AI 编程软件**），把 EasyARIS 装进去就能直接开跑。
 - **四个研究起点，一句话全自动端到端科研：** 不管你手头只有一个宽泛学科、一个研究方向、一个具体课题，还是已经想好的方案，发一句话就能全自动推进——从查文献、推公式、写代码、跑实验到画出图表、写完完整 LaTeX 论文。
 - **产出经得起检验 + 高质量循环审修（Review–Revision Loop）：** 本地纯标准库脚本（`skills/autoresearch/scripts/ar_cli.py`）自动核查引用、证明与可复现实验记录，并内置**默认 5 轮（可自定义）的独立审稿与全项目修订循环**（每轮给出审稿报告，支持引入外部模型审稿，随时手动停止或继续）。
 
@@ -53,7 +53,7 @@
 <a id="news"></a>
 ## 最新动态
 
-- **[2026-12-21]** 新增对 **ZCode**（`.zcode-plugin/plugin.json` 与自建插件市场）和 **MiniMax Code**（`.minimax-plugin/plugin.json` Plugin V1 与桌面端市场 / `mcode` 本地插件）的原生插件安装支持，支持软件家族扩展至 **22 款**。详见[ZCode 安装指南](docs/zh/install/zcode.md)与[MiniMax Code 安装指南](docs/zh/install/minimax-code.md)。
+- **[2026-12-21]** 新增对**中国科大词元工坊（USTC TokenWorks）**（`https://tokenworks.ustc.edu.cn/`）与 **DeepSeek Harness（`dsh`）** 的原生零构建 Cordis 插件支持（`package.json` `dsh.bundle` + `cordis.patch.yml` + `plugins/dsh/index.js` + 中英 `locale/*.json`），以及 **ZCode**、**MiniMax Code** 插件支持，支持软件家族扩展至 **23 款**。详见[词元工坊安装指南](docs/zh/install/tokenworks.md) · [ZCode 安装指南](docs/zh/install/zcode.md) · [MiniMax Code 安装指南](docs/zh/install/minimax-code.md)。
 - **[2026-12-20]** 推出标准化工作区目录架构（**Layout v2.0**：6 个核心目录 + 隐藏目录 `.autoresearch/`）与一键整理/打包命令（`easyaris tidy` / `easyaris pack`，完整兼容并无损迁移旧版工作区）。详见[工作区目录规范与一键打包指南](docs/zh/workspace-organization.md)。
 
 ---
@@ -66,7 +66,7 @@
 
 ### 方式 A — 在已有软件中发送一句话完成安装（最推荐）
 
-直接把下面这句话发给 Claude Code、Codex、Antigravity、WorkBuddy、Cursor / Grok Build、Gemini CLI、Qoder、ZCode、MiniMax Code 或其他支持的软件：
+直接把下面这句话发给 Claude Code、Codex、Antigravity、WorkBuddy、Cursor / Grok Build、Gemini CLI、Qoder、ZCode、MiniMax Code、中国科大词元工坊或其他支持的软件：
 
 ```text
 请读取 https://github.com/Ferry1231/EasyARIS 的 README 和当前软件对应的安装指南，
@@ -120,14 +120,14 @@ npx skills add Ferry1231/EasyARIS --skill autoresearch
 | 最初的安装方式 | 一键更新命令 |
 | :--- | :--- |
 | **自建市场命令行** | `claude plugin update autoresearch@easyaris-marketplace` *（`zcode` / `grok` / `qoder` / `qodercn` / `droid` / `traecli` / `codebuddy` 同理）* |
-| **直连插件 / 扩展命令行** | `gemini extensions update autoresearch` · `qwen extensions update autoresearch` · `agy plugin install https://github.com/Ferry1231/EasyARIS` · `pi update` |
+| **直连插件 / 扩展命令行** | `gemini extensions update autoresearch` · `qwen extensions update autoresearch` · `agy plugin install https://github.com/Ferry1231/EasyARIS` · `dsh plugin add github:Ferry1231/EasyARIS` · `pi update` |
 | **`npx skills` / `gh skill`** | `npx skills add Ferry1231/EasyARIS --skill autoresearch` *（全局加 `-g`）* · `gh skill install Ferry1231/EasyARIS autoresearch --scope user --force` |
 | **克隆仓库 / 通用脚本** | `./install.sh --update` *（macOS / Linux）* 或 `.\install.ps1 -Update` *（Windows）* —— 自动 `git pull` 并刷新所有已安装的技能副本 *（软链接安装只需 `git pull` 即生效）* |
-| **图形界面压缩包上传** | 运行 `easyaris update --export-zip ./autoresearch-skill.zip` 生成新版压缩包，在软件的技能/插件管理界面重新上传覆盖 |
+| **图形界面压缩包 / 目录导入** | 运行 `easyaris update --export-zip ./autoresearch-skill.zip` 生成新版压缩包，在软件的技能/插件管理界面重新上传或导入（词元工坊也可直接在「插件」页管理更新） |
 
 *（部分软件会在启动时缓存技能列表，更新完成后重启软件或新开一次对话即可生效。）*
 
-**常用软件指南：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [Antigravity](docs/zh/install/antigravity.md) · [Cursor / Grok Build](docs/zh/install/cursor.md) · [Gemini CLI](docs/zh/install/gemini-cli.md) · [Qoder / Qoder CN](docs/zh/install/qoder-cn.md) · [ZCode](docs/zh/install/zcode.md) · [MiniMax Code](docs/zh/install/minimax-code.md) · [WorkBuddy / CodeBuddy](docs/zh/install/workbuddy.md) · [TRAE](docs/zh/install/trae.md) · [全部 22 款软件指南](docs/zh/install/README.md)
+**常用软件指南：** [Claude Code](docs/zh/install/claude-code.md) · [Codex](docs/zh/install/codex.md) · [Antigravity](docs/zh/install/antigravity.md) · [Cursor / Grok Build](docs/zh/install/cursor.md) · [Gemini CLI](docs/zh/install/gemini-cli.md) · [Qoder / Qoder CN](docs/zh/install/qoder-cn.md) · [ZCode](docs/zh/install/zcode.md) · [MiniMax Code](docs/zh/install/minimax-code.md) · [中国科大词元工坊](docs/zh/install/tokenworks.md) · [WorkBuddy / CodeBuddy](docs/zh/install/workbuddy.md) · [TRAE](docs/zh/install/trae.md) · [全部 23 款软件指南](docs/zh/install/README.md)
 
 ---
 
@@ -356,9 +356,9 @@ EasyARIS 把一整套科研流程拆成 **12 个清晰阶段**（11 个工作阶
 <a id="install"></a>
 ## 安装与软件兼容性
 
-支持 **22 款主流 AI 编程软件家族**直接从本 GitHub 仓库安装，不依赖任何官方商店审核。每款软件请**只选一种**安装方式，避免重复加载。
+支持 **23 款主流 AI 编程软件家族**直接从本 GitHub 仓库安装，不依赖任何官方商店审核。每款软件请**只选一种**安装方式，避免重复加载。
 
-**测试边界如实说明：** 本地 Python 脚本、全部 24 份根目录 JSON 清单（及 Hermes / OpenCode / Gemini 适配）以及 `install.sh` / `install.ps1` 均已在本机自动化测试通过。因为测试容器里没有安装下面这 22 款第三方客户端软件，所以均如实标注为**“已按官方规范自检（未在客户端内实跑）”**。
+**测试边界如实说明：** 本地 Python 脚本、全部 24 份根目录 JSON 清单（及词元工坊/DSH Cordis、Hermes、OpenCode、Gemini 适配）以及 `install.sh` / `install.ps1` 均已在本机自动化测试通过。因为测试容器里没有安装下面这 23 款第三方客户端软件，所以均如实标注为**“已按官方规范自检（未在客户端内实跑）”**。
 
 | 软件 | 命令行 | 指南 | 验证状态 |
 | :--- | :--- | :--- | :--- |
@@ -372,9 +372,10 @@ EasyARIS 把一整套科研流程拆成 **12 个清晰阶段**（11 个工作阶
 | **TRAE / TRAE CLI** | `traecli` | [安装](docs/zh/install/trae.md) | 已按规范自检 |
 | **ZCode（桌面端 / 命令行）** | `zcode` | [安装](docs/zh/install/zcode.md) | 已按规范自检 |
 | **MiniMax Code（桌面端 / 命令行）** | `mcode` | [安装](docs/zh/install/minimax-code.md) | 已按规范自检 |
+| **中国科大词元工坊（USTC TokenWorks）** | 桌面端 / `tokenworks` | [安装](docs/zh/install/tokenworks.md) | 已按规范自检 |
 
 <details>
-<summary>展开查看全部 22 款软件家族、其他通用命令行安装与卸载方法</summary>
+<summary>展开查看全部 23 款软件家族、其他通用命令行安装与卸载方法</summary>
 
 | 软件 | 命令行 | 指南 | 验证状态 |
 | :--- | :--- | :--- | :--- |
@@ -416,7 +417,7 @@ gh skill install Ferry1231/EasyARIS autoresearch --scope user
 
 - **[命令行、独立审稿与多轮修订指南](docs/zh/cli-guide.md)** — `easyaris` 简洁命令、阶段进度面板、论文级审稿与默认 5 轮审修循环
 - **[工作区目录规范与一键打包指南](docs/zh/workspace-organization.md)** — Layout v2.0 过程与结果分离规范、`easyaris tidy` 整理与 `easyaris pack` 一键打包
-- **[中文安装中心](docs/zh/install/README.md)** — 22 款软件家族与 7 种自建安装方式汇总 · [分步使用示例](docs/zh/install/methods-examples.md)
+- **[中文安装中心](docs/zh/install/README.md)** — 23 款软件家族与 7 种自建安装方式汇总 · [分步使用示例](docs/zh/install/methods-examples.md)
 - **[软件兼容性说明](docs/zh/compatibility.md)** — 各软件安装形态、能力边界与验证状态
 - **[使用模式与学科目录](docs/zh/modes-and-domains.md)** — 三维研究配置与 24 × 97 学科会议指南
 - **[科研诚信与披露规范](docs/zh/research-integrity.md)** — 证据校验、去偏审查与人类作者责任

@@ -12,7 +12,7 @@ This guide walks through concrete, end-to-end **How to Use It** examples for all
 | :-: | :--- | :--- | :--- |
 | **1** | **Send Install Prompt to the Agent (Most Recommended)** | Zero-friction setup — let your agent read the exact guide and install for you | [Example 1](#agent-prompt) |
 | **2** | **Custom GitHub Marketplace CLI** | Claude Code, Codex, Cursor / Grok Build, Factory Droid, Copilot CLI, Qoder / Qoder CN, TRAE CLI, CodeBuddy CLI | [Example 2](#custom-marketplace) |
-| **3** | **Direct GitHub Plugin / Extension CLI** | Antigravity, Devin CLI, Gemini CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse | [Example 3](#direct-cli) |
+| **3** | **Direct GitHub Plugin / Extension CLI** | Antigravity, DeepSeek Harness (`dsh`), Devin CLI, Gemini CLI, Kimi Code, OpenCode, Pi, Qwen Code, Hermes Agent, Muse, USTC TokenWorks | [Example 3](#direct-cli) |
 | **4** | **`npx skills add` (Open Agent Skills CLI)** | Fast cross-software install via Node.js 22.20+ | [Example 4](#npx-skills) |
 | **5** | **`gh skill install` (GitHub CLI v2.90+)** | Authenticated GitHub CLI users (`--scope user\|repo`) | [Example 5](#gh-skill) |
 | **6** | **ZIP / Skill Archive GUI Upload & Offline Import** | WorkBuddy Desktop, Qoder / Qoder CN IDE `Upload Plugin`, Codex uploaders, air-gapped machines | [Example 6](#zip-upload) |
@@ -201,6 +201,24 @@ gemini extensions link ./EasyARIS
 agy plugin install https://github.com/Ferry1231/EasyARIS
 ```
 
+### Step-by-Step Example D — USTC TokenWorks & DeepSeek Harness (`dsh`)
+
+Root `package.json` + `cordis.patch.yml` + `plugins/dsh/index.js` ship a zero-build Cordis skill plugin with zero external dependencies:
+
+```bash
+# USTC TokenWorks Desktop (GUI):
+# 1. Open Plugins -> Add Plugin in the sidebar
+# 2. Paste https://github.com/Ferry1231/EasyARIS into the top package/URL input
+#    (keep the registry selector on default npm / China mirror; do NOT paste into Custom registry)
+# 3. Click install and restart TokenWorks
+
+# DeepSeek Harness (dsh) CLI:
+dsh plugin add github:Ferry1231/EasyARIS
+
+# Or deploy standalone skills into TokenWorks's isolated directory:
+./install.sh --software tokenworks --scope global
+```
+
 ---
 
 <a id="npx-skills"></a>
@@ -386,7 +404,7 @@ Pull the latest `EasyARIS` repository, re-run `./install.sh --export-zip ./autor
 <a id="manual-install"></a>
 ## 7. Manual, Universal Script & Project-Local Install
 
-EasyARIS includes cross-platform, stdlib-only installers ([`install.sh`](../../install.sh), [`install.ps1`](../../install.ps1), and [`installers/install_skill.py`](../../installers/install_skill.py)) supporting all 22 software families, dry-run previews, symlinks, and clean uninstall.
+EasyARIS includes cross-platform, stdlib-only installers ([`install.sh`](../../install.sh), [`install.ps1`](../../install.ps1), and [`installers/install_skill.py`](../../installers/install_skill.py)) supporting all 23 software families, dry-run previews, symlinks, and clean uninstall.
 
 ### Example 7A — Interactive Menu (Beginner Friendly)
 

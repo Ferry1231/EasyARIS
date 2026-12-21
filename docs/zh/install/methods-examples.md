@@ -12,7 +12,7 @@
 | :-: | :--- | :--- | :--- |
 | **1** | **向智能体发送安装提示词（最推荐）** | 零门槛、无需记忆路径与命令，直接让智能体读取指南并代为完成安装 | [示例 1](#agent-prompt) |
 | **2** | **自建 GitHub 插件市场命令行** | Claude Code、Codex、Cursor / Grok Build、Factory Droid、Copilot CLI、Qoder / Qoder CN、TRAE CLI、CodeBuddy CLI | [示例 2](#custom-marketplace) |
-| **3** | **从 GitHub 安装原生插件或扩展** | Antigravity、Devin CLI、Gemini CLI、Kimi Code、OpenCode、Pi、Qwen Code、Hermes Agent、Muse | [示例 3](#direct-cli) |
+| **3** | **从 GitHub 安装原生插件或扩展** | Antigravity、DeepSeek Harness（`dsh`）、Devin CLI、Gemini CLI、Kimi Code、OpenCode、Pi、Qwen Code、Hermes Agent、Muse、中国科大词元工坊（USTC TokenWorks） | [示例 3](#direct-cli) |
 | **4** | **`npx skills add` 跨软件命令行** | 已安装 Node.js 22.20 及以上，希望用一条命令安装到多款软件 | [示例 4](#npx-skills) |
 | **5** | **`gh skill install`（GitHub 命令行）** | 已登录 `gh` 2.90 及以上版本的开发者（支持 `--scope user\|repo`） | [示例 5](#gh-skill) |
 | **6** | **ZIP 压缩包图形界面上传与离线导入** | WorkBuddy 桌面端、Qoder / Qoder CN 编辑器上传插件、桌面/网页上传界面、离线内网机器 | [示例 6](#zip-upload) |
@@ -201,6 +201,25 @@ gemini extensions link ./EasyARIS
 agy plugin install https://github.com/Ferry1231/EasyARIS
 ```
 
+### 示例 3D：中国科大词元工坊（USTC TokenWorks）与 DeepSeek Harness（`dsh`）
+
+仓库根目录的 `package.json`、`cordis.patch.yml` 与 `plugins/dsh/index.js` 已提供零依赖、免编译的原生 Cordis 组合包插件：
+
+```bash
+# 中国科大词元工坊桌面端（图形界面）：
+# 1. 在左侧栏打开「插件 -> 添加插件」
+# 2. 在顶部「包名、GitHub 仓库地址或本地目录路径」栏粘贴：
+#    https://github.com/Ferry1231/EasyARIS
+#    （下方安装源保持默认 npm 官方源或大陆镜像，切勿填进「自定义地址」栏）
+# 3. 点击安装并按提示重启词元工坊
+
+# DeepSeek Harness (dsh) 命令行：
+dsh plugin add github:Ferry1231/EasyARIS
+
+# 或通过通用脚本部署至词元工坊独立技能目录：
+./install.sh --software tokenworks --scope global
+```
+
 ---
 
 <a id="npx-skills"></a>
@@ -386,7 +405,7 @@ python3 ~/.claude/skills/autoresearch/scripts/ar_cli.py infer \
 <a id="manual-install"></a>
 ## 七、通用脚本、软链接与项目内置手动部署
 
-仓库自带纯标准库实现的跨平台安装脚本（[`install.sh`](../../../install.sh)、[`install.ps1`](../../../install.ps1) 与 [`installers/install_skill.py`](../../../installers/install_skill.py)），完整覆盖 22 款软件，支持试运行预览、软链接同步与一键卸载。
+仓库自带纯标准库实现的跨平台安装脚本（[`install.sh`](../../../install.sh)、[`install.ps1`](../../../install.ps1) 与 [`installers/install_skill.py`](../../../installers/install_skill.py)），完整覆盖 23 款软件，支持试运行预览、软链接同步与一键卸载。
 
 ### 示例 7A：交互式编号菜单（新手友好）
 

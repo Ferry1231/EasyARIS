@@ -49,6 +49,7 @@ export interface DshBridgeConfig {
 }
 
 export const name = "autoresearch-bridge";
+export const inject = ["tools"];
 
 export function apply(ctx: any, config: DshBridgeConfig = {}): void {
   const pythonBin = config.pythonBin ?? "python3";
@@ -59,39 +60,41 @@ export function apply(ctx: any, config: DshBridgeConfig = {}): void {
     name: "autoresearch_cli",
     description:
       "Run deterministic autoresearch-skill CLI subcommands (probe, infer, catalog, init, track, state, validate, run, tidy, pack, handoff, fig-render, paper-audit, release).",
-    inputSchema: {
-      type: "object",
-      properties: {
-        command: {
-          type: "string",
-          enum: [
-            "probe",
-            "infer",
-            "catalog",
-            "init",
-            "track",
-            "state",
-            "validate",
-            "run",
-            "tidy",
-            "pack",
-            "handoff",
-            "fig-render",
-            "paper-audit",
-            "release",
-          ],
-        },
-        args: {
-          type: "array",
-          items: { type: "string" },
-          default: [],
-        },
-        cwd: {
-          type: "string",
-        },
+    parameters: {
+      command: {
+        type: "string",
+        required: true,
+        enum: [
+          "probe",
+          "infer",
+          "catalog",
+          "init",
+          "track",
+          "state",
+          "validate",
+          "run",
+          "tidy",
+          "pack",
+          "handoff",
+          "fig-render",
+          "paper-audit",
+          "release",
+        ],
+        description: "Deterministic EasyARIS CLI subcommand to invoke.",
       },
-      required: ["command"],
-      additionalProperties: false,
+      args: {
+        type: "array",
+        items: { type: "string" },
+        description: "Additional CLI arguments forwarded to ar_cli.py.",
+      },
+      cwd: {
+        type: "string",
+        description: "Optional working directory for command execution.",
+      },
+    },
+    output: {
+      schema: { type: "string" },
+      render: (_args: ArCliToolInput, value: string) => [{ type: "text", text: value }],
     },
     async execute(input: ArCliToolInput) {
       const cliArgs = [cliPath, input.command, ...(input.args ?? [])];
@@ -100,11 +103,11 @@ export function apply(ctx: any, config: DshBridgeConfig = {}): void {
         timeout: timeoutMs,
         maxBuffer: 8 * 1024 * 1024,
       });
-      return {
+      return JSON.stringify({
         ok: true,
         stdout: stdout.trim(),
         stderr: stderr.trim(),
-      };
+      });
     },
   });
 

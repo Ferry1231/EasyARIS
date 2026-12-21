@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "EasyARIS 自主科研（AutoResearch）",
+    "description": "面向 24 个一级学科的一句话端到端自主科研技能，内置去会议偏置文献检索、可复现实验执行、审稿修改闭环与论文写作交付。",
+    "detail": "docs/zh/install/tokenworks.md"
+  }
+}

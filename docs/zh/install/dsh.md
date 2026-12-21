@@ -2,10 +2,10 @@
 
 [英文版](../../install/dsh.md) | **中文版** | [返回安装中心](README.md) | [分步使用示例](methods-examples.md)
 
-- **命令行入口：** `dsh`
-- **本仓库内置清单：** `skills/autoresearch/SKILL.md` 以及可选 Cordis 命令行桥接插件 `plugins/dsh/`
-- **全局技能路径：** `~/.agents/skills/autoresearch`
-- **项目内置路径：** `<repo>/.agents/skills/autoresearch`
+- **命令行入口：** `dsh` *（若使用中国科大词元工坊桌面版，请直接查看 [中国科大词元工坊安装指南](tokenworks.md)）*
+- **本仓库内置清单：** `package.json`（含 `dsh.bundle`）、`cordis.patch.yml`、`plugins/dsh/index.js`、`skills/autoresearch/SKILL.md` 及可选 Cordis 工具桥接插件 `plugins/dsh/src/index.ts`
+- **全局技能路径：** `~/.dsh/skills/autoresearch` 与 `~/.agents/skills/autoresearch`
+- **项目内置路径：** `<repo>/.dsh/skills/autoresearch` 与 `<repo>/.agents/skills/autoresearch`
 - **是否需要官方市场审核：** 否（全部直接基于 `Ferry1231/EasyARIS` 自建市场或仓库安装）
 - **运行前置条件：** 系统已安装 Python 3.10 及以上版本（无需额外安装第三方 Python 库）
 
@@ -21,9 +21,15 @@
 
 详细分步示例见：[向智能体发送安装提示词示例](methods-examples.md#agent-prompt)。
 
-## 方式 2：命令行技能部署与可选原生 Cordis 工具桥接插件（`plugins/dsh/`）
+## 方式 2：原生零构建 Cordis 组合包插件与可选命令行工具桥接
+
+EasyARIS 根目录已内置零依赖、免编译的原生 Cordis 组合包配置（`package.json` + `cordis.patch.yml` + `plugins/dsh/index.js`），无需额外构建步骤即可直接安装：
 
 ```bash
+# 直接从 GitHub 安装原生 DSH 插件
+dsh plugin add github:Ferry1231/EasyARIS
+
+# 或部署独立技能副本至 ~/.dsh/skills/autoresearch
 git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 ./install.sh --software dsh --target-dir ~/.dsh/skills
@@ -32,7 +38,7 @@ cd EasyARIS
 cd plugins/dsh && npm install && npm run build
 ```
 
-为 `dsh` 命令行部署技能目录，并可选编译 `plugins/dsh/` 将 `skills/autoresearch/scripts/ar_cli.py` 封装为结构化 `autoresearch_cli` 工具。
+自动通过 `ctx.skills` 注册 `skills/autoresearch/SKILL.md`（随包优先级 `600`），并可选编译 `plugins/dsh/` 将 `skills/autoresearch/scripts/ar_cli.py` 封装为结构化 `autoresearch_cli` 工具。
 
 详细分步示例见：[从 GitHub 安装原生插件命令行示例](methods-examples.md#direct-cli)。
 

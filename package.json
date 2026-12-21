@@ -1,16 +1,41 @@
 {
   "name": "autoresearch",
   "version": "0.3.0",
-  "description": "EasyARIS AutoResearch Skill and runtime bootstrap for OpenCode and Pi coding agents",
+  "description": "EasyARIS AutoResearch Skill and native plugin bundle for USTC TokenWorks, DeepSeek Harness (dsh), OpenCode, and Pi",
   "type": "module",
+  "icon": "./assets/readme/logo.png",
   "main": ".opencode/plugins/autoresearch.js",
+  "exports": {
+    ".": "./.opencode/plugins/autoresearch.js",
+    "./.opencode/plugins/autoresearch.js": "./.opencode/plugins/autoresearch.js",
+    "./dsh": "./plugins/dsh/index.js",
+    "./dsh/icon": "./assets/readme/logo.png",
+    "./dsh/locale/*.json": "./locale/*.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/readme/logo.png",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.1 <1.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Ferry1231/EasyARIS.git"
   },
+  "homepage": "https://ferry1231.github.io/EasyARIS/",
   "license": "MIT",
   "keywords": [
     "pi-package",
+    "dsh",
+    "dsh-plugin",
+    "tokenworks",
+    "ustc-tokenworks",
     "agent-skills",
     "autoresearch",
     "scientific-research",

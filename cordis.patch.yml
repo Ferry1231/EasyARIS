@@ -1,0 +1,5 @@
+# EasyARIS AutoResearch Cordis bundle patch for USTC TokenWorks and DeepSeek Harness (dsh).
+# Registers the zero-build bundled skill provider from package export `autoresearch/dsh`.
+- insert:
+    - id: easyaris-autoresearch
+      name: autoresearch/dsh

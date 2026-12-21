@@ -4,7 +4,7 @@ window.EASYARIS_DATA = {
   "repo": "Ferry1231/EasyARIS",
   "domain_count": 24,
   "venue_count": 97,
-  "software_count": 22,
+  "software_count": 23,
   "script_count": 22,
   "domains": [
     {
@@ -2546,9 +2546,9 @@ window.EASYARIS_DATA = {
       "slug": "dsh",
       "name": "DeepSeek Harness",
       "cli": "dsh",
-      "channel_en": "Universal Script + Cordis",
-      "channel_zh": "通用脚本 + Cordis 桥接",
-      "install_cmd": "./install.sh --software dsh --target-dir ~/.dsh/skills",
+      "channel_en": "Native Cordis Bundle Plugin",
+      "channel_zh": "原生零构建 Cordis 插件",
+      "install_cmd": "dsh plugin add github:Ferry1231/EasyARIS\n# Or standalone skill copy:\n./install.sh --software dsh --target-dir ~/.dsh/skills",
       "update_cmd": "./install.sh --update --software dsh --target-dir ~/.dsh/skills",
       "skill_dir": "~/.dsh/skills/autoresearch",
       "featured": false
@@ -2573,6 +2573,17 @@ window.EASYARIS_DATA = {
       "install_cmd": "git clone https://github.com/Ferry1231/EasyARIS.git && cd EasyARIS\n./install.sh --software minimax-code --scope global --install-plugin\nmcode plugin enable autoresearch@local",
       "update_cmd": "./install.sh --update --software minimax-code --install-plugin",
       "skill_dir": "~/.agents/skills/autoresearch",
+      "featured": true
+    },
+    {
+      "slug": "tokenworks",
+      "name": "USTC TokenWorks (词元工坊)",
+      "cli": "tokenworks",
+      "channel_en": "Native Cordis Plugin (Plugins UI / Skills)",
+      "channel_zh": "原生零构建 Cordis 插件（插件页 / 技能）",
+      "install_cmd": "# USTC TokenWorks GUI: Plugins -> Add Plugin -> paste:\nhttps://github.com/Ferry1231/EasyARIS\n# (Keep default npm/mirror registry; or standalone copy:)\n./install.sh --software tokenworks --scope global",
+      "update_cmd": "./install.sh --update --software tokenworks",
+      "skill_dir": "tokenworks-desktop-harness/skills/autoresearch",
       "featured": true
     }
   ]

@@ -16,14 +16,14 @@ EasyARIS 严格遵循如实标注原则：**除非在本地真实安装并运行
 | **未内置领域与期刊会议识别及自动定制**（`mode_router.py`、`init_project.py`、`catalog_manager.py`） | **已本地实测通过** | 端到端测试：自动识别未收录领域与期刊、生成工作区局部配置与 `.md` 风格指南、`state resume` 断点恢复与 `release` 打包 |
 | **24 个内置一级学科 × 97 个顶会顶刊风格目录** | **已本地实测通过** | 自动化目录完整性与风格指南检查（`tests/test_modes_and_catalog.py`） |
 | **科研诚信校验机制**（`state_manager.py`、`ledger_validator.py`、`run_recorder.py`、`handoff_builder.py`） | **已本地实测通过** | 回归测试：未解决严重问题拦截、拒绝虚构高分绕过、假设变更过期传播、实验运行记录校验、盲审材料去偏 |
-| **22 款软件通用安装器与压缩包导出**（`installers/install_skill.py`、`install.sh`、`install.ps1`） | **已本地实测通过** | 覆盖全部 22 款软件家族（含 `codebuddy`、`qoder`、`qoder-cn`、`zcode`、`minimax-code` 命令行目标、`--software`、`--install-plugin` 与各 CLI 别名）的试运行、复制、软链接、路径去重、卸载与纯净压缩包导出测试 |
-| **仓库根目录全部插件与自建市场清单**（24 份 JSON 清单含 7 套自建市场 + Hermes / OpenCode / Gemini 适配文件） | **已完成本地语法与路径校验** | JSON / YAML / JS / Python 语法检查及引用路径存在性测试（`tests/test_manifests_and_bilingual.py`） |
+| **23 款软件通用安装器与压缩包导出**（`installers/install_skill.py`、`install.sh`、`install.ps1`） | **已本地实测通过** | 覆盖全部 23 款软件家族（含 `codebuddy`、`qoder`、`qoder-cn`、`zcode`、`minimax-code`、`tokenworks` 目标、`--software`、`--install-plugin` 与各别名）的试运行、复制、软链接、路径去重、卸载与纯净压缩包导出测试 |
+| **仓库根目录全部插件与自建市场清单**（24 份 JSON 清单含 7 套自建市场 + 词元工坊/DSH Cordis 组合包与 Hermes / OpenCode / Gemini 适配文件） | **已完成本地语法与注册校验** | JSON / YAML / JS / Python 语法检查、引用路径校验及 Cordis / Hermes 技能注册测试（`tests/test_manifests_and_bilingual.py`） |
 
 ---
 
-## 二、22 款 AI 编程软件兼容性矩阵（覆盖桌面端、编辑器与命令行）
+## 二、23 款 AI 编程软件兼容性矩阵（覆盖桌面端、编辑器与命令行）
 
-> **如实说明：** 当前隔离测试容器内未安装以下 22 款第三方 AI 编程软件，因此其实际运行状态均如实标注为**“按官方规范适配（未在本机实测）”**；仓库内的所有插件清单、目录结构与安装脚本路径均已通过本地自动化校验。
+> **如实说明：** 当前隔离测试容器内未安装以下 23 款第三方 AI 编程软件，因此其实际运行状态均如实标注为**“按官方规范适配（未在本机实测）”**；仓库内的所有插件清单、Cordis/Hermes 入口脚本、目录结构与安装路径均已通过本地自动化校验。
 
 | 序号 | 软件名称 | 命令行入口 | 自建市场 / 原生插件清单 | 技能目录（全局 / 项目内置） | 盲审隔离方式 | 实测状态 | 中文安装指南 |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -43,12 +43,13 @@ EasyARIS 严格遵循如实标注原则：**除非在本地真实安装并运行
 | 14 | **Hermes Agent** | `hermes` | `.hermes-plugin/plugin.yaml` + `__init__.py` | `~/.hermes/skills/` · `.hermes/skills/` | 子代理隔离（自动跳过子代理引导注入） | 按官方规范适配（未在本机实测） | [安装文档](install/hermes.md) |
 | 15 | **Muse** | `muse` | `.muse-plugin/plugin.json` | `~/.muse/skills/` · `.muse/skills/` | 新建独立会话或独立视角复核 | 按官方规范适配（未在本机实测） | [安装文档](install/muse.md) |
 | 16 | **TRAE / TRAE CLI** | `traecli`（`trae-cli`） | `.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json` | `~/.trae/skills/` · `.trae/skills/` | 新建隔离终端/对话或独立视角复核 | 按官方规范适配（未在本机实测） | [安装文档](install/trae.md) |
-| 17 | **DeepSeek Harness（`dsh`）** | `dsh` | 标准技能结构 + 可选 `plugins/dsh/` 桥接 | `--target-dir` 或 `~/.agents/skills/` | 新建独立会话或独立视角复核 | 按官方规范适配（未在本机实测） | [安装文档](install/dsh.md) |
+| 17 | **DeepSeek Harness（`dsh`）** | `dsh` | `package.json`（`dsh.bundle`）+ `cordis.patch.yml` + `plugins/dsh/index.js` | `~/.dsh/skills/` · `.dsh/skills/`（或 `~/.agents/skills/`） | 新建独立会话、子代理或独立视角复核 | 按官方规范适配（未在本机实测） | [安装文档](install/dsh.md) |
 | 18 | **WorkBuddy / CodeBuddy Code CLI** | `codebuddy` | `.codebuddy-plugin/marketplace.json` + `plugin.json` + 压缩包 | `~/.workbuddy/skills/` · `~/.codebuddy/skills/` | 新建隔离终端/对话或独立视角复核 | 按官方规范适配（未在本机实测） | [安装文档](install/workbuddy.md) |
 | 19 | **Qoder 国际版** | `qoder`（`qodercli`） | `.qoder-plugin/marketplace.json` + `plugin.json` | `~/.qoder/skills/` · `.qoder/skills/` | 新建隔离终端/对话或独立视角复核 | 按官方规范适配（未在本机实测） | [安装文档](install/qoder.md) |
 | 20 | **Qoder CN 国内版** | `qodercn`（`qoderclicn`） | `.qoder-plugin/marketplace.json` + `plugin.json` | `~/.qoder-cn/skills/` · `.qoder/skills/` | 新建隔离终端/对话或独立视角复核 | 按官方规范适配（未在本机实测） | [安装文档](install/qoder-cn.md) |
 | 21 | **ZCode（桌面端 / 命令行）** | `zcode` | `.zcode-plugin/plugin.json` + `.claude-plugin/marketplace.json` | `~/.zcode/skills/` · `.zcode/skills/` | 原生 ZCode 子代理、新建任务或独立视角复核 | 按官方规范适配（未在本机实测） | [安装文档](install/zcode.md) |
 | 22 | **MiniMax Code（桌面端 / 命令行）** | `mcode` | `.minimax-plugin/plugin.json`（Plugin V1）+ `.claude-plugin/marketplace.json` | `~/.agents/skills/` · `.minimax/skills/`（+ `~/.minimax/plugins/`） | 原生子代理、无头命令行 `mcode exec` 或独立视角复核 | 按官方规范适配（未在本机实测） | [安装文档](install/minimax-code.md) |
+| 23 | **中国科大词元工坊（USTC TokenWorks）** | 桌面端 / `tokenworks` | `package.json`（`dsh.bundle`）+ `cordis.patch.yml` + `plugins/dsh/index.js` + `locale/*.json` | `tokenworks-desktop-harness/skills/` · `.dsh/skills/`（或 `~/.agents/skills/`） | 新建桌面独立会话、子代理或独立视角复核 | 按官方规范适配（未在本机实测） | [安装文档](install/tokenworks.md) |
 
 ---
 

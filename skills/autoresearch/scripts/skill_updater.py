@@ -48,7 +48,7 @@ IGNORE_PATTERNS = shutil.ignore_patterns(
     "*.tmp",
 )
 
-# Canonical global skill paths across all 22 supported AI coding software families
+# Canonical global skill paths across all 23 supported AI coding software families
 GLOBAL_SKILL_RELATIVE_PATHS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("agents", (".agents", "skills", "autoresearch")),
     ("claude-code", (".claude", "skills", "autoresearch")),
@@ -67,6 +67,7 @@ GLOBAL_SKILL_RELATIVE_PATHS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("hermes", (".hermes", "skills", "autoresearch")),
     ("muse", (".muse", "skills", "autoresearch")),
     ("trae", (".trae", "skills", "autoresearch")),
+    ("dsh", (".dsh", "skills", "autoresearch")),
     ("workbuddy", (".workbuddy", "skills", "autoresearch")),
     ("codebuddy", (".codebuddy", "skills", "autoresearch")),
     ("qoder", (".qoder", "skills", "autoresearch")),
@@ -89,6 +90,7 @@ WORKSPACE_SKILL_RELATIVE_PATHS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("hermes", (".hermes", "skills", "autoresearch")),
     ("muse", (".muse", "skills", "autoresearch")),
     ("trae", (".trae", "skills", "autoresearch")),
+    ("dsh", (".dsh", "skills", "autoresearch")),
     ("workbuddy", (".workbuddy", "skills", "autoresearch")),
     ("codebuddy", (".codebuddy", "skills", "autoresearch")),
     ("qoder", (".qoder", "skills", "autoresearch")),
@@ -214,13 +216,35 @@ def inspect_installed_skill(skill_dir: Path) -> dict[str, Any]:
     }
 
 
+def _tokenworks_candidate_skill_paths(home_dir: Path, home_override: Path | None) -> list[Path]:
+    paths: list[Path] = []
+    if home_override is None:
+        tw_env = os.environ.get("TOKENWORKS_DATA_DIR")
+        if tw_env:
+            paths.append(Path(tw_env).expanduser().resolve() / "skills" / "autoresearch")
+        appdata = os.environ.get("APPDATA")
+        if appdata:
+            paths.append(Path(appdata).expanduser().resolve() / "tokenworks-desktop-harness" / "skills" / "autoresearch")
+        xdg_cfg = os.environ.get("XDG_CONFIG_HOME")
+        if xdg_cfg:
+            paths.append(Path(xdg_cfg).expanduser().resolve() / "tokenworks-desktop-harness" / "skills" / "autoresearch")
+    paths.extend(
+        [
+            home_dir / ".config" / "tokenworks-desktop-harness" / "skills" / "autoresearch",
+            home_dir / "Library" / "Application Support" / "tokenworks-desktop-harness" / "skills" / "autoresearch",
+            home_dir / "AppData" / "Roaming" / "tokenworks-desktop-harness" / "skills" / "autoresearch",
+        ]
+    )
+    return paths
+
+
 def discover_installed_skills(
     *,
     home: Path | None = None,
     workspace: Path | None = None,
     include_active: bool = True,
 ) -> list[dict[str, Any]]:
-    """Find installed EasyARIS autoresearch skill copies across all 22 software paths."""
+    """Find installed EasyARIS autoresearch skill copies across all 23 software paths."""
     home_dir = _resolve_home(home)
     found: list[dict[str, Any]] = []
     seen_raw: set[Path] = set()
@@ -244,6 +268,9 @@ def discover_installed_skills(
 
     for label, rel_parts in GLOBAL_SKILL_RELATIVE_PATHS:
         _consider(label, home_dir.joinpath(*rel_parts))
+
+    for tw_path in _tokenworks_candidate_skill_paths(home_dir, home):
+        _consider("tokenworks", tw_path)
 
     # Also detect manual Claude Code and local MiniMax Code plugin copies if present
     claude_plugin_skill = home_dir / ".claude" / "plugins" / "autoresearch" / "skills" / "autoresearch"
@@ -818,7 +845,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo", default=DEFAULT_REPO, help="GitHub owner/repo (default: Ferry1231/EasyARIS)")
     parser.add_argument("--source", type=Path, default=None, help="Local EasyARIS repo dir, skill dir, or .zip archive (offline update)")
     parser.add_argument("--target", dest="targets", action="append", type=Path, default=None, help="Explicit installed skill path to update (repeatable)")
-    parser.add_argument("--all-installed", action="store_true", help="Auto-detect and update all installed EasyARIS skill copies across all 22 software paths")
+    parser.add_argument("--all-installed", action="store_true", help="Auto-detect and update all installed EasyARIS skill copies across all 23 software paths")
     parser.add_argument("--export-zip", type=Path, default=None, help="Also export a fresh autoresearch-skill.zip for GUI Upload Skill tools")
     parser.add_argument("--home", type=Path, default=None, help="Override home directory (useful for testing)")
     parser.add_argument("-w", "--workspace", type=Path, default=None, help="Optional project directory to also scan for project-local skill installs")

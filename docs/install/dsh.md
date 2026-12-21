@@ -2,10 +2,10 @@
 
 **English** | [Chinese](../zh/install/dsh.md) | [Back to Installation Hub](README.md) | [Step-by-Step Examples](methods-examples.md)
 
-- **CLI Command / Binary:** `dsh`
-- **Repository Manifests Used:** `skills/autoresearch/SKILL.md` plus optional Cordis CLI bridge `plugins/dsh/`
-- **Global Skill Path:** `~/.agents/skills/autoresearch`
-- **Project-Local Skill Path:** `<repo>/.agents/skills/autoresearch`
+- **CLI Command / Binary:** `dsh` *(for USTC TokenWorks Desktop, see [USTC TokenWorks Installation Guide](tokenworks.md))*
+- **Repository Manifests Used:** `package.json` (`dsh.bundle`), `cordis.patch.yml`, `plugins/dsh/index.js`, `skills/autoresearch/SKILL.md`, plus optional Cordis tool bridge `plugins/dsh/src/index.ts`
+- **Global Skill Paths:** `~/.dsh/skills/autoresearch` and `~/.agents/skills/autoresearch`
+- **Project-Local Skill Paths:** `<repo>/.dsh/skills/autoresearch` and `<repo>/.agents/skills/autoresearch`
 - **Official Marketplace Review Required:** None (installed directly from `Ferry1231/EasyARIS`)
 - **Prerequisite:** Python 3.10+ on `PATH` (no third-party Python dependencies required)
 
@@ -21,18 +21,24 @@ Read and follow the installation instructions from https://raw.githubusercontent
 
 How to use it: [Agent Prompt Walkthrough](methods-examples.md#agent-prompt).
 
-## Option 2: CLI Skill Registration + Optional Native Cordis Tool Bridge (`plugins/dsh/`)
+## Option 2: Native Zero-Build Cordis Bundle Plugin + Optional CLI Tool Bridge
+
+EasyARIS exposes a zero-dependency Cordis bundle plugin directly at the repository root (`package.json` + `cordis.patch.yml` + `plugins/dsh/index.js`) with no build script required:
 
 ```bash
+# Native DSH profile plugin install directly from GitHub
+dsh plugin add github:Ferry1231/EasyARIS
+
+# Or deploy standalone skill files into ~/.dsh/skills/autoresearch
 git clone https://github.com/Ferry1231/EasyARIS.git
 cd EasyARIS
 ./install.sh --software dsh --target-dir ~/.dsh/skills
 
-# Optional: build the Cordis defineTool bridge for dsh CLI
+# Optional: build the typed Cordis defineTool bridge for dsh CLI
 cd plugins/dsh && npm install && npm run build
 ```
 
-Installs the skill directory for `dsh` CLI and optionally exposes `skills/autoresearch/scripts/ar_cli.py` as a typed `autoresearch_cli` Cordis tool with zero duplicated workflow logic.
+Registers `skills/autoresearch/SKILL.md` on `ctx.skills` at bundled rank (`600`) with zero duplicated workflow logic, and optionally compiles `plugins/dsh/` to expose `skills/autoresearch/scripts/ar_cli.py` as a typed `autoresearch_cli` Cordis tool.
 
 How to use it: [Direct GitHub Plugin / Extension CLI Example](methods-examples.md#direct-cli).
 

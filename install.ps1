@@ -1,8 +1,9 @@
 <#
 .SYNOPSIS
-  Universal Windows PowerShell installer for EasyARIS AutoResearch Skill (22 AI coding tools).
+  Universal Windows PowerShell installer for EasyARIS AutoResearch Skill (23 AI coding tools).
 .EXAMPLE
   .\install.ps1 -Software claude-code -Scope global -InstallPlugin
+  .\install.ps1 -Software tokenworks -Scope global
   .\install.ps1 -Software zcode -Scope global
   .\install.ps1 -Software minimax-code -Scope global -InstallPlugin
   .\install.ps1 -Software qoder -Scope global
@@ -15,11 +16,11 @@ param(
   [ValidateSet(
     "claude-code", "antigravity", "codex", "cursor", "devin", "factory-droid",
     "gemini-cli", "github-copilot", "grok-build", "kimi-code", "opencode",
-    "pi", "qwen-code", "hermes", "muse", "trae", "dsh", "workbuddy", "codebuddy",
+    "pi", "qwen-code", "hermes", "muse", "trae", "dsh", "tokenworks", "workbuddy", "codebuddy",
     "qoder", "qoder-cn", "zcode", "minimax-code", "agents", "all",
     "claude", "agy", "cursor-agent", "droid", "gemini", "copilot",
-    "grok", "kimi", "qwen", "trae-cli", "traecli", "workbuddy-cli",
-    "qodercli", "qodercn", "qoderclicn", "zcode-cli", "z-code", "minimax", "mcode"
+    "grok", "kimi", "qwen", "trae-cli", "traecli", "ustc-tokenworks", "token-works", "ciyuangongfang",
+    "workbuddy-cli", "qodercli", "qodercn", "qoderclicn", "zcode-cli", "z-code", "minimax", "mcode"
   )]
   [string]$Software = "",
   [ValidateSet("global", "workspace")]
@@ -78,10 +79,11 @@ if (-not $Software -and -not $ExportZip -and -not $Update) {
   Write-Host "  22) Qoder CN / China Edition (~/.qoder-cn/skills)"
   Write-Host "  23) ZCode (~/.zcode/skills)"
   Write-Host "  24) MiniMax Code (+ Local V1 Plugin ~/.minimax/plugins)"
-  Write-Host "  25) All supported software"
-  Write-Host "  26) Export clean .zip bundle"
-  Write-Host "  27) Update EasyARIS (git pull + refresh installed skills)"
-  $Choice = Read-Host "Choice [1-27] (default 1)"
+  Write-Host "  25) USTC TokenWorks (%APPDATA%\tokenworks-desktop-harness\skills)"
+  Write-Host "  26) All supported software"
+  Write-Host "  27) Export clean .zip bundle"
+  Write-Host "  28) Update EasyARIS (git pull + refresh installed skills)"
+  $Choice = Read-Host "Choice [1-28] (default 1)"
   if (-not $Choice) { $Choice = "1" }
   switch ($Choice) {
     "1"  { $Software = "agents" }
@@ -108,9 +110,10 @@ if (-not $Software -and -not $ExportZip -and -not $Update) {
     "22" { $Software = "qoder-cn" }
     "23" { $Software = "zcode" }
     "24" { $Software = "minimax-code"; $InstallPlugin = $true }
-    "25" { $Software = "all"; $InstallPlugin = $true }
-    "26" { $ExportZip = ".\autoresearch-skill.zip" }
-    "27" { $Update = $true }
+    "25" { $Software = "tokenworks" }
+    "26" { $Software = "all"; $InstallPlugin = $true }
+    "27" { $ExportZip = ".\autoresearch-skill.zip" }
+    "28" { $Update = $true }
     default { Write-Error "Invalid choice: $Choice"; exit 1 }
   }
 }

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Cross-platform universal installer for EasyARIS AutoResearch Skill across 22 AI coding tools.
+"""Cross-platform universal installer for EasyARIS AutoResearch Skill across 23 AI coding tools.
 
 Python 3.10+ standard library only. Supports:
   - Software: claude-code, antigravity, codex, cursor, devin, factory-droid, gemini-cli,
               github-copilot, grok-build, kimi-code, opencode, pi, qwen-code, hermes,
-              muse, trae, dsh, workbuddy, codebuddy, qoder, qoder-cn, zcode, minimax-code,
-              agents, all
+              muse, trae, dsh, tokenworks, workbuddy, codebuddy, qoder, qoder-cn, zcode,
+              minimax-code, agents, all
   - Scopes: global, workspace
   - Modes: copy (default; safest on Windows/sandboxes), symlink (optional on Unix)
-  - Extras: --legacy-codex, --install-plugin (Claude Code & MiniMax Code), --target-dir (dsh/custom)
+  - Extras: --legacy-codex, --install-plugin (Claude Code & MiniMax Code), --target-dir (dsh/tokenworks/custom)
   - Utilities: --export-zip <path>, --dry-run, --uninstall
 """
 
@@ -48,6 +48,7 @@ SUPPORTED_HOSTS = (
     "muse",
     "trae",
     "dsh",
+    "tokenworks",
     "workbuddy",
     "codebuddy",
     "qoder",
@@ -70,6 +71,9 @@ HOST_ALIASES: dict[str, str] = {
     "qwen": "qwen-code",
     "trae-cli": "trae",
     "traecli": "trae",
+    "ustc-tokenworks": "tokenworks",
+    "token-works": "tokenworks",
+    "ciyuangongfang": "tokenworks",
     "workbuddy-cli": "codebuddy",
     "qodercli": "qoder",
     "qodercn": "qoder-cn",
@@ -154,6 +158,12 @@ HOST_NATIVE_TIPS: dict[str, str] = {
         "TRAE CLI (`traecli` / TraeCode CLI 2.0) also supports custom GitHub marketplace install: "
         "`traecli plugin marketplace add Ferry1231/EasyARIS` then `traecli plugin install autoresearch@easyaris-marketplace`."
     ),
+    "tokenworks": (
+        "USTC TokenWorks (Desktop v0.2.201+ / DeepSeek Harness runtime) supports native zero-build GitHub plugin install: "
+        "open sidebar Plugins -> Add Plugin and paste `https://github.com/Ferry1231/EasyARIS` "
+        "(keep the default npm/China mirror source; do NOT paste the GitHub URL into Custom registry), "
+        "or import `skills/autoresearch/` via Skills -> Import Folder."
+    ),
     "workbuddy": (
         "WorkBuddy Desktop supports GUI ZIP upload (`./install.sh --export-zip ./autoresearch-skill.zip`). "
         "For WorkBuddy / CodeBuddy Code CLI (`codebuddy`), also run `--software codebuddy` or "
@@ -209,6 +219,27 @@ def _resolve_home(home_override: Path | None) -> Path:
     return Path.home().resolve()
 
 
+def _resolve_tokenworks_data_dir(home_dir: Path, home_override: Path | None) -> Path:
+    """Resolve USTC TokenWorks isolated DSH runtime directory across Windows/macOS/Linux."""
+    if home_override is None:
+        env_dir = os.environ.get("TOKENWORKS_DATA_DIR")
+        if env_dir:
+            return Path(env_dir).expanduser().resolve()
+    if sys.platform == "win32":
+        if home_override is None:
+            appdata = os.environ.get("APPDATA")
+            if appdata:
+                return Path(appdata).expanduser().resolve() / "tokenworks-desktop-harness"
+        return home_dir / "AppData" / "Roaming" / "tokenworks-desktop-harness"
+    if sys.platform == "darwin":
+        return home_dir / "Library" / "Application Support" / "tokenworks-desktop-harness"
+    if home_override is None:
+        xdg_cfg = os.environ.get("XDG_CONFIG_HOME")
+        if xdg_cfg:
+            return Path(xdg_cfg).expanduser().resolve() / "tokenworks-desktop-harness"
+    return home_dir / ".config" / "tokenworks-desktop-harness"
+
+
 def resolve_target_paths(
     host: str,
     scope: str,
@@ -216,6 +247,7 @@ def resolve_target_paths(
     workspace_dir: Path | None = None,
     legacy_codex: bool = False,
     target_dir: Path | None = None,
+    home_override: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Compute exact destination paths for a given host and scope."""
     host = normalize_host(host)
@@ -382,6 +414,17 @@ def resolve_target_paths(
         else:
             dest = home_dir / ".agents" / "skills" / "autoresearch"
         targets.append({"host": "dsh", "kind": "skill", "path": dest})
+
+    elif host == "tokenworks":
+        if target_dir is not None:
+            dest = target_dir.expanduser().resolve()
+            if dest.name != "autoresearch":
+                dest = dest / "autoresearch"
+        elif ws is not None:
+            dest = ws / ".dsh" / "skills" / "autoresearch"
+        else:
+            dest = _resolve_tokenworks_data_dir(home_dir, home_override) / "skills" / "autoresearch"
+        targets.append({"host": "tokenworks", "kind": "skill", "path": dest})
 
     else:
         raise ValueError(f"Unknown host: {host!r}")
@@ -589,6 +632,7 @@ def run_installer(
             workspace_dir=workspace,
             legacy_codex=legacy_codex,
             target_dir=target_dir,
+            home_override=home,
         ):
             dest: Path = target["path"]
             if dest in seen_destinations:
@@ -622,9 +666,9 @@ def run_installer(
 
             if host == "dsh" and not uninstall:
                 notes.append(
-                    "DeepSeek Harness (dsh): register the copied skill path in your dsh skill paths "
-                    f"({dest}) and optionally install the Cordis bridge plugin in plugins/dsh/ "
-                    "(`cd plugins/dsh && npm install && npm run build`)."
+                    "DeepSeek Harness (dsh): copied skill to "
+                    f"{dest}. You can also install the zero-build native Cordis skill bundle directly via "
+                    "`dsh plugin add github:Ferry1231/EasyARIS` (uses root `package.json` + `cordis.patch.yml`)."
                 )
             elif host in HOST_NATIVE_TIPS and not uninstall:
                 tip = HOST_NATIVE_TIPS[host]
@@ -753,6 +797,7 @@ def run_updater(
             workspace_dir=workspace,
             legacy_codex=legacy_codex,
             target_dir=target_dir,
+            home_override=home,
         ):
             dest: Path = target["path"]
             if dest in seen_dests:
@@ -827,7 +872,7 @@ def run_updater(
 def main(argv: list[str] | None = None) -> int:
     valid_choices = sorted(set(SUPPORTED_HOSTS) | set(HOST_ALIASES.keys()) | {"all"})
     parser = argparse.ArgumentParser(
-        description="Install, update, uninstall, or package EasyARIS AutoResearch Skill across 22 AI coding tools."
+        description="Install, update, uninstall, or package EasyARIS AutoResearch Skill across 23 AI coding tools."
     )
     parser.add_argument(
         "--software",
@@ -860,7 +905,7 @@ def main(argv: list[str] | None = None) -> int:
         "--target-dir",
         type=Path,
         default=None,
-        help="Custom target directory (used for dsh skill registration)",
+        help="Custom target directory (used for dsh / tokenworks skill registration)",
     )
     parser.add_argument(
         "--export-zip",

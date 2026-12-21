@@ -32,7 +32,7 @@
   <a href="#docs">Docs</a>
 </p>
 
-- **Low-cost — works with your existing AI subscription:** No extra inference API bill required. Install EasyARIS directly into **WorkBuddy**, **Codex**, **Claude Code**, **Antigravity**, **Cursor / Grok Build**, **Qoder**, **ZCode**, **MiniMax Code**, or your favorite CLI tool (**22 AI software families** supported).
+- **Low-cost — works with your existing AI subscription:** No extra inference API bill required. Install EasyARIS directly into **WorkBuddy**, **Codex**, **Claude Code**, **Antigravity**, **Cursor / Grok Build**, **Qoder**, **ZCode**, **MiniMax Code**, **USTC TokenWorks**, or your favorite CLI tool (**23 AI software families** supported).
 - **One sentence, four starting points, full end-to-end output:** Start with just a broad discipline, a rough direction, a concrete topic, or your own specific idea. One sentence drives literature search, derivation/coding, experiments, figures, and a complete LaTeX paper.
 - **Verifiable outputs + multi-round Review–Revision Loop:** Local zero-dependency Python checks (`skills/autoresearch/scripts/ar_cli.py`) guard citations, proofs, and reproducible experiment runs — paired with a domain-routed independent review & whole-project revision loop (**default 5 rounds**, customizable, with a report after every round and external-model review support).
 
@@ -53,7 +53,7 @@
 <a id="news"></a>
 ## News
 
-- **[2026-12-21]** Added native plugin and installation support for **ZCode** (`.zcode-plugin/plugin.json` + self-hosted marketplace) and **MiniMax Code** (`.minimax-plugin/plugin.json` Plugin V1 + Desktop marketplace / `mcode` local plugin), expanding EasyARIS to **22 AI coding software families**. See [ZCode Guide](docs/install/zcode.md) · [MiniMax Code Guide](docs/install/minimax-code.md).
+- **[2026-12-21]** Added native zero-build Cordis plugin support for **USTC TokenWorks** (`https://tokenworks.ustc.edu.cn/`) and **DeepSeek Harness (`dsh`)** (`package.json` `dsh.bundle` + `cordis.patch.yml` + `plugins/dsh/index.js` + bilingual `locale/*.json`), alongside **ZCode** and **MiniMax Code**, expanding EasyARIS to **23 AI coding software families**. See [USTC TokenWorks Guide](docs/install/tokenworks.md) · [ZCode Guide](docs/install/zcode.md) · [MiniMax Code Guide](docs/install/minimax-code.md).
 - **[2026-12-20]** Standardized workspace directory layout (**Layout v2.0**: 6 clean top-level folders + hidden `.autoresearch/`) and added one-click workspace organization & deliverables packaging (`easyaris tidy` / `easyaris pack`, with safe migration for legacy workspaces). See [Workspace Organization & Packaging](docs/workspace-organization.md).
 
 ---
@@ -66,7 +66,7 @@ Pick **one** installation method for your software (avoid stacking a native plug
 
 ### Option A — Ask your current agent to install it (Most Recommended)
 
-Paste this prompt into Claude Code, Codex, Antigravity, WorkBuddy, Cursor / Grok Build, Gemini CLI, Qoder, ZCode, MiniMax Code, or any compatible coding software:
+Paste this prompt into Claude Code, Codex, Antigravity, WorkBuddy, Cursor / Grok Build, Gemini CLI, Qoder, ZCode, MiniMax Code, USTC TokenWorks, or any compatible coding software:
 
 ```text
 Install EasyARIS from https://github.com/Ferry1231/EasyARIS.
@@ -122,14 +122,14 @@ When EasyARIS gets new features or bug fixes, update your installed skill using 
 | How you installed | Update command |
 | :--- | :--- |
 | **Custom Marketplace CLI** | `claude plugin update autoresearch@easyaris-marketplace` *(or `zcode` / `grok` / `qoder` / `qodercn` / `droid` / `traecli` / `codebuddy`)* |
-| **Direct Plugin / Extension CLI** | `gemini extensions update autoresearch` · `qwen extensions update autoresearch` · `agy plugin install https://github.com/Ferry1231/EasyARIS` · `pi update` |
+| **Direct Plugin / Extension CLI** | `gemini extensions update autoresearch` · `qwen extensions update autoresearch` · `agy plugin install https://github.com/Ferry1231/EasyARIS` · `dsh plugin add github:Ferry1231/EasyARIS` · `pi update` |
 | **`npx skills` / `gh skill`** | `npx skills add Ferry1231/EasyARIS --skill autoresearch` *(add `-g` for global)* · `gh skill install Ferry1231/EasyARIS autoresearch --scope user --force` |
 | **Cloned repo / universal script** | `./install.sh --update` *(macOS/Linux)* or `.\install.ps1 -Update` *(Windows)* — runs `git pull` and refreshes all installed copies *(symlinks update on `git pull` automatically)* |
-| **GUI ZIP upload** | Run `easyaris update --export-zip ./autoresearch-skill.zip` and re-upload the ZIP in your software's Skill / Plugin menu |
+| **GUI ZIP / Folder upload** | Run `easyaris update --export-zip ./autoresearch-skill.zip` and re-upload/re-import in your software's Skill / Plugin menu (USTC TokenWorks also updates directly in **Plugins**) |
 
 *(Restart your AI software or open a fresh session afterward if it caches skills at startup.)*
 
-**Software guides:** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [Antigravity](docs/install/antigravity.md) · [Cursor / Grok Build](docs/install/cursor.md) · [Gemini CLI](docs/install/gemini-cli.md) · [Qoder](docs/install/qoder.md) · [ZCode](docs/install/zcode.md) · [MiniMax Code](docs/install/minimax-code.md) · [WorkBuddy / CodeBuddy](docs/install/workbuddy.md) · [TRAE](docs/install/trae.md) · [All 22 software guides](docs/install/README.md)
+**Software guides:** [Claude Code](docs/install/claude-code.md) · [Codex](docs/install/codex.md) · [Antigravity](docs/install/antigravity.md) · [Cursor / Grok Build](docs/install/cursor.md) · [Gemini CLI](docs/install/gemini-cli.md) · [Qoder](docs/install/qoder.md) · [ZCode](docs/install/zcode.md) · [MiniMax Code](docs/install/minimax-code.md) · [USTC TokenWorks](docs/install/tokenworks.md) · [WorkBuddy / CodeBuddy](docs/install/workbuddy.md) · [TRAE](docs/install/trae.md) · [All 23 software guides](docs/install/README.md)
 
 ---
 
@@ -358,9 +358,9 @@ Human authors always hold final responsibility for correctness, novelty, and ven
 <a id="install"></a>
 ## Installation and compatibility
 
-EasyARIS supports **22 AI coding software families** directly from GitHub (no official store review needed). Pick **one** installation method per tool to avoid duplicates.
+EasyARIS supports **23 AI coding software families** directly from GitHub (no official store review needed). Pick **one** installation method per tool to avoid duplicates.
 
-**Honest testing note:** All local Python scripts, all 24 JSON plugin/marketplace manifests (+ Hermes/OpenCode/Gemini adapters), and `install.sh` / `install.ps1` are **tested locally**. Because our isolated Linux test container does not have the 22 third-party apps installed, every tool below is honestly marked **`Manifest / installer checked (not locally run)`**.
+**Honest testing note:** All local Python scripts, all 24 JSON plugin/marketplace manifests (+ USTC TokenWorks/DSH Cordis, Hermes, OpenCode, and Gemini adapters), and `install.sh` / `install.ps1` are **tested locally**. Because our isolated Linux test container does not have the 23 third-party apps installed, every tool below is honestly marked **`Manifest / installer checked (not locally run)`**.
 
 | Software | CLI | Guide | Status |
 | :--- | :--- | :--- | :--- |
@@ -374,9 +374,10 @@ EasyARIS supports **22 AI coding software families** directly from GitHub (no of
 | **TRAE / TRAE CLI** | `traecli` | [Install](docs/install/trae.md) | Manifest / installer checked |
 | **ZCode (Desktop / CLI)** | `zcode` | [Install](docs/install/zcode.md) | Manifest / installer checked |
 | **MiniMax Code (Desktop / CLI)** | `mcode` | [Install](docs/install/minimax-code.md) | Manifest / installer checked |
+| **USTC TokenWorks (Desktop)** | GUI / `tokenworks` | [Install](docs/install/tokenworks.md) | Manifest / installer checked |
 
 <details>
-<summary>View all 22 supported software families, alternative CLI installers, and uninstall commands</summary>
+<summary>View all 23 supported software families, alternative CLI installers, and uninstall commands</summary>
 
 | Software | CLI | Dedicated Guide | Verification Status |
 | :--- | :--- | :--- | :--- |
@@ -418,7 +419,7 @@ Full 7-method hub & compatibility breakdown: [docs/install/README.md](docs/insta
 
 - **CLI Usage, Review & Multi-Round Revision Guide:** [docs/cli-guide.md](docs/cli-guide.md)
 - **Workspace Organization & One-Click Packaging (Layout v2.0):** [docs/workspace-organization.md](docs/workspace-organization.md)
-- **Installation Hub (22 Software Tools · 7 Methods):** [docs/install/README.md](docs/install/README.md) · [Step-by-Step Examples](docs/install/methods-examples.md)
+- **Installation Hub (23 Software Tools · 7 Methods):** [docs/install/README.md](docs/install/README.md) · [Step-by-Step Examples](docs/install/methods-examples.md)
 - **Compatibility & Verification Matrix:** [docs/compatibility.md](docs/compatibility.md)
 - **Usage Modes & 24 × 97 Discipline Catalog:** [docs/modes-and-domains.md](docs/modes-and-domains.md)
 - **Research Integrity & AI Disclosure Policy:** [docs/research-integrity.md](docs/research-integrity.md)

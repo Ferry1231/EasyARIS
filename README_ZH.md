@@ -53,7 +53,7 @@
 <a id="news"></a>
 ## 最新动态
 
-- **[2026-12-21]** 内外审稿体系全面升级为**并行多性格审稿面板**（内循环 `RED_TEAM` / `VERIFY` 与外循环 `peer-review` / `review-loop` 均支持 4 种互补审稿性格倾向与反平均汇总，详见 `handoff panel` / `handoff aggregate` / `review-loop record-panel`）；同步修复了多轮审修循环因仅凭确定性预检导致首轮误早停、PDF 页脚页码误报段落孤行以及外部 Markdown 表格审稿被拆成上百条误报问题。详见[命令行使用指南](docs/zh/cli-guide.md)。
+- **[2026-12-21]** 内外审稿体系全面升级为**并行多性格审稿面板**（内循环 `RED_TEAM` / `VERIFY` 与外循环 `peer-review` / `review-loop` 均支持 4 类互补审稿视角与反平均汇总，详见 `handoff panel` / `handoff aggregate` / `review-loop record-panel`）。详见[命令行使用指南](docs/zh/cli-guide.md)。
 - **[2026-12-21]** 新增对**中国科大词元工坊（USTC TokenWorks）**（`https://tokenworks.ustc.edu.cn/`）与 **DeepSeek Harness（`dsh`）** 的原生零构建 Cordis 插件支持（`package.json` `dsh.bundle` + `cordis.patch.yml` + `plugins/dsh/index.js` + 中英 `locale/*.json`），以及 **ZCode**、**MiniMax Code** 插件支持，支持软件家族扩展至 **23 款**。详见[词元工坊安装指南](docs/zh/install/tokenworks.md) · [ZCode 安装指南](docs/zh/install/zcode.md) · [MiniMax Code 安装指南](docs/zh/install/minimax-code.md)。
 - **[2026-12-20]** 推出标准化工作区目录架构（**Layout v2.0**：6 个核心目录 + 隐藏目录 `.autoresearch/`）与一键整理/打包命令（`easyaris tidy` / `easyaris pack`，完整兼容并无损迁移旧版工作区）。详见[工作区目录规范与一键打包指南](docs/zh/workspace-organization.md)。
 

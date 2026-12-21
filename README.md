@@ -53,7 +53,7 @@
 <a id="news"></a>
 ## News
 
-- **[2026-12-21]** Upgraded both inner (`RED_TEAM` / `VERIFY`) and outer (`peer-review` / `review-loop`) reviews to **parallel multi-persona review panels** (4 distinct reviewing dispositions with zero-averaging meta-synthesis via `handoff panel` / `handoff aggregate` / `review-loop record-panel`), fixed Round-1 premature loop early-stopping on deterministic pre-audit, fixed PDF page-footer false positives in `paper_auditor.py`, and upgraded external Markdown/table review parsing. See [CLI Guide](docs/cli-guide.md).
+- **[2026-12-21]** Upgraded both inner (`RED_TEAM` / `VERIFY`) and outer (`peer-review` / `review-loop`) reviews to **parallel multi-persona review panels** (4 distinct reviewing dispositions with zero-averaging meta-synthesis via `handoff panel` / `handoff aggregate` / `review-loop record-panel`). See [CLI Guide](docs/cli-guide.md).
 - **[2026-12-21]** Added native zero-build Cordis plugin support for **USTC TokenWorks** (`https://tokenworks.ustc.edu.cn/`) and **DeepSeek Harness (`dsh`)** (`package.json` `dsh.bundle` + `cordis.patch.yml` + `plugins/dsh/index.js` + bilingual `locale/*.json`), alongside **ZCode** and **MiniMax Code**, expanding EasyARIS to **23 AI coding software families**. See [USTC TokenWorks Guide](docs/install/tokenworks.md) · [ZCode Guide](docs/install/zcode.md) · [MiniMax Code Guide](docs/install/minimax-code.md).
 - **[2026-12-20]** Standardized workspace directory layout (**Layout v2.0**: 6 clean top-level folders + hidden `.autoresearch/`) and added one-click workspace organization & deliverables packaging (`easyaris tidy` / `easyaris pack`, with safe migration for legacy workspaces). See [Workspace Organization & Packaging](docs/workspace-organization.md).
 

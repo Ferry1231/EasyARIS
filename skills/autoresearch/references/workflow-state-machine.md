@@ -89,15 +89,15 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 
 ### State 5: `RED_TEAM`
 - **Entry:** Formal plan and claim ledger exist.
-- **Role:** `Critical Reviewer` (strictly isolated via [handoff-protocol.md](handoff-protocol.md)).
+- **Role:** Parallel Multi-Persona Review Panel (`adversarial_skeptic`, `empirical_pragmatist`, `novelty_positioning_referee`, plus optional `constructive_strategist` in `deep` mode — strictly isolated via [handoff-protocol.md](handoff-protocol.md)).
 - **Actions:**
-  1. Build a stripped blind-review packet: `ar_cli.py handoff build --workspace <ws> --role critical_reviewer --round <r>`.
-  2. Execute isolated critique searching for same-class bound mismatches, trivial baselines, hidden regularity assumptions, degenerate toy traps, and budget/information-model mismatches.
-  3. Write `process/review/reviews/REV-<id>.json` with structured issues (`blocker`, `major`, `minor`).
+  1. Build parallel stripped blind-review packets: `ar_cli.py handoff panel --workspace <ws> --role critical_reviewer --round <r> [--preset standard|deep|single]`.
+  2. Dispatch panelists concurrently in isolated contexts (or sequential persona passes disclosing `sequential_role_simulation` on single-thread UIs) searching for same-class bound mismatches, trivial baselines, hidden regularity assumptions, degenerate toy traps, single-venue tunnel vision, and budget/information-model mismatches.
+  3. Write one `process/review/reviews/REV-r<r>-<persona>.json` per panelist and synthesize via `ar_cli.py handoff aggregate --workspace <ws> --round <r> --files ...` into `process/review/reviews/REV-r<r>-panel.json` (preserving every unique blocker/major without vote dilution).
 - **Exit / Backtrack:**
   - If blockers expose a fatal flaw in topic viability -> backtrack to `SCOUT` (or `DECIDE` to pivot).
   - If blockers expose ambiguous definitions/assumptions -> backtrack to `SPECIFY`, increment assumption versions, and run `ar_cli.py validate --propagate-stale`.
-  - Advance to `EXECUTE` with `G2_specification = pass` only after concrete attempts to break the plan, explicit rejection criteria and zero open blockers or majors. Return an unfair comparison or unfalsifiable test to `SPECIFY`.
+  - Advance to `EXECUTE` with `G2_specification = pass` only after concrete attempts to break the plan, explicit rejection criteria and zero open blockers or majors across the aggregated panel. Return an unfair comparison or unfalsifiable test to `SPECIFY`.
 
 ### State 6: `EXECUTE`
 - **Entry:** Specification cleared red-team audit.
@@ -112,15 +112,15 @@ Every state transition is validated and persisted atomically by `scripts/state_m
 
 ### State 7: `VERIFY`
 - **Entry:** Execution round produced artifacts.
-- **Roles:** `Independent Verifier` and `Critical Reviewer` (isolated).
+- **Roles:** `Independent Verifier` and Parallel Multi-Persona Review Panel (isolated).
 - **Actions:**
   1. Verify every recorded run manifest and JSON output: `ar_cli.py run check --run-dir <ws>/experiments/runs/<run-id>`.
   2. Re-run deterministic proof/certificate checks (e.g., exact `Fraction` replay, SymPy checks, or multi-seed reproduction) from a clean context.
-  3. Build an isolated verification/review packet (`ar_cli.py handoff build --role independent_verifier` / `critical_reviewer`).
+  3. Build parallel isolated verification/review panel packets (`ar_cli.py handoff panel --role critical_reviewer` / `--role independent_verifier`) and aggregate panel verdicts via `ar_cli.py handoff aggregate`.
   4. Update `process/verification/claims/ledger.jsonl` statuses strictly separating `theory_status` and `experimental_status`.
   5. Run `ar_cli.py validate --workspace <ws> --propagate-stale`.
   6. Write `process/checkpoints/CP_<round>.md`.
-- **Exit:** Verification report and updated claim ledger recorded; advance to `DECIDE` (or loop back to `EXECUTE` for missing diagnostics).
+- **Exit:** Verification report, aggregated panel synthesis, and updated claim ledger recorded; advance to `DECIDE` (or loop back to `EXECUTE` for missing diagnostics).
 
 ### State 8: `DECIDE`
 - **Entry:** Verification complete (or triggered by fatal blocker/budget limit).

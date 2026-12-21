@@ -684,6 +684,7 @@ def get_workspace_config(workspace: str | Path) -> dict[str, Any]:
         "target_venue": state.get("target_venue") or state.get("venue_id") or "generic-preprint",
         "page_limit": page_limit,
         "review_rounds": int(rr_cfg.get("default_rounds", 5)),
+        "review_panel": str(rr_cfg.get("panel_preset", "standard")),
         "max_rounds": int(budget.get("max_rounds", 12)),
         "max_wall_seconds": max_wall,
         "max_hours": round(max_wall / 3600.0, 2),
@@ -697,6 +698,7 @@ def update_workspace_config(
     workspace: str | Path,
     *,
     review_rounds: int | None = None,
+    review_panel: str | None = None,
     max_rounds: int | None = None,
     max_wall_seconds: int | None = None,
     max_hours: float | None = None,
@@ -727,7 +729,7 @@ def update_workspace_config(
             raise ValueError("review_rounds must be between 1 and 50")
         rr_cfg = state.setdefault(
             "review_revision_config",
-            {"default_rounds": 5, "review_mode": "internal", "require_user_continue_each_round": True},
+            {"default_rounds": 5, "panel_preset": "standard", "review_mode": "internal", "require_user_continue_each_round": True},
         )
         old_val = int(rr_cfg.get("default_rounds", 5))
         rr_cfg["default_rounds"] = int(review_rounds)
@@ -753,6 +755,19 @@ def update_workspace_config(
                         f"Workspace default review_rounds set to {review_rounds}; active loop "
                         f"{loop.get('loop_id')} is already on round {cur_r} and was left unchanged."
                     )
+
+    if review_panel is not None:
+        from review_personas import VALID_PANEL_PRESETS  # local import avoids import-order fragility
+
+        if review_panel not in VALID_PANEL_PRESETS:
+            raise ValueError(f"Unsupported review_panel {review_panel!r}; choose from {VALID_PANEL_PRESETS}")
+        rr_cfg = state.setdefault(
+            "review_revision_config",
+            {"default_rounds": 5, "panel_preset": "standard", "review_mode": "internal", "require_user_continue_each_round": True},
+        )
+        old_panel = str(rr_cfg.get("panel_preset", "standard"))
+        rr_cfg["panel_preset"] = review_panel
+        changed["review_panel"] = {"from": old_panel, "to": review_panel}
 
     budget = state.setdefault("budget", {})
     if max_rounds is not None:
@@ -900,7 +915,7 @@ def format_workspace_config(cfg: dict[str, Any], changed: dict[str, Any] | None 
         f"- **Oversight Mode (`mode`):** `{cfg.get('mode')}`",
         f"- **Progression Strategy (`progression_mode`):** `{cfg.get('progression_mode')}`",
         f"- **Domain / Venue:** `{cfg.get('domain_id')}` / `{cfg.get('venue_id') or cfg.get('target_venue')}` (page limit: `{cfg.get('page_limit')}`)",
-        f"- **Review–Revision Default Rounds (`--review-rounds`):** `{cfg.get('review_rounds')}`",
+        f"- **Review–Revision Default Rounds (`--review-rounds`):** `{cfg.get('review_rounds')}` | **Review Panel (`--review-panel`):** `{cfg.get('review_panel', 'standard')}`",
         f"- **Workflow Budget:** `max_rounds={cfg.get('max_rounds')}` | `max_execution_runs={cfg.get('max_execution_runs')}` | `max_wall_seconds={cfg.get('max_wall_seconds')}` ({cfg.get('max_hours')}h)",
     ]
     if cfg.get("active_review_loop"):
@@ -924,11 +939,12 @@ def format_workspace_config(cfg: dict[str, Any], changed: dict[str, Any] | None 
 def main_config(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="easyaris config",
-        description="View or update workspace parameters (review rounds, budget limits, modes, domain/venue, page limit).",
+        description="View or update workspace parameters (review rounds, review panel preset, budget limits, modes, domain/venue, page limit).",
     )
     parser.add_argument("workspace_pos", nargs="?", default=None, help="Optional workspace directory (auto-detected if omitted)")
     parser.add_argument("-w", "--workspace", dest="workspace_opt", default=None, help="Workspace directory")
     parser.add_argument("--review-rounds", "--default-review-rounds", dest="review_rounds", type=int, default=None, help="Default Review–Revision Loop rounds (1-50, default: 5)")
+    parser.add_argument("--review-panel", dest="review_panel", default=None, choices=("standard", "deep", "single"), help="Default parallel multi-persona review panel preset: standard (3), deep (4), single")
     parser.add_argument("--max-rounds", type=int, default=None, help="Maximum research workflow rounds (default: 12)")
     parser.add_argument("--max-runs", "--max-execution-runs", dest="max_runs", type=int, default=None, help="Maximum experiment execution runs (default: 25)")
     parser.add_argument("--max-wall-seconds", type=int, default=None, help="Maximum wall-clock budget in seconds (default: 14400)")
@@ -948,6 +964,7 @@ def main_config(argv: list[str] | None = None) -> int:
             v is not None
             for v in (
                 args.review_rounds,
+                args.review_panel,
                 args.max_rounds,
                 args.max_runs,
                 args.max_wall_seconds,
@@ -964,6 +981,7 @@ def main_config(argv: list[str] | None = None) -> int:
             res = update_workspace_config(
                 ws,
                 review_rounds=args.review_rounds,
+                review_panel=args.review_panel,
                 max_rounds=args.max_rounds,
                 max_wall_seconds=args.max_wall_seconds,
                 max_hours=args.max_hours,

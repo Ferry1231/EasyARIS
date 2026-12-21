@@ -175,6 +175,48 @@ SOS Degree 2 & 0 \\
         self.assertEqual(findings[0]["tail_line"], "here.")
         self.assertEqual(findings[0]["word_count"], 1)
 
+    def test_ignores_standalone_pdf_page_footer_numbers_while_catching_real_orphans(self) -> None:
+        # Page 1 ends with bare footer '6', Page 2 with '10', Page 3 with '- 11 -', Page 4 with 'Page 11',
+        # Page 5 with Roman numeral 'iv', Page 6 with a REAL dangling tail 'here.' right above footer '11'.
+        multi_page = (
+            "This paragraph fills every line cleanly across the entire page width so that no\n"
+            "awkward orphan word exists at the bottom of the paragraph before the footer line\n"
+            "appears cleanly at the bottom margin of the compiled manuscript page.\n"
+            "6\n"
+            "\f"
+            "A second full-width body paragraph ends cleanly at the right margin without any\n"
+            "short trailing word, yet pdftotext appends the page footer directly beneath the\n"
+            "final line of the paragraph block with no intervening blank separator line.\n"
+            "10\n"
+            "\f"
+            "A third body paragraph with balanced line lengths ends evenly right above a\n"
+            "decorated page number footer produced by a conference or journal class style\n"
+            "sheet without leaving any dangling single-word stub in the body text.\n"
+            "- 11 -\n"
+            "\f"
+            "A fourth body paragraph tests explicit Page N footers and QED symbols placed at\n"
+            "the conclusion of a formal proof block spanning multiple full-width lines across\n"
+            "the column right before the footer line.\n"
+            "Q.E.D.\n"
+            "Page 11\n"
+            "\f"
+            "A fifth body paragraph tests lowercase Roman numeral front-matter page footers\n"
+            "appended immediately below the final full-width line of the preface paragraph\n"
+            "without triggering a spurious dangling tail warning in the layout audit.\n"
+            "iv\n"
+            "\f"
+            "This final page intentionally contains a genuine one-word dangling paragraph\n"
+            "tail sitting directly above a standalone numeric page footer so we confirm the\n"
+            "footer is stripped while the real orphan word is still accurately reported\n"
+            "here.\n"
+            "11\n"
+        )
+        findings = detect_dangling_tail_lines(multi_page)
+        self.assertEqual(len(findings), 1, f"Unexpected findings: {findings}")
+        self.assertEqual(findings[0]["page"], 6)
+        self.assertEqual(findings[0]["tail_line"], "here.")
+        self.assertEqual(findings[0]["word_count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -84,7 +84,7 @@ VALID_LIT_STATUSES = {
 
 VALID_ISSUE_SEVERITIES = {"blocker", "major", "minor"}
 VALID_ISSUE_STATUSES = {"open", "resolved", "wontfix_downgraded"}
-VALID_REVIEW_VERDICTS = {"pass", "revise", "pivot", "reject"}
+VALID_REVIEW_VERDICTS = {"pass", "revise", "pivot", "reject", "pending_panel_review"}
 VALID_DECISION_TYPES = {
     "proceed",
     "revise",
@@ -695,6 +695,7 @@ def validate_reviews(workspace: Path) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
     open_blockers: list[dict[str, Any]] = []
+    pending_panel_reviews: list[str] = []
     count = 0
 
     if reviews_dir.exists():
@@ -710,6 +711,11 @@ def validate_reviews(workspace: Path) -> dict[str, Any]:
                     errors.append(f"{rev_file.name}: missing required field {req!r}")
             if rev.get("verdict") not in VALID_REVIEW_VERDICTS:
                 errors.append(f"{rev_file.name}: invalid verdict {rev.get('verdict')!r}")
+            if (
+                rev.get("verdict") == "pending_panel_review"
+                or rev.get("qualitative_review_status") in ("pending_panel_review", "in_progress")
+            ):
+                pending_panel_reviews.append(str(rev.get("review_id", rev_file.stem)))
             if "simulated_score" in rev or rev.get("simulated_score_disallowed") is False:
                 warnings.append(
                     f"{rev_file.name}: contains simulated reviewer score metadata; "
@@ -739,6 +745,7 @@ def validate_reviews(workspace: Path) -> dict[str, Any]:
     return {
         "count": count,
         "open_blockers": open_blockers,
+        "pending_panel_reviews": pending_panel_reviews,
         "errors": errors,
         "warnings": warnings,
     }

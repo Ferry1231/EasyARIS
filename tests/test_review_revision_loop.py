@@ -462,6 +462,231 @@ This is a Strong Accept / Oral (9/10) paper overall, except for two critical gap
             self.assertFalse(audit3["literature"]["single_venue_tunnel_vision"])
             self.assertEqual(audit3["literature"]["other_venue_count"], 1)
 
+    def test_parallel_outer_peer_review_panel_and_anti_premature_loop_early_stop(self) -> None:
+        from _common import read_jsonl
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            ws = root / "ws_panel_loop"
+            shutil.copytree(REPO_ROOT / "tests" / "fixtures" / "smoke_math_project", ws)
+
+            # Mark fixture literature verified_full_text so deterministic pre-audit is 100% clean (0 blockers/majors/minors)
+            lit_path = ws / "process" / "literature" / "ledger.jsonl"
+            lit_entries = read_jsonl(lit_path)
+            for item in lit_entries:
+                item["verification_status"] = "verified_full_text"
+            write_jsonl_atomic(lit_path, lit_entries)
+
+            # 1. Deterministic pre-audit alone MUST emit pending_panel_review (NEVER final 'pass')
+            rev = run_independent_review(ws)
+            self.assertEqual(rev["pre_audit_verdict"], "clean")
+            self.assertEqual(rev["qualitative_review_status"], "pending_panel_review")
+            self.assertEqual(rev["verdict"], "pending_panel_review")
+            self.assertEqual(
+                rev["expected_personas"],
+                ["adversarial_skeptic", "empirical_pragmatist", "novelty_positioning_referee"],
+            )
+            self.assertTrue((ws / rev["panel_manifest"]).is_file())
+            self.assertEqual(validate_workspace(ws)["reviews"]["errors"], [])
+
+            # 2. Starting a 5-round loop with --stop-on-pass MUST NOT converge at Round 1 on deterministic pre-audit!
+            p_start = self._run_easyaris(
+                ["review-loop", "start", "--rounds", "5", "--stop-on-pass", "--json"],
+                cwd=ws,
+            )
+            self.assertEqual(p_start.returncode, 0, p_start.stderr)
+            r1 = json.loads(p_start.stdout)
+            self.assertEqual(r1["current_round"], 1)
+            self.assertEqual(r1["max_rounds"], 5)
+            self.assertEqual(r1["min_rounds"], 2)
+            self.assertEqual(r1["status"], "awaiting_user_decision")
+            self.assertEqual(r1["qualitative_review_status"], "pending_panel_review")
+            self.assertEqual(r1["verdict"], "pending_panel_review")
+            self.assertTrue((ws / r1["panel_manifest"]).is_file())
+
+            # 3. Record Round 1 parallel multi-persona panel where 2 vote pass and 1 catches a blocker
+            r1_panel_file = root / "r1_panel.json"
+            atomic_write_json(
+                r1_panel_file,
+                {
+                    "adversarial_skeptic": {
+                        "verdict": "revise",
+                        "summary": "Found an edge-case range gap in proof derivation.",
+                        "attempted_falsifications": [{"check": "Tested boundary n=2049 underflow"}],
+                        "issues": [
+                            {
+                                "severity": "blocker",
+                                "summary": "Theorem proof fails to guard normal-range underflow at n=2049.",
+                                "recommendation": "Add explicit normal-range guard in proofs/ and re-verify.",
+                            }
+                        ],
+                    },
+                    "empirical_pragmatist": {
+                        "verdict": "pass",
+                        "summary": "Baselines and recorded metrics replay cleanly.",
+                        "attempted_falsifications": [{"check": "Re-ran recorded benchmark"}],
+                        "issues": [],
+                    },
+                    "novelty_positioning_referee": {
+                        "verdict": "pass",
+                        "summary": "Cross-venue and preprint literature coverage is balanced.",
+                        "attempted_falsifications": [{"check": "Checked SIAM and arXiv prior art"}],
+                        "issues": [],
+                    },
+                },
+            )
+            p_rec1 = self._run_easyaris(
+                ["review-loop", "record-panel", "--panel-file", str(r1_panel_file)],
+                cwd=ws,
+            )
+            self.assertEqual(p_rec1.returncode, 0, p_rec1.stderr)
+            rec1 = json.loads(p_rec1.stdout)
+            self.assertEqual(rec1["qualitative_review_status"], "recorded")
+            self.assertEqual(rec1["verdict"], "revise")
+            self.assertEqual(rec1["open_blockers"], 1)
+            self.assertEqual(rec1["unique_critical_preserved"], 1)
+            self.assertEqual(rec1["loop_sync"]["loop_status"], "awaiting_user_decision")
+            r1_report_txt = (ws / r1["report_file"]).read_text(encoding="utf-8")
+            self.assertIn("Multi-Persona Review Panel Synthesis", r1_report_txt)
+            self.assertIn("Panel Disagreements & Unique Catches", r1_report_txt)
+            self.assertIn("normal-range underflow at n=2049", r1_report_txt)
+
+            # 4. Continue to Round 2 (still awaits Round 2 qualitative panel review before converging)
+            p_c2 = self._run_easyaris(
+                ["review-loop", "continue", "--summary", "Added normal-range guard and verified", "--resolve-all", "--json"],
+                cwd=ws,
+            )
+            self.assertEqual(p_c2.returncode, 0, p_c2.stderr)
+            r2 = json.loads(p_c2.stdout)
+            self.assertEqual(r2["current_round"], 2)
+            self.assertEqual(r2["status"], "awaiting_user_decision")
+            self.assertEqual(r2["verdict"], "pending_panel_review")
+
+            # 5. Record unanimous clean Round 2 panel -> now min_rounds=2 & zero open issues -> legitimately converges!
+            r2_panel_file = root / "r2_panel.json"
+            atomic_write_json(
+                r2_panel_file,
+                {
+                    "adversarial_skeptic": {
+                        "verdict": "pass",
+                        "attempted_falsifications": [{"check": "Re-tested n=2049 & boundary x=+-1"}],
+                        "issues": [],
+                    },
+                    "empirical_pragmatist": {
+                        "verdict": "pass",
+                        "attempted_falsifications": [{"check": "Re-checked timing & multi-seed runs"}],
+                        "issues": [],
+                    },
+                    "novelty_positioning_referee": {
+                        "verdict": "pass",
+                        "attempted_falsifications": [{"check": "Confirmed scope matches proved theorem"}],
+                        "issues": [],
+                    },
+                },
+            )
+            p_rec2 = self._run_easyaris(
+                ["review-loop", "record-panel", "--panel-file", str(r2_panel_file)],
+                cwd=ws,
+            )
+            self.assertEqual(p_rec2.returncode, 0, p_rec2.stderr)
+            rec2 = json.loads(p_rec2.stdout)
+            self.assertEqual(rec2["verdict"], "pass")
+            self.assertEqual(rec2["loop_sync"]["loop_status"], "converged")
+            self.assertTrue(rec2["loop_sync"]["converged"])
+            self.assertTrue((ws / rec2["loop_sync"]["final_summary_file"]).is_file())
+
+            # 6. Without --stop-on-pass, a 5-round loop runs all 5 rounds cleanly
+            l5 = start_review_loop(ws, rounds=5, stop_on_pass=False)
+            self.assertEqual(l5["current_round"], 1)
+            self.assertEqual(l5["status"], "awaiting_user_decision")
+            for expected_rnd in (2, 3, 4, 5):
+                nxt = continue_review_loop(ws, revision_summary=f"Completed round {expected_rnd - 1}", resolve_all=True)
+                self.assertEqual(nxt["current_round"], expected_rnd)
+                if expected_rnd < 5:
+                    self.assertEqual(nxt["status"], "awaiting_user_decision")
+                else:
+                    self.assertEqual(nxt["status"], "completed")
+
+    def test_structure_aware_external_review_markdown_parser_avoids_119_bogus_issues(self) -> None:
+        # Modeled on real user external review containing headings, schedule tables, code blocks, and multi-line items
+        complex_md = """---
+title: External Review Notes
+reviewer: Senior Referee
+---
+
+# 审稿与投稿建议
+
+日期：2026-12-17
+目标期刊：SIAM Journal on Numerical Analysis
+评分：6/10
+
+---
+
+## 总体评价
+本文对路径图结构化病态诊断给出了较好的前向误差控制，但核心假设与实验协议仍有关键缺口。
+
+## 投稿时间表
+
+| 阶段 | 截止日期 | 目标里程碑 |
+| :--- | :--- | :--- |
+| 第一阶段 | 2026-12-20 | 补全定理假设与证明 |
+| 第二阶段 | 2026-12-25 | 重跑高精度对照实验 |
+| 第三阶段 | 2026-12-30 | 完成定稿排版 |
+
+## 严重问题
+
+1. **CLM-001 缺少正规数范围边界假设：**
+   在 2049 节点均匀链上存在浮点下溢，证明中未显式声明输入满足正规数下界。
+   - 影响：结论在极小权值区间失效。
+   - 修改建议：在 `plans/PLAN-001.json` 与 `proofs/` 中补齐正规数范围条件并复测。
+
+## 主要问题清单
+
+| 编号 | 严重程度 | 问题描述 | 修改建议 |
+| :--- | :---: | :--- | :--- |
+| E01 | 严重 | 缺少与精确固定谱轨道定理的严格等价证明（CLM-002） | 补写完整推导并在 proofs/ 中给出反例边界 |
+| E02 | 主要 | 实验缺少多种子强基线对比与配对误差棒 | 在 src/ 补跑 5 种子实验并用 run record 记录 |
+| E03 | 次要 | 图 3 坐标轴刻度标签略小 | 在论文排版阶段微调字体大小 |
+
+## 技术附录：复现脚本片段
+
+### 附录 A：示例检查代码
+
+```python
+import math
+for n in [65, 257, 2049]:
+    # This code line must NEVER become an EXT issue!
+    print(n, math.ldexp(1.0, -1022))
+```
+
+### 附录 B：参考链接说明
+- 本节仅记录投稿格式参考，不属于审稿缺陷。
+"""
+        parsed = parse_external_review_text(complex_md)
+        # Must extract ONLY the 4 real issues (1 numbered blocker + 3 rows from the issue table), NOT 119 lines!
+        self.assertEqual(len(parsed["issues"]), 4, f"Unexpected parsed issues: {parsed['issues']}")
+        by_sev = [i["severity"] for i in parsed["issues"]]
+        self.assertEqual(by_sev, ["blocker", "blocker", "major", "minor"])
+        self.assertEqual(parsed["issues"][0]["target_claim_id"], "CLM-001")
+        self.assertIn("补齐正规数范围条件", parsed["issues"][0]["recommendation"])
+        self.assertEqual(parsed["issues"][1]["issue_id"], "E01")
+        self.assertEqual(parsed["issues"][1]["target_claim_id"], "CLM-002")
+        self.assertEqual(parsed["issues"][2]["issue_id"], "E02")
+        self.assertEqual(parsed["issues"][3]["issue_id"], "E03")
+
+        # Verify zero leaked headings, code lines, divider lines, or schedule table rows
+        joined = " ".join(i["summary"] for i in parsed["issues"])
+        for bogus in ("审稿与投稿建议", "投稿时间表", "2026-12-20", "import math", "ldexp", "---", "| :---"):
+            self.assertNotIn(bogus, joined)
+
+        # Inline semicolon-separated --text still parses cleanly into distinct severity items
+        inline_parsed = parse_external_review_text(
+            "Blocker: Theorem 2 misses compactness assumption; Major: add multi-seed baseline on ImageNet-C"
+        )
+        self.assertEqual(len(inline_parsed["issues"]), 2)
+        self.assertEqual(inline_parsed["issues"][0]["severity"], "blocker")
+        self.assertEqual(inline_parsed["issues"][1]["severity"], "major")
+
 
 if __name__ == "__main__":
     unittest.main()

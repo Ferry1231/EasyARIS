@@ -274,18 +274,52 @@ def check_citations_against_bib(tex: str, bib_path: Path | None, filename: str) 
     return issues
 
 
+_PAGE_FOOTER_RE = re.compile(
+    r"^(?:"
+    r"[-–—\[\(]?\s*(?:page|p\.?|pp\.?)?\s*\d{1,4}(?:\s*(?:/|of)\s*\d{1,4})?\s*[-–—\]\)]?"
+    r"|[A-Z]-?\d{1,3}"
+    r")$",
+    re.IGNORECASE,
+)
+_ROMAN_PAGE_FOOTER_RE = re.compile(
+    r"^[-–—\[\(]?\s*(?:m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3}))\s*[-–—\]\)]?$",
+    re.IGNORECASE,
+)
+_NON_PROSE_TAIL_RE = re.compile(
+    r"^(?:\d+\.|Table|Figure|Theorem|Lemma|Proposition|Corollary|Definition|Remark|Proof\.?|References|\(|\[\d+\]|[□■∎]|Q\.?E\.?D\.?)$",
+    re.IGNORECASE,
+)
+
+
+def _is_page_footer_line(line: str, *, allow_roman: bool = False) -> bool:
+    s = line.strip()
+    if not s:
+        return True
+    if _PAGE_FOOTER_RE.fullmatch(s):
+        return True
+    if allow_roman and 1 <= len(s) <= 8 and _ROMAN_PAGE_FOOTER_RE.fullmatch(s):
+        return True
+    return False
+
+
 def detect_dangling_tail_lines(page_text: str) -> list[dict[str, Any]]:
     """Heuristic detector for 1-2 word or split-word dangling paragraph tail lines.
 
     Operates on extracted PDF page text (from pdftotext) or wrapped text paragraphs.
+    Standalone page numbers/footers (e.g. '6', '10', '11', '- 11 -', 'Page 11', 'iv')
+    are stripped before inspecting paragraph endings so footers are never false-flagged.
     """
     findings: list[dict[str, Any]] = []
     # Split pages on form-feed if present
     pages = page_text.split("\f")
     for page_idx, page in enumerate(pages, start=1):
-        paragraphs = re.split(r"\n\s*\n", page)
-        for para in paragraphs:
+        paragraphs = [p for p in re.split(r"\n\s*\n", page) if p.strip()]
+        for para_idx, para in enumerate(paragraphs):
             raw_lines = [ln.strip() for ln in para.splitlines() if ln.strip()]
+            is_last_para_on_page = para_idx == (len(paragraphs) - 1)
+            # Strip trailing standalone page footer numbers attached to the end of a page block
+            while raw_lines and _is_page_footer_line(raw_lines[-1], allow_roman=is_last_para_on_page):
+                raw_lines.pop()
             # Must be a multi-line body paragraph (>= 3 lines with normal preceding line lengths)
             if len(raw_lines) < 3:
                 continue
@@ -294,8 +328,12 @@ def detect_dangling_tail_lines(page_text: str) -> list[dict[str, Any]]:
             if avg_prev < 42:
                 continue  # skip narrow table/equation/heading blocks
             last_line = raw_lines[-1]
-            # Ignore headings, numbered items, or equation tags
-            if re.match(r"^(\d+\.|Table|Figure|Theorem|Lemma|Proposition|References|\()", last_line):
+            # Ignore headings, numbered items, equation tags, QED marks, or bare numbers/symbols
+            if (
+                re.match(r"^(\d+\.|Table|Figure|Theorem|Lemma|Proposition|References|\()", last_line)
+                or _NON_PROSE_TAIL_RE.fullmatch(last_line)
+                or re.fullmatch(r"[\d.,%+\-–—()\[\]\s]+", last_line)
+            ):
                 continue
             words = last_line.split()
             if 1 <= len(words) <= 2 and len(last_line) <= 22:

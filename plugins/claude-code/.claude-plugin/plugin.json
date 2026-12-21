@@ -9,6 +9,10 @@
   "skills": "./skills/autoresearch",
   "agents": [
     "./agents/critical-reviewer.md",
-    "./agents/independent-verifier.md"
+    "./agents/independent-verifier.md",
+    "./agents/reviewer-skeptic.md",
+    "./agents/reviewer-pragmatist.md",
+    "./agents/reviewer-novelty.md",
+    "./agents/reviewer-strategist.md"
   ]
 }

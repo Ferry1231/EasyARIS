@@ -61,6 +61,17 @@ from ledger_validator import (  # noqa: E402
 )
 from mode_router import infer_research_config  # noqa: E402
 from paper_auditor import audit_paper  # noqa: E402
+from review_personas import (  # noqa: E402
+    DEFAULT_PANEL_PRESET,
+    REVIEWER_PERSONAS,
+    VALID_EXECUTION_MODES,
+    VALID_PANEL_PRESETS,
+    format_panel_synthesis_md,
+    get_persona_spec,
+    render_persona_mandate_md,
+    resolve_panel_personas,
+    synthesize_panel_findings,
+)
 from state_manager import (  # noqa: E402
     ALLOWED_TRANSITIONS,
     STATES,
@@ -1026,13 +1037,19 @@ def _run_deterministic_review_checks(
     return issues, strengths
 
 
-def _compute_verdict(issues: list[dict[str, Any]]) -> str:
+def _compute_verdict(
+    issues: list[dict[str, Any]],
+    *,
+    qualitative_review_status: str = "recorded",
+) -> str:
     open_blockers = sum(1 for i in issues if i.get("severity") == "blocker" and i.get("status") == "open")
     open_majors = sum(1 for i in issues if i.get("severity") == "major" and i.get("status") == "open")
     if open_blockers > 0:
         return "revise"
     if open_majors > 0:
         return "revise"
+    if qualitative_review_status != "recorded":
+        return "pending_panel_review"
     return "pass"
 
 
@@ -1073,6 +1090,8 @@ def format_peer_review_report_md(
     open_majors = [i for i in issues if i.get("severity") == "major" and i.get("status") == "open"]
     open_minors = [i for i in issues if i.get("severity") == "minor" and i.get("status") == "open"]
     resolved_cnt = sum(1 for i in issues if i.get("status") != "open")
+    qual_status = str(review.get("qualitative_review_status") or "recorded")
+    panel_cfg = review.get("panel_config") or {}
 
     lines = [
         f"# Independent Research & Paper Review Report — `{review['review_id']}`",
@@ -1080,7 +1099,7 @@ def format_peer_review_report_md(
         f"- **Generated:** `{review['created_at']}` | **Source:** `{review.get('source_type', 'internal_independent')}` | **Reviewer:** `{review.get('reviewer_role')}`",
         f"- **Domain Rubric:** `{rubric.get('domain_name_en', review.get('domain_id'))}` (`{rubric.get('domain_id')}`, family=`{rubric.get('domain_family')}`)",
         f"- **Target Venue Standard:** `{rubric.get('venue_name', review.get('venue_id') or 'Generic Preprint')}` (`{rubric.get('venue_type', 'preprint')}`, review=`{rubric.get('review_style', 'independent')}`, page limit=`{rubric.get('typical_page_limit') or 'flexible'}`)",
-        f"- **Verdict:** `{review['verdict']}` | **Open Issues:** blockers=`{len(open_blockers)}`, major=`{len(open_majors)}`, minor=`{len(open_minors)}` (resolved=`{resolved_cnt}`)",
+        f"- **Verdict:** `{review['verdict']}` | **Qualitative Panel Status:** `{qual_status}` | **Open Issues:** blockers=`{len(open_blockers)}`, major=`{len(open_majors)}`, minor=`{len(open_minors)}` (resolved=`{resolved_cnt}`)",
         f"- **Recommended Project-Wide Backtrack Stage:** `{review.get('recommended_backtrack_state') or 'NONE (ready to proceed)'}`",
     ]
     if review.get("external_model"):
@@ -1091,8 +1110,27 @@ def format_peer_review_report_md(
         )
     if review.get("packet_md_path"):
         lines.append(f"- **Blind Review Packet:** `{review.get('packet_md_path')}`")
+    if panel_cfg.get("panel_manifest"):
+        lines.append(
+            f"- **Parallel Multi-Persona Panel:** preset=`{panel_cfg.get('preset', 'standard')}` | "
+            f"personas=`{', '.join(panel_cfg.get('expected_personas') or [])}` | manifest=`{panel_cfg['panel_manifest']}`"
+        )
 
     lines.extend(["", "## 1. Executive Summary", "", review.get("summary", "_No summary recorded._")])
+
+    if qual_status != "recorded" and panel_cfg.get("expected_personas"):
+        missing = (review.get("panel_synthesis") or {}).get("missing_personas") or panel_cfg.get("expected_personas") or []
+        lines.extend(
+            [
+                "",
+                "> **Action Required — Parallel Multi-Persona Critique Pending:** Deterministic pre-audit alone NEVER certifies a final `pass` or triggers loop convergence. "
+                f"Dispatch independent blind reviews for `{', '.join(missing)}` using the packets in `{panel_cfg.get('panel_dir')}` (manifest: `{panel_cfg.get('panel_manifest')}`), "
+                f"then record findings with `easyaris peer-review record --review-id {review['review_id']} --persona <persona_id> --issues-file <file.json>` (or `--panel-file <panel.json>` / `easyaris review-loop record-panel`).",
+            ]
+        )
+
+    if review.get("panel_synthesis"):
+        lines.extend(["", format_panel_synthesis_md(review["panel_synthesis"]).rstrip()])
 
     if delta_from_prev:
         lines.extend(
@@ -1130,7 +1168,10 @@ def format_peer_review_report_md(
 
     lines.extend(["", "## 4. Weaknesses & Project-Wide Issues (Triaged by Layer)", ""])
     if not issues:
-        lines.append("- _No open blockers, major weaknesses, or minor issues found._")
+        if qual_status != "recorded":
+            lines.append("- _Zero deterministic pre-audit errors so far; awaiting qualitative multi-persona panel review findings._")
+        else:
+            lines.append("- _No open blockers, major weaknesses, or minor issues found._")
     else:
         for sev_label, bucket in (
             ("Blockers (Must Resolve Before Writing / Packaging)", open_blockers),
@@ -1144,8 +1185,13 @@ def format_peer_review_report_md(
                 layer = iss.get("project_layer", "experiments_baselines")
                 stage = iss.get("recommended_stage") or LAYER_TO_BACKTRACK_STATE.get(layer, "EXECUTE")
                 claim_tag = f" | claim=`{iss['target_claim_id']}`" if iss.get("target_claim_id") else ""
+                raisers = [r for r in (iss.get("raised_by_personas") or []) if r != "deterministic_audit"]
+                persona_tag = ""
+                if raisers:
+                    cons = iss.get("consensus_level", "unique_catch")
+                    persona_tag = f" | personas=`{','.join(raisers)}` ({cons})"
                 lines.append(
-                    f"- **`{iss['issue_id']}`** [`{layer}` -> `{stage}`{claim_tag}]: {iss['summary']}"
+                    f"- **`{iss['issue_id']}`** [`{layer}` -> `{stage}`{claim_tag}{persona_tag}]: {iss['summary']}"
                 )
                 if iss.get("recommendation"):
                     lines.append(f"  - *Required Project Action:* {iss['recommendation']}")
@@ -1156,9 +1202,26 @@ def format_peer_review_report_md(
     if loop_meta and loop_meta.get("status") == "awaiting_user_decision":
         lines.extend(
             [
-                f"- **Loop Status:** Round `{loop_meta['current_round']}/{loop_meta['max_rounds']}` complete — awaiting your decision.",
+                f"- **Loop Status:** Round `{loop_meta['current_round']}/{loop_meta['max_rounds']}` — awaiting qualitative review/revision & user decision.",
+            ]
+        )
+        if qual_status != "recorded":
+            lines.append(
+                f"- **Step 1 (Record parallel panel critiques for Round {loop_meta['current_round']}):** "
+                f"`easyaris review-loop record-panel --panel-file <panel_results.json>` (or record per persona with `--persona <id> --issues-file <file.json>`)."
+            )
+        lines.extend(
+            [
                 f"- **To revise the whole project & continue to Round {loop_meta['current_round'] + 1}:** apply the project-wide revision plan (`{loop_meta.get('current_revision_plan')}`), then run `easyaris review-loop continue --summary \"...\"`.",
                 "- **To stop manually here:** run `easyaris review-loop stop --reason \"Satisfied with current version\"`.",
+            ]
+        )
+    elif qual_status != "recorded":
+        lines.extend(
+            [
+                f"- **Complete independent qualitative review:** dispatch the parallel blind persona packets in `{panel_cfg.get('panel_dir') or review.get('packet_md_path')}` and record findings via `easyaris peer-review record --review-id {review['review_id']} --panel-file <panel_results.json>`.",
+                f"- **Mode A (Revise from internal review):** `easyaris revise --mode internal --review-id {review['review_id']}`.",
+                "- **Mode B (External model second opinion):** `easyaris revise --mode external-prompt` -> `easyaris revise --mode external --file <reply.md>`.",
             ]
         )
     elif open_blockers or open_majors:
@@ -1170,10 +1233,50 @@ def format_peer_review_report_md(
             ]
         )
     else:
-        lines.append("- All deterministic and recorded peer-review gates passed. Ready for final packaging (`easyaris release`) or optional external review (`easyaris revise --mode external-prompt`).")
+        lines.append("- All deterministic and recorded multi-persona peer-review gates passed. Ready for final packaging (`easyaris pack --tidy`) or optional external review (`easyaris revise --mode external-prompt`).")
 
     lines.append("")
     return "\n".join(lines)
+
+
+def _normalize_referee_issues(
+    raw_issues: list[dict[str, Any]],
+    *,
+    prefix: str = "REF",
+    start_index: int = 1,
+) -> list[dict[str, Any]]:
+    normalized: list[dict[str, Any]] = []
+    idx = start_index
+    for raw in raw_issues:
+        sev = str(raw.get("severity", "major")).lower()
+        if sev not in VALID_ISSUE_SEVERITIES:
+            sev = "major"
+        st = str(raw.get("status", "open")).lower()
+        if st not in VALID_ISSUE_STATUSES:
+            st = "open"
+        text = str(raw.get("summary", "")).strip()
+        if not text:
+            continue
+        cat = str(raw.get("category", "independent_referee"))
+        layer = raw.get("project_layer") or classify_issue_layer(text, cat)
+        if layer not in PROJECT_LAYER_ORDER:
+            layer = classify_issue_layer(text, cat)
+        item: dict[str, Any] = {
+            "issue_id": raw.get("issue_id") or f"{prefix}-{idx:03d}",
+            "severity": sev,
+            "category": cat,
+            "project_layer": layer,
+            "recommended_stage": LAYER_TO_BACKTRACK_STATE[layer],
+            "target_claim_id": raw.get("target_claim_id"),
+            "evidence_ref": raw.get("evidence_ref"),
+            "counterexample_or_evidence": raw.get("counterexample_or_evidence"),
+            "summary": text,
+            "recommendation": str(raw.get("recommendation", "Revise the underlying project artifact and re-verify.")),
+            "status": st,
+        }
+        normalized.append(item)
+        idx += 1
+    return normalized
 
 
 def run_independent_review(
@@ -1188,10 +1291,16 @@ def run_independent_review(
     loop_meta: dict[str, Any] | None = None,
     prev_review: dict[str, Any] | None = None,
     report_filename: str | None = None,
+    panel_preset: str | None = None,
+    personas: list[str] | None = None,
 ) -> dict[str, Any]:
     """Feature 1: Run domain/venue-routed independent paper/research-grade review on complete deliverables."""
     ws = Path(workspace).resolve()
     state = load_state(ws)
+    rr_cfg = state.get("review_revision_config") or {}
+    eff_preset = panel_preset or str(rr_cfg.get("panel_preset") or DEFAULT_PANEL_PRESET)
+    panel_personas = resolve_panel_personas(eff_preset, custom_personas=personas)
+
     rubric = resolve_review_rubric(
         ws,
         domain_override=domain_override,
@@ -1199,8 +1308,12 @@ def run_independent_review(
         prompt_override=prompt_override,
     )
     snapshot = _collect_full_deliverables_snapshot(ws, rubric)
-    issues, strengths = _run_deterministic_review_checks(snapshot, rubric)
+    det_issues, strengths = _run_deterministic_review_checks(snapshot, rubric)
+    for d_iss in det_issues:
+        d_iss.setdefault("raised_by_personas", ["deterministic_audit"])
+        d_iss.setdefault("consensus_level", "deterministic_audit")
 
+    issues = list(det_issues)
     if extra_strengths:
         for s in extra_strengths:
             clean_s, _ = strip_bias_from_text(s)
@@ -1208,36 +1321,7 @@ def run_independent_review(
                 strengths.append(clean_s)
 
     if extra_issues:
-        next_idx = len(issues) + 1
-        for raw_iss in extra_issues:
-            sev = str(raw_iss.get("severity", "major")).lower()
-            if sev not in VALID_ISSUE_SEVERITIES:
-                sev = "major"
-            st = str(raw_iss.get("status", "open")).lower()
-            if st not in VALID_ISSUE_STATUSES:
-                st = "open"
-            raw_sum = str(raw_iss.get("summary", "")).strip()
-            if not raw_sum:
-                continue
-            cat = str(raw_iss.get("category", "referee_critique"))
-            layer = raw_iss.get("project_layer") or classify_issue_layer(raw_sum, cat)
-            if layer not in PROJECT_LAYER_ORDER:
-                layer = classify_issue_layer(raw_sum, cat)
-            issues.append(
-                {
-                    "issue_id": raw_iss.get("issue_id") or f"PRV-{next_idx:03d}",
-                    "severity": sev,
-                    "category": cat,
-                    "project_layer": layer,
-                    "recommended_stage": LAYER_TO_BACKTRACK_STATE[layer],
-                    "target_claim_id": raw_iss.get("target_claim_id"),
-                    "evidence_ref": raw_iss.get("evidence_ref"),
-                    "summary": raw_sum,
-                    "recommendation": str(raw_iss.get("recommendation", "Address this finding at the underlying project layer and re-verify.")),
-                    "status": st,
-                }
-            )
-            next_idx += 1
+        issues.extend(_normalize_referee_issues(extra_issues, prefix="PRV", start_index=len(issues) + 1))
 
     reviews_dir = ws_path(ws, "reviews")
     packets_dir = reviews_dir / "packets"
@@ -1255,6 +1339,8 @@ def run_independent_review(
             "review_id": review_id,
             "generated_at": utc_now(),
             "blind_isolated": True,
+            "panel_preset": eff_preset if not personas else "custom",
+            "expected_personas": panel_personas,
             "rubric": {k: v for k, v in rubric.items() if not k.endswith("_excerpt")},
             "deliverables_snapshot": {
                 "project_id": snapshot["project_id"],
@@ -1268,21 +1354,78 @@ def run_independent_review(
                 "release_files": snapshot["release_files"],
                 "stripping_audit": snapshot["stripping_audit"],
             },
-            "deterministic_issues": issues,
+            "deterministic_issues": det_issues,
         },
     )
 
-    verdict = _compute_verdict(issues)
-    backtrack_state = _deepest_backtrack_state(issues)
+    # Build parallel multi-persona peer-review panel packets when enabled (default: standard 3-persona panel)
+    panel_dir_rel: str | None = None
+    panel_manifest_rel: str | None = None
+    panel_members_meta: list[dict[str, Any]] = []
+    if panel_personas:
+        panel_dir = packets_dir / f"{review_id}_panel"
+        panel_dir.mkdir(parents=True, exist_ok=True)
+        for pid in panel_personas:
+            spec = get_persona_spec(pid)
+            p_md = _render_blind_review_packet_md(review_id, rubric, snapshot, issues, persona_id=pid)
+            p_md_path = atomic_write_text(panel_dir / f"{pid}.md", p_md)
+            panel_members_meta.append(
+                {
+                    "persona_id": pid,
+                    "persona_name": spec["name"],
+                    "claude_agent": spec["claude_agent"],
+                    "disposition": spec["disposition"],
+                    "packet_md_path": p_md_path.relative_to(ws).as_posix(),
+                    "record_command": (
+                        f"easyaris peer-review record --review-id {review_id} "
+                        f"--persona {pid} --issues-file <{pid}_findings.json>"
+                    ),
+                }
+            )
+        manifest_obj = {
+            "schema_version": "1.0",
+            "review_id": review_id,
+            "preset": eff_preset if not personas else "custom",
+            "expected_personas": panel_personas,
+            "anti_averaging_policy": (
+                "Dispatch all panelists independently and concurrently against their bias-stripped packets "
+                "(L2/L3 isolated subagents or fresh CLI sessions; disclose L0 sequential_role_simulation honestly). "
+                "A concrete blocker or major caught by even ONE persona is preserved in meta-synthesis and never voted down."
+            ),
+            "members": panel_members_meta,
+            "batch_record_command": (
+                f"easyaris peer-review record --review-id {review_id} --panel-file <panel_results.json>"
+            ),
+            "generated_at": utc_now(),
+        }
+        manifest_path = atomic_write_json(panel_dir / "panel_manifest.json", manifest_obj)
+        panel_dir_rel = panel_dir.relative_to(ws).as_posix()
+        panel_manifest_rel = manifest_path.relative_to(ws).as_posix()
+
+    # Deterministic pre-audit alone NEVER certifies a final qualitative pass!
+    qualitative_status = "recorded" if extra_issues is not None else "pending_panel_review"
     open_blockers = sum(1 for i in issues if i["severity"] == "blocker" and i["status"] == "open")
     open_majors = sum(1 for i in issues if i["severity"] == "major" and i["status"] == "open")
     open_minors = sum(1 for i in issues if i["severity"] == "minor" and i["status"] == "open")
+    pre_audit_verdict = "revise" if (open_blockers > 0 or open_majors > 0) else "clean"
+    verdict = _compute_verdict(issues, qualitative_review_status=qualitative_status)
+    backtrack_state = _deepest_backtrack_state(issues)
 
+    panel_note = (
+        f" Parallel multi-persona panel ({len(panel_personas)} personas: {', '.join(panel_personas)}) packets prepared; awaiting independent qualitative critique before any final pass."
+        if (qualitative_status != "recorded" and panel_personas)
+        else (
+            " Awaiting independent qualitative referee critique before any final pass."
+            if qualitative_status != "recorded"
+            else ""
+        )
+    )
     summary = summary_override or (
         f"Independent {rubric['domain_name_en']} / {rubric['venue_short_name']} review across full project deliverables "
         f"(claims={len(snapshot['claims'])}, proofs={len(snapshot['proofs'])}, runs={len(snapshot['runs'])}, "
         f"manuscript_files={len(snapshot['manuscript_files'])}): "
-        f"{open_blockers} blocker(s), {open_majors} major(s), {open_minors} minor(s)."
+        f"pre-audit={pre_audit_verdict} ({open_blockers} blocker(s), {open_majors} major(s), {open_minors} minor(s))."
+        + panel_note
     )
 
     delta_from_prev = None
@@ -1306,13 +1449,25 @@ def run_independent_review(
         "review_id": review_id,
         "round": int(state.get("round", 0)),
         "stage": state.get("current_state"),
-        "reviewer_role": "independent_paper_referee",
+        "reviewer_role": "independent_review_panel" if panel_personas else "independent_paper_referee",
         "source_type": "internal_independent",
         "isolation_mode": "blind_stripped_packet",
         "simulated_score_disallowed": True,
+        "qualitative_review_status": qualitative_status,
+        "pre_audit_verdict": pre_audit_verdict,
         "domain_id": rubric["domain_id"],
         "venue_id": rubric["venue_id"],
         "rubric": {k: v for k, v in rubric.items() if not k.endswith("_excerpt")},
+        "panel_config": {
+            "preset": eff_preset if not personas else "custom",
+            "expected_personas": panel_personas,
+            "panel_dir": panel_dir_rel,
+            "panel_manifest": panel_manifest_rel,
+            "members": panel_members_meta,
+        },
+        "panel_reviews": {},
+        "panel_synthesis": None,
+        "deterministic_issues": det_issues,
         "verdict": verdict,
         "recommended_backtrack_state": backtrack_state,
         "strengths": strengths,
@@ -1337,6 +1492,10 @@ def run_independent_review(
             "review_id": review_id,
             "domain_id": rubric["domain_id"],
             "venue_id": rubric["venue_id"],
+            "panel_preset": review_record["panel_config"]["preset"],
+            "expected_personas": panel_personas,
+            "qualitative_review_status": qualitative_status,
+            "pre_audit_verdict": pre_audit_verdict,
             "verdict": verdict,
             "open_blockers": open_blockers,
             "open_majors": open_majors,
@@ -1352,6 +1511,12 @@ def run_independent_review(
         "review_file": rev_json_path.relative_to(ws).as_posix(),
         "report_file": report_md_path.relative_to(ws).as_posix(),
         "packet_file": packet_md_path.relative_to(ws).as_posix(),
+        "panel_preset": review_record["panel_config"]["preset"],
+        "expected_personas": panel_personas,
+        "panel_dir": panel_dir_rel,
+        "panel_manifest": panel_manifest_rel,
+        "qualitative_review_status": qualitative_status,
+        "pre_audit_verdict": pre_audit_verdict,
         "domain_id": rubric["domain_id"],
         "domain_family": rubric["domain_family"],
         "venue_id": rubric["venue_id"],
@@ -1371,28 +1536,39 @@ def _render_blind_review_packet_md(
     rubric: dict[str, Any],
     snapshot: dict[str, Any],
     deterministic_issues: list[dict[str, Any]],
+    *,
+    persona_id: str | None = None,
 ) -> str:
+    header_suffix = f" (`{persona_id}`)" if persona_id else ""
     lines = [
-        f"# Context-Isolated Independent Peer-Review Packet — `{review_id}`",
+        f"# Context-Isolated Independent Peer-Review Packet — `{review_id}`{header_suffix}",
         "",
         "## Referee Mandate (Strictly Adversarial, Domain-Calibrated, Zero Hype)",
         "1. Review the **entire research project** (problem scope, literature, proofs/theory, baselines/experiments, code/run logs, AND manuscript/figures) — NOT just surface prose.",
         "2. Calibrate all standards strictly to the routed Domain & Target Venue rubric below.",
         "3. Do NOT issue simulated acceptance scores (`Strong Accept`, `Oral`, `9/10`); report concrete technical flaws, missing baselines, proof gaps, counterexamples, and required project-wide revisions.",
         "4. Classify every finding by severity (`blocker`, `major`, `minor`) and project layer (`problem_scope`, `literature`, `theory_proofs`, `experiments_baselines`, `code_runs`, `manuscript_figures`).",
+        "5. Form your own independent objections from the deliverables BEFORE inspecting the automated pre-audit notes at the bottom.",
         "",
-        "## Routed Domain & Venue Requirements",
-        f"- **Domain:** {rubric['domain_name_en']} (`{rubric['domain_id']}`, family=`{rubric['domain_family']}`)",
-        f"- **Research Paradigm:** {rubric['research_paradigm']}",
-        f"- **Target Venue:** {rubric['venue_name']} (`{rubric['venue_type']}`, review=`{rubric['review_style']}`, typical pages=`{rubric['typical_page_limit'] or 'flexible'}`)",
-        "- **Literature Search Scope:** Venue-agnostic (target venue sets review rigor & formatting ONLY; prior work MUST cover all relevant conferences, peer-reviewed journals, workshops, and preprints such as arXiv, OpenReview, bioRxiv, SSRN, IACR ePrint).",
-        f"- **Venue Focus:** {rubric['venue_focus']}",
-        f"- **Venue Acceptance Bar:** {rubric['acceptance_bar']}",
-        f"- **Venue Research Emphasis:** {rubric['research_emphasis']}",
-        f"- **Artifact Policy:** {rubric['artifact_policy']}",
-        "",
-        "### Mandatory Domain Gates",
     ]
+    if persona_id:
+        lines.extend([render_persona_mandate_md(persona_id, scope_label="outer_peer_review"), ""])
+
+    lines.extend(
+        [
+            "## Routed Domain & Venue Requirements",
+            f"- **Domain:** {rubric['domain_name_en']} (`{rubric['domain_id']}`, family=`{rubric['domain_family']}`)",
+            f"- **Research Paradigm:** {rubric['research_paradigm']}",
+            f"- **Target Venue:** {rubric['venue_name']} (`{rubric['venue_type']}`, review=`{rubric['review_style']}`, typical pages=`{rubric['typical_page_limit'] or 'flexible'}`)",
+            "- **Literature Search Scope:** Venue-agnostic (target venue sets review rigor & formatting ONLY; prior work MUST cover all relevant conferences, peer-reviewed journals, workshops, and preprints such as arXiv, OpenReview, bioRxiv, SSRN, IACR ePrint).",
+            f"- **Venue Focus:** {rubric['venue_focus']}",
+            f"- **Venue Acceptance Bar:** {rubric['acceptance_bar']}",
+            f"- **Venue Research Emphasis:** {rubric['research_emphasis']}",
+            f"- **Artifact Policy:** {rubric['artifact_policy']}",
+            "",
+            "### Mandatory Domain Gates",
+        ]
+    )
     for g in rubric["mandatory_gates"]:
         lines.append(f"- {g}")
     if rubric["common_rejections"]:
@@ -1447,7 +1623,7 @@ def _render_blind_review_packet_md(
     else:
         lines.append("- _No literature entries._")
 
-    lines.extend(["", "### Deterministic Pre-Audit Findings"])
+    lines.extend(["", "### Deterministic Pre-Audit Findings (Consult Only on Second Reading)"])
     if deterministic_issues:
         for iss in deterministic_issues:
             lines.append(f"- `{iss['issue_id']}` (`{iss['severity']}`, `{iss['project_layer']}`): {iss['summary']}")
@@ -1458,6 +1634,275 @@ def _render_blind_review_packet_md(
     return "\n".join(lines)
 
 
+def _sync_active_loop_round_with_review(ws: Path, review: dict[str, Any]) -> dict[str, Any] | None:
+    """If review belongs to the active review-loop's current round, refresh round report, revision plan, and loop state."""
+    lp = _loop_state_path(ws)
+    if not lp.is_file():
+        return None
+    loop = load_json(lp)
+    if not loop.get("rounds_history"):
+        return None
+    last = loop["rounds_history"][-1]
+    if last.get("review_id") != review.get("review_id"):
+        return None
+
+    issues = review.get("issues") or []
+    open_blk = sum(1 for i in issues if i.get("severity") == "blocker" and i.get("status") == "open")
+    open_maj = sum(1 for i in issues if i.get("severity") == "major" and i.get("status") == "open")
+    open_min = sum(1 for i in issues if i.get("severity") == "minor" and i.get("status") == "open")
+    qual_status = str(review.get("qualitative_review_status") or "recorded")
+
+    # Refresh the current round's revision plan with newly recorded panel issues
+    rev_id = last.get("revision_id")
+    if rev_id:
+        rev_plan_path = ws_path(ws, "revisions") / f"{rev_id}.json"
+        if rev_plan_path.is_file():
+            plan = load_json(rev_plan_path)
+            workstreams: dict[str, list[dict[str, Any]]] = {layer: [] for layer in PROJECT_LAYER_ORDER}
+            for iss in issues:
+                if iss.get("status", "open") != "open":
+                    continue
+                layer = iss.get("project_layer") or classify_issue_layer(iss.get("summary", ""), iss.get("category", ""))
+                if layer not in workstreams:
+                    layer = "experiments_baselines"
+                workstreams[layer].append(iss)
+            affected_layers = [l for l in PROJECT_LAYER_ORDER if workstreams[l]]
+            plan["workstreams"] = workstreams
+            plan["affected_layers"] = affected_layers
+            plan["open_issue_count"] = sum(len(workstreams[l]) for l in affected_layers)
+            plan["recommended_backtrack_state"] = review.get("recommended_backtrack_state")
+            plan["updated_at"] = utc_now()
+            atomic_write_json(rev_plan_path, plan)
+            atomic_write_text(ws_path(ws, "revisions") / f"{rev_id}_plan.md", _format_revision_plan_md(plan, review))
+            atomic_write_text(ws_path(ws, "revisions") / f"{rev_id}_response.md", _format_revision_response_template_md(plan))
+
+    rnd = int(last["round"])
+    max_rounds = int(loop["max_rounds"])
+    min_rounds = int(loop.get("min_rounds", 1))
+    converged = bool(
+        loop.get("stop_on_pass")
+        and qual_status == "recorded"
+        and rnd >= min_rounds
+        and review.get("verdict") == "pass"
+        and open_blk == 0
+        and open_maj == 0
+        and open_min == 0
+    )
+
+    if converged:
+        next_status = "converged"
+    elif rnd >= max_rounds and loop.get("status") == "completed":
+        next_status = "completed"
+    elif loop.get("status") in ("running", "awaiting_user_decision"):
+        next_status = "awaiting_user_decision"
+    else:
+        next_status = loop.get("status", "awaiting_user_decision")
+
+    last["verdict"] = review.get("verdict")
+    last["qualitative_review_status"] = qual_status
+    last["open_blockers"] = open_blk
+    last["open_majors"] = open_maj
+    last["open_minors"] = open_min
+    last["recommended_backtrack_state"] = review.get("recommended_backtrack_state")
+    last["panel_members"] = list((review.get("panel_synthesis") or {}).get("recorded_personas") or [])
+    if converged:
+        last["user_decision"] = "converged"
+
+    loop["status"] = next_status
+    loop["awaiting_user_after_round"] = next_status == "awaiting_user_decision"
+    loop["updated_at"] = utc_now()
+
+    prev_review = None
+    if len(loop["rounds_history"]) >= 2:
+        prev_id = loop["rounds_history"][-2]["review_id"]
+        prev_path = ws_path(ws, "reviews") / f"{prev_id}.json"
+        if prev_path.is_file():
+            prev_review = load_json(prev_path)
+
+    delta_from_prev = None
+    if prev_review:
+        p_iss = prev_review.get("issues") or []
+        p_blk = sum(1 for i in p_iss if i.get("severity") == "blocker" and i.get("status") == "open")
+        p_maj = sum(1 for i in p_iss if i.get("severity") == "major" and i.get("status") == "open")
+        p_min = sum(1 for i in p_iss if i.get("severity") == "minor" and i.get("status") == "open")
+        delta_from_prev = {
+            "prev_review_id": prev_review.get("review_id"),
+            "prev_blockers": p_blk,
+            "prev_majors": p_maj,
+            "prev_minors": p_min,
+            "delta_blockers": open_blk - p_blk,
+            "delta_majors": open_maj - p_maj,
+            "delta_minors": open_min - p_min,
+        }
+
+    loop_meta = {
+        "loop_id": loop["loop_id"],
+        "current_round": rnd,
+        "max_rounds": max_rounds,
+        "rounds_remaining": int(loop.get("rounds_remaining", max(0, max_rounds - rnd))),
+        "status": next_status,
+        "current_revision_plan": last.get("revision_plan_file"),
+    }
+    report_rel = last.get("report_file")
+    if report_rel:
+        atomic_write_text(
+            ws / report_rel,
+            format_peer_review_report_md(review, loop_meta=loop_meta, delta_from_prev=delta_from_prev),
+        )
+
+    if converged:
+        state = load_state(ws)
+        state["paused"] = False
+        state["pause_reason"] = None
+        save_state(ws, state)
+        final_path = _write_loop_final_summary(ws, loop)
+        loop["final_summary_file"] = final_path.relative_to(ws).as_posix()
+
+    atomic_write_json(lp, loop)
+    return {
+        "loop_id": loop["loop_id"],
+        "round": rnd,
+        "loop_status": next_status,
+        "converged": converged,
+        "report_file": report_rel,
+        "final_summary_file": loop.get("final_summary_file"),
+    }
+
+
+def record_panel_reviews(
+    workspace: str | Path,
+    review_id: str,
+    submissions: dict[str, dict[str, Any]],
+    *,
+    execution_mode: str = "parallel_isolated_subagents",
+    isolation_mode: str = "subagent",
+) -> dict[str, Any]:
+    """Record one or more parallel persona critiques into PEER_REV-*.json with zero-averaging synthesis."""
+    if execution_mode not in VALID_EXECUTION_MODES:
+        raise ValueError(f"Invalid execution_mode {execution_mode!r}; choose from {VALID_EXECUTION_MODES}")
+    if not submissions:
+        raise ValueError("Provide at least one persona submission.")
+
+    ws = Path(workspace).resolve()
+    rev_path = ws_path(ws, "reviews") / f"{review_id}.json"
+    if not rev_path.is_file():
+        raise FileNotFoundError(f"Review file not found: {rev_path}")
+    review = load_json(rev_path)
+
+    panel_reviews: dict[str, dict[str, Any]] = dict(review.get("panel_reviews") or {})
+    for raw_pid, raw_sub in submissions.items():
+        pid = str(raw_pid).strip().lower().replace("-", "_")
+        if pid in REVIEWER_PERSONAS:
+            pid = get_persona_spec(pid)["persona_id"]
+        norm_issues = _normalize_referee_issues(
+            list(raw_sub.get("issues") or []),
+            prefix=f"P-{pid[:3].upper()}",
+            start_index=1,
+        )
+        clean_strengths: list[str] = []
+        for s in raw_sub.get("strengths") or []:
+            cs, _ = strip_bias_from_text(str(s))
+            if cs and cs not in clean_strengths:
+                clean_strengths.append(cs)
+        clean_summary, _ = strip_bias_from_text(str(raw_sub.get("summary") or ""))
+        panel_reviews[pid] = {
+            "persona_id": pid,
+            "verdict": str(raw_sub.get("verdict") or "").strip().lower() or None,
+            "issues": norm_issues,
+            "strengths": clean_strengths,
+            "summary": clean_summary,
+            "attempted_falsifications": list(raw_sub.get("attempted_falsifications") or []),
+            "isolation_mode": str(raw_sub.get("isolation_mode") or isolation_mode),
+            "execution_mode": str(raw_sub.get("execution_mode") or execution_mode),
+            "recorded_at": utc_now(),
+        }
+
+    panel_cfg = review.get("panel_config") or {}
+    expected = list(panel_cfg.get("expected_personas") or [])
+    if not expected:
+        expected = list(panel_reviews.keys())
+
+    # Reconstruct deterministic baseline issues cleanly
+    if "deterministic_issues" in review:
+        base_issues = list(review.get("deterministic_issues") or [])
+    else:
+        base_issues = [
+            i for i in (review.get("issues") or [])
+            if str(i.get("issue_id", "")).startswith("DET-")
+        ]
+
+    synthesis = synthesize_panel_findings(
+        panel_reviews,
+        baseline_issues=base_issues,
+        expected_personas=expected,
+        id_prefix="REF",
+        valid_verdicts={"pass", "revise", "pivot", "reject"},
+    )
+
+    review["panel_reviews"] = panel_reviews
+    review["panel_synthesis"] = synthesis
+    review["execution_mode"] = execution_mode
+    review["qualitative_review_status"] = synthesis["qualitative_review_status"]
+    review["issues"] = synthesis["issues"]
+    review["verdict"] = synthesis["meta_verdict"]
+    review["recommended_backtrack_state"] = _deepest_backtrack_state(synthesis["issues"])
+
+    cur_s = list(review.get("strengths") or [])
+    for s in synthesis["strengths"]:
+        if s not in cur_s:
+            cur_s.append(s)
+    review["strengths"] = cur_s
+
+    review["summary"] = (
+        f"Multi-persona independent panel review ({len(synthesis['recorded_personas'])}/{len(synthesis['expected_personas'])} personas recorded: "
+        f"{', '.join(synthesis['recorded_personas'])}): verdict={synthesis['meta_verdict']}, "
+        f"open blockers={synthesis['open_blockers']}, majors={synthesis['open_majors']}, minors={synthesis['open_minors']}. "
+        f"Unique critical catches preserved: {synthesis['unique_critical_preserved']}."
+    )
+    review["updated_at"] = utc_now()
+    atomic_write_json(rev_path, review)
+
+    report_md = format_peer_review_report_md(review)
+    report_path = atomic_write_text(ws_path(ws, "reviews") / f"{review_id}_report.md", report_md)
+    loop_sync = _sync_active_loop_round_with_review(ws, review)
+
+    append_event(
+        ws,
+        "independent_panel_review_recorded",
+        {
+            "review_id": review_id,
+            "recorded_personas": synthesis["recorded_personas"],
+            "missing_personas": synthesis["missing_personas"],
+            "qualitative_review_status": synthesis["qualitative_review_status"],
+            "execution_mode": execution_mode,
+            "verdict": review["verdict"],
+            "open_blockers": synthesis["open_blockers"],
+            "open_majors": synthesis["open_majors"],
+            "unique_critical_preserved": synthesis["unique_critical_preserved"],
+            "loop_sync": loop_sync,
+        },
+    )
+
+    return {
+        "ok": True,
+        "review_id": review_id,
+        "review_file": rev_path.relative_to(ws).as_posix(),
+        "report_file": report_path.relative_to(ws).as_posix(),
+        "verdict": review["verdict"],
+        "qualitative_review_status": synthesis["qualitative_review_status"],
+        "recorded_personas": synthesis["recorded_personas"],
+        "missing_personas": synthesis["missing_personas"],
+        "open_blockers": synthesis["open_blockers"],
+        "open_majors": synthesis["open_majors"],
+        "open_minors": synthesis["open_minors"],
+        "unique_critical_preserved": synthesis["unique_critical_preserved"],
+        "disagreements": synthesis["disagreements"],
+        "total_issues": len(synthesis["issues"]),
+        "recommended_backtrack_state": review["recommended_backtrack_state"],
+        "loop_sync": loop_sync,
+    }
+
+
 def record_referee_findings(
     workspace: str | Path,
     review_id: str,
@@ -1466,8 +1911,31 @@ def record_referee_findings(
     strengths: list[str] | None = None,
     summary: str | None = None,
     verdict: str | None = None,
+    persona: str | None = None,
+    attempted_falsifications: list[Any] | None = None,
+    execution_mode: str = "parallel_isolated_subagents",
+    isolation_mode: str = "subagent",
 ) -> dict[str, Any]:
-    """Merge independent referee agent findings into an existing PEER_REV-*.json and regenerate report."""
+    """Merge independent referee (single or persona-specific) findings into PEER_REV-*.json and regenerate report."""
+    if persona:
+        return record_panel_reviews(
+            workspace,
+            review_id,
+            {
+                persona: {
+                    "issues": issues,
+                    "strengths": strengths or [],
+                    "summary": summary or "",
+                    "verdict": verdict,
+                    "attempted_falsifications": attempted_falsifications or [],
+                    "execution_mode": execution_mode,
+                    "isolation_mode": isolation_mode,
+                }
+            },
+            execution_mode=execution_mode,
+            isolation_mode=isolation_mode,
+        )
+
     ws = Path(workspace).resolve()
     rev_path = ws_path(ws, "reviews") / f"{review_id}.json"
     if not rev_path.is_file():
@@ -1475,38 +1943,16 @@ def record_referee_findings(
     review = load_json(rev_path)
 
     existing_issues = list(review.get("issues") or [])
-    next_idx = len(existing_issues) + 1
-    for raw in issues:
-        sev = str(raw.get("severity", "major")).lower()
-        if sev not in VALID_ISSUE_SEVERITIES:
-            sev = "major"
-        st = str(raw.get("status", "open")).lower()
-        if st not in VALID_ISSUE_STATUSES:
-            st = "open"
-        text = str(raw.get("summary", "")).strip()
-        if not text:
-            continue
-        cat = str(raw.get("category", "independent_referee"))
-        layer = raw.get("project_layer") or classify_issue_layer(text, cat)
-        if layer not in PROJECT_LAYER_ORDER:
-            layer = classify_issue_layer(text, cat)
-        existing_issues.append(
-            {
-                "issue_id": raw.get("issue_id") or f"REF-{next_idx:03d}",
-                "severity": sev,
-                "category": cat,
-                "project_layer": layer,
-                "recommended_stage": LAYER_TO_BACKTRACK_STATE[layer],
-                "target_claim_id": raw.get("target_claim_id"),
-                "evidence_ref": raw.get("evidence_ref"),
-                "summary": text,
-                "recommendation": str(raw.get("recommendation", "Revise the underlying project artifact and re-verify.")),
-                "status": st,
-            }
-        )
-        next_idx += 1
+    new_norm = _normalize_referee_issues(issues, prefix="REF", start_index=len(existing_issues) + 1)
+    for item in new_norm:
+        item.setdefault("raised_by_personas", ["independent_paper_referee"])
+        item.setdefault("consensus_level", "unique_catch")
+    existing_issues.extend(new_norm)
 
     review["issues"] = existing_issues
+    review["qualitative_review_status"] = "recorded"
+    if attempted_falsifications:
+        review["attempted_falsifications"] = list(attempted_falsifications)
     if strengths:
         cur_s = list(review.get("strengths") or [])
         for s in strengths:
@@ -1516,14 +1962,16 @@ def record_referee_findings(
         review["strengths"] = cur_s
     if summary:
         review["summary"], _ = strip_bias_from_text(summary)
-    if verdict and verdict in VALID_REVIEW_VERDICTS:
-        # Never allow "pass" if open blockers remain
-        has_open_blocker = any(
-            i.get("severity") == "blocker" and i.get("status") == "open" for i in existing_issues
-        )
-        review["verdict"] = "revise" if (verdict == "pass" and has_open_blocker) else verdict
+
+    has_open_blocker_or_major = any(
+        i.get("severity") in ("blocker", "major") and i.get("status") == "open"
+        for i in existing_issues
+    )
+    if verdict and verdict in VALID_REVIEW_VERDICTS and verdict != "pending_panel_review":
+        # Never allow "pass" if open blockers or majors remain
+        review["verdict"] = "revise" if (verdict == "pass" and has_open_blocker_or_major) else verdict
     else:
-        review["verdict"] = _compute_verdict(existing_issues)
+        review["verdict"] = _compute_verdict(existing_issues, qualitative_review_status="recorded")
 
     review["recommended_backtrack_state"] = _deepest_backtrack_state(existing_issues)
     review["updated_at"] = utc_now()
@@ -1531,6 +1979,8 @@ def record_referee_findings(
 
     report_md = format_peer_review_report_md(review)
     report_path = atomic_write_text(ws_path(ws, "reviews") / f"{review_id}_report.md", report_md)
+    loop_sync = _sync_active_loop_round_with_review(ws, review)
+
     append_event(
         ws,
         "independent_referee_findings_recorded",
@@ -1539,6 +1989,7 @@ def record_referee_findings(
             "total_issues": len(existing_issues),
             "verdict": review["verdict"],
             "recommended_backtrack_state": review["recommended_backtrack_state"],
+            "loop_sync": loop_sync,
         },
     )
     return {
@@ -1547,8 +1998,10 @@ def record_referee_findings(
         "review_file": rev_path.relative_to(ws).as_posix(),
         "report_file": report_path.relative_to(ws).as_posix(),
         "verdict": review["verdict"],
+        "qualitative_review_status": "recorded",
         "total_issues": len(existing_issues),
         "recommended_backtrack_state": review["recommended_backtrack_state"],
+        "loop_sync": loop_sync,
     }
 
 
@@ -1724,8 +2177,252 @@ def export_external_review_prompt(
     }
 
 
+_MD_TABLE_DIVIDER_RE = re.compile(r"^\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?$")
+_MD_HRULE_RE = re.compile(r"^[-*_=]{3,}\s*$")
+_MD_HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*$")
+_MD_BOLD_HEADER_RE = re.compile(r"^\*\*([^*]+)\*\*\s*[:：]?$")
+_MD_META_LINE_RE = re.compile(
+    r"^(?:date|reviewer|model|venue|target\s+venue|journal|conference|paper|title|manuscript|author|authors|"
+    r"score|rating|confidence|recommendation|decision|overall\s+rating|soundness|presentation|contribution|"
+    r"日期|时间|审稿人|审稿模型|模型|目标会议|目标期刊|会议|期刊|论文|标题|作者|评分|打分|置信度|总分|录用建议)"
+    r"\s*[:：]\s*(.*)$",
+    re.IGNORECASE,
+)
+_SUBFIELD_REC_RE = re.compile(
+    r"^(?:[-*+•]\s+)?\*{0,2}(?:suggested\s+fix|recommended\s+fix|recommendation|action|fix|repair|remedy|"
+    r"修改建议|改进建议|建议|修复方案|处理建议)\*{0,2}\s*[:：]\s*(.+)$",
+    re.IGNORECASE,
+)
+_SUBFIELD_DETAIL_RE = re.compile(
+    r"^(?:[-*+•]\s+)?\*{0,2}(?:impact|evidence|location|details|rationale|why|example|note|"
+    r"影响|依据|证据|位置|定位|原因|说明|细节)\*{0,2}\s*[:：]\s*(.+)$",
+    re.IGNORECASE,
+)
+_INLINE_SEV_PREFIX_RE = re.compile(
+    r"^[\[\(【*]*(blocker|critical|fatal|major|minor|严重|致命|阻塞|主要|次要|轻微)[\]\)】*:\s：-]+(.*)$",
+    re.IGNORECASE,
+)
+_TOP_LIST_ITEM_RE = re.compile(
+    r"^(?:[-*+•]\s+|(?:\d{1,3}|[A-Za-z]\d{1,2})[.)、:：]\s+)(.+)$"
+)
+
+
+def _classify_heading_bucket(heading_text: str, *, heading_level: int = 2) -> str | None:
+    low = heading_text.strip().lower()
+    if not low:
+        return None
+    if any(k in low for k in ("strength", "pros", "优点", "亮点", "优势")):
+        return "strength"
+    if any(k in low for k in ("summary", "overview", "executive", "总结", "综述", "总体评价", "总评", "摘要")):
+        return "summary"
+    if any(k in low for k in ("blocker", "fatal", "critical", "showstopper", "严重", "致命", "阻塞", "必须修改")):
+        return "blocker"
+    if any(k in low for k in ("minor", "typo", "polish", "editorial", "presentation", "次要", "轻微", "细节", "排版", "文字")):
+        return "minor"
+    if any(
+        k in low
+        for k in (
+            "major",
+            "weakness",
+            "concern",
+            "question",
+            "limitation",
+            "issue",
+            "defect",
+            "flaw",
+            "critique",
+            "revision",
+            "action item",
+            "主要",
+            "不足",
+            "缺陷",
+            "问题",
+            "修改",
+            "核心意见",
+            "审稿意见",
+        )
+    ):
+        return "major"
+    if any(
+        k in low
+        for k in (
+            "timeline",
+            "schedule",
+            "submission",
+            "metadata",
+            "appendix",
+            "reference",
+            "background",
+            "score",
+            "rating",
+            "decision",
+            "verdict",
+            "checklist",
+            "时间表",
+            "投稿",
+            "日程",
+            "基本信息",
+            "元数据",
+            "附录",
+            "参考",
+            "评分",
+            "打分",
+            "结论",
+            "背景",
+            "目录",
+        )
+    ):
+        return "ignore"
+    if heading_level == 1:
+        return "ignore"
+    return None
+
+
+def _map_severity_token(token: str, default: str = "major") -> str:
+    low = token.strip().lower()
+    if any(k in low for k in ("blocker", "critical", "fatal", "p0", "严重", "致命", "阻塞", "高危")):
+        return "blocker"
+    if any(k in low for k in ("minor", "p2", "p3", "low", "nit", "次要", "轻微", "低")):
+        return "minor"
+    if any(k in low for k in ("major", "p1", "medium", "high", "主要", "重要", "中")):
+        return "major"
+    return default
+
+
+def _split_md_table_row(line: str) -> list[str]:
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    return [cell.strip() for cell in s.split("|")]
+
+
+def _parse_md_table_block(
+    table_lines: list[str],
+    *,
+    default_bucket: str,
+    seq_start: int,
+) -> tuple[list[dict[str, Any]], int]:
+    """Parse a Markdown table block: extract issues ONLY from issue tables; skip schedule/metadata tables."""
+    cleaned_rows: list[list[str]] = []
+    for raw in table_lines:
+        s = raw.strip()
+        if not s or _MD_TABLE_DIVIDER_RE.match(s):
+            continue
+        cells = _split_md_table_row(s)
+        if any(c for c in cells):
+            cleaned_rows.append(cells)
+
+    if len(cleaned_rows) < 2:
+        return [], seq_start
+
+    headers = [re.sub(r"[*`]", "", h).strip().lower() for h in cleaned_rows[0]]
+    issue_col_hints = (
+        "issue",
+        "finding",
+        "problem",
+        "weakness",
+        "defect",
+        "concern",
+        "summary",
+        "description",
+        "comment",
+        "critique",
+        "问题",
+        "缺陷",
+        "隐患",
+        "意见",
+        "描述",
+        "内容",
+        "条款",
+    )
+    sev_col_hints = ("severity", "priority", "level", "严重", "级别", "等级", "优先级")
+    rec_col_hints = ("recommendation", "action", "fix", "repair", "revision", "suggestion", "建议", "修复", "措施", "方案")
+    id_col_hints = ("id", "no", "#", "编号", "序号", "claim")
+    non_issue_hints = (
+        "date",
+        "deadline",
+        "timeline",
+        "milestone",
+        "schedule",
+        "stage",
+        "phase",
+        "score",
+        "weight",
+        "metric",
+        "日期",
+        "截止",
+        "时间",
+        "节点",
+        "日程",
+        "里程碑",
+        "阶段",
+        "得分",
+        "分数",
+        "权重",
+        "指标",
+    )
+
+    desc_idx = next((idx for idx, h in enumerate(headers) if any(k in h for k in issue_col_hints)), None)
+    sev_idx = next((idx for idx, h in enumerate(headers) if any(k in h for k in sev_col_hints)), None)
+    rec_idx = next((idx for idx, h in enumerate(headers) if any(k in h for k in rec_col_hints)), None)
+    id_idx = next((idx for idx, h in enumerate(headers) if any(h == k or k in h for k in id_col_hints)), None)
+    has_non_issue_cols = any(any(k in h for k in non_issue_hints) for h in headers)
+
+    # Skip tables that are schedules, timelines, scoring rubrics, or general metadata tables
+    if desc_idx is None:
+        if has_non_issue_cols or default_bucket not in VALID_ISSUE_SEVERITIES or sev_idx is None:
+            return [], seq_start
+        # Has a severity column and we're inside an issue section -> pick the widest non-id/non-sev column
+        candidates = [i for i in range(len(headers)) if i not in (id_idx, sev_idx, rec_idx)]
+        if not candidates:
+            return [], seq_start
+        desc_idx = candidates[0]
+
+    extracted: list[dict[str, Any]] = []
+    seq = seq_start
+    default_sev = default_bucket if default_bucket in VALID_ISSUE_SEVERITIES else "major"
+    for row in cleaned_rows[1:]:
+        if desc_idx >= len(row):
+            continue
+        raw_desc = re.sub(r"\s+", " ", row[desc_idx]).strip(" -_*`")
+        if not raw_desc or raw_desc in ("-", "—", "N/A", "None", "无"):
+            continue
+        sev = default_sev
+        if sev_idx is not None and sev_idx < len(row) and row[sev_idx].strip():
+            sev = _map_severity_token(row[sev_idx], default=default_sev)
+        rec = ""
+        if rec_idx is not None and rec_idx < len(row):
+            rec = re.sub(r"\s+", " ", row[rec_idx]).strip(" -_*`")
+        row_text = " ".join(row)
+        claim_match = re.search(r"\b(CLM-\d+)\b", row_text)
+        explicit_id = None
+        if id_idx is not None and id_idx < len(row):
+            cand_id = re.sub(r"[*`]", "", row[id_idx]).strip()
+            if re.fullmatch(r"[A-Za-z]{1,6}[-_]?\d{1,4}", cand_id):
+                explicit_id = cand_id
+        layer = classify_issue_layer(raw_desc)
+        extracted.append(
+            {
+                "issue_id": explicit_id or f"EXT-{seq:03d}",
+                "severity": sev,
+                "category": "external_review",
+                "project_layer": layer,
+                "recommended_stage": LAYER_TO_BACKTRACK_STATE[layer],
+                "target_claim_id": claim_match.group(1) if claim_match else None,
+                "summary": raw_desc,
+                "recommendation": rec
+                or f"Address this external review issue at the `{layer}` layer and re-verify downstream artifacts.",
+                "status": "open",
+            }
+        )
+        seq += 1
+    return extracted, seq
+
+
 def parse_external_review_text(raw_text: str) -> dict[str, Any]:
-    """Parse external model or human peer-review output (JSON block or freeform Markdown/bullets)."""
+    """Parse external model or human peer-review output (JSON block or structure-aware Markdown/text)."""
     stripped_hype_count = 0
     for pat in HYPE_PATTERNS:
         stripped_hype_count += len(pat.findall(raw_text))
@@ -1793,95 +2490,208 @@ def parse_external_review_text(raw_text: str) -> dict[str, Any]:
                 }
             )
         raw_v = str(parsed_json.get("verdict", "")).lower()
-        verdict = raw_v if raw_v in VALID_REVIEW_VERDICTS else _compute_verdict(issues)
+        verdict = raw_v if (raw_v in VALID_REVIEW_VERDICTS and raw_v != "pending_panel_review") else _compute_verdict(issues)
     else:
-        # 2. Freeform Markdown / plain-text parser (EN + ZH headings and severity prefixes)
+        # 2. Structure-aware Markdown / plain-text parser (EN + ZH headings, tables, fences, multi-line items)
+        text_body = raw_text
+        # Strip optional YAML frontmatter at very top
+        if text_body.startswith("---\n") or text_body.startswith("---\r\n"):
+            fm_end = re.search(r"(?m)^---\s*$", text_body[4:])
+            if fm_end:
+                text_body = text_body[4 + fm_end.end() :]
+
+        raw_lines = text_body.splitlines()
+        # Handle concise inline semicolon-separated --text strings like "Blocker: ...; Major: ..."
+        if len([ln for ln in raw_lines if ln.strip()]) == 1:
+            one = raw_lines[0].strip()
+            split_inline = re.split(
+                r"[;；]\s*(?=(?:[\[\(【*]*(?:blocker|critical|fatal|major|minor|严重|致命|阻塞|主要|次要|轻微)[\]\)】*:\s：-]))",
+                one,
+                flags=re.IGNORECASE,
+            )
+            if len(split_inline) > 1:
+                raw_lines = split_inline
+
         current_bucket = "major"
         summary_lines: list[str] = []
         seq = 1
-        for raw_line in raw_text.splitlines():
+        in_code_fence = False
+        last_issue: dict[str, Any] | None = None
+        i = 0
+
+        while i < len(raw_lines):
+            raw_line = raw_lines[i]
+            indent = len(raw_line) - len(raw_line.lstrip(" \t"))
             line = raw_line.strip()
+            i += 1
+
             if not line:
+                last_issue = None
                 continue
-            low = line.lower()
-            # Detect section headers
-            if line.startswith("#") or re.match(r"^\*\*[^*]+\*\*:?$", line) or re.match(r"^[一二三四五六七八九0-9]+[\.、]\s*", line):
-                if any(k in low for k in ("strength", "优点", "亮点")):
-                    current_bucket = "strength"
-                    continue
-                if any(k in low for k in ("summary", "overview", "总结", "综述", "总体评价")):
-                    current_bucket = "summary"
-                    continue
-                if any(k in low for k in ("blocker", "fatal", "critical", "严重", "致命", "阻塞")):
-                    current_bucket = "blocker"
-                    continue
-                if any(k in low for k in ("minor", "typo", "polish", "次要", "轻微", "细节", "排版")):
-                    current_bucket = "minor"
-                    continue
-                if any(k in low for k in ("major", "weakness", "concern", "question", "revision", "主要", "不足", "缺陷", "问题", "修改")):
-                    current_bucket = "major"
+
+            # Toggle fenced code blocks (never spawn issues from code lines)
+            if line.startswith("```") or line.startswith("~~~"):
+                in_code_fence = not in_code_fence
+                continue
+            if in_code_fence:
+                continue
+
+            # Skip horizontal rules and standalone Markdown table dividers
+            if _MD_HRULE_RE.match(line) or _MD_TABLE_DIVIDER_RE.match(line):
+                last_issue = None
+                continue
+
+            # Detect contiguous Markdown table blocks
+            if line.startswith("|") or (
+                "|" in line and i < len(raw_lines) and _MD_TABLE_DIVIDER_RE.match(raw_lines[i].strip())
+            ):
+                table_block = [line]
+                while i < len(raw_lines):
+                    nxt = raw_lines[i].strip()
+                    if not nxt or ("|" not in nxt and not _MD_TABLE_DIVIDER_RE.match(nxt)):
+                        break
+                    table_block.append(nxt)
+                    i += 1
+                tbl_issues, seq = _parse_md_table_block(
+                    table_block,
+                    default_bucket=current_bucket,
+                    seq_start=seq,
+                )
+                issues.extend(tbl_issues)
+                last_issue = None
+                continue
+
+            # Markdown headings (# ... ###### ...) are ALWAYS structural headers, NEVER standalone issues
+            m_head = _MD_HEADING_RE.match(line)
+            if m_head:
+                h_level = len(m_head.group(1))
+                h_text = m_head.group(2).strip()
+                bucket = _classify_heading_bucket(h_text, heading_level=h_level)
+                if bucket is not None:
+                    current_bucket = bucket
+                last_issue = None
+                continue
+
+            # Standalone bold subheader (**Title** or **Title:**) with no trailing body -> structural header
+            m_bold_hdr = _MD_BOLD_HEADER_RE.match(line)
+            if m_bold_hdr:
+                bucket = _classify_heading_bucket(m_bold_hdr.group(1), heading_level=3)
+                if bucket is not None:
+                    current_bucket = bucket
+                last_issue = None
+                continue
+
+            # Standalone Chinese/numbered section title (e.g. "一、投稿时间表", "三、主要不足")
+            if re.match(r"^[一二三四五六七八九十]+[、.．]\s*[^:：]{1,40}$", line):
+                bucket = _classify_heading_bucket(line, heading_level=2)
+                current_bucket = bucket if bucket is not None else "ignore"
+                last_issue = None
+                continue
+
+            # Skip metadata key-value lines outside active list items
+            if indent == 0 and not _TOP_LIST_ITEM_RE.match(line) and _MD_META_LINE_RE.match(line):
+                last_issue = None
+                continue
+
+            # Strip blockquote marker if present
+            if line.startswith(">"):
+                line = line.lstrip("> ").strip()
+                if not line:
                     continue
 
-            # Strip leading bullet / number markers
-            cleaned = re.sub(r"^(?:[-*•]+|\d+[.)、])\s*", "", line).strip()
+            # Attach indented sub-bullets / continuation lines / labeled sub-fields to the preceding issue
+            m_rec_sub = _SUBFIELD_REC_RE.match(line)
+            m_det_sub = _SUBFIELD_DETAIL_RE.match(line)
+            if last_issue is not None and (indent >= 2 or m_rec_sub or m_det_sub):
+                if m_rec_sub:
+                    rec_txt = m_rec_sub.group(1).strip()
+                    if rec_txt:
+                        last_issue["recommendation"] = rec_txt
+                    continue
+                if m_det_sub:
+                    det_txt = m_det_sub.group(1).strip()
+                    if det_txt:
+                        last_issue["summary"] = f"{last_issue['summary']} ({det_txt})"
+                        last_issue["project_layer"] = classify_issue_layer(last_issue["summary"])
+                        last_issue["recommended_stage"] = LAYER_TO_BACKTRACK_STATE[last_issue["project_layer"]]
+                    continue
+                # Indented sub-bullet or wrapped continuation line
+                cont_txt = re.sub(r"^(?:[-*+•]+|\d+[.)、])\s*", "", line).strip()
+                if cont_txt and not _INLINE_SEV_PREFIX_RE.match(cont_txt):
+                    last_issue["summary"] = f"{last_issue['summary']} {cont_txt}".strip()
+                    if not last_issue.get("target_claim_id"):
+                        cm = re.search(r"\b(CLM-\d+)\b", cont_txt)
+                        if cm:
+                            last_issue["target_claim_id"] = cm.group(1)
+                    last_issue["project_layer"] = classify_issue_layer(last_issue["summary"])
+                    last_issue["recommended_stage"] = LAYER_TO_BACKTRACK_STATE[last_issue["project_layer"]]
+                    continue
+
+            # Detect top-level list item vs plain paragraph
+            is_list_item = bool(_TOP_LIST_ITEM_RE.match(line))
+            cleaned = re.sub(r"^(?:[-*+•]+|(?:\d{1,3}|[A-Za-z]\d{1,2})[.)、:：])\s*", "", line).strip()
             if not cleaned:
                 continue
 
-            # Inline severity tag overrides section bucket
+            # Check inline severity prefix
             sev_override = None
-            m_tag = re.match(
-                r"^[\[\(【*]*(blocker|critical|fatal|major|minor|严重|致命|主要|次要)[\]\)】*:\s-]+(.*)$",
-                cleaned,
-                flags=re.IGNORECASE,
-            )
+            m_tag = _INLINE_SEV_PREFIX_RE.match(cleaned)
             if m_tag:
-                tag = m_tag.group(1).lower()
+                sev_override = _map_severity_token(m_tag.group(1), default="major")
                 cleaned = m_tag.group(2).strip()
-                if tag in ("blocker", "critical", "fatal", "严重", "致命"):
-                    sev_override = "blocker"
-                elif tag in ("minor", "次要"):
-                    sev_override = "minor"
-                else:
-                    sev_override = "major"
 
             if not cleaned:
+                continue
+
+            # Respect section bucket when no explicit inline severity override is given
+            if current_bucket == "ignore" and not sev_override:
                 continue
             if current_bucket == "strength" and not sev_override:
                 cs, _ = strip_bias_from_text(cleaned)
                 if cs:
                     strengths.append(cs)
+                last_issue = None
                 continue
             if current_bucket == "summary" and not sev_override:
                 cs, _ = strip_bias_from_text(cleaned)
                 if cs:
                     summary_lines.append(cs)
+                last_issue = None
+                continue
+
+            # If a non-list prose paragraph immediately follows an open issue in the same block without a new severity tag,
+            # attach it as continuation rather than splitting one critique across multiple fake issues
+            if not is_list_item and not sev_override and last_issue is not None:
+                last_issue["summary"] = f"{last_issue['summary']} {cleaned}".strip()
                 continue
 
             sev = sev_override or (current_bucket if current_bucket in VALID_ISSUE_SEVERITIES else "major")
             claim_match = re.search(r"\b(CLM-\d+)\b", cleaned)
             layer = classify_issue_layer(cleaned)
-            issues.append(
-                {
-                    "issue_id": f"EXT-{seq:03d}",
-                    "severity": sev,
-                    "category": "external_review",
-                    "project_layer": layer,
-                    "recommended_stage": LAYER_TO_BACKTRACK_STATE[layer],
-                    "target_claim_id": claim_match.group(1) if claim_match else None,
-                    "summary": cleaned,
-                    "recommendation": f"Address this external review issue at the `{layer}` layer and re-verify downstream artifacts.",
-                    "status": "open",
-                }
-            )
+            new_issue = {
+                "issue_id": f"EXT-{seq:03d}",
+                "severity": sev,
+                "category": "external_review",
+                "project_layer": layer,
+                "recommended_stage": LAYER_TO_BACKTRACK_STATE[layer],
+                "target_claim_id": claim_match.group(1) if claim_match else None,
+                "summary": cleaned,
+                "recommendation": f"Address this external review issue at the `{layer}` layer and re-verify downstream artifacts.",
+                "status": "open",
+            }
+            issues.append(new_issue)
+            last_issue = new_issue
             seq += 1
 
         summary = " ".join(summary_lines[:3]).strip()
         if not summary:
             summary = f"Imported external review containing {len(issues)} actionable project-wide issue(s)."
-        verdict = _compute_verdict(issues)
+        verdict = _compute_verdict(issues, qualitative_review_status="recorded")
 
-    # Hard rule: open blockers can never have verdict == "pass"
-    if verdict == "pass" and any(i["severity"] == "blocker" and i["status"] == "open" for i in issues):
+    # Hard rule: open blockers or majors can never have verdict == "pass"
+    if verdict == "pass" and any(
+        i["severity"] in ("blocker", "major") and i["status"] == "open" for i in issues
+    ):
         verdict = "revise"
 
     return {
@@ -1934,6 +2744,7 @@ def import_external_review(
         "source_type": "external_review",
         "external_model": reviewer_model,
         "isolation_mode": "external_model",
+        "qualitative_review_status": "recorded",
         "simulated_score_disallowed": True,
         "domain_id": rubric["domain_id"],
         "venue_id": rubric["venue_id"],
@@ -2323,7 +3134,10 @@ def complete_project_revision(
                 iss["resolution_note"] = summary
                 if iid and iid not in updated_resolved:
                     updated_resolved.append(iid)
-        src_rev["verdict"] = _compute_verdict(src_rev.get("issues") or [])
+        src_rev["verdict"] = _compute_verdict(
+            src_rev.get("issues") or [],
+            qualitative_review_status=str(src_rev.get("qualitative_review_status") or "recorded"),
+        )
         src_rev["recommended_backtrack_state"] = _deepest_backtrack_state(src_rev.get("issues") or [])
         src_rev["updated_at"] = utc_now()
         atomic_write_json(src_rev_path, src_rev)
@@ -2394,23 +3208,51 @@ def get_default_review_rounds(workspace: str | Path) -> int:
         return DEFAULT_REVIEW_REVISION_ROUNDS
 
 
+def get_default_panel_preset(workspace: str | Path) -> str:
+    ws = Path(workspace).resolve()
+    state = load_state(ws)
+    cfg = state.get("review_revision_config") or {}
+    val = str(cfg.get("panel_preset") or DEFAULT_PANEL_PRESET).strip().lower()
+    return val if val in VALID_PANEL_PRESETS else DEFAULT_PANEL_PRESET
+
+
 def configure_review_loop(
     workspace: str | Path,
     *,
-    default_rounds: int,
+    default_rounds: int | None = None,
+    panel_preset: str | None = None,
 ) -> dict[str, Any]:
-    """Customize workspace default multi-round review/revision round count (default: 5)."""
-    if default_rounds < 1 or default_rounds > 50:
+    """Customize workspace default multi-round review/revision round count (default: 5) and panel preset."""
+    if default_rounds is None and panel_preset is None:
+        raise ValueError("Specify at least one of default_rounds or panel_preset.")
+    if default_rounds is not None and (default_rounds < 1 or default_rounds > 50):
         raise ValueError("default_rounds must be between 1 and 50.")
+    if panel_preset is not None and panel_preset not in VALID_PANEL_PRESETS:
+        raise ValueError(f"panel_preset must be one of {VALID_PANEL_PRESETS}.")
+
     ws = Path(workspace).resolve()
     state = load_state(ws)
     cfg = dict(state.get("review_revision_config") or {})
-    cfg["default_rounds"] = int(default_rounds)
+    if default_rounds is not None:
+        cfg["default_rounds"] = int(default_rounds)
+    else:
+        cfg.setdefault("default_rounds", DEFAULT_REVIEW_REVISION_ROUNDS)
+    if panel_preset is not None:
+        cfg["panel_preset"] = panel_preset
+    else:
+        cfg.setdefault("panel_preset", DEFAULT_PANEL_PRESET)
     cfg.setdefault("review_mode", "internal")
     cfg.setdefault("require_user_continue_each_round", True)
     state["review_revision_config"] = cfg
     save_state(ws, state)
-    append_event(ws, "review_loop_configured", {"default_rounds": int(default_rounds)})
+    append_event(
+        ws,
+        "review_loop_configured",
+        {
+            "default_rounds": cfg["default_rounds"],
+            "panel_preset": cfg["panel_preset"],
+        },
+    )
     return {
         "ok": True,
         "workspace": str(ws),
@@ -2424,16 +3266,17 @@ def _write_loop_final_summary(ws: Path, loop: dict[str, Any]) -> Path:
         "",
         f"- **Final Status:** `{loop['status']}`",
         f"- **Completed Rounds:** `{loop['current_round']} / {loop['max_rounds']}` (workspace default: `{loop['default_rounds_snapshot']}`)",
-        f"- **Review Mode:** `{loop['review_mode']}`",
+        f"- **Review Mode:** `{loop['review_mode']}` | **Panel Preset:** `{loop.get('panel_preset', DEFAULT_PANEL_PRESET)}`",
     ]
     if loop.get("stop_reason"):
         lines.append(f"- **Stop Reason:** {loop['stop_reason']}")
     lines.extend(["", "## Round-by-Round History", ""])
-    lines.append("| Round | Review ID | Source | Verdict | Blockers | Majors | Minors | Revision Plan | User Decision |")
-    lines.append("| :-: | :--- | :--- | :---: | :-: | :-: | :-: | :--- | :--- |")
+    lines.append("| Round | Review ID | Source | Qualitative Status | Verdict | Blockers | Majors | Minors | Revision Plan | User Decision |")
+    lines.append("| :-: | :--- | :--- | :---: | :---: | :-: | :-: | :-: | :--- | :--- |")
     for r in loop.get("rounds_history", []):
         lines.append(
-            f"| {r['round']} | `{r['review_id']}` | `{r.get('review_source', 'internal')}` | `{r['verdict']}` | "
+            f"| {r['round']} | `{r['review_id']}` | `{r.get('review_source', 'internal')}` | "
+            f"`{r.get('qualitative_review_status', 'recorded')}` | `{r['verdict']}` | "
             f"{r['open_blockers']} | {r['open_majors']} | {r['open_minors']} | `{r.get('revision_id') or '-'}` | `{r.get('user_decision') or '-'}` |"
         )
     lines.append("")
@@ -2448,21 +3291,39 @@ def start_review_loop(
     default_rounds: int | None = None,
     domain_override: str | None = None,
     venue_override: str | None = None,
+    panel_preset: str | None = None,
+    personas: list[str] | None = None,
     stop_on_pass: bool = False,
+    min_rounds: int | None = None,
 ) -> dict[str, Any]:
     """Feature 3: Start a configurable multi-round internal review/revision loop (default 5 rounds).
 
-    Runs Round 1 using Feature 1's internal independent review, generates Round 1's Review Report
-    and project-wide Revision Plan, and pauses cleanly for user decision (continue vs. manual stop).
+    Runs Round 1 using Feature 1's internal independent multi-persona review, generates Round 1's
+    Review Report and project-wide Revision Plan, and pauses cleanly for qualitative panel critiques,
+    upstream revisions, and user decision (continue vs. manual stop). Never converges prematurely from
+    deterministic pre-audit alone.
     """
     ws = Path(workspace).resolve()
     if default_rounds is not None:
         configure_review_loop(ws, default_rounds=default_rounds)
 
     configured_default = get_default_review_rounds(ws)
+    eff_panel_preset = panel_preset or get_default_panel_preset(ws)
+    # Validate panel preset / personas immediately before persisting loop state
+    resolved_personas = resolve_panel_personas(eff_panel_preset, custom_personas=personas)
+
     max_rounds = int(rounds) if rounds is not None else configured_default
     if max_rounds < 1 or max_rounds > 50:
         raise ValueError("rounds must be between 1 and 50.")
+
+    if min_rounds is not None:
+        if min_rounds < 1 or min_rounds > max_rounds:
+            raise ValueError(f"min_rounds must be between 1 and {max_rounds}.")
+        eff_min_rounds = int(min_rounds)
+    else:
+        # Even when --stop-on-pass is requested on a multi-round loop, require at least 2 verified rounds
+        # (unless max_rounds == 1 or --min-rounds 1 is explicitly specified) to prevent Round-1 premature stops.
+        eff_min_rounds = min(2, max_rounds) if stop_on_pass else 1
 
     revisions_dir = ws_path(ws, "revisions")
     revisions_dir.mkdir(parents=True, exist_ok=True)
@@ -2480,7 +3341,10 @@ def start_review_loop(
         "loop_id": loop_id,
         "status": "running",
         "review_mode": "internal",
+        "panel_preset": eff_panel_preset if not personas else "custom",
+        "expected_personas": resolved_personas,
         "max_rounds": max_rounds,
+        "min_rounds": eff_min_rounds,
         "default_rounds_snapshot": configured_default,
         "current_round": 0,
         "rounds_remaining": max_rounds,
@@ -2493,7 +3357,19 @@ def start_review_loop(
         "updated_at": utc_now(),
     }
     atomic_write_json(_loop_state_path(ws), loop)
-    append_event(ws, "review_loop_started", {"loop_id": loop_id, "max_rounds": max_rounds, "review_mode": "internal"})
+    append_event(
+        ws,
+        "review_loop_started",
+        {
+            "loop_id": loop_id,
+            "max_rounds": max_rounds,
+            "min_rounds": eff_min_rounds,
+            "review_mode": "internal",
+            "panel_preset": loop["panel_preset"],
+            "expected_personas": resolved_personas,
+            "stop_on_pass": bool(stop_on_pass),
+        },
+    )
     return _execute_loop_round(ws, loop)
 
 
@@ -2542,6 +3418,7 @@ def _execute_loop_round(
         report_path = atomic_write_text(ws_path(ws, "reviews") / report_filename, report_md)
         report_rel = report_path.relative_to(ws).as_posix()
     else:
+        custom_personas = loop.get("expected_personas") if loop.get("panel_preset") == "custom" else None
         rev_res = run_independent_review(
             ws,
             domain_override=loop.get("domain_override"),
@@ -2549,6 +3426,8 @@ def _execute_loop_round(
             loop_meta=provisional_meta,
             prev_review=prev_review,
             report_filename=report_filename,
+            panel_preset=None if custom_personas else loop.get("panel_preset"),
+            personas=custom_personas,
         )
         review_source = "internal"
         review_obj = rev_res["review"]
@@ -2564,8 +3443,21 @@ def _execute_loop_round(
         loop_round=rnd,
     )
 
-    # Re-render round report with exact revision plan path included
-    converged = bool(loop.get("stop_on_pass") and rev_res["verdict"] == "pass")
+    # Anti-premature-convergence guard:
+    # 1. Deterministic pre-audit alone (`pending_panel_review`) can NEVER converge a loop.
+    # 2. Even with `--stop-on-pass`, convergence requires recorded qualitative review, `rnd >= min_rounds`,
+    #    verdict == "pass", AND zero open blockers, majors, and minors.
+    qual_status = str(review_obj.get("qualitative_review_status") or "recorded")
+    min_rounds = int(loop.get("min_rounds", 1))
+    converged = bool(
+        loop.get("stop_on_pass")
+        and qual_status == "recorded"
+        and rnd >= min_rounds
+        and rev_res["verdict"] == "pass"
+        and rev_res["open_blockers"] == 0
+        and rev_res["open_majors"] == 0
+        and rev_res["open_minors"] == 0
+    )
     if converged:
         next_status = "converged"
     elif rnd >= max_rounds:
@@ -2607,10 +3499,16 @@ def _execute_loop_round(
     )
     atomic_write_text(ws / report_rel, report_md)
 
+    panel_cfg = review_obj.get("panel_config") or {}
     round_entry = {
         "round": rnd,
         "review_id": review_obj["review_id"],
         "review_source": review_source,
+        "qualitative_review_status": qual_status,
+        "panel_preset": panel_cfg.get("preset", loop.get("panel_preset", DEFAULT_PANEL_PRESET)),
+        "expected_personas": list(panel_cfg.get("expected_personas") or []),
+        "panel_members": [],
+        "panel_manifest": panel_cfg.get("panel_manifest"),
         "report_file": report_rel,
         "revision_id": plan_res["revision_id"],
         "revision_plan_file": plan_res["plan_file"],
@@ -2635,8 +3533,9 @@ def _execute_loop_round(
     if next_status == "awaiting_user_decision":
         state["paused"] = True
         state["pause_reason"] = (
-            f"Review/Revision loop {loop['loop_id']} finished Round {rnd}/{max_rounds} "
-            f"(report: {report_rel}). User may continue to Round {rnd + 1} or stop manually."
+            f"Review/Revision loop {loop['loop_id']} Round {rnd}/{max_rounds} "
+            f"(qualitative_status={qual_status}, report={report_rel}). "
+            f"Record panel critiques via `easyaris review-loop record-panel`, apply revisions, then continue to Round {rnd + 1} or stop manually."
         )
         save_state(ws, state)
     else:
@@ -2657,6 +3556,8 @@ def _execute_loop_round(
             "max_rounds": max_rounds,
             "status": next_status,
             "review_id": review_obj["review_id"],
+            "qualitative_review_status": qual_status,
+            "panel_preset": round_entry["panel_preset"],
             "revision_id": plan_res["revision_id"],
             "report_file": report_rel,
             "verdict": rev_res["verdict"],
@@ -2669,9 +3570,15 @@ def _execute_loop_round(
         "status": next_status,
         "current_round": rnd,
         "max_rounds": max_rounds,
+        "min_rounds": min_rounds,
         "rounds_remaining": remaining,
         "awaiting_user_decision": next_status == "awaiting_user_decision",
         "review_id": review_obj["review_id"],
+        "qualitative_review_status": qual_status,
+        "panel_preset": round_entry["panel_preset"],
+        "expected_personas": round_entry["expected_personas"],
+        "panel_dir": panel_cfg.get("panel_dir"),
+        "panel_manifest": panel_cfg.get("panel_manifest"),
         "report_file": report_rel,
         "revision_id": plan_res["revision_id"],
         "revision_plan_file": plan_res["plan_file"],
@@ -2682,6 +3589,7 @@ def _execute_loop_round(
         "open_minors": rev_res["open_minors"],
         "user_choices": (
             {
+                "record_panel": "easyaris review-loop record-panel --panel-file <panel_results.json>",
                 "continue": "easyaris review-loop continue --summary \"<what was revised>\"",
                 "stop": "easyaris review-loop stop --reason \"<reason>\"",
             }
@@ -2690,6 +3598,94 @@ def _execute_loop_round(
         ),
         "report_markdown": report_md,
     }
+
+
+def _load_panel_submissions_from_path(
+    *,
+    panel_file: Path | None = None,
+    panel_dir: Path | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Load persona submission dict from a batch JSON file or directory of <persona>.json files."""
+    submissions: dict[str, dict[str, Any]] = {}
+    if panel_file is not None:
+        raw = load_json(panel_file)
+        if isinstance(raw, dict):
+            container = raw.get("panel_reviews") if isinstance(raw.get("panel_reviews"), dict) else raw
+            if isinstance(container, dict):
+                for k, v in container.items():
+                    if isinstance(v, dict):
+                        submissions[str(k)] = v
+        elif isinstance(raw, list):
+            for entry in raw:
+                if not isinstance(entry, dict):
+                    continue
+                pid = str(entry.get("persona_id") or entry.get("reviewer_persona") or "").strip()
+                if not pid:
+                    raise ValueError("Each entry in panel list must include 'persona_id' or 'reviewer_persona'.")
+                submissions[pid] = entry
+        else:
+            raise ValueError("Panel file must be a JSON object mapping persona_id -> review, or a JSON list.")
+    if panel_dir is not None:
+        if not panel_dir.is_dir():
+            raise FileNotFoundError(f"Panel directory not found: {panel_dir}")
+        for jf in sorted(panel_dir.glob("*.json")):
+            if jf.name == "panel_manifest.json":
+                continue
+            data = load_json(jf)
+            if not isinstance(data, dict):
+                continue
+            pid = str(data.get("persona_id") or data.get("reviewer_persona") or jf.stem).strip()
+            submissions[pid] = data
+    if not submissions:
+        raise ValueError("No persona review entries found in supplied panel input.")
+    return submissions
+
+
+def record_loop_panel_review(
+    workspace: str | Path,
+    *,
+    submissions: dict[str, dict[str, Any]] | None = None,
+    persona: str | None = None,
+    issues: list[dict[str, Any]] | None = None,
+    strengths: list[str] | None = None,
+    summary: str | None = None,
+    verdict: str | None = None,
+    attempted_falsifications: list[Any] | None = None,
+    execution_mode: str = "parallel_isolated_subagents",
+    isolation_mode: str = "subagent",
+) -> dict[str, Any]:
+    """Record parallel multi-persona panel critiques directly into the active loop round's review."""
+    ws = Path(workspace).resolve()
+    lp = _loop_state_path(ws)
+    if not lp.is_file():
+        raise FileNotFoundError("No active review/revision loop found. Start one with `easyaris review-loop start`.")
+    loop = load_json(lp)
+    if not loop.get("rounds_history"):
+        raise ValueError(f"Loop `{loop.get('loop_id')}` has no round history yet.")
+    current_review_id = loop["rounds_history"][-1]["review_id"]
+
+    if submissions is not None:
+        return record_panel_reviews(
+            ws,
+            current_review_id,
+            submissions,
+            execution_mode=execution_mode,
+            isolation_mode=isolation_mode,
+        )
+    if persona:
+        return record_referee_findings(
+            ws,
+            current_review_id,
+            issues=issues or [],
+            strengths=strengths,
+            summary=summary,
+            verdict=verdict,
+            persona=persona,
+            attempted_falsifications=attempted_falsifications,
+            execution_mode=execution_mode,
+            isolation_mode=isolation_mode,
+        )
+    raise ValueError("Provide either submissions (batch panel) or persona + issues.")
 
 
 def continue_review_loop(
@@ -2807,17 +3803,20 @@ def stop_review_loop(
 def get_review_loop_status(workspace: str | Path) -> dict[str, Any]:
     ws = Path(workspace).resolve()
     default_rounds = get_default_review_rounds(ws)
+    default_panel = get_default_panel_preset(ws)
     lp = _loop_state_path(ws)
     if not lp.is_file():
         return {
             "active": False,
             "default_rounds": default_rounds,
+            "default_panel_preset": default_panel,
             "loop": None,
         }
     loop = load_json(lp)
     return {
         "active": loop.get("status") in ("running", "awaiting_user_decision"),
         "default_rounds": default_rounds,
+        "default_panel_preset": default_panel,
         "loop": loop,
     }
 
@@ -2826,7 +3825,7 @@ def format_loop_status_markdown(status_obj: dict[str, Any]) -> str:
     lines = [
         "# Multi-Round Review / Revision Loop Status",
         "",
-        f"- **Workspace Default Rounds:** `{status_obj['default_rounds']}` (change via `easyaris review-loop config --default-rounds <N>`)",
+        f"- **Workspace Default Rounds:** `{status_obj['default_rounds']}` | **Default Panel Preset:** `{status_obj.get('default_panel_preset', DEFAULT_PANEL_PRESET)}` (change via `easyaris review-loop config --default-rounds <N> --panel standard|deep|single`)",
     ]
     loop = status_obj.get("loop")
     if not loop:
@@ -2838,15 +3837,15 @@ def format_loop_status_markdown(status_obj: dict[str, Any]) -> str:
         [
             f"- **Loop ID:** `{loop['loop_id']}` | **Status:** `{loop['status']}`",
             f"- **Progress:** Round `{loop['current_round']} / {loop['max_rounds']}` (remaining: `{loop['rounds_remaining']}`)",
-            f"- **Review Mode:** `{loop['review_mode']}`",
+            f"- **Review Mode:** `{loop['review_mode']}` | **Panel Preset:** `{loop.get('panel_preset', DEFAULT_PANEL_PRESET)}` | **Stop-on-Pass:** `{loop.get('stop_on_pass', False)}` (min rounds: `{loop.get('min_rounds', 1)}`)",
             "",
-            "| Round | Review | Verdict | Blockers / Majors / Minors | Report | Revision Plan | Decision |",
-            "| :-: | :--- | :---: | :---: | :--- | :--- | :--- |",
+            "| Round | Review | Panel Status | Verdict | Blockers / Majors / Minors | Report | Revision Plan | Decision |",
+            "| :-: | :--- | :---: | :---: | :---: | :--- | :--- | :--- |",
         ]
     )
     for r in loop.get("rounds_history", []):
         lines.append(
-            f"| {r['round']} | `{r['review_id']}` | `{r['verdict']}` | "
+            f"| {r['round']} | `{r['review_id']}` | `{r.get('qualitative_review_status', 'recorded')}` | `{r['verdict']}` | "
             f"{r['open_blockers']} / {r['open_majors']} / {r['open_minors']} | "
             f"`{r['report_file']}` | `{r['revision_plan_file']}` | `{r.get('user_decision')}` |"
         )
@@ -2855,6 +3854,7 @@ def format_loop_status_markdown(status_obj: dict[str, Any]) -> str:
             [
                 "",
                 "**Next Action:**",
+                "- Record Round panel critiques (if pending): `easyaris review-loop record-panel --panel-file <panel_results.json>`",
                 f"- Continue to Round {loop['current_round'] + 1}: `easyaris review-loop continue --summary \"<changes made>\"`",
                 "- Stop manually: `easyaris review-loop stop --reason \"<reason>\"`",
             ]
@@ -2881,16 +3881,18 @@ def main_peer_review(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(
         prog="easyaris peer-review",
-        description="Domain/venue-routed independent paper/research review on full workspace deliverables.",
+        description="Domain/venue-routed independent multi-persona paper/research review on full workspace deliverables.",
     )
     sub = parser.add_subparsers(dest="action", required=True)
 
-    p_run = sub.add_parser("run", help="Run full-project independent review and emit a Review Report")
+    p_run = sub.add_parser("run", help="Run full-project independent review and emit a Review Report + parallel persona panel packets")
     p_run.add_argument("workspace_pos", nargs="?", default=None)
     p_run.add_argument("-w", "--workspace", dest="workspace_opt", default=None)
     p_run.add_argument("--domain", default=None, help="Optional domain ID override")
     p_run.add_argument("--venue", default=None, help="Optional venue ID override")
     p_run.add_argument("--prompt", default=None, help="Optional prompt to auto-route domain/venue rubric")
+    p_run.add_argument("--panel", dest="panel_preset", default=None, choices=VALID_PANEL_PRESETS, help="Review panel preset: standard (3 personas), deep (4 personas), or single")
+    p_run.add_argument("--personas", default=None, help="Comma-separated custom reviewer persona IDs overriding --panel")
     p_run.add_argument("--json", dest="as_json", action="store_true", help="Print structured JSON output")
 
     p_rub = sub.add_parser("rubric", help="Inspect the auto-routed domain & venue review rubric")
@@ -2913,10 +3915,14 @@ def main_peer_review(argv: list[str] | None = None) -> int:
     p_imp.add_argument("--model", dest="reviewer_model", default="external_model")
     p_imp.add_argument("--json", dest="as_json", action="store_true")
 
-    p_rec = sub.add_parser("record", help="Record isolated referee agent findings into a PEER_REV record")
+    p_rec = sub.add_parser("record", help="Record isolated referee or parallel multi-persona findings into a PEER_REV record")
     p_rec.add_argument("-w", "--workspace", default=None)
     p_rec.add_argument("--review-id", required=True)
-    p_rec.add_argument("--issues-file", type=Path, required=True, help="JSON file with list of issues or {issues, strengths, summary, verdict}")
+    p_rec.add_argument("--issues-file", type=Path, default=None, help="JSON file with list of issues or {issues, strengths, summary, verdict, attempted_falsifications}")
+    p_rec.add_argument("--persona", default=None, choices=sorted(REVIEWER_PERSONAS), help="Optional persona ID when recording one panelist's findings")
+    p_rec.add_argument("--panel-file", type=Path, default=None, help="Batch JSON file containing {persona_id: {...}} or list of persona findings")
+    p_rec.add_argument("--panel-dir", type=Path, default=None, help="Directory of <persona_id>.json review files to batch-record")
+    p_rec.add_argument("--execution-mode", default="parallel_isolated_subagents", choices=VALID_EXECUTION_MODES)
 
     parsed = parser.parse_args(args)
     try:
@@ -2934,18 +3940,22 @@ def main_peer_review(argv: list[str] | None = None) -> int:
             return 0
 
         if parsed.action == "run":
+            custom_p = [x.strip() for x in parsed.personas.split(",") if x.strip()] if parsed.personas else None
             res = run_independent_review(
                 ws,
                 domain_override=parsed.domain,
                 venue_override=parsed.venue,
                 prompt_override=parsed.prompt,
+                panel_preset=parsed.panel_preset,
+                personas=custom_p,
             )
             if parsed.as_json:
                 out = {k: v for k, v in res.items() if k != "report_markdown"}
                 print(json.dumps(out, indent=2, ensure_ascii=False))
             else:
                 print(res["report_markdown"])
-                print(f"[Saved] Review JSON: {res['review_file']} | Report: {res['report_file']} | Blind Packet: {res['packet_file']}")
+                panel_info = f" | Panel Manifest: {res['panel_manifest']}" if res.get("panel_manifest") else ""
+                print(f"[Saved] Review JSON: {res['review_file']} | Report: {res['report_file']} | Blind Packet: {res['packet_file']}{panel_info}")
             return 0
 
         if parsed.action == "prompt":
@@ -2975,17 +3985,34 @@ def main_peer_review(argv: list[str] | None = None) -> int:
             return 0
 
         if parsed.action == "record":
+            if parsed.panel_file or parsed.panel_dir:
+                submissions = _load_panel_submissions_from_path(
+                    panel_file=parsed.panel_file,
+                    panel_dir=parsed.panel_dir,
+                )
+                res = record_panel_reviews(
+                    ws,
+                    parsed.review_id,
+                    submissions,
+                    execution_mode=parsed.execution_mode,
+                )
+                print(json.dumps(res, indent=2, ensure_ascii=False))
+                return 0
+            if not parsed.issues_file:
+                raise ValueError("Provide --issues-file, --panel-file, or --panel-dir.")
             payload = load_json(parsed.issues_file)
             if isinstance(payload, list):
                 issues_list = payload
                 strengths = None
                 summary = None
                 verdict = None
+                falsifications = None
             else:
                 issues_list = payload.get("issues", [])
                 strengths = payload.get("strengths")
                 summary = payload.get("summary")
                 verdict = payload.get("verdict")
+                falsifications = payload.get("attempted_falsifications")
             res = record_referee_findings(
                 ws,
                 parsed.review_id,
@@ -2993,6 +4020,9 @@ def main_peer_review(argv: list[str] | None = None) -> int:
                 strengths=strengths,
                 summary=summary,
                 verdict=verdict,
+                persona=parsed.persona,
+                attempted_falsifications=falsifications,
+                execution_mode=parsed.execution_mode,
             )
             print(json.dumps(res, indent=2, ensure_ascii=False))
             return 0
@@ -3090,15 +4120,16 @@ def main_review_loop(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="easyaris review-loop",
         description=(
-            f"Configurable multi-round internal review & project-wide revision loop "
+            f"Configurable multi-round internal multi-persona review & project-wide revision loop "
             f"(default {DEFAULT_REVIEW_REVISION_ROUNDS} rounds; emits Review Report after each round with manual continue/stop)."
         ),
     )
     sub = parser.add_subparsers(dest="action", required=True)
 
-    p_cfg = sub.add_parser("config", help="View or update workspace default review/revision round count")
+    p_cfg = sub.add_parser("config", help="View or update workspace default review/revision round count and panel preset")
     p_cfg.add_argument("-w", "--workspace", default=None)
     p_cfg.add_argument("--default-rounds", type=int, default=None, help="New default round count (1-50, built-in default: 5)")
+    p_cfg.add_argument("--panel", dest="panel_preset", default=None, choices=VALID_PANEL_PRESETS, help="Default parallel review panel preset (standard, deep, single)")
 
     p_start = sub.add_parser("start", help="Start a new multi-round review/revision loop and run Round 1")
     p_start.add_argument("-w", "--workspace", default=None)
@@ -3106,8 +4137,19 @@ def main_review_loop(argv: list[str] | None = None) -> int:
     p_start.add_argument("--default-rounds", type=int, default=None, help="Also persist a new default round count")
     p_start.add_argument("--domain", default=None)
     p_start.add_argument("--venue", default=None)
-    p_start.add_argument("--stop-on-pass", action="store_true", help="Automatically finish early if a round passes with zero blockers/majors")
+    p_start.add_argument("--panel", dest="panel_preset", default=None, choices=VALID_PANEL_PRESETS, help="Parallel review panel preset for this loop")
+    p_start.add_argument("--personas", default=None, help="Comma-separated custom reviewer persona IDs overriding --panel")
+    p_start.add_argument("--stop-on-pass", action="store_true", help="Finish early ONLY after qualitative panel review passes with zero open blockers/majors/minors and min_rounds reached")
+    p_start.add_argument("--min-rounds", type=int, default=None, help="Minimum verified rounds required before --stop-on-pass may converge (default: 2 when --stop-on-pass and rounds >= 2)")
     p_start.add_argument("--json", dest="as_json", action="store_true")
+
+    p_rec = sub.add_parser("record-panel", help="Record parallel persona critiques into the current active loop round")
+    p_rec.add_argument("-w", "--workspace", default=None)
+    p_rec.add_argument("--persona", default=None, choices=sorted(REVIEWER_PERSONAS), help="Single persona ID to record")
+    p_rec.add_argument("--issues-file", type=Path, default=None, help="Single persona findings JSON file")
+    p_rec.add_argument("--panel-file", type=Path, default=None, help="Batch JSON file containing all persona findings")
+    p_rec.add_argument("--panel-dir", type=Path, default=None, help="Directory of <persona_id>.json review files")
+    p_rec.add_argument("--execution-mode", default="parallel_isolated_subagents", choices=VALID_EXECUTION_MODES)
 
     p_cont = sub.add_parser("continue", help="Continue to the next round after reviewing/revising the current round")
     p_cont.add_argument("-w", "--workspace", default=None)
@@ -3131,25 +4173,34 @@ def main_review_loop(argv: list[str] | None = None) -> int:
     try:
         ws = resolve_workspace(parsed.workspace, require_existing=True)
         if parsed.action == "config":
-            if parsed.default_rounds is not None:
-                res = configure_review_loop(ws, default_rounds=parsed.default_rounds)
+            if parsed.default_rounds is not None or parsed.panel_preset is not None:
+                res = configure_review_loop(
+                    ws,
+                    default_rounds=parsed.default_rounds,
+                    panel_preset=parsed.panel_preset,
+                )
             else:
                 res = {
                     "ok": True,
                     "workspace": str(ws),
                     "default_rounds": get_default_review_rounds(ws),
+                    "default_panel_preset": get_default_panel_preset(ws),
                 }
             print(json.dumps(res, indent=2, ensure_ascii=False))
             return 0
 
         if parsed.action == "start":
+            custom_p = [x.strip() for x in parsed.personas.split(",") if x.strip()] if parsed.personas else None
             res = start_review_loop(
                 ws,
                 rounds=parsed.rounds,
                 default_rounds=parsed.default_rounds,
                 domain_override=parsed.domain,
                 venue_override=parsed.venue,
+                panel_preset=parsed.panel_preset,
+                personas=custom_p,
                 stop_on_pass=parsed.stop_on_pass,
+                min_rounds=parsed.min_rounds,
             )
             if parsed.as_json:
                 print(json.dumps({k: v for k, v in res.items() if k != "report_markdown"}, indent=2, ensure_ascii=False))
@@ -3157,8 +4208,49 @@ def main_review_loop(argv: list[str] | None = None) -> int:
                 print(res["report_markdown"])
                 print(
                     f"[Loop {res['loop_id']} — Round {res['current_round']}/{res['max_rounds']} | "
-                    f"status={res['status']}] Report: {res['report_file']} | Revision Plan: {res['revision_plan_file']}"
+                    f"status={res['status']} | qualitative={res['qualitative_review_status']}] "
+                    f"Report: {res['report_file']} | Revision Plan: {res['revision_plan_file']}"
                 )
+            return 0
+
+        if parsed.action == "record-panel":
+            if parsed.panel_file or parsed.panel_dir:
+                submissions = _load_panel_submissions_from_path(
+                    panel_file=parsed.panel_file,
+                    panel_dir=parsed.panel_dir,
+                )
+                res = record_loop_panel_review(
+                    ws,
+                    submissions=submissions,
+                    execution_mode=parsed.execution_mode,
+                )
+            else:
+                if not parsed.persona or not parsed.issues_file:
+                    raise ValueError("Provide --panel-file / --panel-dir, OR --persona with --issues-file.")
+                payload = load_json(parsed.issues_file)
+                if isinstance(payload, list):
+                    issues_list = payload
+                    strengths = None
+                    summary = None
+                    verdict = None
+                    falsifications = None
+                else:
+                    issues_list = payload.get("issues", [])
+                    strengths = payload.get("strengths")
+                    summary = payload.get("summary")
+                    verdict = payload.get("verdict")
+                    falsifications = payload.get("attempted_falsifications")
+                res = record_loop_panel_review(
+                    ws,
+                    persona=parsed.persona,
+                    issues=issues_list,
+                    strengths=strengths,
+                    summary=summary,
+                    verdict=verdict,
+                    attempted_falsifications=falsifications,
+                    execution_mode=parsed.execution_mode,
+                )
+            print(json.dumps(res, indent=2, ensure_ascii=False))
             return 0
 
         if parsed.action == "continue":

@@ -72,6 +72,7 @@ def _cmd_start(argv: list[str]) -> int:
     parser.add_argument("--max-wall-seconds", type=int, default=None, help="Maximum wall-clock budget in seconds (default: 14400)")
     parser.add_argument("--max-hours", type=float, default=None, help="Maximum wall-clock budget in hours (convenience alias for --max-wall-seconds)")
     parser.add_argument("--review-rounds", type=int, default=5, help="Default Review–Revision Loop rounds (1-50, default: 5)")
+    parser.add_argument("--review-panel", default="standard", choices=("standard", "deep", "single"), help="Parallel multi-persona review panel preset: standard (3), deep (4), single")
     parser.add_argument("--template", dest="template_source", default=None, help="Optional local/.zip/named/URL LaTeX template")
     parser.add_argument("--allow-template-network", action="store_true", help="Approve downloading a remote template URL")
     parser.add_argument("--layout", default="standard", choices=("standard", "legacy"), help="Workspace layout: standard (v2.0, default) or legacy (v1.0)")
@@ -105,6 +106,7 @@ def _cmd_start(argv: list[str]) -> int:
         max_wall_seconds=resolved_wall,
         max_execution_runs=args.max_runs,
         default_review_rounds=args.review_rounds,
+        review_panel=args.review_panel,
         template_source=args.template_source,
         allow_template_network=args.allow_template_network,
         layout=args.layout,

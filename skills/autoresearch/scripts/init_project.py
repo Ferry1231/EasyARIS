@@ -131,6 +131,7 @@ def init_workspace(
     max_wall_seconds: int = 14400,
     max_execution_runs: int = 25,
     default_review_rounds: int = 5,
+    review_panel: str = "standard",
     custom_dir: Path | None = None,
     auto_customize: bool = True,
     layout: str = "standard",
@@ -148,6 +149,8 @@ def init_workspace(
     resolved_layout = LAYOUT_VERSION_LEGACY if layout in ("legacy", LAYOUT_VERSION_LEGACY) else LAYOUT_VERSION_STANDARD
     if default_review_rounds < 1 or default_review_rounds > 50:
         raise ValueError("default_review_rounds must be between 1 and 50")
+    if review_panel not in ("standard", "deep", "single"):
+        raise ValueError("review_panel must be 'standard', 'deep', or 'single'")
     if max_rounds < 1:
         raise ValueError("max_rounds must be >= 1")
     if max_wall_seconds < 60:
@@ -453,6 +456,7 @@ def init_workspace(
         "active_plan_id": None,
         "review_revision_config": {
             "default_rounds": int(default_review_rounds),
+            "panel_preset": review_panel,
             "review_mode": "internal",
             "require_user_continue_each_round": True,
         },
@@ -628,6 +632,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-wall-seconds", type=int, default=14400)
     parser.add_argument("--max-execution-runs", type=int, default=25)
     parser.add_argument("--review-rounds", type=int, default=5, help="Default review/revision loop rounds (1-50, default: 5)")
+    parser.add_argument("--review-panel", default="standard", choices=("standard", "deep", "single"), help="Parallel multi-persona review panel preset (default: standard)")
     parser.add_argument("--custom-dir", type=Path, default=None)
     parser.add_argument(
         "--no-auto-customize",
@@ -664,6 +669,7 @@ def main(argv: list[str] | None = None) -> int:
         max_wall_seconds=args.max_wall_seconds,
         max_execution_runs=args.max_execution_runs,
         default_review_rounds=args.review_rounds,
+        review_panel=args.review_panel,
         custom_dir=args.custom_dir,
         auto_customize=not args.no_auto_customize,
         layout=args.layout,

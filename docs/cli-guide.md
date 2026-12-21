@@ -32,11 +32,11 @@ Once you `cd ./research_workspace`, commands shorten to `easyaris lit brief`, `e
 | **Preview routing** | `easyaris infer "Find a topic in optimal transport targeting ICML."` | Auto-infers research starting point, oversight mode, progression strategy, domain, venue, and template (add `--brief` for a 1-line summary). |
 | **Start in one line** | `easyaris start "Research KV cache compression targeting ICML using ./icml.zip template"` | Initializes `./research_workspace` (or `-w <dir>`) in clean **Layout v2.0** (6 visible top-level folders + `.autoresearch/`), splits venue-free `Research Context` from quarantined `Venue Context`, generates `process/literature/search/retrieval_brief.md`, binds the template, and sets up `<ws>/.venv`. |
 | **Venue-blind literature retrieval** | `easyaris lit brief` / `easyaris lit audit` | Generates a standalone, target-venue-stripped retrieval prompt (`retrieval_brief.md` or 8 role briefs: `search_planner`, `literature_scout`, `cross_domain_scout`, `paper_reader`, `novelty_reviewer`, `citation_verifier`, `research_strategist`, `venue_analyst`), deduplicates papers (`lit add-paper`/`lit dedup`), audits venue bias (`R_target`, `R_largest`, `H_venue`, query bias) & saturation, and refreshes stale novelty verdicts (`lit update-spec`). |
-| **View / set parameters** | `easyaris config --review-rounds 3 --max-rounds 15 --mode guided` | Views or updates workspace parameters (`--review-rounds`, `--max-rounds`, `--max-runs`, `--max-hours` / `--max-wall-seconds`, `--mode`, `--entry-mode`, `--progression`, `--domain`, `--venue`, `--page-limit`) and syncs `.autoresearch/state.json`, `tracks.json`, `loop_state.json`, and `research.yaml`. |
+| **View / set parameters** | `easyaris config --review-rounds 5 --review-panel standard --mode guided` | Views or updates workspace parameters (`--review-rounds`, `--review-panel standard\|deep\|single`, `--max-rounds`, `--max-runs`, `--max-hours` / `--max-wall-seconds`, `--mode`, `--entry-mode`, `--progression`, `--domain`, `--venue`, `--page-limit`) and syncs `.autoresearch/state.json`, `tracks.json`, `loop_state.json`, and `research.yaml`. |
 | **Inspect progress & outputs** | `easyaris report` | Prints a human-readable Markdown dashboard of stage progress, Layout v2.0 hygiene status, budgets, gates `G0`–`G7`, branches, literature, claims, proofs, runs, reviews, revisions, active review loop, and blockers (add `--save` or `--json`). |
-| **Independent paper review** | `easyaris peer-review` | Auto-routes to your domain & target venue rubric, audits full project deliverables, builds a blind packet, and writes a scholarly Review Report (`process/review/reviews/PEER_REV-*.md`). |
-| **Project-wide revision (3 modes)** | `easyaris revise --mode internal` | Revises the **entire project** (scope, literature, proofs, baselines/experiments, code/runs, manuscript): `(a) internal`, `(b) external-prompt`, `(c) external --file <rev.md>`. |
-| **Multi-round review/revision loop** | `easyaris review-loop start` | Runs configurable internal review/revision rounds (**default 5**, customizable via `easyaris config --review-rounds <N>` or `review-loop config --default-rounds <N>`), emitting a Review Report each round so you can `continue` or `stop`. |
+| **Independent parallel peer review** | `easyaris peer-review` | Auto-routes to your domain & target venue rubric, audits full project deliverables, generates **parallel multi-persona blind packets** (`standard`: 3 dispositions, `deep`: 4 dispositions), records panel critiques with zero-averaging synthesis, and writes a Review Report (`process/review/reviews/PEER_REV-*.md`). |
+| **Project-wide revision (3 modes)** | `easyaris revise --mode internal` | Revises the **entire project** (scope, literature, proofs, baselines/experiments, code/runs, manuscript): `(a) internal`, `(b) external-prompt`, `(c) external --file <rev.md>` (structure-aware Markdown/table parser). |
+| **Multi-round review/revision loop** | `easyaris review-loop start` | Runs configurable parallel-panel review/revision rounds (**default 5**, customizable via `easyaris config --review-rounds <N>`), never converges prematurely from deterministic pre-audit alone, and emits a Review Report each round so you can `record-panel`, `continue`, or `stop`. |
 | **Record human review** | `easyaris review "Tighten Theorem 2 assumptions" -a revise` | Persists structured human feedback in `process/review/reviews/HUMAN_REV-*.json` and a checkpoint; supports `-a note`, `approve`, `revise`, `pause`, or `backtrack --to <STATE>`. |
 | **Check quick status** | `easyaris status` | Prints concise JSON resume summary (`current_state`, budget, blockers, `allowed_next_states`). |
 | **Pause / resume** | `easyaris pause "Reviewing proofs"` / `easyaris resume` | Suspends or resumes workflow execution cleanly on disk. |
@@ -44,7 +44,7 @@ Once you `cd ./research_workspace`, commands shorten to `easyaris lit brief`, `e
 | **Auto-setup workspace `.venv`** | `easyaris env` | Creates `<ws>/.venv` and installs missing Tier-1 Python packages; use `easyaris env --plan` to inspect without changing disk. |
 | **Bind / inspect LaTeX template** | `easyaris template apply ./icml.zip` / `easyaris template inspect` | Applies a local `.zip`/folder/`.tex` or venue layout starter into `manuscript/`; remote URLs require `--allow-network`. |
 | **View candidate branches** | `easyaris tracks` | Lists active, promoted, and pruned research branches and objective scores. |
-| **Audit LaTeX manuscript** | `easyaris audit` | Checks table captions above tabulars, code-identifier leaks, citations, logs, dangling tail lines, and PDF page limits. |
+| **Audit LaTeX manuscript** | `easyaris audit` | Checks table captions above tabulars, code-identifier leaks, citations, logs, dangling tail lines (ignoring standalone PDF page footers), and PDF page limits. |
 | **Organize & clean workspace** | `easyaris tidy --check` / `easyaris tidy --clean-build` | Audits workspace cleanliness (`--strict`), previews (`--dry-run`) or executes safe v1 -> v2 migration, relocates stray `tmp/` & `plot_data/`, cleans build junk, and refreshes workspace `README.md` (alias: `organize`). |
 | **One-click package deliverables** | `easyaris pack --tidy` | Cleans clutter, assembles categorized `release/{paper,code,proofs,results,reports,README.md,manifest.json}`, and exports a portable `release/<project_id>_deliverables.zip` (add `--include-process` to bundle `process/`; alias: `package`). |
 | **Build release folder only** | `easyaris release` | Rebuilds categorized `release/` (`paper/`, `code/`, `proofs/`, `results/`, `reports/`, `README.md`, `manifest.json`) without creating a ZIP archive (pass `--zip` to also zip). |
@@ -80,28 +80,37 @@ Every `easyaris review` call writes a schema-validated `reviews/HUMAN_REV-*.json
 
 ---
 
-## 4. Independent Paper Review, 3-Mode Project-Wide Revision & Multi-Round Loop
+## 4. Independent Parallel Paper Review, 3-Mode Project-Wide Revision & Multi-Round Loop
 
-### 4.1 Domain- & Venue-Routed Independent Review (`peer-review`)
+### 4.1 Domain- & Venue-Routed Parallel Multi-Persona Review (`peer-review` & Inner `handoff panel`)
 
-Audit the **complete project deliverable** (plans, literature, claims, proofs, code, recorded runs, and manuscript) using review standards automatically routed to your active discipline (24 built-in or auto-customized) and target conference/journal (97 built-in or custom):
+Audit both **inner stages** (`RED_TEAM` / `VERIFY` via `easyaris handoff panel` + `handoff aggregate`) and **complete project deliverables** (`easyaris peer-review`) using parallel reviewers who share the exact same full-scope audit duty while bringing **distinct reviewing dispositions**:
+- `adversarial_skeptic` — counterexample-first formalist hunting edge cases, hidden hypotheses, and constant slips
+- `empirical_pragmatist` — methodological stress-tester attacking baselines, compute fairness, leakage, seeds, and ablations
+- `novelty_positioning_referee` — cross-community referee checking adjacent disciplines, preprints, and single-venue tunnel vision
+- `constructive_strategist` *(added in `--panel deep`)* — rigorous Area Chair perspective isolating minimal decisive repairs and notation/scope alignment
+
+Zero-averaging synthesis preserves every concrete `blocker` or `major` raised by even a single persona and surfaces disagreements explicitly. Deterministic pre-audit alone emits `pending_panel_review` and never certifies `pass`.
 
 ```bash
-# Run independent review automatically routed from workspace domain & venue
-easyaris peer-review
+# Inner workflow (RED_TEAM / VERIFY): generate parallel blind packets & aggregate verdicts
+easyaris handoff panel --role critical_reviewer --round 1 --preset standard
+easyaris handoff aggregate --round 1 --files process/review/reviews/REV-r01-adversarial_skeptic.json,process/review/reviews/REV-r01-empirical_pragmatist.json,process/review/reviews/REV-r01-novelty_positioning_referee.json
 
-# Override domain/venue or route from a natural prompt
-easyaris peer-review run --domain computer-systems --venue osdi
-easyaris peer-review rubric   # inspect the exact domain/venue criteria applied
+# Outer peer review: auto-routed domain/venue rubric + parallel persona panel packets
+easyaris peer-review                                      # default: standard 3-persona panel
+easyaris peer-review run --panel deep --venue osdi        # 4-persona deep panel
+easyaris peer-review rubric                               # inspect routed domain/venue criteria
 
-# Merge deep isolated-referee agent findings into the review record & regenerate report
-easyaris peer-review record --review-id PEER_REV-001 --issues-file ./referee_findings.json
+# Record per-persona or batch panel critiques & regenerate Panel Disagreement Synthesis report
+easyaris peer-review record --review-id PEER_REV-001 --persona adversarial_skeptic --issues-file ./skeptic.json
+easyaris peer-review record --review-id PEER_REV-001 --panel-file ./panel_results.json
 ```
 
 Outputs saved automatically:
-- Bias-stripped blind packet: `reviews/packets/PEER_REV-001_packet.md` (and `.json`)
-- Schema-valid review record: `reviews/PEER_REV-001.json`
-- Scholarly Markdown Review Report: `reviews/PEER_REV-001_report.md`
+- Bias-stripped blind packet & parallel persona packets: `process/review/reviews/packets/PEER_REV-001_packet.md` + `PEER_REV-001_panel/<persona>.md` + `panel_manifest.json`
+- Schema-valid review record: `process/review/reviews/PEER_REV-001.json`
+- Scholarly Markdown Review Report (with Panel Synthesis & Disagreements): `process/review/reviews/PEER_REV-001_report.md`
 
 ### 4.2 Project-Wide Revision (`revise`) — Three Choices
 
@@ -113,9 +122,9 @@ easyaris revise --mode internal --review-id PEER_REV-001 --apply-backtrack
 
 # Choice (b) Step 1: Export a self-contained prompt to paste into any external model
 easyaris revise --mode external-prompt
-# -> saves reviews/external_prompts/EXT_PROMPT-001.md
+# -> saves process/review/reviews/external_prompts/EXT_PROMPT-001.md
 
-# Choice (b) Step 2 & Choice (c): Directly feed an external model's review to revise the whole project
+# Choice (b) Step 2 & Choice (c): Directly feed an external model's review (JSON or structured Markdown/tables)
 easyaris revise --mode external --file ./external_model_review.md --model "External-Frontier-Model" --apply-backtrack
 # Or pass inline text directly:
 easyaris revise --mode external --text "Blocker: Theorem 2 misses compactness assumption; Major: add multi-seed baseline on ImageNet-C"
@@ -126,22 +135,25 @@ easyaris revise complete --revision-id REVISION-001 --summary "Fixed Lemma 2, re
 
 ### 4.3 Configurable Multi-Round Review / Revision Loop (`review-loop`)
 
-Default is **5 rounds** using internal independent review (`peer-review`), fully user-customizable. After **every round**, EasyARIS emits a Review Report (`reviews/LOOP-001_R0k_report.md`) with round-over-round deltas and pauses cleanly so you can **continue** remaining rounds or **stop** manually:
+Default is **5 rounds** with the **`standard` 3-persona parallel panel** (fully customizable via `easyaris config --review-rounds <N> --review-panel standard|deep|single`). Deterministic pre-audit alone can **never** trigger premature Round-1 `"converged"` termination; even with `--stop-on-pass`, early convergence requires recorded qualitative panel critiques, `min_rounds` reached (default `2` when `--stop-on-pass` and `rounds >= 2`), and zero open blockers, majors, and minors:
 
 ```bash
-# Optional: customize workspace default rounds (built-in default: 5)
-easyaris review-loop config --default-rounds 3
+# Optional: customize workspace default rounds & review panel preset
+easyaris review-loop config --default-rounds 5 --panel deep
 
-# Start a loop (uses workspace default, or override with --rounds N)
+# Start a loop (uses workspace default, or override with --rounds N / --panel standard|deep|single)
 easyaris review-loop start --rounds 5
 
-# Inspect current round, remaining rounds, and round reports anytime
+# Record Round k parallel panel critiques directly into the active loop round
+easyaris review-loop record-panel --panel-file ./round1_panel.json
+
+# Inspect current round, remaining rounds, panel status, and round reports anytime
 easyaris review-loop status
 
 # After revising the project for Round 1, continue to Round 2 (emits Round 2 Review Report)
 easyaris review-loop continue --summary "Closed Theorem 2 gap and recorded ablation run_003" --resolve-all
 
-# Or stop manually at any round (writes reviews/LOOP-001_FINAL_SUMMARY.md)
+# Or stop manually at any round (writes process/review/reviews/LOOP-001_FINAL_SUMMARY.md)
 easyaris review-loop stop --reason "All blockers and majors resolved after Round 2"
 ```
 

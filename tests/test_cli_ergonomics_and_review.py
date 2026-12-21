@@ -183,12 +183,14 @@ class TestCliErgonomicsAndReview(unittest.TestCase):
             self.assertEqual(loop_data["max_rounds"], 4)
             self.assertEqual(loop_data["current_round"], 1)
 
-            # 3. Update rounds, budgets, oversight/entry/progression modes, venue, and page limit via `easyaris config`
+            # 3. Update rounds, review panel, budgets, oversight/entry/progression modes, venue, and page limit via `easyaris config`
             p_upd = self._run_easyaris(
                 [
                     "config",
                     "--review-rounds",
                     "3",
+                    "--review-panel",
+                    "deep",
                     "--max-rounds",
                     "16",
                     "--max-runs",
@@ -214,6 +216,7 @@ class TestCliErgonomicsAndReview(unittest.TestCase):
             self.assertTrue(upd["ok"])
             new_cfg = upd["config"]
             self.assertEqual(new_cfg["review_rounds"], 3)
+            self.assertEqual(new_cfg["review_panel"], "deep")
             self.assertEqual(new_cfg["max_rounds"], 16)
             self.assertEqual(new_cfg["max_execution_runs"], 35)
             self.assertEqual(new_cfg["max_wall_seconds"], 21600)

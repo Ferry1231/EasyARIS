@@ -75,9 +75,9 @@ Advance strictly through valid transitions enforced by `scripts/state_manager.py
 | 2 | `SCOUT` | **Venue-blind** 12D retrieval & cross-domain novelty audit from `retrieval_brief.md` (**do NOT load venue guides**). | `process/literature/{search,ledger.jsonl}`, `easyaris lit audit`, `process/planning/topics/` | `SELECT`, `STOP` |
 | 3 | `SELECT` | Stage-1 pure scientific ranking; **Stage-2 loads quarantined `Venue Context`** (`Venue Analyst`) for alignment & pruning. | `easyaris track score/prune/focus`, `process/verification/decisions/`, `process/checkpoints/` | `SPECIFY`, `SCOUT`, `STOP` |
 | 4 | `SPECIFY` | Lock exact definitions, quantifiers, assumptions, baselines, falsification plan; refresh lit if spec shifts. | `process/planning/plans/PLAN-*.json`, `process/verification/claims/ledger.jsonl`, `easyaris lit update-spec` | `RED_TEAM`, `SELECT`, `SCOUT`, `STOP` |
-| 5 | `RED_TEAM` | Run context-isolated blind critique on plan & definitions before heavy work. | `ar_cli.py handoff build`, `process/review/reviews/REV-*.json` | `EXECUTE`, `SPECIFY`, `SCOUT`, `DECIDE`, `STOP` |
+| 5 | `RED_TEAM` | Run parallel multi-persona blind critique (`standard`=3, `deep`=4) on plan & definitions. | `easyaris handoff panel`, `handoff aggregate`, `REV-*.json` | `EXECUTE`, `SPECIFY`, `SCOUT`, `DECIDE`, `STOP` |
 | 6 | `EXECUTE` | Develop proofs and run reproducible experiments with decoupled `plot_data/` inside `experiments/runs/`. | `proofs/*`, `src/*`, `experiments/runs/<run-id>/*`, `easyaris run record`, `easyaris tidy --check` | `VERIFY`, `DECIDE`, `STOP` |
-| 7 | `VERIFY` | Independent proof/code/metric verification, 3-way citation check, blind review. | `easyaris check`, `easyaris run check`, `process/review/reviews/REV-*.json` | `DECIDE`, `EXECUTE`, `STOP` |
+| 7 | `VERIFY` | Independent proof/code/metric verification, 3-way citation check, parallel panel audit. | `easyaris check`, `run check`, `handoff panel`, `REV-*.json` | `DECIDE`, `EXECUTE`, `STOP` |
 | 8 | `DECIDE` | Evaluate gates `G0`–`G6`; proceed, revise, narrow scope, pivot, or stop honestly. | `process/verification/decisions/DEC-*.json`, `ar_cli.py state transition` | `WRITE_MODULAR`, `EXECUTE`, `SPECIFY`, `SCOUT`, `PACKAGE`, `STOP` |
 | 9 | `WRITE_MODULAR` | Draft & audit proofs first, tables/figures next, main sections one by one. | `manuscript/*`, `easyaris fig-render` (QA in `.autoresearch/scratch/`), 300 DPI inspection | `POLISH_WHOLE`, `VERIFY`, `DECIDE`, `STOP` |
 | 10 | `POLISH_WHOLE` | Whole-paper typography, venue page-budget fit, LaTeX lint, claim-evidence sync. | `easyaris audit`, `manuscript/claim_evidence.md`, `easyaris tidy --clean-build` | `PACKAGE`, `WRITE_MODULAR`, `DECIDE`, `STOP` |
@@ -106,12 +106,12 @@ Load **only** the file for the active phase plus the active domain guide (`refer
 | Active domain style guide (starter compass, not a literature whitelist) | `references/domains/<domain_id>.md` |
 | Active target venue guide (**Stage-2 `SELECT` / `SPECIFY` / `WRITE` ONLY**) | `references/venues/<domain_id>/<venue_id>.md` |
 | State transitions, backtracking, checkpoints, budget wrap-up | [references/workflow-state-machine.md](references/workflow-state-machine.md) |
-| Structured handoff schemas & blind-review isolation protocol | [references/handoff-protocol.md](references/handoff-protocol.md) |
+| Structured handoff schemas, parallel persona panels & blind-review isolation | [references/handoff-protocol.md](references/handoff-protocol.md) |
 | Gate definitions `G0`–`G7` & theory vs. experimental claim statuses | [references/quality-gates.md](references/quality-gates.md) |
-| Core workflow role specifications | [references/role-prompts.md](references/role-prompts.md) |
+| Core workflow roles & parallel multi-persona reviewer temperaments | [references/role-prompts.md](references/role-prompts.md) |
 | TikZ diagrams, Matplotlib decoupled plotting, 300 DPI QA loop | [references/figure-studio.md](references/figure-studio.md) |
 | Section-by-section drafting, proof-first order, micro-typography | [references/paper-pipeline.md](references/paper-pipeline.md) |
-| Independent domain-routed paper review, 3-mode whole-project revision & 5-round loop | [references/review-revision-loop.md](references/review-revision-loop.md) |
+| Parallel peer-review panels, 3-mode whole-project revision & 5-round loop | [references/review-revision-loop.md](references/review-revision-loop.md) |
 
 Starter templates live under `assets/templates/` and `assets/templates/literature/`.
 
@@ -122,7 +122,7 @@ Starter templates live under `assets/templates/` and `assets/templates/literatur
 1. **Challenge every claim & separate novelty from venue.** Never invent citations, arXiv IDs, theorems, proofs, runs or timings. Cite verified `process/literature/ledger.jsonl` entries only (`verified_full_text` for theorem/quantitative comparisons). Answer *What has been done?* venue-blind before Stage-2 venue alignment.
 2. **Try to falsify first.** Precommit failure criteria. Probe edge cases and test the strongest recent baselines under matched budgets. Simulated scores never count as evidence or override `G0`–`G7`.
 3. **Reproducible Experiment Run Logs & Clean Workspace:** Record every run under `experiments/runs/<run-id>/` via `easyaris run record` (command, script, seeds, exit code, raw `metrics.json` / `plot_data/`). Keep prior runs intact, keep scratch inside `.autoresearch/scratch/`, and run `easyaris tidy --check` before delivery.
-4. **Blind-Review Isolation:** Before `RED_TEAM`, `VERIFY`, or adversarial novelty review, generate stripped briefs (`easyaris lit brief --role novelty_reviewer` / `ar_cli.py handoff build --role critical_reviewer`). Use L2/L3 isolated subagents or fresh CLI sessions when available; disclose L0 honestly as role simulation.
+4. **Parallel Multi-Persona Blind Review:** Before `RED_TEAM`, `VERIFY`, `peer-review`, or novelty checks, build parallel stripped persona packets (`handoff panel` / `peer-review` / `lit brief --role novelty_reviewer`). Run distinct dispositions concurrently in L2/L3 isolation (disclose L0 honestly), preserve unique blockers without averaging, and never let deterministic pre-audit alone certify `pass` or converge a loop early.
 5. **Report failures & propagate staleness honestly.** Preserve counterexamples, failed baselines, and pruned branches. When assumptions/methods change, run `easyaris check --propagate-stale` and `easyaris lit update-spec` to mark stale claims and novelty verdicts.
 6. **Explicit Human Authorization for External Actions:** Never auto-submit manuscripts, leak private data/credentials, or claim unverified third-party software tests.
 
@@ -138,17 +138,18 @@ easyaris lit brief --role standalone_retrieval --mode scout
 easyaris lit brief --role novelty_reviewer --mode adversarial
 easyaris lit audit && easyaris lit update-spec --trigger assumption_change --summary "Relaxed boundedness"
 
-# Tune parameters, inspect progress, run independent peer-review & 5-round loop
-easyaris config --review-rounds 3 --max-rounds 15 --mode guided
-easyaris report && easyaris peer-review
+# Parameters, inner/outer parallel persona reviews & 5-round loop
+easyaris config --review-rounds 5 --review-panel standard --max-rounds 15 --mode guided
+easyaris handoff panel --role critical_reviewer --round 1 && easyaris handoff aggregate --files ...
+easyaris report && easyaris peer-review --panel deep
 easyaris revise --mode internal           # or external-prompt / external --file rev.md
-easyaris review-loop start --rounds 5     # per-round report; user can `continue` or `stop`
+easyaris review-loop start --rounds 5     # record panel via `review-loop record-panel`, then `continue` or `stop`
 
-# Validate, record runs, organize messy folders, and one-click package standardized deliverables
+# Validate, record runs, organize messy folders, and package deliverables
 easyaris check && easyaris tracks
 easyaris run record --run-dir ./experiments/runs/run_001 --command "python3 src/eval.py --seed 42" --seed 42
-easyaris tidy --check && easyaris tidy --clean-build   # audit, clean build clutter, migrate v1 -> v2
-easyaris pack --tidy                                   # clean + build release/{paper,code,proofs,results,reports} + ZIP
+easyaris tidy --check && easyaris tidy --clean-build
+easyaris pack --tidy
 ```
 
 Answer global novelty venue-blind first; calibrate baselines, rigor, and writing to the target venue second.

@@ -21,6 +21,10 @@
   "skills": "./skills/",
   "agents": [
     "./plugins/claude-code/agents/critical-reviewer.md",
-    "./plugins/claude-code/agents/independent-verifier.md"
+    "./plugins/claude-code/agents/independent-verifier.md",
+    "./plugins/claude-code/agents/reviewer-skeptic.md",
+    "./plugins/claude-code/agents/reviewer-pragmatist.md",
+    "./plugins/claude-code/agents/reviewer-novelty.md",
+    "./plugins/claude-code/agents/reviewer-strategist.md"
   ]
 }

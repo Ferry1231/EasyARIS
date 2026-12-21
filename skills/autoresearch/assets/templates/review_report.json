@@ -4,11 +4,22 @@
   "round": 1,
   "target_artifact": "plans/PLAN-001.json",
   "reviewer_role": "critical_reviewer",
+  "reviewer_persona": "adversarial_skeptic",
   "isolation_mode": "subagent",
-  "packet_path": "handoffs/r01_critical_reviewer.md",
-  "packet_id": "r01_critical_reviewer",
+  "execution_mode": "parallel_isolated_subagents",
+  "packet_path": "process/review/handoffs/r01_critical_reviewer_panel/adversarial_skeptic.md",
+  "packet_id": "r01_critical_reviewer_adversarial_skeptic",
   "simulated_score_disallowed": true,
   "verdict": "revise",
+  "attempted_falsifications": [
+    {
+      "target_claim_id": "CLM-001",
+      "check": "Constructed boundary case r=2 on degenerate 2-atom input.",
+      "expected_failure": "Upper bound violates lower bound regularity class.",
+      "observed_outcome": "Confirmed gap at boundary x=0 in proofs/clm_001_proof.md.",
+      "evidence_location": "proofs/clm_001_proof.md#L12"
+    }
+  ],
   "issues": [
     {
       "issue_id": "ISS-001",

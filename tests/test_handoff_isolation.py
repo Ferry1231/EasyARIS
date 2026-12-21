@@ -114,6 +114,122 @@ class TestHandoffIsolation(unittest.TestCase):
         self.assertGreater(artifact_paths["proofs/clm_001.md"]["size_bytes"], 0)
         self.assertIn("experiments/runs/run_001/run_manifest.json", artifact_paths)
 
+    def test_parallel_multi_persona_panel_packets_and_zero_averaging_aggregation(self) -> None:
+        from handoff_builder import aggregate_panel_reviews, build_review_panel_packets
+        from ledger_validator import validate_workspace
+
+        panel = build_review_panel_packets(
+            self.ws,
+            role="critical_reviewer",
+            round_num=1,
+            preset="standard",
+        )
+        self.assertTrue(panel["ok"])
+        self.assertEqual(
+            panel["personas"],
+            ["adversarial_skeptic", "empirical_pragmatist", "novelty_positioning_referee"],
+        )
+        self.assertTrue((self.ws / panel["manifest_path"]).is_file())
+
+        # Every persona packet must strip author hype identically while carrying its distinct disposition
+        for member in panel["members"]:
+            md_txt = (self.ws / member["md_path"]).read_text(encoding="utf-8")
+            self.assertIn(member["persona_id"], md_txt)
+            self.assertNotIn("Strong Accept", md_txt)
+            self.assertNotIn("Score: 9/10", md_txt)
+            self.assertIn("SOS degree-2 certificate attains exact gap 0 on x^2", md_txt)
+
+        # Deep preset must include all 4 distinct dispositions
+        deep_panel = build_review_panel_packets(self.ws, role="critical_reviewer", round_num=2, preset="deep")
+        self.assertEqual(len(deep_panel["personas"]), 4)
+        self.assertIn("constructive_strategist", deep_panel["personas"])
+
+        # Simulate 3 parallel persona reviews: 2 vote 'pass', 1 ('adversarial_skeptic') catches a real blocker,
+        # and 2 personas flag an overlapping issue at different severities ('major' vs 'minor').
+        reviews_dir = self.ws / "process" / "review" / "reviews"
+        f_skeptic = reviews_dir / "REV-r01-adversarial_skeptic.json"
+        f_prag = reviews_dir / "REV-r01-empirical_pragmatist.json"
+        f_nov = reviews_dir / "REV-r01-novelty_positioning_referee.json"
+
+        atomic_write_json(
+            f_skeptic,
+            {
+                "review_id": "REV-r01-adversarial_skeptic",
+                "round": 1,
+                "reviewer_role": "critical_reviewer",
+                "reviewer_persona": "adversarial_skeptic",
+                "simulated_score_disallowed": True,
+                "verdict": "revise",
+                "attempted_falsifications": [{"target_claim_id": "CLM-001", "check": "Checked boundary x=1"}],
+                "issues": [
+                    {
+                        "issue_id": "SKP-001",
+                        "severity": "blocker",
+                        "target_claim_id": "CLM-001",
+                        "summary": "Proof of CLM-001 omits boundary compactness condition at x = +-1.",
+                        "status": "open",
+                    },
+                    {
+                        "issue_id": "SKP-002",
+                        "severity": "major",
+                        "summary": "Missing multi-seed baseline stability comparison on degenerate inputs.",
+                        "status": "open",
+                    },
+                ],
+            },
+        )
+        atomic_write_json(
+            f_prag,
+            {
+                "review_id": "REV-r01-empirical_pragmatist",
+                "round": 1,
+                "reviewer_role": "critical_reviewer",
+                "reviewer_persona": "empirical_pragmatist",
+                "simulated_score_disallowed": True,
+                "verdict": "pass",
+                "attempted_falsifications": [{"target_claim_id": "CLM-001", "check": "Replayed run_001"}],
+                "issues": [
+                    {
+                        "issue_id": "PRG-001",
+                        "severity": "minor",
+                        "summary": "Missing multi-seed baseline stability comparison on degenerate inputs.",
+                        "status": "open",
+                    }
+                ],
+            },
+        )
+        atomic_write_json(
+            f_nov,
+            {
+                "review_id": "REV-r01-novelty_positioning_referee",
+                "round": 1,
+                "reviewer_role": "critical_reviewer",
+                "reviewer_persona": "novelty_positioning_referee",
+                "simulated_score_disallowed": True,
+                "verdict": "pass",
+                "attempted_falsifications": [{"target_claim_id": "CLM-001", "check": "Checked arXiv & journals"}],
+                "issues": [],
+            },
+        )
+
+        agg = aggregate_panel_reviews(
+            self.ws,
+            [f_skeptic, f_prag, f_nov],
+            round_num=1,
+            expected_personas=panel["personas"],
+            execution_mode="parallel_isolated_subagents",
+        )
+        self.assertTrue(agg["ok"])
+        # Anti-averaging invariant: 2 'pass' votes MUST NOT dilute 1 blocker into 'pass'!
+        self.assertEqual(agg["verdict"], "revise")
+        self.assertEqual(agg["open_blockers"], 1)
+        self.assertEqual(agg["open_majors"], 1)  # overlapping major+minor keeps strictest 'major'
+        self.assertEqual(agg["open_minors"], 0)
+        self.assertGreaterEqual(agg["unique_critical_preserved"], 1)
+        self.assertTrue(any(d["type"] == "verdict_divergence" for d in agg["disagreements"]))
+        self.assertTrue((self.ws / agg["summary_file"]).is_file())
+        self.assertEqual(validate_workspace(self.ws)["reviews"]["errors"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

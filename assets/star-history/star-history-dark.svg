@@ -53,16 +53,16 @@
   <text x="226.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 17</text>
   <line x1="368.00" y1="86.0" x2="368.00" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
   <line x1="368.00" y1="412.0" x2="368.00" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
-  <text x="368.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 18</text>
+  <text x="368.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 19</text>
   <line x1="510.00" y1="86.0" x2="510.00" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
   <line x1="510.00" y1="412.0" x2="510.00" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
-  <text x="510.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 19</text>
+  <text x="510.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 20</text>
   <line x1="652.00" y1="86.0" x2="652.00" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
   <line x1="652.00" y1="412.0" x2="652.00" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
-  <text x="652.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 20</text>
+  <text x="652.00" y="434.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 21</text>
   <line x1="794.00" y1="86.0" x2="794.00" y2="412.0" stroke="#222B36" stroke-width="1" stroke-opacity="0.55"/>
   <line x1="794.00" y1="412.0" x2="794.00" y2="417.0" stroke="#6E7B8B" stroke-width="1.2"/>
-  <text x="794.00" y="434.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 22</text>
+  <text x="794.00" y="434.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="11" fill="#8B96A5">Dec 23</text>
 
   <!-- Axes -->
   <line x1="84.0" y1="86.0" x2="84.0" y2="412.0" stroke="#6E7B8B" stroke-width="1.5"/>
@@ -70,8 +70,8 @@
 
   <!-- Area fill and star curve -->
   <g clip-path="url(#plotClip_dark)">
-    <path d="M 84.00 412.00 L 84.00 412.00 L 86.70 406.57 L 86.72 401.13 L 87.72 395.70 L 92.82 390.27 L 98.56 384.83 L 98.75 379.40 L 98.95 373.97 L 99.57 368.53 L 99.64 363.10 L 99.68 357.67 L 100.14 352.23 L 100.32 346.80 L 100.41 341.37 L 100.70 335.93 L 102.41 330.50 L 103.83 325.07 L 109.59 319.63 L 154.63 314.20 L 156.56 308.77 L 158.40 303.33 L 158.76 297.90 L 160.30 292.47 L 161.92 287.03 L 164.68 281.60 L 173.32 276.17 L 174.24 270.73 L 188.28 265.30 L 194.22 259.87 L 195.23 254.43 L 195.66 249.00 L 197.42 243.57 L 198.92 238.13 L 203.19 232.70 L 203.27 227.27 L 207.12 221.83 L 208.84 216.40 L 214.24 210.97 L 216.57 205.53 L 282.66 200.10 L 284.05 194.67 L 296.70 189.23 L 346.55 183.80 L 346.68 178.37 L 348.28 172.93 L 485.61 167.50 L 614.00 162.07 L 673.47 156.63 L 691.80 151.20 L 706.90 145.77 L 729.66 140.33 L 743.14 134.90 L 794.00 134.90 L 794.00 412.00 Z" fill="url(#areaGrad_dark)"/>
-    <path d="M 84.00 412.00 L 86.70 406.57 L 86.72 401.13 L 87.72 395.70 L 92.82 390.27 L 98.56 384.83 L 98.75 379.40 L 98.95 373.97 L 99.57 368.53 L 99.64 363.10 L 99.68 357.67 L 100.14 352.23 L 100.32 346.80 L 100.41 341.37 L 100.70 335.93 L 102.41 330.50 L 103.83 325.07 L 109.59 319.63 L 154.63 314.20 L 156.56 308.77 L 158.40 303.33 L 158.76 297.90 L 160.30 292.47 L 161.92 287.03 L 164.68 281.60 L 173.32 276.17 L 174.24 270.73 L 188.28 265.30 L 194.22 259.87 L 195.23 254.43 L 195.66 249.00 L 197.42 243.57 L 198.92 238.13 L 203.19 232.70 L 203.27 227.27 L 207.12 221.83 L 208.84 216.40 L 214.24 210.97 L 216.57 205.53 L 282.66 200.10 L 284.05 194.67 L 296.70 189.23 L 346.55 183.80 L 346.68 178.37 L 348.28 172.93 L 485.61 167.50 L 614.00 162.07 L 673.47 156.63 L 691.80 151.20 L 706.90 145.77 L 729.66 140.33 L 743.14 134.90 L 794.00 134.90" fill="none" stroke="#E27D57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 84.00 412.00 L 84.00 412.00 L 86.21 406.57 L 86.22 401.13 L 87.04 395.70 L 91.22 390.27 L 95.91 384.83 L 96.07 379.40 L 96.23 373.97 L 96.74 368.53 L 96.79 363.10 L 96.83 357.67 L 97.21 352.23 L 97.35 346.80 L 97.43 341.37 L 97.67 335.93 L 99.06 330.50 L 100.23 325.07 L 104.94 319.63 L 141.79 314.20 L 143.38 308.77 L 144.88 303.33 L 145.17 297.90 L 146.43 292.47 L 147.76 287.03 L 150.02 281.60 L 157.09 276.17 L 157.84 270.73 L 169.33 265.30 L 174.19 259.87 L 175.01 254.43 L 175.37 249.00 L 176.81 243.57 L 178.03 238.13 L 181.53 232.70 L 181.60 227.27 L 184.74 221.83 L 186.15 216.40 L 190.57 210.97 L 192.48 205.53 L 246.55 200.10 L 247.69 194.67 L 258.05 189.23 L 298.84 183.80 L 298.95 178.37 L 300.25 172.93 L 412.62 167.50 L 517.69 162.07 L 566.34 156.63 L 581.34 151.20 L 593.70 145.77 L 612.33 140.33 L 623.35 134.90 L 794.00 134.90 L 794.00 412.00 Z" fill="url(#areaGrad_dark)"/>
+    <path d="M 84.00 412.00 L 86.21 406.57 L 86.22 401.13 L 87.04 395.70 L 91.22 390.27 L 95.91 384.83 L 96.07 379.40 L 96.23 373.97 L 96.74 368.53 L 96.79 363.10 L 96.83 357.67 L 97.21 352.23 L 97.35 346.80 L 97.43 341.37 L 97.67 335.93 L 99.06 330.50 L 100.23 325.07 L 104.94 319.63 L 141.79 314.20 L 143.38 308.77 L 144.88 303.33 L 145.17 297.90 L 146.43 292.47 L 147.76 287.03 L 150.02 281.60 L 157.09 276.17 L 157.84 270.73 L 169.33 265.30 L 174.19 259.87 L 175.01 254.43 L 175.37 249.00 L 176.81 243.57 L 178.03 238.13 L 181.53 232.70 L 181.60 227.27 L 184.74 221.83 L 186.15 216.40 L 190.57 210.97 L 192.48 205.53 L 246.55 200.10 L 247.69 194.67 L 258.05 189.23 L 298.84 183.80 L 298.95 178.37 L 300.25 172.93 L 412.62 167.50 L 517.69 162.07 L 566.34 156.63 L 581.34 151.20 L 593.70 145.77 L 612.33 140.33 L 623.35 134.90 L 794.00 134.90" fill="none" stroke="#E27D57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <!-- Live endpoint marker & callout -->
@@ -90,5 +90,5 @@
   <!-- Axis labels & footer -->
   <text x="26" y="249.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#C2CBD6" transform="rotate(-90 26 249.0)">GitHub Stars</text>
   <text x="439.0" y="460" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#C2CBD6">Date (UTC)</text>
-  <text x="794.0" y="472" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#8B96A5">Auto-updated via GitHub Actions · 2026-12-22 UTC</text>
+  <text x="794.0" y="472" text-anchor="end" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="10.5" fill="#8B96A5">Auto-updated via GitHub Actions · 2026-12-23 UTC</text>
 </svg>

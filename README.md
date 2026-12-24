@@ -39,7 +39,7 @@
 <details>
 <summary><strong>Join the EasyARIS community on WeChat</strong> · Show group QR codes (Group 1 is full — please join Group 2 or 3)</summary>
 
-**Note:** Group 1 is full — please scan the QR code for **Group 2** or **Group 3** in WeChat to ask questions, share research workflows, or give feedback. Click a code to enlarge it. These invitations expire on December 23, 2026.
+**Note:** Group 1 is full — please scan the QR code for **Group 2** or **Group 3** in WeChat to ask questions, share research workflows, or give feedback. Click a code to enlarge it. The Group 2 and Group 3 invitations are valid through December 31, 2026.
 
 | Group 1 (Full) | Group 2 | Group 3 |
 | :---: | :---: | :---: |
@@ -435,7 +435,7 @@ Full 7-method hub & compatibility breakdown: [docs/install/README.md](docs/insta
 <a id="community"></a>
 ## Community
 
-Welcome to join our WeChat discussion groups to share research workflows, feedback, and tips (**Group 1 is full — please join Group 2 or Group 3**):
+Welcome to join our WeChat discussion groups to share research workflows, feedback, and tips (**Group 1 is full — please join Group 2 or Group 3**; Group 2 and Group 3 QR codes are valid through December 31, 2026):
 
 <table>
   <tr>
